@@ -1,6 +1,6 @@
 #pragma once
 #include "panel.hpp"
-#include "marker.h"
+
 // Read only the new unblinded trial. There are no carry-over marks.
 vector<Str> leaders(int shot){
  vector<Str> order=layout;
@@ -36,23 +36,3 @@ void laureate(int scene,int n,double elapsed){
   floatTitle(money(fact(key).usd)+" in AI costs",258,111,45,v,0,med);
  }
 }
-void speed(double t,int f){
- const double onset=5.208333;
- if(t>=clockChange/24.){printPace(t-clockChange/24.);return;}
- if(t<onset+6 || points.size()!=150){
-  trial(t,f,onset);return;
- }
- if(t<onset+12){
-  compareVote(tick(t,onset+6),t-(onset+6),"java","swift");return;
- }
- double u=t-onset-12;
- laureate(6,ride(u),u);
-}
-void sixScenes(double t,int f){
- int scene=t<5.25?1:t<10.45?2:t<16.22?3:t<20.48?4:5;
- const double start[]={0,-5./24,5.25,10.45,16.22,20.48};
- const int first[]={0,10,18,5,27,0};
- int n=ride(t,start[scene],first[scene]);
- laureate(scene,n,t-start[scene]);
-}
-#include "results.hpp"

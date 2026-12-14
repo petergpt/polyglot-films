@@ -63,18 +63,40 @@ def verify_docs():
                 ref=urlsplit(path)
                 if not ref.scheme:
                     check((page.parent/unquote(ref.path)).exists(),str(page.relative_to(root))+' '+path)
+    for label in ('cost','render-time','authoring-time','code-length','tokens'):
+        png=(root/'docs'/(label+'-vs-quality.png')).read_bytes()
+        check(int.from_bytes(png[16:20])==2400 and int.from_bytes(png[20:24])==1600,'chart '+label)
     for path in (root/'tools').glob('*.py'):ast.parse(path.read_text(encoding='utf8'))
-    check(hashlib.sha256((root/'film/src/cpp-opening.wav').read_bytes()).hexdigest()=='104f2627d505dc4b033fadf95682784c21256c2a7e4f249a443937bc2dd8c1cd','C++ narration take')
     for t in ['*.py','src/*.py','frontier/*.py']:
         for path in (root/'film').glob(t):ast.parse(path.read_text(encoding='utf8'))
     chapters=read('website/chapters.json')
-    check(len(chapters)==12 and chapters[0]['start']==0 and chapters[-1]['end']*24==8667,'chapters')
+    edit=read('film/src/edit.json')
+    parts=edit['parts']
+    inputs=read('film/inputs.json')
+    check(len(chapters)==len(parts)==16 and chapters[0]['start']==0 and round(chapters[-1]['end']*24)==7904,'chapters')
+    check([p['name'] for p in parts]==[ch['name'] for ch in chapters],'chapter names')
+    check({f"voice/{p['take']}.wav" for p in parts}=={k for k in inputs if k.startswith('voice/')},'narration takes')
+    check(set(edit['spoken'])=={p['take'] for p in parts},'spoken text')
+    check(18==chapters[1]['start'] and [p['id'] for p in parts[1:5]]==['cost','render','work','scale'],'results timing')
+    depth=read('film/evidence/visibility.json')
+    source=(root/'film'/depth['entry']).read_bytes()
+    check(hashlib.sha256(source).hexdigest()==depth['original_sha256'],'visibility control')
+    variant=source.replace(depth['original'].encode(),depth['variant'].encode())
+    check(hashlib.sha256(variant).hexdigest()==depth['variant_sha256'],'visibility variant')
+    check(depth['output_sha256']==inputs['inputs/visibility.mp4']['sha256'],'comparison source')
+    measured=read('film/evidence/hidden-feathers.json')
+    mask=(root/'film/evidence/hidden-feathers.png').read_bytes()
+    check(measured['frame']==94 and measured['samples_per_pixel']==4,'depth mask settings')
+    check(measured['png']==hashlib.sha256(mask).hexdigest(),'depth mask')
     for a,b in zip(chapters,chapters[1:]):check(a['end']==b['start'],'chapter boundary')
     check((root/'website/explainer.vtt').read_bytes()==(root/'film/Twenty-Five Ways.vtt').read_bytes(),'subtitle copy')
-    for name,length in [('explainer',361.125),('air-mail',80),('air-mail-cinema',84),('glasshouse',80),('cloudburst',80),('relay',120)]:
+    for name,length in [('explainer',chapters[-1]['end']),('air-mail',80),('air-mail-cinema',84),('glasshouse',80),('cloudburst',80),('relay',120)]:
         cues=(root/'website'/(name+'.vtt')).read_text(encoding='utf8')
         times=re.findall(r'((?:\d\d:)?\d\d:\d\d\.\d{3}) --> ((?:\d\d:)?\d\d:\d\d\.\d{3})',cues)
         def sec(t):return sum(float(k)*a for a,k in zip([1,60,3600],reversed(t.split(':'))))
+        if name=='explainer':
+            check(len(times)==sum(len(p['captions']) for p in parts),'narration cue count')
+            check(all(sec(a[1])<=sec(b[0]) for a,b in zip(times,times[1:])),'cue order')
         check(times and all(0<=sec(a)<sec(b)<=length+.005 for a,b in times),name)
     print('Verified relative document links, chapters and six caption tracks.')
 

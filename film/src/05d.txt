@@ -1,7 +1,0 @@
-0.22 There’s a catch in those names.
-2.34 Take TypeScript.
-3.42 It built and moved this bird.
-5.25 Then 191 lines of C++
-7.88 turned those triangles into pixels.
-10.31 Eight entries besides C++ itself
-12.78 used a C++ renderer for the pelican.

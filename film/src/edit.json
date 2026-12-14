@@ -1,0 +1,772 @@
+{
+  "voice": "cedar",
+  "speed": 1,
+  "model": "gpt-4o-mini-tts-2025-12-15",
+  "spoken": {
+    "start": "This pelican was written in C plus plus. Now watch.\n\nThe same six seconds, made twenty-five ways. We asked A I coders to make six films in each language or tool. Four A I judges scored each film without seeing the names or prices.",
+    "cost": "Each dot averages six films. The higher the dot, the better the score. Further left, it cost less to have the A I write and test the code.\n\nJavaScript was cheapest, at a dollar seventy-nine per film. Follow the red line. Each step beats every cheaper option. Rust came out on top. Nearly eighty-seven points, for four dollars forty-five.",
+    "render": "Keep the scores where they are. Now move the dots by how long it took to render a film.\n\nMetal and Open C L both finished in about sixteen seconds. Three dot J S took fifty-five, and scored nearly ten points higher. Rust scored just over a point more, but took over four minutes. And way out on the right? S Q L. Fourteen minutes, for six seconds of film.",
+    "work": "Making the program takes time too. This clock includes writing the code, testing it, and waiting for the results. JavaScript was quickest here, at eight and a half minutes per film. Rust took nearly twenty-eight.",
+    "chips": "Look at the pelicans. The C plus plus program worked out which colours go where, on the main processor. For the G L S L version, a small C program sends triangles to the graphics chip. The chip runs the same shading instructions on many parts of the picture at once.\n\nMetal and Open C L used the graphics chip too. These timings cover the whole program, so we can't credit the chip alone.",
+    "depth": "How does the code know which feathers to show? In our JavaScript version, one line asks if a surface is hidden behind something closer. Let's take that test out.\n\nWatch the wing. Now the feathers on the far side show through the bird. Whichever surface gets drawn last wins. Put the test back, and the nearest surface wins again.",
+    "own": "Ten programs did their own drawing. With Java and Kotlin, a virtual machine turns frequently used code into instructions for the chip while the program runs.\n\nWe timed this one Java frame. About a second. Switch off that compiler, and the machine interprets the code step by step. Nearly a minute. Every pixel matched.\n\nWith C plus plus, the translation happens up front.",
+    "asm": "We even kept the instructions the C plus plus compiler produced. Over sixty-eight thousand lines of assembly. Rebuild the film from that listing, and all one hundred and forty-four frames match, pixel for pixel.\n\nThe assembly entry was a different experiment. The coder chose the chip instructions for moving the bird. But look who drew the triangles. C plus plus again.",
+    "help": "In fact, eight versions besides C plus plus used a C plus plus renderer for this shot. Ruby, Lua, R and Python worked out how the rider moved. Perl and PostScript described shapes and where to put them.\n\nHere's what TypeScript handed over. These are the actual triangles it sent. A hundred and ninety-one lines of C plus plus turned them into a picture.",
+    "library": "Even the same language can give you a different starting point. Here are two JavaScript programs. On the right, the coder used Three dot J S. It sets up the graphics chip to handle things like that visibility test.\n\nFreeze the spray. Now swing the camera round. The scene hasn't changed. The renderer works out what comes into view.",
+    "sql": "And how do you draw a pelican with a database query? Our coder wrote the shape of this foot in S V G, a way to describe a drawing in text. The shape stays the same.\n\nS Q L calculates where the pedal goes at each moment. It puts those coordinates into the drawing, and sorts the shapes from back to front. A separate program paints them.\n\nBy character count, about seventy percent of that file was S Q L. Fifteen percent was S V G.",
+    "routes": "Blender takes a different route. Python builds a three D scene. Blender draws the view from the camera. In PyTorch, also using Python, the code calculates the colours directly.\n\nThat's where all twenty-five meet. Once you have a grid of colours for every frame, one video encoder can handle the lot.",
+    "scale": "Now count the lines of code. We're including the helpers each team wrote, but leaving out the libraries they used. Look at C plus plus and G L S L. They almost land on top of each other. About seven hundred and twenty lines per film. Less than a tenth of a point between their scores.\n\nSwitch back to render time. Eighty seconds, versus twenty-six. Why the gap?",
+    "finish": "Rust had the highest average. But out of six films, how many did it win?\n\nThree dot J S won the gallop. Blender took the rainy street. Objective C won the butterfly. PyTorch won the wave, and the dancer.\n\nThat leaves just one. The pelican.\n\nRust beat PyTorch by less than half a point overall. Leave this bird out, and they swap places.",
+    "light": "Look through these drops of water. In Blender, the coder gave the drop a material that bends light. In PyTorch, the coder wrote the calculation. Watch the stripes inside the drop when we turn that calculation off. And back on."
+  },
+  "parts": [
+    {
+      "id": "start",
+      "name": "One pelican, 25 ways",
+      "take": "start",
+      "pre": 6,
+      "post": 1,
+      "holds": [],
+      "captions": [
+        [
+          0.02,
+          "This pelican was written in C++."
+        ],
+        [
+          3.48,
+          "Now watch."
+        ],
+        [
+          4.6,
+          "The same six seconds, made 25 ways."
+        ],
+        [
+          8.01,
+          "We asked AI coders"
+        ],
+        [
+          9.7,
+          "to make six films in each language or tool."
+        ],
+        [
+          12.7,
+          "Four AI judges scored each film"
+        ],
+        [
+          15.31,
+          "without seeing the names or prices."
+        ]
+      ]
+    },
+    {
+      "id": "cost",
+      "name": "Quality and AI cost",
+      "take": "cost",
+      "pre": 4,
+      "post": 0,
+      "holds": [],
+      "captions": [
+        [
+          0,
+          "Each dot averages six films."
+        ],
+        [
+          2.68,
+          "The higher the dot, the better the score."
+        ],
+        [
+          4.91,
+          "Further left, it cost less"
+        ],
+        [
+          6.16,
+          "to have the AI write and test the code."
+        ],
+        [
+          9.12,
+          "JavaScript was cheapest,"
+        ],
+        [
+          10.81,
+          "at $1.79 per film."
+        ],
+        [
+          13.32,
+          "Follow the red line."
+        ],
+        [
+          14.76,
+          "Each step beats every cheaper option."
+        ],
+        [
+          17.1,
+          "Rust came out on top."
+        ],
+        [
+          18.75,
+          "Nearly 87 points, for $4.45."
+        ]
+      ]
+    },
+    {
+      "id": "render",
+      "name": "Quality and render time",
+      "take": "render",
+      "pre": 0,
+      "post": 1,
+      "holds": [],
+      "captions": [
+        [
+          0.17,
+          "Keep the scores where they are."
+        ],
+        [
+          2.18,
+          "Now move the dots by how long"
+        ],
+        [
+          3.54,
+          "it took to render a film."
+        ],
+        [
+          5.69,
+          "Metal and OpenCL both finished"
+        ],
+        [
+          7.82,
+          "in about 16 seconds."
+        ],
+        [
+          10.44,
+          "Three.js took 55,"
+        ],
+        [
+          12.63,
+          "and scored nearly ten points higher."
+        ],
+        [
+          14.92,
+          "Rust scored just over a point more,"
+        ],
+        [
+          17,
+          "but took over four minutes."
+        ],
+        [
+          19.2,
+          "And way out on the right?"
+        ],
+        [
+          20.69,
+          "SQL."
+        ],
+        [
+          21.86,
+          "Fourteen minutes, for six seconds of film."
+        ]
+      ]
+    },
+    {
+      "id": "work",
+      "name": "Quality and authoring time",
+      "take": "work",
+      "pre": 1,
+      "post": 0,
+      "holds": [],
+      "captions": [
+        [
+          0,
+          "Making the program takes time too."
+        ],
+        [
+          2.47,
+          "This clock includes writing the code,"
+        ],
+        [
+          4.47,
+          "testing it, and waiting for the results."
+        ],
+        [
+          7.05,
+          "JavaScript was quickest here,"
+        ],
+        [
+          8.73,
+          "at eight and a half minutes per film."
+        ],
+        [
+          11.2,
+          "Rust took nearly 28."
+        ]
+      ]
+    },
+    {
+      "id": "scale",
+      "name": "Quality and lines of code",
+      "take": "scale",
+      "pre": 0,
+      "post": 3,
+      "holds": [],
+      "captions": [
+        [
+          0.13,
+          "Now count the lines of code."
+        ],
+        [
+          2.22,
+          "We’re including the helpers each team wrote,"
+        ],
+        [
+          4.5,
+          "but leaving out the libraries they used."
+        ],
+        [
+          6.92,
+          "Look at C++ and GLSL."
+        ],
+        [
+          9.85,
+          "They almost land on top of each other."
+        ],
+        [
+          12.2,
+          "About 720 lines per film."
+        ],
+        [
+          15.15,
+          "Less than a tenth of a point between their scores."
+        ],
+        [
+          18.23,
+          "Switch back to render time."
+        ],
+        [
+          19.92,
+          "Eighty seconds versus 26."
+        ],
+        [
+          22.82,
+          "Why the gap?"
+        ]
+      ]
+    },
+    {
+      "id": "chips",
+      "name": "C++, GLSL, Metal and OpenCL",
+      "take": "chips",
+      "pre": 2,
+      "post": 0,
+      "holds": [],
+      "captions": [
+        [
+          0,
+          "Look at the pelicans."
+        ],
+        [
+          1.95,
+          "The C++ program worked out"
+        ],
+        [
+          3.49,
+          "which colours go where,"
+        ],
+        [
+          5.05,
+          "on the main processor."
+        ],
+        [
+          6.79,
+          "For the GLSL version,"
+        ],
+        [
+          8.47,
+          "a small C program sends triangles to the graphics chip."
+        ],
+        [
+          11.91,
+          "The chip runs the same shading instructions"
+        ],
+        [
+          13.85,
+          "on many parts of the picture at once."
+        ],
+        [
+          16.34,
+          "Metal and OpenCL used the graphics chip too."
+        ],
+        [
+          19.68,
+          "These timings cover the whole program,"
+        ],
+        [
+          21.68,
+          "so we can’t credit the chip alone."
+        ]
+      ]
+    },
+    {
+      "id": "depth",
+      "name": "JavaScript with one test removed",
+      "take": "depth",
+      "pre": 4,
+      "post": 10,
+      "holds": [],
+      "captions": [
+        [
+          0,
+          "How does the code know which feathers to show?"
+        ],
+        [
+          2.77,
+          "In our JavaScript version,"
+        ],
+        [
+          4.3,
+          "one line asks if a surface is hidden"
+        ],
+        [
+          6.04,
+          "behind something closer."
+        ],
+        [
+          7.68,
+          "Let’s take that test out."
+        ],
+        [
+          9.24,
+          "Watch the wing."
+        ],
+        [
+          10.4,
+          "Now the feathers on the far side show through the bird."
+        ],
+        [
+          13.31,
+          "Whichever surface gets drawn last wins."
+        ],
+        [
+          15.81,
+          "Put the test back,"
+        ],
+        [
+          16.97,
+          "and the nearest surface wins again."
+        ]
+      ]
+    },
+    {
+      "id": "own",
+      "name": "Java with the runtime compiler on and off",
+      "take": "own",
+      "pre": 4,
+      "post": 5,
+      "holds": [],
+      "captions": [
+        [
+          0,
+          "Ten programs did their own drawing."
+        ],
+        [
+          2.46,
+          "With Java and Kotlin, a virtual machine"
+        ],
+        [
+          5.03,
+          "turns frequently used code into instructions for the chip"
+        ],
+        [
+          7.67,
+          "while the program runs."
+        ],
+        [
+          9.53,
+          "We timed this one Java frame."
+        ],
+        [
+          11.75,
+          "About a second."
+        ],
+        [
+          13.26,
+          "Switch off that compiler,"
+        ],
+        [
+          14.57,
+          "and the machine interprets the code step by step."
+        ],
+        [
+          17.51,
+          "Nearly a minute."
+        ],
+        [
+          18.78,
+          "Every pixel matched."
+        ],
+        [
+          20.55,
+          "With C++, the translation happens up front."
+        ]
+      ]
+    },
+    {
+      "id": "asm",
+      "name": "Compiling C++ and writing assembly",
+      "take": "asm",
+      "pre": 5,
+      "post": 6,
+      "holds": [],
+      "captions": [
+        [
+          0,
+          "We even kept the instructions the C++ compiler produced."
+        ],
+        [
+          4.07,
+          "Over 68,000 lines of assembly."
+        ],
+        [
+          6.37,
+          "Rebuild the film from that listing,"
+        ],
+        [
+          8.18,
+          "and all 144 frames match, pixel for pixel."
+        ],
+        [
+          12.43,
+          "The assembly entry was a different experiment."
+        ],
+        [
+          14.92,
+          "The coder chose the chip instructions for moving the bird."
+        ],
+        [
+          18.01,
+          "But look who drew the triangles."
+        ],
+        [
+          19.69,
+          "C++ again."
+        ]
+      ]
+    },
+    {
+      "id": "help",
+      "name": "Eight more pelicans drawn by C++",
+      "take": "help",
+      "pre": 4,
+      "post": 3,
+      "holds": [],
+      "captions": [
+        [
+          0,
+          "In fact, eight versions besides C++"
+        ],
+        [
+          2.78,
+          "used a C++ renderer for this shot."
+        ],
+        [
+          5.57,
+          "Ruby, Lua, R and Python"
+        ],
+        [
+          7.74,
+          "worked out how the rider moved."
+        ],
+        [
+          9.7,
+          "Perl and PostScript described shapes and where to put them."
+        ],
+        [
+          12.96,
+          "Here’s what TypeScript handed over."
+        ],
+        [
+          14.97,
+          "These are the actual triangles it sent."
+        ],
+        [
+          17.25,
+          "191 lines of C++ turned them into a picture."
+        ]
+      ]
+    },
+    {
+      "id": "library",
+      "name": "JavaScript with Three.js",
+      "take": "library",
+      "pre": 6,
+      "post": 14,
+      "holds": [],
+      "captions": [
+        [
+          0,
+          "Even the same language can give you a different starting point."
+        ],
+        [
+          2.97,
+          "Here are two JavaScript programs."
+        ],
+        [
+          4.95,
+          "On the right, the coder used Three.js."
+        ],
+        [
+          7.74,
+          "It sets up the graphics chip to handle things"
+        ],
+        [
+          9.77,
+          "like that visibility test."
+        ],
+        [
+          11.67,
+          "Freeze the spray."
+        ],
+        [
+          13.02,
+          "Now swing the camera round."
+        ],
+        [
+          14.65,
+          "The scene hasn’t changed."
+        ],
+        [
+          16.14,
+          "The renderer works out what comes into view."
+        ]
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "How SQL makes a drawing",
+      "take": "sql",
+      "pre": 4,
+      "post": 0,
+      "holds": [],
+      "captions": [
+        [
+          0,
+          "And how do you draw a pelican with a database query?"
+        ],
+        [
+          3.42,
+          "Our coder wrote the shape of this foot in SVG,"
+        ],
+        [
+          6.38,
+          "a way to describe a drawing in text."
+        ],
+        [
+          9.05,
+          "The shape stays the same."
+        ],
+        [
+          11,
+          "SQL calculates where the pedal goes at each moment."
+        ],
+        [
+          14.57,
+          "It puts those coordinates into the drawing,"
+        ],
+        [
+          16.77,
+          "and sorts the shapes from back to front."
+        ],
+        [
+          19.54,
+          "A separate program paints them."
+        ],
+        [
+          21.47,
+          "By character count, about 70% of that file was SQL."
+        ],
+        [
+          25.98,
+          "Fifteen percent was SVG."
+        ]
+      ]
+    },
+    {
+      "id": "routes",
+      "name": "Python, Blender and PyTorch",
+      "take": "routes",
+      "pre": 5,
+      "post": 0,
+      "end": 11.57,
+      "holds": [],
+      "captions": [
+        [
+          0,
+          "Blender takes a different route."
+        ],
+        [
+          2.03,
+          "Python builds a 3D scene."
+        ],
+        [
+          4.28,
+          "Blender draws the view from the camera."
+        ],
+        [
+          6.91,
+          "In PyTorch, also using Python,"
+        ],
+        [
+          9.29,
+          "the code calculates the colours directly."
+        ]
+      ]
+    },
+    {
+      "id": "light",
+      "name": "Who bends the light?",
+      "take": "light",
+      "pre": 3,
+      "post": 14,
+      "holds": [
+        [
+          13.93,
+          23
+        ]
+      ],
+      "captions": [
+        [
+          0,
+          "Look through these drops of water."
+        ],
+        [
+          2.33,
+          "In Blender, the coder gave the drop"
+        ],
+        [
+          4.56,
+          "a material that bends light."
+        ],
+        [
+          6.77,
+          "In PyTorch, the coder wrote the calculation."
+        ],
+        [
+          10.18,
+          "Watch the stripes inside the drop"
+        ],
+        [
+          12.21,
+          "when we turn that calculation off."
+        ],
+        [
+          14.18,
+          "And back on."
+        ]
+      ]
+    },
+    {
+      "id": "union",
+      "name": "Where all 25 meet",
+      "take": "routes",
+      "pre": 0,
+      "post": 4,
+      "start": 11.57,
+      "holds": [],
+      "captions": [
+        [
+          11.91,
+          "That’s where all 25 meet."
+        ],
+        [
+          14.12,
+          "Once you have a grid of colours for every frame,"
+        ],
+        [
+          16.6,
+          "one video encoder can handle the lot."
+        ]
+      ]
+    },
+    {
+      "id": "finish",
+      "name": "How many scenes did Rust win?",
+      "take": "finish",
+      "pre": 5,
+      "post": 77,
+      "holds": [
+        [
+          7.19,
+          23
+        ],
+        [
+          9.18,
+          18
+        ],
+        [
+          11.51,
+          19
+        ],
+        [
+          13.13,
+          24
+        ],
+        [
+          14.3,
+          25
+        ],
+        [
+          17.05,
+          24
+        ],
+        [
+          20.29,
+          12
+        ]
+      ],
+      "captions": [
+        [
+          0,
+          "Rust had the highest average."
+        ],
+        [
+          2.23,
+          "But out of six films, how many did it win?"
+        ],
+        [
+          5.24,
+          "Three.js won the gallop."
+        ],
+        [
+          7.33,
+          "Blender took the rainy street."
+        ],
+        [
+          9.47,
+          "Objective-C won the butterfly."
+        ],
+        [
+          11.76,
+          "PyTorch won the wave,"
+        ],
+        [
+          13.23,
+          "and the dancer."
+        ],
+        [
+          14.54,
+          "That leaves just one."
+        ],
+        [
+          15.97,
+          "The pelican."
+        ],
+        [
+          17.29,
+          "Rust beat PyTorch by less than half a point overall."
+        ],
+        [
+          20.46,
+          "Leave this bird out, and they swap places."
+        ]
+      ]
+    }
+  ]
+}

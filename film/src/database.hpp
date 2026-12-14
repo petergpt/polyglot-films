@@ -1,5 +1,5 @@
 #pragma once
-#include "prices.hpp"
+#include "choices.hpp"
 // Each surface is decoded from the original query in its exact depth range.
 struct ArtParts{
  array<cairo_surface_t*,9> face{};
@@ -59,7 +59,7 @@ void statement(const vector<pair<Str,U>>& words,double x,double y,double size,do
  }
 }
 #include "pedals.h"
-#include "act.h"
+
 namespace Query{
 constexpr U night=0x221929,cream=0xFCF8EF;
 constexpr Box panel{960,0,960,1080};
@@ -162,15 +162,15 @@ void compute(double t){
   ring(b.x,b.y,36,black,7,knee*.7);
   ring(b.x,b.y,36,lemon,4,knee);disc(b.x,b.y,7,lemon,knee);
   line(960,0,960,1080,cream,2,alpha);
-  word("1/8 speed",1854,107,37,cream,alpha*(1.-leave),1,med);
+  word("Slow motion",1854,107,37,cream,alpha*(1.-leave),1,med);
  }
 }
 void textShare(double t){
  const U palette[]={ink,0x13525A,0xC94215,0x93601D};
  double reveal=E(t,-.30,.75),leave=E(t,9.71,10.69);
- // The last shot ends on exposure 108. The following split starts on 109.
+ // The drawing runs into the geometry wipe.
  constexpr double endCut=160./24.;
- const int n=t<.75?ride(t,23.92-Act::sourceText,91):t<endCut?ride(t,.75):ride(t,endCut);
+ const int n=t<.75?ride(t*.65,0.,125):t<endCut?ride(t,.75):ride(t,endCut);
  bg(cream);
  double filmHandoff=1.-reveal+leave;
  Box right=panel;
@@ -220,24 +220,4 @@ void textShare(double t){
   }
  }
 }
-}
-void database(double t,int f){
- if(t<2.54){
-   take("sql",clamp(f,0,64));
-   nameOn("SQL",F(t,-.1,.37,1.93,2.47));return;
- }
- if(t<20.75){
-  if(t<10.23)Query::pose(t);
-  if(t>=9.64)Query::compute(t);
-  return;
- }
- if(t<23.92){
-   depthPlanes(9.91+(t-20.75)*(24.38-9.91)/(23.92-20.75));return;
- }
- double r=t-Act::sourceText;
- if(r<-.3){
-   take("sql",ride(t,23.92,91));
-   nameOn("resvg paints the pixels",F(t,23.88,24.12,24.78,25.10),52);return;
- }
- Query::textShare(r);
 }

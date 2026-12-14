@@ -4,7 +4,7 @@ Twenty AI coders each chose fifteen subjects. Each six-second film was made from
 
 [C](#1-c) · [GLSL](#2-glsl) · [JavaScript](#3-javascript) · [Metal](#4-metal) · [C++](#5-c) · [Python](#6-python) · [Go](#7-go) · [ARM64 Assembly](#8-arm64-assembly) · [Java](#9-java) · [OpenCL C](#10-opencl-c) · [Lua](#11-lua) · [Kotlin](#12-kotlin) · [Objective-C](#13-objective-c) · [PostScript](#14-postscript) · [Swift](#15-swift) · [Fortran](#16-fortran) · [TypeScript](#17-typescript) · [Ruby](#18-ruby) · [R](#19-r) · [Perl](#20-perl)
 
-[Play the films](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/polyglot-explorer.zip) · [Studio guide](../gallery/) · [Compare the six shared briefs](results.md)
+[Play the films](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/polyglot-explorer.zip) · [Studio guide](../gallery/) · [Compare the six shared briefs](results.md)
 
 ## 1. C
 

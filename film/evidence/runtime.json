@@ -1,0 +1,124 @@
+{
+  "machine": [
+    "Darwin",
+    "25.6.0",
+    "arm64"
+  ],
+  "java": "openjdk version \"17.0.19\" 2026-04-21",
+  "options": [
+    "-Djava.awt.headless=true",
+    "-XX:ActiveProcessorCount=1",
+    "-XX:+UseSerialGC",
+    "-Xmx520m"
+  ],
+  "arguments": [
+    "Pelican",
+    "6",
+    "3840",
+    "2160",
+    "79",
+    "1",
+    "144"
+  ],
+  "source_sha256": {
+    "Bicycle.java": "63a1c6d44984129e84725aca44e31829a86c616ee61f24dc6d17280cbc218c92",
+    "Coast.java": "f7bc284181426f015857ceeff70699ce7dbd24528d671c68104c5d695715005a",
+    "Light.java": "6db12d97c49684bef385e9849f5b17981add5c6b8da7fc90301d8e16ec3bcae4",
+    "Pelican.java": "7571bf56d29d606e730d80f9d4f952fbe6f2feaee83f7c698c4d0d77edb3f968"
+  },
+  "class_sha256": {
+    "Bicycle.class": "cfe2fca387dbb949569c9105062d8ed14aa594c5e2dc1b7d1eb33f912d54389d",
+    "Coast.class": "8eea78dfa397564f1c2228c3a9d4a3d41f1648e470bdc474d93b7e33f6db0383",
+    "Light$P.class": "90f57aac40cdc392d52a1ff276710454f80d1b48942fbe6b359983110ec272cf",
+    "Light$Path.class": "ecde2b891feea58c980b89aa096c6a8f30c8bcf0f441b40fe92eb3c913bcc0fe",
+    "Light$Pigment.class": "a148df884bea8f1da14a70233d2659e4ea7284addb59bf1babc720d0acc8d06f",
+    "Light$Scalar.class": "e15f0fea56c399582ff6111ac275eff073d2db035bf93ae82e66ed7cb8298544",
+    "Light$V.class": "65bfa476b7d40d9ba48427a52222328d2dc46be2b4e37b6d930ac2510200d6d4",
+    "Light.class": "cb3c3ba38ac19a899ca54b8046e54f969eec9ede5e4fb429501a775f0623c5cf",
+    "Pelican.class": "6b74338de49ae80fc740a62b691eac2cd9d36458cc7073a1e2136a61d2ce4773"
+  },
+  "clock": "Fresh process through the last raw RGB byte and exit, including JVM startup. Excludes javac, validation, hashing and video encoding.",
+  "order": "Three pairs with the starting mode alternated. Same classes for all six launches.",
+  "runs": [
+    {
+      "mode": "-Xmixed",
+      "seconds": 1.168808292,
+      "matches_first": true,
+      "rgb24_sha256": "d318881c433777450954e5690af483c35aab0f0d298dd69db8a7054338be88e2"
+    },
+    {
+      "mode": "-Xint",
+      "seconds": 54.95311425,
+      "matches_first": true,
+      "rgb24_sha256": "d318881c433777450954e5690af483c35aab0f0d298dd69db8a7054338be88e2"
+    },
+    {
+      "mode": "-Xint",
+      "seconds": 54.774916166,
+      "matches_first": true,
+      "rgb24_sha256": "d318881c433777450954e5690af483c35aab0f0d298dd69db8a7054338be88e2"
+    },
+    {
+      "mode": "-Xmixed",
+      "seconds": 1.097429625,
+      "matches_first": true,
+      "rgb24_sha256": "d318881c433777450954e5690af483c35aab0f0d298dd69db8a7054338be88e2"
+    },
+    {
+      "mode": "-Xmixed",
+      "seconds": 1.106596083,
+      "matches_first": true,
+      "rgb24_sha256": "d318881c433777450954e5690af483c35aab0f0d298dd69db8a7054338be88e2"
+    },
+    {
+      "mode": "-Xint",
+      "seconds": 54.277065833,
+      "matches_first": true,
+      "rgb24_sha256": "d318881c433777450954e5690af483c35aab0f0d298dd69db8a7054338be88e2"
+    }
+  ],
+  "median_seconds": {
+    "-Xmixed": 1.106596083,
+    "-Xint": 54.774916166
+  },
+  "additional_untimed_run": {
+    "rgb24_sha256": "d318881c433777450954e5690af483c35aab0f0d298dd69db8a7054338be88e2",
+    "renderer_methods_compiled": [
+      "Light::b",
+      "Light::bez",
+      "Light::blend",
+      "Light::cast",
+      "Light::clip",
+      "Light::contribution",
+      "Light::ease",
+      "Light::egg",
+      "Light::fract",
+      "Light::g",
+      "Light::lambda",
+      "Light::mix",
+      "Light::noise",
+      "Light::occ",
+      "Light::over",
+      "Light::peak",
+      "Light::plus",
+      "Light::project",
+      "Light::r",
+      "Light::resolve",
+      "Light::rgb",
+      "Light::rnd",
+      "Light::rod",
+      "Light::sat",
+      "Light::shade",
+      "Light::shadeAt",
+      "Light::sq",
+      "Light::strip",
+      "Light::stroke",
+      "Light::sweep",
+      "Light::tint",
+      "Light::triangle",
+      "Light::tube",
+      "Light::v",
+      "Light::vertex"
+    ]
+  }
+}

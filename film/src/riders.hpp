@@ -42,28 +42,18 @@ void opening(double t,int f){
   }
   return;
  }
- // Follow the same gust through three close lenses. The larger film wipes in from the right.
- bg(black);
- const Str name[]={"rust","python","blender"};
- const double wh[]={.642,.656,.606};
- double wipe=E(t,11.55,12.55);
- if(wipe<1){
-  for(int j=0;j<3;j++){
-   double x=j*642.-1;
-   Box q{x,0,636,1080};
-   crop(name[j],ride(t,7.29,15),q,1.002,wh[j]+.006*S(t,8.,11.63),.46);
-   Save it;q.open();
-   scrim(1080,244,.84);
-   floatTitle(title(name[j]),x+36,1002,54);
+ if(t<12.52){
+  bg(black);
+  if(t<8.09)salon(min(f-46,143),1,1);
+  const Str movies[]={"three-01","blender-02","objc-03","torch-04","torch-05","rust"};
+  for(int i=0;i<6;++i){
+   Box q{641.*(i%3),541.5*(i/3),638,538.5};
+   double in=E(t,7.26+i*.046,7.84+i*.046);
+   crop(movies[i],ride(t,7.29,11),q,1.+.05*(1-in),i==5?.535:.5,.5,in);
+   Save z;q.open();scrim(q.bottom(),174,.67);
+   const char* scene[]={"Copper horse","Rainy street","Butterfly","Breaking wave","Dancer","Pelican"};
+   floatTitle(scene[i],q.x+29,q.bottom()-34,42,in);
   }
- }
- if(wipe>0){
-  Save z;
-  double x=1980*(1.-wipe)-42*wipe;
-  clip(x,0,2010,H);take("ruby",ride(t,11.55,18));
-  rect(x,0,24,1080,lemon);
-  double a=F(t,12.40,12.78,14.5,15.);
-  scrim(1080,316,.7*a);
-  floatTitle("Ruby",72,996,53,a);
+  return;
  }
 }

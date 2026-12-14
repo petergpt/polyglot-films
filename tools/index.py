@@ -56,7 +56,7 @@ def gallery_index(media,check):
     return '\n'.join(['# The first 300 films','',
         'Twenty AI coders each chose fifteen subjects. Each six-second film was made from code. The titles match the pictures above them, left to right. Choose a title to open the program that made it.','',
         ' · '.join(links),'',
-        '[Play the films](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/polyglot-explorer.zip) · [Studio guide](../gallery/) · [Compare the six shared briefs](results.md)','',*entries])
+        '[Play the films](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/polyglot-explorer.zip) · [Studio guide](../gallery/) · [Compare the six shared briefs](results.md)','',*entries])
 
 
 def duration(seconds):
@@ -72,7 +72,7 @@ def render(media,check):
         (docs/'frames').mkdir(exist_ok=True)
     lines=[
         '# All 25 results','',
-        'Choose an approach to see its six films and open the code that drew each one. The [interactive explorer](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/polyglot-explorer.zip) also plays them in sync and lets you change the scoring weights.','',
+        'Choose an approach to see its six films and open the code that drew each one. The [interactive explorer](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/polyglot-explorer.zip) also plays them in sync and lets you change the scoring weights.','',
         'Quality is the mean of 24 blind AI ratings per approach, out of 100. Estimated AI cost, authoring time and render time are means per six-second film. Lines cover all six films, including shared helpers. The [all-round score](../data/README.md#blind-comparison) rewards lower cost and faster rendering.','',
         '| Rank | Approach | Quality | AI cost | Authoring | Render | Lines | All-round |',
         '| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |',

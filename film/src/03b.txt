@@ -1,5 +1,0 @@
-0.02 This time, yes.
-1.89 Swift beat Java by just over six points.
-5.20 But the highest score went to Rust.
-7.47 Eighty-nine points,
-8.78 for $5.33.

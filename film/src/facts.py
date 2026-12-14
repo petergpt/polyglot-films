@@ -33,8 +33,25 @@ lineup=json.loads("["+P("src/panel.hpp").read_text().split("blindLine={")[1].spl
 seats={r["seat"]:r["film"] for r in table("ballots") if r["judge"]=="F3" and int(r["board"])==3}
 assert [seats[t] for t in ("TL","TC","TR","BL","BR")]==[k+"-06" for k in lineup]
 for p in P("evidence/type").glob("*.map"):shutil.copyfile(p,P("build",p.name))
+# The Java illustration uses a separate, unscored one-frame trial.
+runtime=read('evidence/runtime.json')
+assert runtime['arguments']==['Pelican','6','3840','2160','79','1','144']
+for file,digest in runtime['source_sha256'].items():
+ assert hashlib.sha256(P('../comparison/pelican/java',file).read_bytes()).hexdigest()==digest
+calls=runtime['runs']
+assert len(calls)==6 and all(r['matches_first'] for r in calls)
+trace=runtime['additional_untimed_run']
+assert {r['rgb24_sha256'] for r in calls}=={trace['rgb24_sha256']}
+assert 'Light::triangle' in trace['renderer_methods_compiled']
+for mode in ['-Xmixed','-Xint']:
+ clocks=[r['seconds'] for r in calls if r['mode']==mode]
+ assert len(clocks)==3 and statistics.median(clocks)==runtime['median_seconds'][mode]
+fast,slow=(runtime['median_seconds'][k] for k in ('-Xmixed','-Xint'))
+assert .75<fast<1.4 and 50<slow<60
 with P('build/facts.h').open('w') as out:
  def line(t):print(t,file=out)
+ line('constexpr int jvmFrame=79, jvmPixels=3840*2160;')
+ line(f'constexpr double jvmFast={fast}, jvmSlow={slow};')
  line('struct Fact{Str name;int lines;double author,toPrint,render,usd,readUSD;int requests;double score;int tokens;Str sha;};')
  line('const map<Str,Fact> dataMap={')
  for k,z in row.items():

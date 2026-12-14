@@ -19,7 +19,7 @@ CUTS = {
     'relay':         ('Relay-4K.mp4',1280,1330,4.2,2880),
     'air-mail':      ('Air-Mail-4K.mp4',1280,1930,6.6,1920),
     'air-mail-cinema':('Air-Mail-Cinema-4K.mp4',1280,1870,45,2016),
-    'explainer':     ('Twenty-Five-Ways-4K.mp4',1600,1850,None,8667),
+    'explainer':     ('Twenty-Five-Ways-4K.mp4',1600,2650,None,7904),
 }
 
 

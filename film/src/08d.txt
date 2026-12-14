@@ -1,2 +1,0 @@
-0.02 With assembly,
-1.13 the coder picks the individual chip instructions.

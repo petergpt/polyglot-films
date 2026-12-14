@@ -7,7 +7,7 @@ void translated(double t){
  crop("hero",clamp(tick(t,7.56)+8,0,359),moviebox,1,.49+.06*go,.5);
  if(t1<1){
   Save it;clip(moviebox.w*t1,0,W,H);
-  take("parts",min(tick(t),199));
+  take("cpp",ride(t,7.46,76));
  }
  if(t1<=0)return;
  Save it;clip(1002,0,918,1080);
@@ -66,11 +66,4 @@ void verifyFrames(double t){
   word(num(match)+" / 144",1692,1048,45,por,m*(1-yes),1);
  }
  if(yes>0)word("144 identical frames",960,1046,55,lemon,yes,.5);
-}
-void compiler(double t,int f){
- if(t<7.14){
-  take("parts",f);
-  double a=F(t,.19,.67,3.92,4.49);
-  if(a>0)stamp("C++",80,69,58,ink,lemon,a);
- }else if(t<16.60)translated(t+.36);else verifyFrames(t+.40);
 }

@@ -45,7 +45,7 @@ def streaming(movie,folder):
   for seconds,name in re.findall(r'#EXTINF:([0-9.]+),\s*(part\d+\.m4s)',listing):
    assert (tmp/name).stat().st_size>100
    parts.append([round(clock,6),name]);clock+=float(seconds)
-  assert len(parts)>0 and abs(clock-361.125)<.01
+  assert len(parts)>0 and abs(clock-read(web/"chapters.json")[-1]["end"])<.01
   init=(tmp/'init.mp4').read_bytes()
   pos=init.index(b'avcC')
   code='avc1.'+init[pos+5:pos+8].hex()+', mp4a.40.2'

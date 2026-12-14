@@ -17,15 +17,16 @@
 <script defer src="collection.js"></script>
 </head>
 <body>
-<a href="#main" id="skip">Skip to films</a>
+<a href="#main" id="skip">Skip to results</a>
 <header class="mast">
- <a class="brand" href="#compare" aria-label="Polyglot Films home"><img src="mark.svg" width="39" height="39" alt="">Polyglot <span>Films</span></a>
+ <a class="brand" href="#results" aria-label="Polyglot Films home"><img src="mark.svg" width="39" height="39" alt="">Polyglot <span>Films</span></a>
  <nav aria-label="Main navigation">
-  <a href="#compare">Compare</a><a href="#results">Results</a><a href="#gallery">Gallery</a><a href="#cinema">Cinema</a><a href="#method">Method</a>
+  <a href="#results">Results</a><a href="#compare">Compare</a><a href="#films">Films</a>
  </nav>
- <a class="repo" href="https://github.com/petergpt/polyglot-films" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5Q18 13 12 13Q6 13 6 16.5"/></svg>GitHub</a>
+ <a href="#cinema/explainer" class="featureLink"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3L21 12L5 21Z"/></svg>Watch<span class="longName"> the explainer</span><time></time></a>
 </header>
 <main tabindex="-1" id="main"><noscript>This player needs JavaScript. <a href="data/studios.csv">Download the results</a>.</noscript></main>
+<dialog id="reader" aria-label="Film and study details"><div id="pages"></div></dialog>
 <footer class="siteFoot">
  <div><img width="24" height="24" alt="" src="mark.svg">Polyglot Films</div>
  <a href="#method">About the study</a><a href="#downloads">Download data</a><a href="https://github.com/petergpt/polyglot-films" target="_blank" rel="noopener">Source on GitHub</a>

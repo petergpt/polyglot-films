@@ -1,10 +1,4 @@
-#include "handoff.hpp"
-#include "compiler.hpp"
-#include "database.hpp"
-#include "cover.hpp"
-#ifdef ACTS
-#include "findings.hpp"
-#endif
+#include "edit.hpp"
 void projection(int n){
  if(n<0){poster(-n);return;}
  int i=upper_bound(cuts,cuts+acts+1,n)-cuts-1;
@@ -12,25 +6,17 @@ void projection(int n){
  double t=(n-speech[i])/24.;
  int f=n-cuts[i];
  bg(ink);
- switch(i+1){
-  case 1:opening(t,f);break;
-  case 6:database(t,f);break;
-  case 7:handover(t,f);break;
-  case 8:compiler(t,f);break;
-  case 9:borrowed(t,f);break;
-  case 10:web(t,f);break;
-  case 11:water(t,f);break;
-  case 2:price(t,f);break;
-#ifdef ACTS
-  case 3:speed(t,f);break;
-  case 4:sixScenes(t,f);break;
-  case 5:results(t,f);break;
-  case 12:returnHome(t,f);break;
-#endif
-  default:throw runtime_error("missing section");
- }
+ screen(i,t,f);
 }
 int main(int argc,char**argv){
+ if(argc==2&&Str(argv[1])=="--measure"){
+  type();Pix page(1920,1080);c=cairo_create(page.p);
+  cairo_font_options_t* options=cairo_font_options_create();
+  cairo_font_options_set_hint_style(options,CAIRO_HINT_STYLE_NONE);
+  cairo_font_options_set_hint_metrics(options,CAIRO_HINT_METRICS_OFF);
+  cairo_set_font_options(c,options);Charts::measurements();
+  cairo_font_options_destroy(options);cairo_destroy(c);return 0;
+ }
  if(argc<4)return 1;
  type();
  const int w=atoi(argv[1]),h=w*9/16;

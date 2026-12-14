@@ -31,7 +31,7 @@ map<Str,unique_ptr<Player>> opened;
 list<Str> recency;
 const vector<Str> tools={"three","blender","rust","torch","sql"};
 Str movieName(const Str& k){
- static const vector<Str> plates={"wall","extra","hero","swap","tri","pedal","lens","model","arc","parts"};
+ static const vector<Str> plates={"wall","extra","hero","visibility","tri","pedal","lens","model","arc"};
  if(find(plates.begin(),plates.end(),k)!=plates.end())return "inputs/"+k+".mp4";
  auto id=k.find('-')==Str::npos?k+"-06":k;
  // A full-resolution master takes precedence over an optional downloaded screening copy.
@@ -42,7 +42,7 @@ Str movieName(const Str& k){
 }
 Player& movie(const Str& k,int n){
  if(!opened.count(k)){
-  while(opened.size()>=5){opened.erase(recency.back());recency.pop_back();}
+  while(opened.size()>=7){opened.erase(recency.back());recency.pop_back();}
   auto path=movieName(k);
   if(!filesystem::exists(path))throw runtime_error("Missing "+path);
   opened[k]=make_unique<Player>(path,k=="hero"?60:24);

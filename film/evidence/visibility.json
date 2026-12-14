@@ -1,0 +1,23 @@
+{
+  "entry": "../comparison/pelican/javascript/rider.js",
+  "original_sha256": "782770410d8d840c10efd8dfcbaefd9495b2e55961d55e476c7782942e448886",
+  "variant_sha256": "3ab5dfb018b784a0c9b97bbe4862ce262ecac188f30064657a59ab167e868457",
+  "original": "if(z<=zbuffer[idx])continue;",
+  "variant": "if(shadow && z<=zbuffer[idx])continue;",
+  "shadow_pass": "unchanged",
+  "test_frames": {
+    "39": [
+      "c3155fb94c90f76dbf5e73489bb2d2addebcab9c8bee89a96ddbf634fc3be3e7",
+      "b3a83dad397a8e0b4c8a267f315238821965ec7e0bf52d088f5f42d88ad49507"
+    ],
+    "72": [
+      "a88bc3fdcbe12e1d78283b1f97464c3d995ffa484016c1df799d3ea81407aecf",
+      "31aa154da0fc147ff1e92ad6d27fc903e17e12f8f960a2f6e04f6ac60ce125a9"
+    ],
+    "97": [
+      "9e54e86126a2ac56eaa849f2b890dc3bf5ebc179d910d6f0a79dd3210d65cdae",
+      "01a5f4efaf6e38e5148baa5f7a3b2230a16ef03ce434b5f711fab9720f18ff4d"
+    ]
+  },
+  "output_sha256": "f17260c4c56d7ec242f073dd0f06146d306a9b75d846fd8e4956c813e959cdcf"
+}

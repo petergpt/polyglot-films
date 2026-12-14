@@ -1,26 +1,29 @@
 'use strict';
 function compareView(shot,ident,modus){
+ const inner=$('#duetPane');
  const order=[6,1,2,3,4,5], examples={6:'rust',1:'three',2:'blender',3:'objc',4:'torch',5:'glsl'};
  let n=order.find(i=>scenes[i].slug===shot)||6;
  const initial=String(ident||'').split('+');
  let pair=initial.length===2&&initial[0]!==initial[1]&&initial.every(k=>keys.includes(k))?initial:['cpp','rust'];
  let all=modus==='all',hidden=false,speed=1,play=!reduce,hold=false,locked=false,dead=false;
  let source=[],generation=0,cursor=0,request=0,loaded=false,localPick=-1;
- const route=()=>setHash('compare/'+scenes[n].slug+'/'+pair.join('+')+(all?'/all':''));
- inner.innerHTML='<div class="lead"><div><h1>One prompt, <em>25 films.</em></h1><p>We asked AI coders to draw the same scene in 25 languages and tools, using only code.</p></div>'+
- '<a class="featureLink" href="#cinema/explainer">'+icon('play',17)+'Watch the explainer <span>'+clock(chapters.at(-1).end)+'</span></a></div>'+
+ const url=()=>'compare/'+scenes[n].slug+'/'+(hidden?'blind':pair.join('+')+(all?'/all':''));
+ const route=()=>setHash(url());
+ let visible=false;
+ inner.innerHTML='<div class="duetTitle"><h2 class="subTitle">Side by side</h2><a class="text" id="plotScene" href="#results">See scene scores '+icon('next',14)+'</a></div>'+
  '<div class="sceneRow"><div class="ribbon" aria-label="Choose a scene">'+
  order.map(i=>'<button data-scene="'+i+'"><img src="'+thumb(key(examples[i],i))+'" alt=""><span>'+esc(scenes[i].title)+'</span><span class="shortScene">'+esc(({1:'Courser',2:'Monsoon',3:'Butterfly',4:'Wave',5:'Dancer',6:'Pelican'})[i])+'</span></button>').join('')+'</div></div>'+
  '<div id="screen"><div id="stage"></div><div class="transport">'+action('Play','play','toggle')+
  '<div class="clock" aria-live="off"><span id="current">0.00</span><span class="muted"> / 6s</span></div>'+
  '<input id="seek" aria-label="Film frame" type="range" min="0" max="143" step="1" value="0">'+
  '<button id="speed" data-action="rate" aria-label="Change playback speed">1×</button>'+action('Full screen','full','full')+
- '</div><div class="compareTools"><div id="modes"></div><div class="toolsEnd">'+action('Shuffle','shuffle','random','text')+action('Hide names','hidden','blind','text')+'<button class="text" id="promptButton">'+icon('prompt',20)+'<span>Read prompt</span></button></div></div></div>'+
- '<aside class="moreBar"><div><h2>What did each film cost?</h2><p>Compare cost, render time and blind scores across all six scenes.</p></div><div><a class="underline" href="#results">Explore the results</a><a class="underline" href="#cinema/pareto">'+icon('play',14)+'Watch the frontier</a></div></aside>';
+ '</div><div class="compareTools"><div id="modes"></div><div class="toolsEnd">'+action('Shuffle','shuffle','random','text')+action('Hide names','hidden','blind','text')+'<button class="text" id="promptButton">'+icon('prompt',20)+'<span>Prompt</span></button></div></div></div>';
  const screen=$('#screen'),stage=$('#stage'),slider=$('#seek'),toggle=$('[data-action="toggle"]');
  function focusSheet(){
    $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.scene===n)));
    $('#promptButton').dataset.prompt=n;
+   $('#plotScene').href='#results/'+n+'/'+pair[0]+'/'+(page?.chart?.selection()?.metric||'estimated_usd')+'/mean';
+   $('#plotScene').hidden=hidden;
    const el=$('[data-scene="'+n+'"]'),r=el.parentElement;
    if(r.scrollWidth>r.clientWidth)r.scrollLeft=Math.max(0,el.offsetLeft-r.offsetLeft-(r.clientWidth-el.clientWidth)*.5);
  }
@@ -43,6 +46,7 @@ function compareView(shot,ident,modus){
    e.setAttribute('aria-label',hidden?'Film '+(j+1):frameName(k)+' details');
   });
   $$('video',stage).forEach((v,i)=>{v.setAttribute('aria-label',all?scenes[n].title:hidden?'Film '+(i?'B':'A'):frameName(pair[i]))});
+  $('#plotScene').hidden=hidden;
   const blind=$('[data-action="blind"]');
   blind.innerHTML=icon(hidden?'visible':'hidden',20)+'<span>'+(hidden?'Reveal names':'Hide names')+'</span>';
   blind.setAttribute('aria-pressed',String(hidden));
@@ -66,7 +70,7 @@ function compareView(shot,ident,modus){
   }
  }
  function loop(){
-   if(dead||!loaded||hold||locked||!play)return;
+   if(!visible||dead||!loaded||hold||locked||!play)return;
    let master=source[0];
    if(!master.paused&&!master.seeking){
     showTime(master.currentTime);
@@ -82,7 +86,7 @@ function compareView(shot,ident,modus){
  }
  function activity(){
   cancelAnimationFrame(request);refresh();
-  if(!loaded||dead||hold||locked||!play||document.hidden){source.forEach(v=>v.pause());return}
+  if(!visible||!loaded||dead||hold||locked||!play||document.hidden){source.forEach(v=>v.pause());return}
   const tag=generation;
   for(const v of source){v.muted=true;v.playbackRate=speed}
   Promise.all(source.map(v=>v.play())).catch(e=>{
@@ -154,7 +158,7 @@ function compareView(shot,ident,modus){
  }
  function change(e){let k=e.target.closest('.filmPick select');if(k)choose(+k.dataset.select.at(-1)-1,k.value)}
  screen.addEventListener('change',change);
- const view=$('.ribbon');
+ const view=$('.ribbon',inner);
  view.addEventListener('click',handle);
  screen.addEventListener('click',handle);
  slider.addEventListener('pointerdown',()=>{locked=true;activity()});
@@ -163,8 +167,24 @@ function compareView(shot,ident,modus){
  slider.addEventListener('input',()=>{if(!locked){play=false;activity()}seek(+slider.value)});
  const toggleBody=()=>document.body.classList.toggle('widePage',!!document.fullscreenElement||screen.classList.contains('wide'));
  document.addEventListener('fullscreenchange',toggleBody);
+ const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;activity()});
+ observer.observe(stage);
+ function withFilm(k,scene){
+  n=scene;
+  pair=[k,pair.find(a=>a!==k)||(k==='cpp'?'rust':'cpp')];
+  hidden=false;all=false;localPick=-1;route();load();
+ }
+ function restore(slug,selection,mode){
+  n=order.find(i=>scenes[i].slug===slug)||6;
+  const options=String(selection||'').split('+');
+  all=mode==='all';hidden=selection==='blind';localPick=-1;
+  if(hidden){pairRandom();return}
+  if(options.length===2&&options.every(k=>keys.includes(k))&&options[0]!==options[1])pair=options;
+  load();
+ }
  if(ident==='blind'){hidden=true;pairRandom()}else load();
  return {
+   restore,withFilm,url,inView(){const r=stage.getBoundingClientRect();return visible&&r.top<innerHeight*.73&&r.bottom>innerHeight*.21},
    suspend(){hold=true;activity()},resume(){hold=false;activity()},
    key(e){
     if(e.key===' '){e.preventDefault();playPause()}
@@ -172,6 +192,6 @@ function compareView(shot,ident,modus){
     if(e.key==='ArrowRight'||e.key==='.')pauseToFrame(1);
     if(e.key==='Escape')screen.classList.remove('wide');
    },
-   destroy(){dead=true;generation++;activity();document.body.classList.remove('widePage');window.removeEventListener('pointerup',release);window.removeEventListener('pointercancel',release);document.removeEventListener('fullscreenchange',toggleBody)}
+   destroy(){dead=true;observer.disconnect();generation++;activity();document.body.classList.remove('widePage');window.removeEventListener('pointerup',release);window.removeEventListener('pointercancel',release);document.removeEventListener('fullscreenchange',toggleBody)}
  };
 }

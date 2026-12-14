@@ -1,62 +1,82 @@
 [
   {
-    "name": "One brief, 25 versions",
+    "name": "One pelican, 25 ways",
     "start": 0.0,
-    "end": 15.416666666666666
+    "end": 18.0
   },
   {
-    "name": "What each pelican cost",
-    "start": 15.416666666666666,
-    "end": 38.833333333333336
+    "name": "Quality and AI cost",
+    "start": 18.0,
+    "end": 40.583333
   },
   {
-    "name": "Time and blind scores",
-    "start": 38.833333333333336,
-    "end": 79.0
+    "name": "Quality and render time",
+    "start": 40.583333,
+    "end": 65.375
   },
   {
-    "name": "Five more tests",
-    "start": 79.0,
-    "end": 105.70833333333333
+    "name": "Quality and authoring time",
+    "start": 65.375,
+    "end": 78.875
   },
   {
-    "name": "Cost, quality and the Pareto frontier",
-    "start": 105.70833333333333,
-    "end": 168.125
+    "name": "Quality and lines of code",
+    "start": 78.875,
+    "end": 102.75
   },
   {
-    "name": "How SQL describes a drawing",
-    "start": 168.125,
-    "end": 204.875
+    "name": "C++, GLSL, Metal and OpenCL",
+    "start": 102.75,
+    "end": 126.666667
   },
   {
-    "name": "Where the routes meet",
-    "start": 204.875,
-    "end": 239.75
+    "name": "JavaScript with one test removed",
+    "start": 126.666667,
+    "end": 145.833333
   },
   {
-    "name": "What the C++ compiler did",
-    "start": 239.75,
-    "end": 263.375
+    "name": "Java with the runtime compiler on and off",
+    "start": 145.833333,
+    "end": 169.666667
   },
   {
-    "name": "Assembly and Rust",
-    "start": 263.375,
-    "end": 289.875
+    "name": "Compiling C++ and writing assembly",
+    "start": 169.666667,
+    "end": 191.083333
   },
   {
-    "name": "JavaScript with and without Three.js",
-    "start": 289.875,
-    "end": 313.7083333333333
+    "name": "Eight more pelicans drawn by C++",
+    "start": 191.083333,
+    "end": 212.208333
+  },
+  {
+    "name": "JavaScript with Three.js",
+    "start": 212.208333,
+    "end": 231.375
+  },
+  {
+    "name": "How SQL makes a drawing",
+    "start": 231.375,
+    "end": 259.916667
   },
   {
     "name": "Python, Blender and PyTorch",
-    "start": 313.7083333333333,
-    "end": 347.0833333333333
+    "start": 259.916667,
+    "end": 271.708333
   },
   {
-    "name": "The last word",
-    "start": 347.0833333333333,
-    "end": 361.125
+    "name": "Who bends the light?",
+    "start": 271.708333,
+    "end": 289.125
+  },
+  {
+    "name": "Where all 25 meet",
+    "start": 289.125,
+    "end": 296.958333
+  },
+  {
+    "name": "How many scenes did Rust win?",
+    "start": 296.958333,
+    "end": 329.333333
   }
 ]

@@ -27,7 +27,7 @@ def check(cmd,expected):
         raise SystemExit('Different output from '+' '.join(cmd)+'\n'+actual)
 
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--samples',action='store_true',help='Run both compiled C++ programs, checking 21 exposures and both soundtracks')
+parser.add_argument('--samples',action='store_true',help='Run both compiled C++ programs, checking raw 4K samples and both soundtracks')
 parser.add_argument('--frontier-only',action='store_true',help='Require only the nine pelican masters used in the short')
 options=parser.parse_args()
 front={r['studio']+'-06' for r in csv.DictReader(Path('../data/frontier.csv').open())}

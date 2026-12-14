@@ -1,7 +1,0 @@
-0.05 This pelican was written in C++.
-3.39 Now watch.
-4.55 Twenty-five versions of the same six seconds.
-7.36 We gave AI coders the same brief,
-9.73 and a different language or tool each time.
-12.45 Which would you pick,
-13.69 if you were paying for it?
