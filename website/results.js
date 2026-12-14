@@ -24,9 +24,9 @@ function resultsView(n,studio,entry,view,...params){
  inner.innerHTML='<div class="plotTools"><div class="leftTools" role="group" aria-label="Horizontal axis">'+
   Object.keys(axes).map((m,i)=>'<button type="button" data-axis="'+m+'" title="'+axes[m]+'">'+tabs[i]+'</button>').join('')+'</div>'+
   select('Coverage',[[0,'All six scenes'],...[6,1,2,3,4,5].map(j=>[j,scenes[j].title]),['total','Six-film totals']],scope||(+total?'total':0),'scopeSelect')+'</div>'+
- '<div id="study"><section class="plane"><h1 id="plotTitle"></h1><div class="count"></div><div class="axes"><span>Blind quality <small>/ 100</small></span><div class="frontier"><button id="front" aria-pressed="true" title="Toggle the best score available at each value"><i></i>Pareto frontier</button><a id="watchFront" aria-label="Play the cost frontier film, 22.5 seconds" title="Play the cost frontier film · 22.5s" href="#cinema/pareto">'+icon('play',13)+'</a></div></div><div id="plot"></div><div class="axisLabel"><span id="costAxis"></span></div></section>'+
+ '<div id="study"><section class="plane"><h1 id="plotTitle"><span id="measured"></span> vs. <span class="judged">blind quality <small>(AI judge)</small></span></h1><div class="axes"><span class="scaleLabel">Score <small>/ 100</small></span><div class="count"></div><div class="frontier"><button id="front" aria-pressed="true" title="Toggle the best score available at each value"><i></i>Pareto frontier</button><a id="watchFront" aria-label="Play the cost frontier film, 22.5 seconds" title="Play the cost frontier film · 22.5s" href="#cinema/pareto">'+icon('play',13)+'</a></div></div><div id="plot"></div><div class="axisLabel"><span id="costAxis"></span></div></section>'+
  '<aside class="spot"><div class="pointHeading"></div><div class="playPicture"><video id="preview" muted loop playsinline preload="auto"></video><button class="playOverlay" id="switchPlay" aria-label="Pause preview"></button></div>'+
- '<div id="strip"></div><div id="creditLines"></div><div class="spotActions"><button id="toCompare" class="text">Compare '+icon('next',15)+'</button><button id="detailLink" class="text">Ratings</button><button id="sourceLink" class="text">'+icon('code',18)+'Code</button></div><section id="resultSource" hidden></section></aside></div>'+
+ '<div id="strip"></div><div class="spotActions"><b id="sceneTitle"></b><button id="toCompare" class="text">Compare '+icon('next',15)+'</button><button id="detailLink" class="text">Ratings</button><button id="sourceLink" class="text">'+icon('code',18)+'Code</button></div><div id="creditLines"></div><section id="resultSource" hidden></section></aside></div>'+
  '<section class="ranked"><div class="rankTitle"><h2 class="subTitle">Rankings</h2><div class="rankActions"><button type="button" class="text" id="tune" aria-controls="weights" aria-expanded="false">'+icon('tune',18)+'<span>Weights</span></button><a class="text" href="#downloads" aria-label="Download data">'+icon('download',18)+'<span>Data</span></a></div></div>'+
  '<div id="weights" hidden><div><h3>What is a saving worth?</h3><p>Add points to blind quality for halving cost or render time. Doubling loses the same points.</p></div>'+
  '<div class="weigh"><label for="priceSlider">Half the AI cost <output for="priceSlider"></output></label><input id="priceSlider" type="range" min="0" max="10" step=".5" value="'+cost+'"></div>'+
@@ -154,13 +154,16 @@ function resultsView(n,studio,entry,view,...params){
    for(const p of rows)p.front=front.includes(p);
    xMedian=med('usd');yMedian=med('quality');
    const title=metric==='estimated_usd'?'Cost':metric==='artist_seconds'?'Authoring time':metric==='lines'?'Lines of code':axes[metric];
-   $('#plotTitle').textContent=(mean?title+' per film':scope?title:'Total '+title[0].toLowerCase()+title.slice(1))+' vs. blind quality';
-   $('.plane .count').innerHTML=scope?'25 versions of '+esc(scenes[scope].title)+' · 100 blind AI ratings':'<span>25 languages and tools · 150 AI-coded films · 600 blind AI ratings</span><span class="condensed">25 ways · 150 films · 600 blind AI ratings</span>';
-   if(metric==='tokens')$('.plane .count').innerHTML='<button class="tokenHelp" data-usage="all" type="button">'+tokenSummary+' '+icon('info',16)+'</button>';
+   $('#measured').textContent=mean?title+' per film':scope?title:'Total '+title[0].toLowerCase()+title.slice(1);
+   const sample=scope?'25 versions of '+scenes[scope].title+' · 100 ratings':'25 languages and tools · 150 films · 600 ratings';
+   const count=$('.plane .count');
+   count.title=metric==='tokens'?tokenSummary:sample;
+   count.innerHTML=metric==='tokens'?'<button class="tokenHelp" data-usage="all" type="button" aria-label="Show token breakdown for all versions">Token breakdown '+icon('info',15)+'</button>':
+     scope?'<span>'+esc(scenes[scope].title)+' · 25 versions</span>':'<span>25 languages and tools · 150 films</span>';
    const term=metric==='artist_seconds'||metric==='estimated_usd'?axes[metric]:axes[metric].toLowerCase();
    $('#costAxis').textContent=mean?'Mean '+term+' per generation':scope?axes[metric]+' per generation':'Total '+term+' for six films';
    if(metric==='render_seconds')$('#costAxis').textContent+=' · log scale';
-   $('#reading').textContent='Each red point scores higher than every option to its left. The dotted lines mark the medians of '+fmtValue(xMedian,metric)+' and '+dec(yMedian)+' points. One generation is one finished six-second film. The mean divides all six films’ totals by six, including revisions and shared work.';
+   $('#reading').textContent=sample+'. Each red point scores higher than every option to its left. The dotted lines mark the medians of '+fmtValue(xMedian,metric)+' and '+dec(yMedian)+' points. One generation is one finished six-second film. The mean divides all six films’ totals by six, including revisions and shared work.';
    if(scope){
      preview=scope;
      if(scope!==6)$('#reading').textContent+=' Single-scene figures exclude shared work. Use all six scenes to compare full costs.';
@@ -179,10 +182,12 @@ function resultsView(n,studio,entry,view,...params){
     video.dataset.id=id;video.poster=thumb(id);video.src=file(id);video.setAttribute('aria-label',scenes[preview].title+' by '+short(k));play()
    }
    const tally=scope?'This film':total?'Six films':'Six-film mean';
-   $('.pointHeading').innerHTML=select('Preview version',keys.map(a=>[a,short(a)]),k,'filmPick')+'<small class="basis" title="'+tally+'"><span>'+tally+'</span><span class="condensed">'+(scope?'':total?'Total':'Mean')+'</span></small><span class="quality" title="Blind quality">'+dec(point.quality)+' <small>/100</small></span><b title="'+tally+' · '+axes[metric]+'">'+fmtValue(point[metric],metric)+'</b>';
+   $('.pointHeading').innerHTML=select('Preview version',keys.map(a=>[a,short(a)]),k,'filmPick')+'<small class="basis" title="'+tally+'"><span>'+tally+'</span><span class="condensed">'+(scope?'':total?'Total':'Mean')+'</span></small><span class="quality" title="Blind quality (AI judge)">'+dec(point.quality)+' <small>/100</small></span><b title="'+tally+' · '+axes[metric]+'">'+fmtValue(point[metric],metric)+'</b>';
    if(metric==='tokens')$('.pointHeading b').innerHTML=usageButton(k);
    $('#strip').innerHTML=[6,1,2,3,4,5].map(n=>scenes[n]).map(s=>'<button data-clip="'+s.scene+'" aria-label="Preview '+esc(s.title)+'" aria-pressed="'+(s.scene===preview)+'"><img src="'+thumb(key(k,s.scene))+'" alt=""></button>').join('');
-   $('#creditLines').innerHTML='<b>'+esc(scenes[preview].title)+'</b><span>'+rendererCredit(id)+'</span><small>'+esc(codeCredit(film))+'</small>';
+   $('#sceneTitle').textContent=scenes[preview].title;
+   const credit=esc(codeCredit(film));
+   $('#creditLines').innerHTML=rendererCredit(id)+'<small title="'+credit+'" aria-label="'+credit+'">'+esc(codeCredit(film,true))+'</small>';
    $('#toCompare').title='Compare '+short(k)+' with another version';
    $('#detailLink').dataset.detail=id;code.select(id,explicit);
  }
@@ -200,8 +205,10 @@ function resultsView(n,studio,entry,view,...params){
   function draw(press=false){
     if(!rows.length||(!host.clientWidth&&!press))return;
     if(!press)previous=host.clientWidth;
-    const w=press?1120:previous,small=w<490,fs=press?16:small?12:w<710?13:w>960?15:14,
-      h=press?586:small&&window.innerWidth<=530?Math.min(366,Math.max(335,Math.round(310+w*.105))):small?415:Math.min(555,Math.max(425,Math.round(w*.528)));
+    const w=press?1120:previous,small=w<490,fs=press?16:small?12:w<710?13:w>960?15:14;
+    const paired=innerWidth>=796&&innerWidth<1152;
+    const h=press?586:paired?Math.round(300+w*.35):
+      small&&innerWidth<=530?Math.min(366,Math.max(335,Math.round(310+w*.105))):small?415:Math.min(555,Math.max(425,Math.round(w*.528)));
     const l=press?43:small?28:39,r=w-12,t=9,b=h-(press?37:31),pw=r-l,ph=b-t;
     if(!press)Object.assign($('#costAxis').parentElement.style,{width:w+'px',boxSizing:'border-box',paddingInline:l+'px '+(w-r)+'px'});
     const low=k=>Math.min(...rows.map(p=>p[k])), high=k=>Math.max(...rows.map(p=>p[k]));
@@ -283,7 +290,7 @@ function resultsView(n,studio,entry,view,...params){
     }
     if(press)return s;
     coords=projected;
-    host.innerHTML=svg('svg',{width:w,height:h,viewBox:'0 0 '+w+' '+h,role:'group','aria-label':'Comparison with blind quality. Higher scores are better.',style:'--point-size:'+fs+'px'},s)+
+    host.innerHTML=svg('svg',{width:w,height:h,viewBox:'0 0 '+w+' '+h,role:'group','aria-label':'Comparison with blind quality (AI judge). Higher scores are better.',style:'--point-size:'+fs+'px'},s)+
       '<div id="tooltip" hidden></div>';
     host.dataset.count=front.length;
     host.dataset.cost=xMedian;host.dataset.quality=yMedian;
@@ -306,6 +313,7 @@ function resultsView(n,studio,entry,view,...params){
    const id=({estimated_usd:'cost',render_seconds:'render-time',artist_seconds:'authoring-time',lines:'code-length',tokens:'tokens'})[metric];
    const tag=scope?scenes[scope].slug:total?'total':'mean';
    const title=$('#plotTitle').textContent;
+   const metricTitle=$('#measured').textContent+' vs. blind quality';
    const subtitle=metric==='tokens'?(scope?scenes[scope].title+'  ·  ':'25 languages and tools  ·  ')+tokenSummary:scope?scenes[scope].title+'  ·  25 versions  ·  100 blind AI ratings':'25 languages and tools  ·  150 films  ·  600 blind AI ratings';
    const legend=!host.classList.contains('off');
    const style=[
@@ -321,9 +329,9 @@ function resultsView(n,studio,entry,view,...params){
    ].join('');
    const svg='<svg width="2400" height="1600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><style>'+style+'</style>'+
     '<rect width="1200" height="800" fill="#faf9f5"/>'+
-    '<text x="40" y="66" style="font-family:Georgia,serif;font-size:52px;letter-spacing:-1.8px">'+esc(title)+'</text>'+
+    '<text x="40" y="66" style="font-family:Georgia,serif;font-size:48px;letter-spacing:-1.5px">'+esc(metricTitle)+' <tspan font-size="32" fill="#566764">(AI judge)</tspan></text>'+
     '<text x="42" y="101" class="label">'+esc(subtitle)+'</text>'+
-    '<text x="42" y="147" class="axis">Blind quality <tspan font-weight="400" fill="#566764"> / 100</tspan></text>'+
+    '<text x="42" y="147" class="axis">Score <tspan font-weight="400" fill="#566764"> / 100</tspan></text>'+
     (legend?'<path d="M953 141h38" stroke="#c73d1a" stroke-width="2.7"/><circle cx="972" cy="141" r="6" fill="#c73d1a"/><text x="1003" y="147" class="axis" style="fill:#ab3518">Pareto frontier</text>':'')+
     '<g transform="translate(40 158)">'+draw(true)+'</g>'+
     '<text x="615.5" y="772" text-anchor="middle" class="axis">'+esc($('#costAxis').textContent)+'</text></svg>';
@@ -347,11 +355,18 @@ function resultsView(n,studio,entry,view,...params){
    return ()=>{art.onload=null;URL.revokeObjectURL(source)};
  }
  $('.ranked tbody').addEventListener('pointerover',e=>{
-   if(hold||code.open||Date.now()<highlightUntil||e.pointerType!=='mouse'||innerWidth<1230)return;
+   if(hold||code.open||Date.now()<highlightUntil||e.pointerType!=='mouse'||innerWidth<1152||innerHeight<620)return;
    const tr=e.target.closest('[data-row]');if(!tr||tr.contains(e.relatedTarget))return;
    choose(tr.dataset.row,false);
  });
- const observer=new ResizeObserver(()=>{if(dead)return;if(previous!==host.clientWidth)draw();checkFit()});observer.observe(host);observer.observe($('.tableBox'));
+ const spot=$('.spot');
+ const observer=new ResizeObserver(changes=>{
+   if(dead)return;
+   if(previous!==host.clientWidth)draw();
+   if(changes.some(c=>c.target===spot))spot.style.setProperty('--previewHeight',spot.offsetHeight+'px');
+   checkFit();
+ });
+ for(const element of [host,$('.tableBox'),spot])observer.observe(element);
  const onScreen=new IntersectionObserver(([a])=>{visible=a.isIntersecting;play()});onScreen.observe(video);
  $('.scopeSelect select').onchange=e=>{
    const v=e.target.value;total=v==='total';scope=total?0:+v;
@@ -377,8 +392,9 @@ function resultsView(n,studio,entry,view,...params){
   const target=e.target.closest('[data-code]');if(!target)return;
   choose(target.dataset.code);highlightUntil=Date.now()+550;
   if(window.innerWidth<796){
-    const dest=$('.spot').getBoundingClientRect();
-    if(dest.bottom>innerHeight+1)window.scrollBy({top:dest.bottom-innerHeight+22,behavior:reduce?'instant':'smooth'});
+    const dest=spot.getBoundingClientRect();
+    const shift=Math.min(dest.top-$('.mast').offsetHeight-10,dest.bottom-innerHeight+12);
+    if(shift>0)window.scrollBy({top:shift,behavior:reduce?'instant':'smooth'});
   }
  });
  host.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(e.target.closest('[data-code]')?.dataset.code)}};
@@ -405,7 +421,6 @@ function resultsView(n,studio,entry,view,...params){
   }
   if(row){
    choose(row.dataset.row);
-   const spot=$('.spot');
    const bounds=spot.getBoundingClientRect();
    if(bounds.top<$('.mast').offsetHeight-15||bounds.top>innerHeight*.55)
     spot.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});

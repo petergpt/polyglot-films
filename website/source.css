@@ -18,7 +18,7 @@
 .sourcePane pre{
  background:var(--codePaper);border-block:1px solid var(--line);color:#1c3032;
  font:var(--codeSize)/1.57 var(--mono);font-variant-ligatures:none;
- margin:0;padding:12px 0;white-space:pre;tab-size:4;height:var(--codeHeight);
+ margin:0;padding:9px 0;white-space:pre;tab-size:4;height:var(--codeHeight);
  overflow:auto;scrollbar-color:#b3bfb8 transparent;scrollbar-width:thin;outline-offset:-2px;
 }
 .sourcePane code{font:inherit;white-space:inherit;display:block;width:max-content;min-width:100%;padding-right:18px}
@@ -53,7 +53,16 @@
 }
 
 /* The selected film, chart and comparison keep their own reading state. */
-#resultSource{--codeHeight:clamp(208px,29svh,362px)}
+#resultSource{--codeHeight:clamp(206px,29svh,348px);margin-top:9px;border-top:1px solid var(--line)}
+#resultSource .sourceHead{height:36px}
+.sourcePane pre:focus-visible{outline-width:2px}
+/* When rankings span both columns, end the code and plot on the same row. */
+@media(min-width:796px) and (max-width:1151px){
+ .spot:has(#resultSource:not([hidden])){align-self:stretch;display:flex;flex-direction:column}
+ #resultSource{display:flex;flex-direction:column;flex:1;--codeHeight:146px}
+ #resultSource pre{flex:1 1 0;min-height:var(--codeHeight)}
+}
+
 .spot{scroll-margin-top:calc(var(--head) + 22px)}
 .spotActions #sourceLink{gap:6px}
 #detailSource{--codeHeight:clamp(194px,30svh,395px)}
@@ -66,8 +75,8 @@
 #pairSource{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.26vw,22px);align-items:start}
 #pairSource .sourcePane{--codeHeight:clamp(240px,42svh,500px)}
 .whichCode{display:none}
-@media(min-width:1230px){
- .spot:has(#resultSource:not([hidden])){top:calc(var(--head) + min(24px,max(-165px,100svh - 23vw - 548px)))}
+@media(min-width:1152px) and (min-height:620px){
+ #resultSource{--codeHeight:clamp(168px,min(29svh,100svh - 22.6vw - 282px),348px)}
 }
 @media(max-width:875px){
  .comparisonModes{gap:12px}

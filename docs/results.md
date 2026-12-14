@@ -1,6 +1,6 @@
 # All 25 results
 
-Choose an approach to see its six films and open the code that drew each one. The [interactive explorer](https://github.com/petergpt/polyglot-films/releases/download/v1.2.1/polyglot-explorer.zip) also plays them in sync and lets you change the scoring weights.
+Choose an approach to see its six films and open the code that drew each one. The [interactive explorer](https://github.com/petergpt/polyglot-films/releases/download/v1.2.2/polyglot-explorer.zip) also plays them in sync and lets you change the scoring weights.
 
 Quality is the mean of 24 blind AI ratings per approach, out of 100. Estimated AI cost, authoring time and render time are means per six-second film. Lines cover all six films, including shared helpers. The [all-round score](../data/README.md#blind-comparison) rewards lower cost and faster rendering.
 

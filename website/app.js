@@ -6,11 +6,12 @@ const release=repo+'/releases/download/v1.0.0/';
 const updateRelease=repo+'/releases/download/v1.1.1/';
 const media=window.polyMedia || 'media/';
 const byId=id=>films[id]||gallery[id], key=(k,n)=>k+'-0'+n;
-function codeCredit(f){
+function codeCredit(f,compact=false){
  const model=({'gpt-6.3-astra':'GPT-6.3 Astra','helio-alpha':'Helio Alpha'})[f.coding_model]||f.coding_model;
  const effort=f.reasoning_effort;
  if(!model||!effort)return '';
- return 'Code by '+model+' · '+effort[0].toUpperCase()+effort.slice(1)+' reasoning';
+ const setting=effort[0].toUpperCase()+effort.slice(1);
+ return compact?model+' · '+setting:'Code by '+model+' · '+setting+' reasoning';
 }
 const frameName=k=>({arm64:'Assembly',metal:'Metal',opencl:'OpenCL'}[k]||studios[k].version);
 const keys=Object.keys(studios).sort((a,b)=>frameName(a).localeCompare(frameName(b)));
@@ -57,8 +58,8 @@ function numberPair(label,val){return '<div><dt>'+label+'</dt><dd>'+val+'</dd></
 // The matching stroke, renderer and underlying source are one click apart.
 function rendererCredit(id){
  const f=films[id];
- const caption=esc(f.pixels);
- const attr=' class="makerLink" title="'+esc(f.scene_code+' → '+f.pixels)+'"';
+ const caption=esc(f.pixels).replace(/^Custom /,'<span class="custom">Custom </span>');
+ const attr=' class="makerLink" aria-label="'+esc(f.pixels)+'" title="'+esc(f.scene_code+' → '+f.pixels)+'"';
  return f.scene===6?'<a'+attr+' href="#method/'+f.studio+'">'+caption+'</a>':'<button type="button"'+attr+' data-detail="'+id+'">'+caption+'</button>';
 }
 const goSource=(f,tree=false)=>repo+(tree?'/tree/main/':'/blob/main/')+f.split('/').map(encodeURIComponent).join('/');

@@ -125,7 +125,7 @@ function methodView(selected){
  '<p>We also tried a trade-off. Starting from the quality score, subtract four points per doubling of cost and two per doubling of render time. The reference values are the six-film medians for the original 20 approaches. GLSL leads under those weights. See the calculation in the <a class="quiet" href="'+goSource('data/analyze.py')+'">analysis script</a>.</p>'+
  '<p>These are the results of one production run per brief and toolset. A different author, hardware, scene mix or weighting could change the order.</p><a class="quiet" href="#results">Explore the rankings</a></div></section>'+
  '<section id="downloads"><div class="rankTitle"><h2 class="subTitle">Data and source</h2><a class="text" href="'+repo+'">'+icon('code',18)+'MIT repository</a></div>'+
- '<div class="downloads"><a id="chartFile" download href="data/cost-vs-quality.png"><div><b>Cost per film vs. blind quality</b><span>Chart · PNG</span></div>'+icon('download',19)+'</a>'+files.map(([name,t,amount])=>'<a download href="data/'+name+'.csv"><div><b>'+t+'</b><span>'+amount+' · CSV</span></div>'+icon('download',19)+'</a>').join('')+
+ '<div class="downloads"><a id="chartFile" download href="data/cost-vs-quality.png"><div><b>Cost per film vs. blind quality (AI judge)</b><span>Chart · PNG</span></div>'+icon('download',19)+'</a>'+files.map(([name,t,amount])=>'<a download href="data/'+name+'.csv"><div><b>'+t+'</b><span>'+amount+' · CSV</span></div>'+icon('download',19)+'</a>').join('')+
  '</div><p><a class="quiet" href="'+repo+'/releases">Download films and production files</a></p></section>';
  const code=sourceToggle($('#sceneSource'),$('#methodSource'));
  const revoke=page.chart.exportChart($('#chartFile'));
