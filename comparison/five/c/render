@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+test "$#" = 6 || exit 2
+case "$1" in
+    1) film=courser ;;
+    2) film=monsoon ;;
+    3) film=wing ;;
+    4) film=offshore ;;
+    5) film=court ;;
+    *) exit 2 ;;
+esac
+shift
+exec ".work/$film" "$@"

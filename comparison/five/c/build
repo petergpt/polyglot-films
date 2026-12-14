@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+for film in courser monsoon wing offshore court
+do
+    test -f "$film.c" || continue
+    output=".work/$film.$$"
+    clang -std=c11 -O3 -ffast-math -fno-strict-aliasing -Wall -Wextra -Wno-unused-function -Wno-unused-parameter "$film.c" -lm -o "$output"
+    mv -f "$output" ".work/$film"
+done

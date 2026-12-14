@@ -1,0 +1,433 @@
+#include "vector.inc"
+
+// An imagined swallowtail with cuticular scales. Wing, velvet, eye and
+// clubbed antenna are separate tessellated surfaces in a common body frame.
+plate 6
+  .float -14,6,-5,5.39,1.89,-.03,-.067,-.06
+  .float 11,8,5,5.35,1.87,.045,-.05,0
+  .float .16,7,1,.15,.37,1.18,3.8,3.33
+  pass thicket,2,0,0
+  pass pollen,1,820,4,723
+  pass bokeh,1,123,4,341
+  sheet wing,scales,240,200,4,0,0,0,0,0,0,0,0,1,4
+  sheet thorax,velvet,120,80,51,0,0,0,0,0,0,0,0,0
+  sheet binocular,obsidian,40,40,77,0,0,0,0,0,0,0,0,0,2
+  sheet feelers,velvet,14,108,11,0,0,0,0,0,0,0,0,0,2
+  pass down,0,2490,5,101
+finish
+
+kernel thicket
+  scale 10,1,1.54
+  mad 10,2,.73
+  mad 10,0,.103
+  sin1 11,10,1.4
+  sin1 12,10,3.02
+  mad 11,12,.43
+  affine 11,11,.028,.054
+  plus 12,1,-.31
+  plus 13,2,-.21
+  sq 12,12
+  fma4 12,13,13
+  scale 12,12,9
+  fall 12,12
+  prod 11,11,12
+  tint 11,1.52,.731,.216
+  plus 16,16,.003
+  plus 17,17,.012
+  plus 18,18,.022
+  plus 12,1,-.654
+  plus 13,2,-.806
+  sq 12,12
+  fma4 12,13,13
+  scale 12,12,13
+  fall 12,12
+  spark 12,.021,.041,.062
+  zero 19
+next thicket,1
+
+kernel bokeh
+  affine 16,3,8,-4
+  affine 17,4,5,-2.31
+  affine 18,5,-3.8,-2
+  affine 19,6,217,27
+  mad 17,0,.13
+  mad 16,0,.09
+  sq 10,8
+  quart 11,9
+  prod 10,10,11
+  rgb 10,.455,.253,.061
+next bokeh
+
+kernel pollen
+  affine 16,3,5,-2.5
+  affine 17,4,3.42,-1.3
+  affine 18,5,3,-3.2
+  mad 16,0,.29
+  mad 17,0,.4
+  quart 11,6
+  affine 19,11,4.8,.58
+  affine 12,9,.331,.145
+  rgb 12,.873,.66,.32
+next pollen
+
+.macro flight
+  // Pitch, yaw and bank react to the wingbeat. Whole animal rises.
+  sin1 10,0,.73
+  affine 10,10,-.045,.01
+  spin 16,17,10
+  sin1 10,0,.83,.27
+  scale 10,10,.044
+  spin 16,18,10
+  sin1 10,0,4.15,.14
+  affine 10,10,.023,-.018
+  spin 17,18,10
+  sin1 10,0,4.15
+  mad 17,10,-.124
+  affine 10,0,.64,-.308
+  sum 16,16,10
+  affine 10,0,.145,.026
+  sum 17,17,10
+  sin1 10,0,1.38
+  mad 18,10,.093
+.endm
+
+kernel wing
+  instance 3,4,5
+  scale 6,3,.5
+  frintm.4s v7,v6
+  diff 8,6,7
+  affine 8,8,4,-1
+  // v7 is 0 for the forewings, 1 behind. v8 selects right and left.
+  sin1 9,2,.5
+  pos 9,9
+  root 9,9
+  root 9,9
+  affine 10,2,-.405,1.433
+  mad 10,7,-.31
+  prod 10,10,9
+  plus 10,10,.078
+  sin1 11,2,8
+  prod 11,11,9
+  mad 10,11,.028
+  plus 12,2,-.742
+  gauss 12,12,942
+  prod 12,12,7
+  mad 10,12,.39
+  prod 10,10,1
+  affine 11,2,-.153,.116
+  affine 12,2,-.061,-.113
+  fma4 11,12,7
+  co 16,11
+  si 17,11
+  prod 16,16,10
+  prod 17,17,10
+  plus 17,17,.042
+  mad 17,7,-.046
+  // Torsion and the slight delay of each trailing margin
+  affine 11,0,4.15,.101
+  mad 11,1,-.075
+  mad 11,2,-.042
+  mad 11,7,-.028
+  si 11,11
+  plus 12,0,-.497
+  gauss 12,12,84
+  affine 12,12,.04,.11
+  prod 11,11,12
+  plus 11,11,.077
+  mad 11,7,-.014
+  sin1 12,1,.5
+  scale 18,12,.073
+  sin1 13,2,8
+  prod 13,13,1
+  mad 18,13,.009
+  spin 16,18,11
+  plus 16,16,.032
+  prod 16,16,8
+  mad 18,7,-.061
+  copy 19,10
+  copy 20,1
+  copy 21,2
+  copy 22,7
+  copy 23,8
+  flight
+next wing
+
+material scales
+  reflection
+  scale 24,9,169
+  mad 24,10,8.4
+  sin1 25,10,7.31
+  mad 24,25,1.32
+  scale 25,10,211
+  mad 25,9,16.21
+  hash2 19,24,25
+  affine 24,19,.012,-.006
+  sum 9,9,24
+  mad 10,24,.31
+  // Sea blue edge shifting from teal to violet with the cuticle angle.
+  affine 14,23,.86,.147
+  sq 14,14
+  scale 13,10,.83
+  mad 13,22,.08
+  mad 13,9,-.31
+  si 13,13
+  mad 13,21,.306
+  scale 15,13,.655
+  affine 16,15,-.019,.039
+  affine 17,15,.235,.246
+  affine 18,15,-.185,.671
+  // A green scale band shifts under the key
+  plus 24,9,-.493
+  mad 24,10,.14
+  mad 24,21,.212
+  gauss 24,24,22
+  spark 24,.007,.31,.126
+  // Longitudinal veins bend and split at the discal cell
+  scale 6,10,8
+  sin1 7,9,.5
+  mad 6,7,.157
+  sin1 7,10,2
+  mad 6,7,.084
+  fract 7,6
+  plus 7,7,-.5
+  ab 7,7
+  affine 8,9,.81,.41
+  prod 7,7,8
+  gauss 7,7,347
+  scale 24,9,18
+  sin1 25,10,3.8
+  mad 24,25,.41
+  mad 24,10,4.81
+  plus 24,24,-10
+  gauss 24,24,5.39
+  mad 7,24,.42
+  sat 7,7
+  mix3 7,.005,.012,.026
+  // Diagonal branches join the discal cell
+  scale 24,9,4.42
+  mad 24,10,8.11
+  sin1 25,10,3.71
+  mad 24,25,.27
+  si 24,24
+  pos 24,24
+  quart 24,24
+  quart 24,24
+  plus 25,9,-.352
+  gauss 25,25,28
+  prod 24,24,25
+  scale 24,24,.71
+  mix3 24,.005,.014,.026
+  // Overlapping rows of microscopic plates
+  scale 5,9,131
+  mad 5,10,9.43
+  si 5,5
+  scale 25,10,249
+  mad 25,9,21.31
+  mad 25,5,.18
+  si 25,25
+  affine 5,5,.151,.916
+  mad 5,25,.15
+  prod 14,14,5
+  affine 5,9,1.62,.104
+  sat 5,5
+  prod 14,14,5
+  prod 16,16,14
+  prod 17,17,14
+  prod 18,18,14
+  // Black velvet margin
+  sin1 5,10,8
+  affine 8,5,.031,.809
+  diff 8,9,8
+  affine 7,8,49,.64
+  smooth 7,7
+  affine 24,10,22,-20.25
+  sat 24,24
+  sum 7,7,24
+  affine 24,10,-16,1.17
+  sat 24,24
+  sum 7,7,24
+  sat 7,7
+  mix3 7,.007,.009,.017
+  // Eight ivory flecks inside the margin on each blade
+  fract 7,6
+  plus 7,7,-.062
+  frintn.4s v24,v7
+  diff 7,7,24
+  plus 24,9,-.909
+  mad 24,5,.012
+  scale 24,24,7.6
+  sq 7,7
+  fma4 7,24,24
+  affine 7,7,-52,2.27
+  smooth 7,7
+  affine 8,11,-.53,.83
+  prod 7,7,8
+  mix3 7,1.09,.857,.498
+  // Amber false eyes on each hindwing
+  plus 7,9,-.741
+  plus 8,10,-.46
+  scale 8,8,1.33
+  sq 7,7
+  fma4 7,8,8
+  root 7,7
+  affine 8,7,-160,19
+  smooth 8,8
+  prod 8,8,11
+  mix3 8,.011,.006,.012
+  plus 8,7,-.083
+  gauss 8,8,3697
+  prod 8,8,11
+  mix3 8,1.516,.285,.013
+  plus 8,7,-.041
+  gauss 8,8,4104
+  prod 8,8,11
+  mix3 8,.018,.519,.667
+  // A warm rim key from above
+  plus 7,9,-.993
+  gauss 7,7,10311
+  affine 8,10,36,-.47
+  sat 8,8
+  prod 7,7,8
+  affine 8,10,-36,35.53
+  sat 8,8
+  prod 7,7,8
+  spark 7,.23,.095,.031
+  affine 7,19,.717,.648
+  prod 16,16,7
+  prod 17,17,7
+  prod 18,18,7
+  quart 7,19
+  quart 7,7
+  plus 8,9,-.414
+  gauss 8,8,8.21
+  prod 7,7,8
+  spark 7,.046,.167,.208
+coat scales
+
+.macro silhouette v
+  plus 11,\v,-.115
+  gauss 11,11,140
+  plus 12,\v,-.323
+  gauss 12,12,35
+  sin1 13,\v,.5
+  pos 13,13
+  root 13,13
+  affine 11,11,.057,.037
+  mad 11,12,.05
+  prod 11,11,13
+  sin1 12,\v,9
+  affine 12,12,.054,1
+  prod 11,11,12
+.endm
+
+kernel thorax
+  silhouette 2
+  co 16,1
+  si 18,1
+  prod 16,16,11
+  prod 18,18,11
+  plus 18,18,.028
+  affine 17,2,-.639,.226
+  copy 19,2
+  copy 20,1
+  zero 21
+  zero 22
+  flight
+next thorax
+
+kernel binocular
+  instance 3,4,5
+  affine 6,3,2,-1
+  sin1 10,2,.5
+  cos1 17,2,.5
+  scale 10,10,.026
+  si 16,1
+  co 18,1
+  prod 16,16,10
+  mad 16,6,.042
+  affine 17,17,.036,.161
+  prod 18,18,10
+  plus 18,18,.072
+  zero 19
+  zero 20
+  zero 21
+  zero 22
+  flight
+next binocular
+
+kernel feelers
+  instance 3,4,5
+  affine 6,3,2,-1
+  si 10,2
+  co 11,2
+  plus 12,1,-.952
+  gauss 12,12,534
+  affine 12,12,.0107,.0044
+  prod 16,10,12
+  prod 18,11,12
+  plus 18,18,.055
+  mad 18,1,.112
+  affine 17,1,.366,.178
+  sq 13,1
+  mad 17,13,-.101
+  plus 16,16,.021
+  mad 16,1,.113
+  mad 16,13,.116
+  sin1 14,0,2.04
+  prod 14,14,13
+  mad 16,14,.031
+  prod 16,16,6
+  copy 19,1
+  copy 20,2
+  zero 21
+  zero 22
+  flight
+next feelers
+
+material velvet
+  reflection
+  affine 10,5,-.21,.15
+  mad 10,6,.46
+  mad 10,7,.22
+  pos 10,10
+  tint 10,.024,.026,.042
+  sin1 11,4,9
+  pos 11,11
+  quart 11,11
+  prod 11,11,10
+  spark 11,.149,.091,.046
+  gauss 10,23,17
+  spark 10,.337,.162,.062
+coat velvet
+
+material obsidian
+  reflection
+  affine 10,20,.58,.17
+  mad 10,21,-.62
+  gauss 10,10,14
+  tint 10,.019,.047,.061
+  plus 10,20,.51
+  plus 11,21,-.45
+  sq 10,10
+  fma4 10,11,11
+  scale 10,10,16
+  fall 10,10
+  spark 10,1.51,1.12,.551
+coat obsidian
+
+kernel down
+  silhouette 3
+  co 16,2
+  si 18,2
+  affine 14,4,.029,.005
+  fma4 11,14,1
+  prod 16,16,11
+  prod 18,18,11
+  plus 18,18,.028
+  affine 17,3,-.639,.226
+  mad 17,1,-.026
+  affine 19,7,.78,.21
+  quart 10,6
+  rgb 10,.167,.11,.063
+  flight
+next down

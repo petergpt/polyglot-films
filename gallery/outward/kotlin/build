@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+JAVA=${JAVA:-${JAVA_HOME:+$JAVA_HOME/bin/}java}
+LIB=${KOTLIN_LIB:-${GRADLE_HOME:+$GRADLE_HOME/lib}}
+: "${LIB:?Set KOTLIN_LIB to the Gradle lib directory containing the Kotlin compiler}"
+set -- "$LIB"/kotlin-stdlib*.jar
+TMP=.work/atlas-$$.jar
+trap 'rm -f "$TMP"' EXIT
+"$JAVA" -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xmx390m -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -cp "$LIB/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -classpath "$1" -jvm-target 17 -nowarn -d "$TMP" ./*.kt >&2
+mv "$TMP" .work/atlas.jar

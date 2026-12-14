@@ -1,0 +1,239 @@
+#include "vector.inc"
+
+// Kinetic gallery. Each of 1144 mirrors has an independent lift cable.
+// The tilt is a delayed function of the local actuator wave.
+plate 9
+  .float -18,8,-1.5,5.22,1.5,-.063,.104,0
+  .float 21,19,1,5.39,1.541,.059,.091,-.04
+  .float .38,8.1,.94,.104,.261,.86,3.1,3.25
+  pass glassroof,2,0,0
+  sheet concrete,limestone,5,12,901,0,0,0,0,0,0,0,0,1,2
+  sheet mobile,brass,5,24,409,0,0,0,0,0,0,0,0,0,1144
+  pass cable,7,1144,4,409
+  pass glints,1,492,4,293
+finish
+
+kernel glassroof
+  affine 10,2,-1.72,2.22
+  tint 10,.54,.71,.821
+  zero 19
+next glassroof,1
+
+kernel concrete
+  instance 3,4,5
+  affine 16,1,19,-9.5
+  opp 6,3
+  prod 17,2,6
+  affine 17,17,7.32,-1.37
+  prod 18,2,3
+  affine 18,18,10,-3.9
+  copy 19,3
+  zero 20
+  zero 21
+  zero 22
+next concrete
+
+material limestone
+  // The two planes share a vertical seam grid at the foot of the wall.
+  copy 10,2
+  affine 11,3,1,3.9
+  fma4 10,11,4
+  scale 11,1,.671
+  scale 12,10,.671
+  hash2 13,11,12
+  affine 13,13,.071,.973
+  fract 11,11
+  fract 12,12
+  plus 11,11,-.5
+  plus 12,12,-.5
+  ab 11,11
+  ab 12,12
+  plus 14,11,-.5
+  plus 15,12,-.5
+  gauss 14,14,17391
+  gauss 15,15,17391
+  mad 13,14,-.22
+  mad 13,15,-.23
+  plus 11,11,-.394
+  plus 12,12,-.394
+  sq 11,11
+  fma4 11,12,12
+  scale 11,11,13911
+  fall 11,11
+  mad 13,11,-.433
+  scale 11,1,138
+  scale 12,10,138
+  hash2 11,11,12
+  mad 13,11,.131
+  // Raking late afternoon window. Long bars from mullions.
+  scale 10,1,.473
+  mad 10,2,-.341
+  mad 10,3,.212
+  plus 10,10,.142
+  fract 10,10
+  plus 10,10,-.5
+  ab 10,10
+  affine 10,10,-12.6,5.27
+  smooth 10,10
+  affine 12,1,-.297,.67
+  mad 12,2,.28
+  mad 12,3,.106
+  smooth 12,12
+  prod 10,10,12
+  affine 11,2,.35,.69
+  sat 11,11
+  mad 11,4,.36
+  affine 11,11,.37,.271
+  prod 11,11,13
+  tint 11,.484,.604,.671
+  prod 10,10,13
+  spark 10,.896,.817,.631
+  // Broad shadow of the hanging canopy
+  sq 10,1
+  mad 10,3,-.34
+  fma4 10,3,3
+  scale 10,10,.59
+  fall 10,10
+  prod 10,10,4
+  affine 10,10,-.595,1
+  prod 16,16,10
+  prod 17,17,10
+  prod 18,18,10
+  // Floor-to-ceiling glass slit to the left.
+  affine 10,1,-18,-51
+  smooth 10,10
+  opp 11,4
+  prod 10,10,11
+  mix3 10,1.54,1.86,2.23
+  scale 12,1,1.15
+  fract 12,12
+  plus 12,12,-.5
+  gauss 12,12,438
+  prod 12,12,10
+  mix3 12,.097,.116,.122
+coat limestone
+
+.macro lift_mirror
+  scale 6,3,.022727273
+  plus 6,6,.00023
+  frintm.4s v7,v6
+  mad 3,7,-44
+  affine 10,3,.1,-2.15
+  affine 11,7,.1,-1.25
+  // Travelling sine wave and faster advancing crest
+  scale 12,10,.316
+  mad 12,11,.128
+  mad 12,0,-1.15
+  scale 13,11,.295
+  mad 13,0,-.49
+  si 13,13
+  mad 12,13,.126
+  co 14,12
+  si 12,12
+  affine 15,0,-3.27,1.602
+  sum 15,15,10
+  mad 15,13,.481
+  gauss 15,15,2.81
+  affine 9,14,.514,-.188
+  mad 9,15,.757
+  mad 9,13,.134
+.endm
+
+kernel cable
+  affine 3,2,1144,-.5
+  frintn.4s v3,v3
+  lift_mirror
+  copy 16,10
+  affine 17,9,-1,4.12
+  prod 17,17,1
+  sum 17,17,9
+  copy 18,11
+  li 19,.697
+  li 20,.251
+  li 21,.242
+  li 22,.229
+next cable
+
+kernel mobile
+  instance 3,4,5
+  lift_mirror
+  si 16,1
+  co 18,1
+  scale 6,2,.0481
+  prod 16,16,6
+  prod 18,18,6
+  sq 17,2
+  affine 17,17,-.005,.003
+  affine 7,14,.088,.121
+  mad 7,5,.017
+  mad 7,15,-.091
+  spin 17,18,7
+  scale 7,12,.139
+  mad 7,13,.046
+  spin 16,17,7
+  sum 16,16,10
+  sum 17,17,9
+  sum 18,18,11
+  copy 19,2
+  copy 20,5
+  copy 21,13
+  copy 22,15
+  copy 23,12
+next mobile
+
+material brass
+  reflection
+  // Panels turn between the dark floor and the big skylight.
+  affine 10,21,.546,.453
+  sat 10,10
+  affine 12,9,.53,.71
+  prod 10,10,12
+  sq 10,10
+  affine 10,10,.51,.031
+  tint 10,.951,.341,.065
+  affine 12,9,24,-19.3
+  smooth 12,12
+  prod 12,12,10
+  spark 12,.173,.464,.649
+  scale 12,20,-.66
+  mad 12,21,.46
+  mad 12,22,.634
+  pos 12,12
+  quart 12,12
+  quart 12,12
+  spark 12,1.56,.809,.351
+  scale 12,20,1.21
+  mad 12,22,.32
+  si 12,12
+  pos 12,12
+  quart 12,12
+  prod 12,12,10
+  spark 12,.478,.282,.11
+  scale 12,20,.577
+  mad 12,21,.691
+  mad 12,22,-.31
+  plus 12,12,.016
+  gauss 12,12,479
+  spark 12,.751,.448,.159
+  plus 12,4,-1
+  gauss 12,12,141
+  spark 12,.026,.012,.004
+  // A sharp filament of bright reflected clerestory
+  scale 12,20,.771
+  mad 12,21,.46
+  plus 12,12,-.233
+  gauss 12,12,1311
+  spark 12,1.19,.881,.532
+coat brass
+
+kernel glints
+  affine 16,3,5.17,-2.585
+  affine 17,4,3.14,-1.49
+  affine 18,5,4,-1.37
+  mad 17,0,-.16
+  mad 16,0,.11
+  quart 10,7
+  affine 19,10,3.1,.332
+  sq 10,8
+  rgb 10,.876,.614,.194
+next glints

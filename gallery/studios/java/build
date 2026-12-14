@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+bin="${JAVA_HOME:+$JAVA_HOME/bin/}javac"
+[ -x "$bin" ] || bin=javac
+mkdir -p .work
+target=".work/classes-$$"
+mkdir -p "$target"
+"$bin" -J-XX:ActiveProcessorCount=1 -J-Xmx256m -encoding UTF-8 -d "$target" ./*.java
+printf '%s\n' "$target" > ".work/version-$$"
+mv ".work/version-$$" ".work/${1:-current}"

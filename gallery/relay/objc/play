@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1-}" in
+    music|world|note) ;;
+    *) echo 'usage: ./play music|world|note' >&2; exit 2 ;;
+esac
+[ "$#" -eq 1 ] || exit 2
+mkdir -p .work
+if [ ! -x .work/orchard ] || [ Orchard.m -nt .work/orchard ] || [ play -nt .work/orchard ]; then
+    temporary=.work/orchard.$$
+    trap 'rm -f "$temporary"' EXIT
+    clang -O3 -std=gnu11 -fobjc-arc -framework Foundation Orchard.m -o "$temporary"
+    mv -f "$temporary" .work/orchard
+fi
+exec .work/orchard "$1"

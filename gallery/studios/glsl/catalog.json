@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "A Sea Apart",
+    "description": "A gate rises through the rain and opens onto a desert in eclipse.",
+    "technique": "A moving radial boundary swaps the distant landscape, including its reflection in a second set of rays from the waves.",
+    "poster": 115,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "Under the Survey Stones",
+    "description": "A cluster of black glass prisms rises out of the dunes beside the ribs of a buried machine.",
+    "technique": "A moving cloud of sand is integrated in depth around a rotating assembly of split pyramids.",
+    "poster": 126,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "The Sun House",
+    "description": "A brass stem carries one coral flower up through the light of an abandoned conservatory.",
+    "technique": "Three staggered whorls open around glowing stamens, while a second ray reflects the stained glass and moving petals in the floor.",
+    "poster": 116,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "After the Breakup",
+    "description": "A freighter relights its engines among the remnants of an orbital terminal.",
+    "technique": "Four luminous exhaust cones follow the rotating ship while a warped latitude field sets the storms on the gas giant below.",
+    "poster": 116,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "The Thunder Grid",
+    "description": "A strike hits the tallest mast and jumps to the relay towers as the city lights come on.",
+    "technique": "Each branching bolt follows a plane through both electrodes, and its pulse also lights the cloud volume and tower hardware.",
+    "poster": 92,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "The Keeper",
+    "description": "A luminous bell swims between submerged tablets while a shoal slips behind its trailing threads.",
+    "technique": "A pulsing scalloped shell drives a crown of individual filaments, with coloured absorption and moving shafts of sunlight in the water.",
+    "poster": 107,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "Furnace Line",
+    "description": "Two trains cross above the haze as the camera drops alongside a carriage and climbs over its roof.",
+    "technique": "Mirrored locomotive coordinates keep the cars, interior lighting and rail hardware aligned during the pass.",
+    "poster": 57,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "Last Receiver",
+    "description": "A frozen listening station fires one red flare beneath a moving aurora.",
+    "technique": "The dish rotates on a lattice mast while the same flare trajectory controls smoke, snow lighting and the reflection in cracked ice.",
+    "poster": 77,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "The Other Down",
+    "description": "A red ball reaches a landing where the wall becomes the next flight of stairs.",
+    "technique": "A quarter turn of the lens follows parabolic bounces across two perpendicular sets of stone treads.",
+    "poster": 71,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "The Sun Stamp",
+    "description": "A forge hammer strikes white metal and lifts to reveal the rays of a sun.",
+    "technique": "The shrinking height controls the spreading radius, the die follows the hot face and a ring of ballistic sparks leaves the rim.",
+    "poster": 81,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "A Wind of Poppies",
+    "description": "A gust lifts red petals into the spinning blades of the giant harvesters on the ridge.",
+    "technique": "An advancing wave bends individual stems in staggered depth planes and accelerates the curved blades.",
+    "poster": 58,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "Floodgate Run",
+    "description": "A scarlet courier banks past waterfalls, threads three arches and climbs toward a ringed planet.",
+    "technique": "The chase camera and folding wings follow the same curved route at different times while a second ray test isolates the engines and exhaust.",
+    "poster": 57,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "The Quicksilver Court",
+    "description": "A ring lifts out of a reflecting pool and braids itself into a trefoil above the porcelain arcade.",
+    "technique": "Each ray finds the nearest point on two possible strands by following their tangents, keeping the tube round at the tight bends.",
+    "poster": 140,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "Who Woke the Observatory",
+    "description": "Engraved shutters part, a blue eye glances aside and the pupil contracts as it fixes on the viewer.",
+    "technique": "The optical axis turns behind a refracting cornea while a 48-tooth crown drives eight smaller pinions.",
+    "poster": 71,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "The City Goes South",
+    "description": "A city on four legs walks through a lake and sends a flock up into the sunset.",
+    "technique": "Two rigid links reach each planted foot, and the same contact coordinates place the spray, falling droplets and expanding rings.",
+    "poster": 113,
+    "loop": false
+  }
+]

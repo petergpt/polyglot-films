@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export CLANG_MODULE_CACHE_PATH="$PWD/.work/modules"
+exec clang++ -O3 -std=c++17 -ffast-math -fno-math-errno -Wall rider.cpp -o .work/rider

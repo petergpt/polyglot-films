@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+test "$#" = 6 && test "$1" = 6 || { echo 'usage: ./render 6 WIDTH HEIGHT FIRST COUNT TOTAL' >&2; exit 2; }
+if [ ! -x .work/projector ] || [ host.m -nt .work/projector ]; then sh ./build >&2; fi
+exec .work/projector "$@"

@@ -1,0 +1,599 @@
+#include "vector.inc"
+
+// A luminous humpback clears the water. A single ballistic arc carries its
+// vertebral axis, fins and flukes. The water is another depth-tested mesh.
+// The nose first meets the unperturbed triangular sea at frame 93.18 of 144.
+// Use the same clock for the impact wave, its reflected light and the spray.
+#define LANDING .6516045
+plate 10
+  .float -3,1,-1.8,5.14,1.83,-.221,.019,0
+  .float 5,3,1.3,5.39,1.851,.33,.054,0
+  .float .02,5.6,.987,.269,.48,1.36,2.7,3.245
+  pass bluehour,2,0,0
+  pass zodiac,1,3217,4,13458
+  sheet leviathan,stardust,116,268,711
+  sheet fluke,finlight,52,141,31,0,0,0,0,0,0,0,0,0,2
+  sheet oar,finlight,66,172,29,0,0,0,0,0,0,0,0,0,2
+  sheet dorsal,finlight,15,44,17,0,0,0,0,0,0,0,0,0
+  sheet sea,brine,341,576,24
+  pass plume,0,2900,13,763,-1.079,-.079,1
+  pass plume,0,4680,13,842,1.261,LANDING,1.12
+  pass plume,0,3184,13,143,.398,.764,1.02
+  pass cascade,1,10401,4,881
+  pass spray,1,8704,4,131,-1.196,-.087,1.09
+  pass spray,1,17624,4,189,1.352,LANDING,1.274
+  pass spray,1,5216,4,273,.409,.72,.92
+finish
+
+kernel bluehour
+  affine 10,1,1.21,-.535
+  mad 10,2,.43
+  mad 10,0,.091
+  sin1 11,10,1.2
+  sin1 12,10,3.56
+  mad 11,12,.38
+  sin1 12,10,7.345
+  mad 11,12,.164
+  sin1 12,10,19.72
+  mad 11,12,.075
+  affine 11,11,.43,.61
+  affine 12,2,1.73,.09
+  sq 12,12
+  tint 12,.027,.036,.081
+  plus 16,16,.001
+  plus 17,17,.004
+  plus 18,18,.022
+  plus 13,2,-.421
+  mad 13,11,.085
+  gauss 13,13,19
+  prod 13,13,11
+  spark 13,.049,.067,.115
+  plus 13,2,-.53
+  gauss 13,13,232
+  spark 13,.105,.049,.067
+  // Serpentine curtains of light above the night horizon
+  affine 10,1,1.12,.08
+  mad 10,0,-.136
+  si 11,10
+  mad 10,2,-.139
+  sin1 12,10,4.18
+  affine 13,11,.057,.186
+  mad 13,12,.021
+  sin1 15,10,11.31
+  mad 13,15,.004
+  diff 13,2,13
+  scale 14,13,1.88
+  plus 14,14,.08
+  gauss 14,14,42
+  affine 13,13,-26,1.01
+  smooth 13,13
+  prod 14,14,13
+  sin1 13,10,27.3
+  sin1 12,10,61
+  mad 13,12,.433
+  affine 13,13,.208,.692
+  prod 14,14,13
+  affine 15,11,.42,.58
+  prod 14,14,15
+  spark 14,.008,.182,.144
+  // Wind-blown violet ribbon at the upper edge
+  scale 10,1,1.434
+  mad 10,0,-.19
+  mad 10,2,.31
+  sin1 11,10,.61
+  sin1 12,10,3.681
+  mad 11,12,.33
+  affine 13,11,.061,.116
+  diff 13,2,13
+  gauss 13,13,624
+  sin1 10,10,33
+  affine 10,10,.321,.66
+  prod 13,13,10
+  spark 13,.037,.017,.071
+  zero 19
+next bluehour,1
+
+kernel zodiac
+  affine 16,3,12,-6
+  affine 17,4,3.86,-.39
+  affine 18,5,-3.4,-4.6
+  quart 19,6
+  sq 19,19
+  affine 19,19,4.661,.611
+  affine 10,8,3,.05
+  mad 10,0,.91
+  si 10,10
+  affine 10,10,.74,.86
+  prod 10,10,7
+  rgb 10,.673,.831,1.25
+next zodiac
+
+.macro leap
+  sin1 12,0,.825,-.216
+  affine 12,12,.041,-.077
+  spin 17,18,12
+  affine 12,0,-.313,.153
+  spin 16,17,12
+  sin1 12,0,.78
+  scale 12,12,.043
+  spin 16,18,12
+  affine 12,0,2.47,-1.067
+  sum 16,16,12
+  plus 12,0,-.428
+  sq 12,12
+  affine 12,12,-6.36,.247
+  sum 17,17,12
+.endm
+
+.macro backbone u
+  affine 16,\u,-2.665,1.348
+  plus 10,\u,-.373
+  sq 10,10
+  affine 17,10,-.992,.122
+  affine 10,0,1.44,-.163
+  mad 10,\u,-.32
+  si 10,10
+  quart 11,\u
+  prod 10,10,11
+  mad 17,10,.233
+.endm
+
+kernel leviathan
+  backbone 1
+  sin1 3,1,.5
+  pos 3,3
+  root 4,3
+  copy 5,4
+  affine 6,1,-.629,.682
+  prod 6,6,5
+  quart 7,1
+  mad 6,7,.046
+  scale 6,6,.874
+  co 7,2
+  si 8,2
+  prod 18,6,8
+  scale 18,18,.934
+  fma4 17,6,7
+  plus 10,1,-.144
+  gauss 10,10,52
+  prod 10,10,7
+  mad 17,10,-.053
+  copy 19,1
+  copy 20,2
+  copy 21,7
+  copy 22,8
+  zero 23
+  leap
+next leviathan
+
+material stardust
+  reflection
+  // The skin is blue near the crown, luminous under the jaw.
+  affine 10,10,-.382,.57
+  sq 10,10
+  tint 10,.034,.096,.158
+  plus 16,16,.002
+  plus 17,17,.011
+  plus 18,18,.029
+  // Radial throat pleats terminate under the shoulder
+  affine 11,4,-6.82,3.556
+  smooth 11,11
+  plus 12,9,-.5
+  ab 12,12
+  affine 13,12,-21,4.74
+  mad 13,4,-1
+  smooth 13,13
+  prod 11,11,13
+  scale 14,12,48
+  mad 14,4,4.83
+  si 14,14
+  affine 14,14,.42,.58
+  prod 11,11,14
+  spark 11,.123,.252,.343
+  // The mouth seam and a nacre ring around a small eye
+  affine 10,4,-4.19,1
+  sat 10,10
+  sq 10,10
+  affine 10,10,.048,.214
+  diff 10,12,10
+  gauss 10,10,7992
+  affine 11,4,-32,8.8
+  smooth 11,11
+  prod 10,10,11
+  mix3 10,.0006,.002,.004
+  plus 10,4,-.241
+  plus 11,12,-.251
+  sq 10,10
+  fma4 10,11,11
+  scale 11,10,3441
+  fall 11,11
+  spark 11,.071,.131,.213
+  scale 11,10,5214
+  fall 11,11
+  affine 11,11,2.44,-.53
+  smooth 11,11
+  mix3 11,.0001,.0001,.0001
+  plus 10,4,-.237
+  plus 11,12,-.257
+  sq 10,10
+  fma4 10,11,11
+  scale 10,10,94761
+  fall 10,10
+  spark 10,.461,.939,1.142
+  // Blue-lit back and glancing reflection
+  plus 10,21,-.751
+  gauss 10,10,18
+  spark 10,.049,.151,.193
+  opp 10,23
+  quart 10,10
+  spark 10,.332,.733,.824
+  // Pinpoints fixed to the whale's skin
+  scale 10,4,343
+  scale 11,9,273
+  hash2 13,10,11
+  fract 10,10
+  fract 11,11
+  plus 10,10,-.5
+  plus 11,11,-.5
+  sq 10,10
+  fma4 10,11,11
+  scale 10,10,11
+  fall 10,10
+  quart 13,13
+  quart 13,13
+  quart 13,13
+  sin1 14,4,2.12
+  affine 14,14,.76,.86
+  prod 13,13,14
+  prod 13,13,10
+  spark 13,1.43,3.71,4.11
+  scale 14,9,117
+  mad 14,4,3.317
+  sin1 15,4,2.58
+  mad 14,15,.817
+  si 14,14
+  pos 14,14
+  quart 14,14
+  quart 14,14
+  spark 14,.012,.057,.073
+coat stardust
+
+kernel fluke
+  instance 3,4,5
+  affine 6,3,2,-1
+  one 7
+  backbone 7
+  // Swept, forked tail with a gently scalloped trailing edge
+  co 10,2
+  si 11,2
+  sin1 12,1,.5
+  pos 12,12
+  root 12,12
+  opp 13,1
+  scale 13,13,.079
+  mad 13,12,.106
+  prod 10,10,13
+  scale 11,11,.049
+  prod 11,11,12
+  sum 16,16,10
+  sq 12,1
+  mad 16,12,-.352
+  sin1 13,1,7
+  mad 16,13,.006
+  sum 17,17,11
+  sin1 13,0,1.44,-.483
+  prod 13,13,1
+  mad 17,13,.129
+  mad 17,12,.143
+  prod 18,6,1
+  scale 18,18,.817
+  copy 19,1
+  copy 20,2
+  zero 21
+  zero 22
+  leap
+next fluke
+
+kernel oar
+  instance 3,4,5
+  affine 6,3,2,-1
+  co 10,2
+  si 11,2
+  sin1 12,1,.5
+  pos 12,12
+  root 12,12
+  affine 13,1,-.058,.159
+  mad 12,1,-.098
+  plus 12,12,.1
+  prod 13,13,12
+  affine 16,1,-.831,.534
+  prod 10,10,13
+  mad 16,10,.744
+  sq 14,1
+  mad 16,14,-.157
+  affine 17,1,-.705,.046
+  mad 17,14,.188
+  prod 11,11,13
+  mad 17,11,.28
+  mad 17,10,-.71
+  sin1 14,1,8
+  prod 14,14,13
+  mad 16,14,.032
+  sin1 15,0,1.06,.121
+  prod 15,15,1
+  mad 17,15,.132
+  // Fold the far pectoral back under the belly.
+  affine 13,6,-.5,.5
+  prod 13,13,1
+  mad 17,13,.54
+  mad 16,13,-.027
+  affine 18,1,.843,.177
+  prod 18,18,6
+  mad 18,11,.43
+  copy 19,1
+  copy 20,2
+  one 21
+  zero 22
+  leap
+next oar
+
+kernel dorsal
+  co 10,2
+  si 11,2
+  affine 16,1,-.18,-.421
+  opp 12,1
+  prod 10,10,12
+  prod 18,11,12
+  scale 18,18,.036
+  mad 16,10,.139
+  affine 17,1,.211,.153
+  copy 19,1
+  copy 20,2
+  zero 21
+  zero 22
+  leap
+next dorsal
+
+material finlight
+  reflection
+  affine 10,6,.32,.434
+  mad 10,4,.233
+  sq 10,10
+  tint 10,.041,.163,.26
+  affine 11,4,.53,.091
+  prod 11,11,10
+  spark 11,.294,.537,.74
+  opp 10,23
+  quart 10,10
+  spark 10,.232,.541,.64
+  affine 12,4,.834,.112
+  prod 12,12,10
+  spark 12,.231,.253,.211
+  scale 10,4,67
+  scale 11,9,41
+  hash2 12,10,11
+  quart 12,12
+  quart 12,12
+  spark 12,.061,.198,.243
+  sin1 12,9,9
+  pos 12,12
+  quart 12,12
+  spark 12,.022,.066,.075
+coat finlight
+
+kernel sea
+  affine 16,1,15,-7.5
+  opp 10,2
+  sq 11,10
+  affine 18,11,-9.27,4.45
+  quart 11,11
+  mad 18,11,-17.6
+  scale 10,16,.733
+  mad 10,18,.489
+  mad 10,0,1.144
+  si 10,10
+  affine 17,10,.014,-.619
+  scale 10,16,.283
+  mad 10,18,-1.713
+  mad 10,0,1.36
+  si 10,10
+  mad 17,10,.012
+  scale 10,16,2.061
+  mad 10,18,3.721
+  mad 10,0,-2.17
+  si 10,10
+  mad 17,10,.0075
+  // Ripple front from the take-off and landing sites
+  plus 10,16,1.22
+  sq 10,10
+  fma4 10,18,18
+  root 10,10
+  mad 10,0,-2.12
+  gauss 11,10,9
+  sin1 12,10,1.74
+  prod 12,12,11
+  mad 17,12,.071
+  plus 10,16,-1.33
+  sq 10,10
+  fma4 10,18,18
+  root 10,10
+  li 15,LANDING
+  diff 14,0,15
+  pos 14,14
+  mad 10,14,-2.11
+  gauss 13,10,8
+  // A Gaussian has a leading tail. Hold it at zero until contact and let
+  // the displaced water rise over five frames as the jaw goes under.
+  scale 15,14,28.6
+  smooth 15,15
+  prod 13,13,15
+  sin1 12,10,1.86
+  prod 12,12,13
+  mad 17,12,.121
+  sum 19,11,13
+  copy 20,2
+  zero 21
+  zero 22
+next sea
+
+material brine
+  reflection
+  // Break the linear reflections with capillary ripples.
+  scale 10,1,4.31
+  mad 10,3,8.747
+  mad 10,0,-2.16
+  si 10,10
+  scale 11,3,18.16
+  mad 11,1,-3.66
+  mad 11,0,4.231
+  si 11,11
+  mad 21,10,.11
+  mad 21,11,.068
+  scale 12,1,119
+  scale 13,3,114
+  hash2 14,12,13
+  mad 21,14,.066
+  affine 10,21,-.76,.321
+  pos 10,10
+  sq 10,10
+  tint 10,.021,.061,.134
+  plus 16,16,.002
+  plus 17,17,.009
+  plus 18,18,.029
+  plus 11,21,-.374
+  gauss 11,11,216
+  spark 11,.042,.116,.184
+  plus 11,20,.088
+  gauss 11,11,18
+  plus 12,21,-.197
+  gauss 12,12,43
+  prod 11,11,12
+  spark 11,.178,.117,.193
+  scale 11,3,4.231
+  mad 11,2,5.63
+  mad 11,0,-.542
+  si 11,11
+  sq 11,11
+  mad 11,14,.56
+  prod 11,11,4
+  spark 11,.038,.205,.437
+  // Light blocked by the passing body
+  affine 12,0,-2.47,1.067
+  sum 12,12,1
+  sq 12,12
+  fma4 12,3,3
+  scale 12,12,.473
+  fall 12,12
+  affine 12,12,-.442,1
+  prod 16,16,12
+  prod 17,17,12
+  prod 18,18,12
+  affine 11,3,-.081,.052
+  smooth 11,11
+  mix3 11,.117,.092,.154
+coat brine
+
+kernel spray
+  param 10,0
+  param 11,1
+  param 12,2
+  diff 11,0,11
+  mad 11,3,-.243
+  pos 11,11
+  // Ballistic particles with independent direction, speed and time of release
+  co 13,5
+  si 14,5
+  affine 15,4,2.72,.246
+  prod 15,15,11
+  mad 15,9,.298
+  copy 16,10
+  fma4 16,13,15
+  prod 18,14,15
+  affine 17,6,6.19,.131
+  prod 17,17,12
+  prod 17,17,11
+  sq 13,11
+  mad 17,13,-12.471
+  scale 13,17,8.11
+  smooth 13,13
+  plus 17,17,-.571
+  quart 19,7
+  affine 19,19,2.28,.451
+  prod 19,19,13
+  prod 13,13,8
+  rgb 13,.731,2.01,2.441
+next spray
+
+kernel plume
+  // A crown of foaming jets below the individual droplets.
+  param 10,0
+  param 11,1
+  param 12,2
+  diff 11,0,11
+  mad 11,3,-.195
+  pos 11,11
+  co 13,5
+  si 14,5
+  scale 15,4,1.317
+  plus 15,15,.242
+  prod 15,15,11
+  scale 16,9,.22
+  fma4 16,15,1
+  prod 18,14,16
+  prod 16,13,16
+  sum 16,16,10
+  affine 17,6,4.31,.58
+  prod 17,17,12
+  prod 17,17,11
+  sq 13,11
+  mad 17,13,-13.12
+  pos 17,17
+  scale 13,17,26
+  smooth 13,13
+  prod 17,17,1
+  plus 17,17,-.601
+  scale 19,7,2.88
+  prod 19,19,13
+  affine 13,1,-.841,1
+  prod 19,19,13
+  prod 13,13,8
+  rgb 13,.013,.075,.113
+next plume
+
+kernel cascade
+  // The droplets leave the jaw at an earlier pose and fall independently.
+  copy 15,0
+  affine 0,3,.51,.017
+  diff 15,15,0
+  affine 14,4,.814,.061
+  backbone 14
+  sin1 10,14,.5
+  pos 10,10
+  root 10,10
+  affine 11,14,-.629,.682
+  prod 11,11,10
+  scale 11,11,.874
+  affine 13,5,.421,.291
+  si 18,13
+  co 13,13
+  prod 18,18,11
+  fma4 17,13,11
+  leap
+  affine 10,6,1.27,.314
+  fma4 16,10,15
+  affine 10,7,1.4,-.76
+  fma4 18,10,15
+  affine 10,8,-2.43,-.81
+  fma4 17,10,15
+  sq 10,15
+  mad 17,10,-8.61
+  affine 10,17,22,13
+  smooth 10,10
+  scale 11,15,29
+  smooth 11,11
+  prod 10,10,11
+  quart 19,9
+  affine 19,19,1.13,.412
+  prod 19,19,10
+  rgb 10,.319,.813,.947
+next cascade

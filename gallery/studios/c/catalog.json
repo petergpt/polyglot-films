@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "The Third Lid",
+    "description": "A reptile’s pupil narrows under a passing reflection before a milky membrane sweeps across the eye.",
+    "technique": "Two fields of domed scales meet a curved cornea above radial iris fibres that shift with each glance.",
+    "poster": 44,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "A Measure of Nectar",
+    "description": "A jewel-green hummingbird hovers over a trumpet flower and backs out through a puff of pollen.",
+    "technique": "The two wings sweep in depth with separate feather vanes while the curved bill tracks a moving flower.",
+    "poster": 47,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "Eight Legs and a Fan",
+    "description": "A peacock spider lifts two striped legs, unfolds its brilliant fan and rocks from side to side on a leaf.",
+    "technique": "The legs pivot around fixed footholds while twenty thousand coloured fibres follow the flexing abdominal fan.",
+    "poster": 52,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "What the Snow Conceals",
+    "description": "A barn owl turns at a sound, cocks its head and blinks as snow passes between the trees.",
+    "technique": "A heart-shaped facial surface carries radial feather fibres that rotate with the skull around paired recessed eyes.",
+    "poster": 67,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "The First Call",
+    "description": "As birds clear the valley, a stag raises its antlers and breathes a cloud of vapour into the dawn.",
+    "technique": "Curved tines rise with the turning skull while drifting particles carry the exhalation into layers of mountain mist.",
+    "poster": 84,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "Three Circles",
+    "description": "Three koi make a slow circuit of a stone pond as rings of rain pass over their scales.",
+    "technique": "Flexible spines carry separate fin membranes beneath a water surface that refracts the whole pond with each passing wave.",
+    "poster": 55,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "Noctilucent",
+    "description": "A moon moth opens its wings among fireflies and lets the two silken tails curl in the night air.",
+    "technique": "Separate curved membranes carry scales, ribs and four eye markings while a delayed bend runs through each hindwing tail.",
+    "poster": 49,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "Rain Singer",
+    "description": "A red-eyed tree frog grips a wet leaf and inflates its pale throat twice under the rain.",
+    "technique": "The vocal sac stretches beneath the jaw as the hands grip a flexing leaf and drifting drops break into spray.",
+    "poster": 37,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "In Her Footsteps",
+    "description": "An elephant calf holds the tip of its mother’s tail as the herd walks through sunlit dust.",
+    "technique": "A shared tail attachment guides the calf’s trunk while the stride clock holds each planted foot still and releases dust as it lifts.",
+    "poster": 44,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "The Distance to a Fly",
+    "description": "A chameleon turns from green to gold, fixes one eye on a fly and catches it with a single strike.",
+    "technique": "The eye turret and telescoping tongue share an animated target and the insect rides the tip back between the closing jaws.",
+    "poster": 78,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "The Long Way Home",
+    "description": "A downy emperor chick waddles across the ice to meet its parent bill to bill.",
+    "technique": "A cubic spine bows toward the chick’s moving bill while alternating foot plants drive a rolling gait.",
+    "poster": 96,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "Heat Warning",
+    "description": "A diamondback rises out of a coil and tastes the wind beneath a sinking sun.",
+    "technique": "Parallel transport carries overlapping rows of keeled scales along a flexible spine while the tail oscillates in depth.",
+    "poster": 101,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "White Pass",
+    "description": "A snow leopard blinks into the spindrift, its breath hanging in front of its whiskers.",
+    "technique": "A sculpted face guides tapered fur along the contours of the eye sockets and muzzle, with rosettes grown from cellular noise.",
+    "poster": 58,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "Sun Between Us",
+    "description": "Two red-crowned cranes leap from the shallows and bring their bills together against the sun.",
+    "technique": "Layered flight feathers pivot around the wrists while timed landings displace the reflection in expanding rings.",
+    "poster": 64,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "A Curtain of Salt",
+    "description": "A humpback dives beneath a cloud bank, lifting its scalloped flukes through a curtain of seawater.",
+    "technique": "The flukes rotate with the curved spine and droplets inherit velocity from the edge at their moment of release.",
+    "poster": 75,
+    "loop": false
+  }
+]

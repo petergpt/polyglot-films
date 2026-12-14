@@ -1,0 +1,16 @@
+extern const Plate plate1;
+extern const Plate plate2;
+extern const Plate plate3;
+extern const Plate plate4;
+extern const Plate plate5;
+extern const Plate plate6;
+extern const Plate plate7;
+extern const Plate plate8;
+extern const Plate plate9;
+extern const Plate plate10;
+extern const Plate plate11;
+extern const Plate plate12;
+extern const Plate plate13;
+extern const Plate plate14;
+extern const Plate plate15;
+static const Plate *plates[16] = {0, [1]=&plate1, [2]=&plate2, [3]=&plate3, [4]=&plate4, [5]=&plate5, [6]=&plate6, [7]=&plate7, [8]=&plate8, [9]=&plate9, [10]=&plate10, [11]=&plate11, [12]=&plate12, [13]=&plate13, [14]=&plate14, [15]=&plate15};

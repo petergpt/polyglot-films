@@ -1,0 +1,140 @@
+'use strict';
+const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
+const data=window.polyData,{scenes,studios,films,gallery,chapters}=data;
+const repo='https://github.com/petergpt/polyglot-films';
+const release=repo+'/releases/download/v1.0.0/';
+const media=window.polyMedia || 'media/';
+const byId=id=>films[id]||gallery[id], key=(k,n)=>k+'-0'+n;
+const frameName=k=>({arm64:'Assembly',metal:'Metal',opencl:'OpenCL'}[k]||studios[k].version);
+const keys=Object.keys(studios).sort((a,b)=>frameName(a).localeCompare(frameName(b)));
+const filename=id=>media+(films[id]?'study/':'gallery/')+byId(id).film;
+const thumb=id=>filename(id)+'.jpg', file=id=>filename(id)+'.mp4';
+const num=n=>Math.round(n).toLocaleString('en-US'),dec=n=>Number(n).toFixed(2),usd=n=>'$'+dec(n);
+const pad=n=>('0'+n).slice(-2);
+const clock=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60));
+function duration(n){const a=Math.round(n);return a<60?a+'s':a<3600?Math.floor(a/60)+'m '+pad(a%60)+'s':Math.floor(a/3600)+'h '+pad(Math.floor(a%3600/60))+'m'}
+const esc=s=>String(s??'').replace(/[&"'<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=(name,size=22)=>{
+ const svg={
+ play:'<path d="M6 3.7 20 12 6 20.3Z" fill="currentColor"/>',pause:'<path d="M7.4 4v16M16.6 4v16" stroke-width="4"/>',
+ next:'<path d="m9 5 7 7-7 7"/>',prev:'<path d="m15 5-7 7 7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',
+ dots:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+ full:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>',
+ close:'<path d="m5 5 14 14M19 5 5 19"/>',plus:'<path d="M12 4v16M4 12h16"/>',
+ code:'<path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/>',
+ search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5"/>',
+ hidden:'<path d="m3 3 18 18M4.2 8Q2.5 10 1.5 12c5 7 10 8 15 5M8 5.8c5.2-2.5 11 .7 14.5 6.2a21 21 0 0 1-2.6 3.1M9 9a4 4 0 0 0 5.7 5.7"/>',
+ visible:'<path d="M1 12Q12-3 23 12 12 27 1 12Z"/><circle cx="12" cy="12" r="3.6"/>',
+ wall:'<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/>',
+ prompt:'<path d="M4 3h16v14H9l-5 4zM8 8h8M8 12h5"/>',
+ shuffle:'<path d="M3 6h2Q8 6 12 12T19 18h2m-4 4 4-4-4-4M3 18h2q2 0 4.8-3M14 9q2-3 5-3h2m-4-4 4 4-4 4"/>',
+ folder:'<path d="M3 5h7l2 2h9v13H3z"/>',
+ info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7v.4"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+ };
+ return '<svg class="ico" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24">'+svg[name]+'</svg>';
+};
+const inner=$('#main'),box=$('#inspect'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function select(name,opts,choice,cls='',label=''){
+ return '<label class="choose '+cls+'">'+(label?'<span>'+esc(label)+'</span>':'')+
+ '<select aria-label="'+esc(name)+'" data-select="'+esc(name)+'">'+opts.map(([v,s])=>'<option value="'+esc(v)+'" '+(String(v)===String(choice)?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>'+icon('down',17)+'</label>';
+}
+function action(label,ico,id,cls='round'){
+ return '<button type="button" class="'+cls+'" aria-label="'+esc(label)+'" title="'+esc(label)+'" data-action="'+id+'">'+icon(ico)+(cls.includes('text')?'<span>'+esc(label)+'</span>':'')+'</button>';
+}
+function numberPair(label,val){return '<div><dt>'+label+'</dt><dd>'+val+'</dd></div>'}
+const goSource=(f,tree=false)=>repo+(tree?'/tree/main/':'/blob/main/')+f.split('/').map(encodeURIComponent).join('/');
+const titleOf=f=>films[f.film]&&f.scene?scenes[f.scene].title:f.title;
+let page,section='',creating=false;
+const previews={};
+function modal(heading,content,cl=''){
+ if(!box.open)page?.suspend?.();
+ box.className=cl;
+ box.innerHTML='<header class="dialogTop"><h2 id="boxTitle">'+esc(heading)+'</h2>'+action('Close','close','dismiss')+'</header>'+content;
+ if(!box.open)box.showModal();
+ box.scrollTop=0;
+ document.body.classList.add('dialogOpen');
+}
+function dismiss(){if(box.open)box.close()}
+box.addEventListener('close',()=>{
+ if(box.open)return;
+ $$('video',box).forEach(v=>{v.pause();v.removeAttribute('src');v.load()});
+ box.replaceChildren();document.body.classList.remove('dialogOpen');
+ if(!creating)page?.resume?.();
+});
+box.addEventListener('click',e=>{
+ const r=box.getBoundingClientRect();
+ if(e.target.closest('[data-action="dismiss"]')||e.target===box&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dismiss();
+});
+function promptView(n){
+ const s=scenes[n];
+ modal(s.title,'<div class="prose"><div class="detailTag">Original creative prompt</div><p>'+esc(s.prompt)+'</p><div class="meta">'+s.width+' × '+s.height+'  ·  24 fps  ·  6 seconds</div></div>','prompt');
+}
+function fillCode(id,txt){
+ const el=$('[data-code-file="'+id+'"]',box);if(!el)return;
+ el.textContent=txt;
+}
+window.polySource=(id,source)=>{previews[id]=source;fillCode(id,source)};
+function codeView(id){
+ const f=byId(id);
+ if(!f)return;
+ modal(frameName(f.studio)+'  /  '+f.source.split('/').pop(),'<div class="fileLinks"><span>'+esc(f.source.split('/').slice(0,-1).join(' / '))+'</span><a href="'+goSource(f.folder,true)+'" target="_blank" rel="noopener">All files on GitHub</a></div><pre tabindex="0" data-code-file="'+id+'">Reading source…</pre>','codePanel');
+ if(previews[id])fillCode(id,previews[id]);
+ else{
+  const s=document.createElement('script');s.src='source/'+id+'.js';
+  s.onerror=()=>fillCode(id,'Open the source on GitHub using the link above.');
+  s.onload=()=>s.remove();document.head.append(s);
+ }
+}
+function detail(id){
+ const f=byId(id);if(!f)return;
+ const test=!!films[id],k=f.studio,r=studios[k];
+ const heading=(test?scenes[f.scene].title:f.title)+'  /  '+frameName(k);
+ const sql=id==='sql-06'?'<p class="call">In this file, 70.3% of the characters are SQL, 15.3% are SVG and 14.4% are other strings. The count excludes whitespace and comments.</p>':'';
+ let s='<div class="detailBody"><div class="peek"><video controls muted autoplay loop playsinline poster="'+thumb(id)+'" src="'+file(id)+'"></video>'+
+ '<div class="under"><button class="text" data-source="'+id+'">'+icon('code',20)+'View code</button><a href="'+file(id)+'" download="'+id+'.mp4">Save clip</a></div></div>';
+ s+='<article><h3>'+esc(test?f.scene_code:f.language)+'</h3>';
+ if(test)s+='<p class="paint">'+esc(f.pixels)+'</p>';
+ s+='<p>'+esc(test?f.technique:f.description)+'</p>';
+ if(!test)s+='<p>'+esc(f.technique)+'</p>';
+ s+='<dl class="facts">'+(test?numberPair('Blind quality',dec(f.quality)+' / 100'):'')+
+  numberPair('AI cost',usd(f.estimated_usd))+numberPair('Source lines',num(f.lines))+numberPair('Render',duration(f.render_seconds))+numberPair('AI work',duration(f.artist_seconds))+numberPair('Tokens',num(f.tokens))+'</dl>'+sql;
+ if(test){
+  s+='<details><summary>How this version works</summary><p>'+esc(r.work)+'</p><p>'+esc(r.pixels)+'</p><p class="fine">Lines in this entry · '+Object.entries(f.lines_by_type).map(([s,n])=>esc(s)+' '+num(n)).join(' · ')+'</p></details>';
+  s+='<details open><summary>Four blind AI ratings</summary>'+f.notes.map(b=>'<div class="ballot"><b>'+dec(b.score)+'</b><p>'+esc(b.note)+'</p></div>').join('')+'</details>';
+ }
+ s+='<a class="quiet" href="#method">How we measured this</a></article></div>';
+ modal(heading,s,'detail');
+}
+function linkEvents(e){
+ const n=e.target.closest('a[href^="#"]');if(n&&box.contains(n))dismiss();
+ const b=e.target.closest('[data-source],[data-detail],[data-prompt]');
+ if(!b)return;
+ if(b.dataset.source)codeView(b.dataset.source);
+ else if(b.dataset.detail)detail(b.dataset.detail);
+ else promptView(+b.dataset.prompt);
+}
+document.addEventListener('click',linkEvents);
+function setHash(hash){history.replaceState(null,'','#'+hash)}
+function mount(){
+ let [name,...args]=location.hash.slice(1).split('/');
+ if(name==='main'&&page){inner.focus();return}
+ const active=({compare:'Compare',results:'Results',gallery:'Gallery',cinema:'Cinema',method:'Method',downloads:'Downloads'});
+ if(!Object.hasOwn(active,name))name='compare';
+ creating=true;dismiss();page?.destroy?.();
+ inner.replaceChildren();inner.className=name;
+ section=name;
+ $$('.mast nav a').forEach(a=>{
+   if(a.hash==='#'+(section==='downloads'?'method':section))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+ document.title=(active[name]||'Compare')+' · Polyglot Films';
+ scrollTo(0,0);
+ page=({compare:compareView,results:resultsView,gallery:galleryView,cinema:cinemaView,method:methodView,downloads:methodView})[name](...args);
+ creating=false;
+ if(name==='downloads')requestAnimationFrame(()=>$('#downloads')?.scrollIntoView());
+}
+$('#skip').onclick=e=>{e.preventDefault();inner.focus();inner.scrollIntoView()};
+window.addEventListener('hashchange',mount);
+window.addEventListener('DOMContentLoaded',mount);
+document.addEventListener('visibilitychange',()=>{if(!box.open)(document.hidden?page?.suspend?.():page?.resume?.())});
+document.addEventListener('keydown',e=>{if(!box.open&&!e.target.closest('button,input,select,summary,a,video,textarea'))page?.key?.(e)});

@@ -1,0 +1,170 @@
+%!PS
+%%Title: A Lantern in Lofoten
+/dark <071627> d /polar <172d50> d /blueice <639fbc> d /snow <cbebe9> d /oyster <fcfdde> d
+/rouge <b02d3b> d /oxide <66243f> d /lantern <ffae3e> d /gold <ffe088> d
+% Each emitter follows a fold in an auroral curtain. The bundle converges upward.
+/ribbon {21 dict begin /tint3 k /tint2 k /tint1 k /phase k /depth k /ht k /pitch k
+  g /Screen .setblendmode
+  -305 3 1871 { /xx k
+     /angle xx .35 mul phase add t 169 mul add d
+     /off xx .67 mul t 219 mul sub phase add d
+     /zx xx angle sin 131 mul add off sin 33 mul add d
+     /zy ht xx pitch mul add off sin depth mul .45 mul add
+       angle .79 mul cos depth mul .75 mul add xx .0921 mul phase add t 137 mul sub sin depth mul add d
+     /pole 911 zx sub .097 mul 9 add d
+     /amp xx 1.91 mul t 577 mul add sin .19 mul xx 8.26 mul t 234 mul sub sin .061 mul add
+       angle .63 mul cos .22 mul add .58 add d
+     /height amp depth mul 3.91 mul 14 add d
+     /opacity amp .78 mul d
+     4.9 w
+     n zx zy m pole .287 mul height -.287 mul rl
+       tint1 ink opacity .45 mul op s
+     n zx zy m pole .047 mul height -.047 mul rl
+       tint2 ink opacity .82 mul op s
+     n zx zy m pole .59 mul height -.59 mul rl
+       opacity .33 mul op s
+     n zx zy m pole height neg rl
+       tint3 ink opacity .25 mul op s
+     n zx zy m pole 1.37 mul height -1.37 mul rl
+       opacity .092 mul op s
+  }for u end} b
+/fjell {12 dict begin /szv k /szh k g tr szh szv sc
+  /crest [-318 33 -286 -36 -240 -51 -188 -129 -133 -112 -110 -166 -72 -177 -59 -204
+   -34 -195 -9 -239 15 -244 26 -218 33 -159 45 -138 77 -181 116 -131 126 -142 184 -80
+   205 -94 286 -28 363 18] d
+  n -312 34 m 2 2 crest length 2 sub { /i k
+    /x1 crest i 2 sub get d /x2 crest i get d /y1 crest i 1 sub get d /y2 crest i 1 add get d
+    1 1 9 { /v exch 9 div d x1 x2 v mix y1 y2 v mix rn 5 mul add l }for
+  }for z cut
+  polar ink -421 -340 909 447 box
+  <9acbcf> ink [-330 -64 -33 -284 16 -253 -28 -161 -24 -131 -63 -78 -53 -29
+    -89 -51 -99 -32 -84 -92 -147 -17 -120 -74 -178 -15 -172 -44 -195 -10 -268 8 -313 27] p
+  <3e6c98> ink [8 -246 34 -215 43 -153 39 -171 72 -89 46 -105 50 -75 20 -131 38 -87 1 -163
+    -14 -112 -12 -163 -52 -89 -9 -211] p
+  blueice ink [61 -231 144 -147 124 -145 175 -70 96 -114 47 -44 71 -115 32 -86] p
+  <264366> ink [-184 -136 -201 -34 -155 -86 -175 -68 -148 -119] p
+  [-98 -158 -128 -55 -113 -71 -148 -26 -109 -65 -53 -154 -69 -141 -61 -172] p
+  [-7 -227 -62 -86 -35 -104 -54 -48 -9 -92 -25 -82 -11 -181] p
+  snow ink [7 -245 -36 -180 -28 -201 -46 -155 -80 -181 -128 -170 -174 -224] p
+  g .59 op 1.28 w <82a9c1> ink n 171 {
+    /vx rn 253 mul d vx r 206 mul -228 add m vx .12 mul r 37 mul rl }repeat s u
+  g .59 op blueice ink 1 w -23 -242 344 246 168 12 hatch u
+  g .65 op <152744> ink
+  [-366 0 -300 -33 -196 -9 -98 -34 21 -28 88 -6 166 -48 344 -34 361 41 -381 41] p u
+  u end} b
+/lit {4 dict begin /mh k /mw k g tr
+  dark ink -2 -2 mw 4 add mh 6 add box
+  lantern ink 0 0 mw mh box
+  gold ink 0 0 mw .47 mul mh box
+  oxide ink mw .42 mul 0 1.65 mh box 0 mh .4 mul mw 1.4 box
+  u end} b
+/hut {8 dict begin /cl k /factor k g tr factor sz
+  dark ink 0 -12 158 12 box 6 -11 8 33 box 62 -11 9 29 box 123 -13 9 30 box
+  cl ink 0 -63 61 52 box [0 -63 31 -99 63 -63] p
+  cl dark .51 tint 60 -62 98 51 box
+  g .67 op dark ink .66 w n 6 4 155 {-61 m 0 47 rl}for s u
+  dark ink 18 -49 20 38 box
+  44 -49 10 18 lit
+  70 27 149 {-49 14 20 lit}for
+  snow ink .97 w 16 -50 21 39 frame
+  0 -61 3 50 box 57 -62 4 49 box 32 -84 4 9 box
+  [23 -98 119 -98 164 -62 59 -62] blueice ink p
+  snow ink 5.1 w n -3 -61 m 29 -101 l 120 -101 l 164 -63 l s
+  dark ink [28 -106 60 -65 169 -65 164 -57 58 -57] p
+  dark ink 92 -117 12 23 box snow ink 88 -118 19 4 box
+  g .51 op <ffa03d> 108 -38 42 flare u
+  u end} b
+/church {
+  g 1248 635 tr
+    dark ink 14 -127 197 103 box 69 -152 90 108 box
+    <63506c> ink 54 -98 163 78 box
+    [53 -97 84 -161 197 -161 231 -97] blueice ink p
+    dark ink 47 -100 182 9 box
+    snow ink 4 w n 47 -98 m 86 -164 l 191 -164 l 230 -101 l s
+    89 29 195 { -78 14 35 lit }for
+    polar ink -6 -176 86 153 box dark ink 53 -176 32 155 box
+    n -12 -171 m 4 -202 l 21 -237 l 51 -237 l 80 -188 l 92 -171 l z blueice ink f
+    dark ink [-13 -175 39 -233 49 -234 69 -181 94 -171] p
+    24 -287 36 65 box
+    [-3 -265 19 -285 38 -404 58 -278 81 -265] p
+    blueice ink [-2 -267 22 -286 38 -403 31 -286] p
+    gold ink 38 -401 3 disk 1.6 w 38 -411 38 -397 line 34 -408 43 -408 line
+    31 -252 9 22 lit 47 -252 8 21 lit
+    dark ink 35 -55 27 37 box
+    gold ink 22 -139 14 disk oxide ink 2 w 22 -138 22 -150 line 22 -138 29 -133 line
+    snow ink -11 -172 102 5 box 12 -223 53 4 box 1 -267 79 4 box
+    8 -103 15 38 lit
+    g .46 op <f08239> 22 -139 55 flare u
+  u
+} b
+/spruce {6 dict begin /mag k g tr mag sz dark ink -2 -96 4 96 box
+  0 1 10 { /ii k /rr ii 1.05 mul 3.5 add d /yy ii 8 mul -92 add d
+    [0 yy 10 sub rr neg yy 6 add 0 yy 5 add rr yy 6 add] dark ink p
+    snow ink [0 yy 10 sub rr neg yy 3 add -2 yy 1 sub rr yy 4 add] p }for
+  u end} b
+/trawler {
+  g 169 711 t mul add 729 t 721 mul sin 4 mul add tr
+   t 641 mul cos 3 mul rot
+   dark ink -63 -40 96 29 box -47 -72 61 48 box -61 -72 85 4 box
+   <de6441> ink -47 -51 60 11 box
+   -41 14 5 {-66 9 12 lit} for
+   2.8 w dark ink -24 -145 -24 -56 line -31 -96 7 -97 line
+   1 w n 89 -32 m -24 -145 l -106 -41 l s
+   lantern ink -23 -144 4 disk
+   <c33d36> ink [-25 -142 -61 -140 -47 -127 -25 -129] p
+   [ -105 -41 59 -39 116 -56 87 -10 53 1 -83 -1] dark ink p
+   [ -97 -35 71 -36 106 -51 89 -21 -89 -21] rouge ink p
+   gold ink 1.7 w -102 -40 72 -40 line
+   39 -55 4 disk <ffb936> 39 -53 37 flare
+   <ffc338> -22 -141 15 flare
+   g .42 op <ee8624> -13 -58 34 flare u
+  u
+} b
+/plate {
+  <030825> <306384> 0 549 vg
+  g 1934 srand snow ink
+    958 { /xx r 1602 mul d /yy r 470 mul d
+      xx yy r 1.38 mul .29 add xx t 255 mul add sin .25 mul add disk}repeat u
+  -.063 177 49 214 <b26ad2> <b250b6> <6137ae> ribbon
+  .046 263 91 -29 <08ea82> <a2f794> <1b7fb4> ribbon
+  -.086 318 37 59 <19ae86> <75eea9> <278f81> ribbon
+  96 553 1.49 1.28 fjell g 462 560 -1.37 .82 fjell u
+  851 561 .77 .57 fjell 1467 588 1.84 1.16 fjell
+  g 0 556 1600 367 crop <306784> <0a152e> 554 882 vg u
+  g /Screen .setblendmode
+   7626 srand .88 w n
+   1552 { /xx r 1600 mul d /yy 554 r 332 mul add d
+      /alpha xx .53 mul t 219 mul add sin .29 mul .55 add d
+      xx yy m r 53 mul 1 add rn 1.6 mul rl
+      alpha .58 gt { .39 op <62d8aa> ink s n } if
+   } repeat s u
+  g 8231 srand .84 op
+    246 { /xx r 823 mul 720 add d /yy r 146 mul 633 add d
+      t 429 mul yy 5 mul add cos 14 mul xx add yy tr
+        gold ink 0 0 r 11 mul .89 add 1 ell
+      t 429 mul yy 5 mul add cos 14 mul xx add neg yy neg tr
+    } repeat u
+  g <294667> ink n 615 609 m 878 577 1290 462 1666 521 c 1687 659 l z f u
+  50 srand 917 18 1646 { /xx k xx xx .58 mul sin 17 mul 543 add .28 r .65 mul add spruce}for
+  church
+  g snow ink n 580 623 m 856 615 1122 577 1600 592 c 1660 669 l 581 634 l z f u
+  672 630 .58 rouge hut 794 624 .58 <ad7d50> hut 902 636 .83 rouge hut
+  1050 644 .91 rouge hut 1214 645 .56 oxide hut 1312 655 .78 rouge hut 1456 665 1.37 <a14941> hut
+  g dark ink 4 w 761 644 1088 666 line 1086 667 1451 694 line
+    n 777 35 1454 { /xx k xx xx 777 sub .07 mul 629 add m 0 39 rl }for s u
+  g <a0cad5> ink .65 op 1.65 w n 122 { /ff r d
+     131 t 713 mul add ff 430 mul sub 730 ff 44 mul r 14 mul add add m r 63 mul 1 rl }repeat s u
+  trawler
+  g 1002 srand .6 op lantern ink 60 {
+      157 t 711 mul add rn 37 mul add r 87 mul 736 add r 21 mul .8 add 1.4 ell }repeat u
+  g <29466b> ink n -70 651 m 115 668 245 801 596 844 c 677 915 l -31 947 l z f
+    blueice ink n -72 685 m 247 712 287 825 604 858 c 403 830 261 733 2 708 c z f
+    snow ink n -73 792 m 178 723 300 854 604 884 c 311 886 261 794 -32 872 c z f
+    dark ink n -80 879 m 146 841 329 921 561 905 c 553 946 l -65 961 l z f u
+  g 31 842 3.23 spruce 153 819 1.27 spruce 116 871 2.21 spruce 251 902 1.49 spruce
+     374 930 1.39 spruce 1587 973 3.7 spruce 1552 908 1.65 spruce u
+  g 1319 srand .67 op <ecfcf2> ink
+    533 { /scaleSnow r .43 add d /px r t .1 mul scaleSnow mul add frac d
+      /py r t .4 mul scaleSnow mul add frac d
+      px 1640 mul -20 add py 963 mul -23 add scaleSnow 1.32 mul disk}repeat u
+} b

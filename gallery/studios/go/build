@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+GO="${GO:-go}"
+export GOMAXPROCS=1
+export GOCACHE="$PWD/.work/cache"
+export GOENV=off
+export GOTELEMETRY=off
+export CGO_ENABLED=0
+export GOPROXY=off
+export GOTOOLCHAIN=local
+"$GO" build -p 1 -trimpath -buildvcs=false -o .work/wild .

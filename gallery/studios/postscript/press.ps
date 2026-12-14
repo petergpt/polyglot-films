@@ -1,0 +1,80 @@
+%!PS-Adobe-3.0
+%%Title: Sunday Editions
+%%LanguageLevel: 3
+%%EndComments
+% A printmaker's drawer. All geometry lives on a 1600 by 900 plate with y down.
+/b {bind def} bind def
+/g {gsave} b /u {grestore} b /n {newpath} b /z {closepath} b
+/m {moveto} b /l {lineto} b /c {curveto} b /rl {rlineto} b
+/tr {translate} b /sc {scale} b /rot {rotate} b /sz {dup scale} b
+/d {def} b /k {exch def} b /twice {dup add} b
+/f {fill} b /s {stroke} b /w {setlinewidth} b /cut {clip newpath} b
+/box {rectfill} b /frame {rectstroke} b /crop {rectclip} b
+/line {newpath moveto lineto stroke} b
+/xy {moveto} b
+/oval {4 dict begin /ry k /rx k /oy k /ox k
+  matrix currentmatrix ox oy tr rx .0001 max ry .0001 max sc 0 0 1 0 360 arc setmatrix end} b
+/ell {n oval f} b /ring {n oval s} b
+/disk {n 0 360 arc f} b /circ {n 0 360 arc s} b
+/mix {3 dict begin /frac k /lastval k /firstval k lastval firstval sub frac mul firstval add end} b
+/sat {1 min 0 max} b /ease {sat dup dup mul exch 2 mul 3 exch sub mul} b
+/range {3 dict begin /v k /hi k /lo k v lo sub hi lo sub div sat end} b
+/tween {range ease} b /sq {dup mul} b /frac {dup floor sub} b
+/r {rand 2147483647 div} b /rn {r 2 mul 1 sub} b
+/pick {dup length r mul floor cvi get} b
+/a {.setfillconstantalpha} b /op {dup .setfillconstantalpha .setstrokeconstantalpha} b
+/ink {dup 0 get 255 div exch dup 1 get 255 div exch 2 get 255 div setrgbcolor} b
+/rgb {dup 0 get 255 div exch dup 1 get 255 div exch 2 get 255 div} b
+/tint {3 dict begin /e k /c2 k /c1 k 0 1 2 {dup c1 exch get exch c2 exch get e mix 255 div} for setrgbcolor end} b
+/cross {4 dict begin /e k /c2 k /c1 k /ans 3 string def
+  0 1 2 {ans exch dup dup c1 exch get exch c2 exch get e mix round cvi put} for ans end} b
+% An axial or concentric pair of ink washes, bounded by the current clip.
+/wash {5 dict begin /cd k /bcol k /acol k
+  << /ShadingType cd length 4 eq {2}{3} ifelse /ColorSpace /DeviceRGB /Coords cd /Extend [true true]
+  /Function << /FunctionType 2 /Domain [0 1] /C0 [acol rgb] /C1 [bcol rgb] /N 1 >> >> shfill end} b
+/vg {2 dict begin /y2 k /y1 k [0 y1 0 y2] wash end} b
+/hg {2 dict begin /x2 k /x1 k [x1 0 x2 0] wash end} b
+/glow {3 dict begin /radius k /sy k /sx k [sx sy 0 sx sy radius] wash end} b
+/path {1 dict begin /v k n v 0 get v 1 get m 2 2 v length 2 sub {dup v exch get exch 1 add v exch get l} for end} b
+/p {path z f} b /wire {path s} b
+/tri {n m l l z f} b /quad {n m l l l z f} b
+% Cylindrical gradient with a sliver of reflected light.
+/tube {8 dict begin /v1 k /v2 k /ht k /wd k /ty k /tx k g tx ty tr 0 0 wd ht crop
+  v2 v1 0 ht .36 mul vg g 0 ht .34 mul wd ht crop v1 v2 ht .34 mul ht .88 mul vg u
+  v1 ink .42 a 0 ht .91 mul wd ht .045 mul box u end} b
+% Oblique hatch clipped by caller. Arguments x y width height slope spacing.
+/hatch {8 dict begin /sp k /dx k /hh k /ww k /yy k /xx k
+  g xx yy ww hh crop n dx neg 0 min sp ww dx neg 0 max add {xx add yy m dx hh rl} for s u end} b
+% Billowing cloud bank, built from overlapping dabs with a wind-sheared crest.
+/cloud {6 dict begin /ch k /cw k g tr cw ch sc
+  n -0.55 0 m -0.38 -.05 -.39 -.38 -.25 -.42 c -.2 -.4 -.22 -.56 -.13 -.61 c
+  -.08 -1.12 .09 -1.03 .14 -.45 c .29 -.67 .25 -.23 .36 -.19 c .45 -.14 .4 -.04 .54 0 c
+  .23 .035 -.37 .04 -.55 0 c f u end} b
+% A flock at altitude. Travel expressed in plate widths. Crossing arcs and staggered wingbeats.
+/flock {10 dict begin /bs k /spread k /nbirds k /drift k /gy k /gx k
+  0 1 nbirds 1 sub {/i k g gx t drift mul add spread r mul add gy rn spread mul .2 mul add
+  t 300 mul r 160 mul add sin 16 mul add tr bs .5 r .7 mul add mul sz drift 0 lt {-1 1 sc} if
+  /beat t 2700 mul i 49 mul add sin .74 mul -.13 add d
+  n -.98 -.13 m -.55 beat .08 sub -.27 beat 0 0 c .16 beat 1.22 mul .4 beat .91 beat .94 mul c
+  .37 beat .44 mul .31 .02 0 .15 c -.29 beat .6 mul -.56 -.21 -.98 -.13 c f u} for end} b
+% Faint paper and ink grain. Two plates with coprime periods keep the tooth still across frames.
+/paper 251 251 mul string d /pulper 193 179 mul string d
+68429 srand
+0 1 paper length 1 sub {paper exch r 178 mul r 76 mul add cvi put} for
+0 1 pulper length 1 sub {pulper exch r 100 mul r 62 mul add r 91 mul add cvi put} for
+/texture {
+  g 1600 W div 900 H div sc
+  .074 op /DeviceGray setcolorspace
+  0 251 H {/row k 0 251 W {g row tr 251 sz
+      251 251 8 [251 0 0 251 0 0] paper image u} for} for
+  .03 op 0 537 H {/row k 0 579 W {g row tr 579 537 sc
+      193 179 8 [193 0 0 179 0 0] pulper image u} for} for
+  u
+} b
+% Irregular fibres catch light in the paper. The seed never depends on frame number.
+/fibres {5 dict begin g 84398 srand .14 op <fff4d9> ink .56 w n
+  1300 {r 1600 mul r 900 mul m r 6 mul rn .84 mul rl} repeat s
+  <1c1835> ink .115 op n 1000 {r 1600 mul r 900 mul m r 2 mul rn 1.2 mul rl} repeat s u end} b
+% Screen-mixed ink flare. The gradient reaches additive black at the perimeter.
+/flare {5 dict begin /rd k /gy k /gx k /foil k g /Screen .setblendmode
+  gx rd sub gy rd sub rd twice dup crop foil <000000> gx gy rd glow u end} b

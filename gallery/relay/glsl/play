@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ "$#" != 1 ]; then echo "Usage: ./play music|world|note" >&2; exit 2; fi
+case "$1" in music|world|note) ;; *) echo "Usage: ./play music|world|note" >&2; exit 2 ;; esac
+mkdir -p .work
+if [ ! -x .work/organ ] || [ host.c -nt .work/organ ]; then
+    clang -O2 -std=c11 -Wall -Wextra host.c -framework OpenGL -o ".work/organ-$$"
+    mv ".work/organ-$$" .work/organ
+fi
+exec .work/organ "$1"

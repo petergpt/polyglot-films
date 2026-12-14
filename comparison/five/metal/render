@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+export TMPDIR="$PWD/.work"
+if [ ! -x .work/player ]; then sh ./build; fi
+exec .work/player "$@"

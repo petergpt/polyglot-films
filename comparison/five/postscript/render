@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+if [[ $# != 6 ]]; then echo 'Use ./render ID WIDTH HEIGHT FIRST COUNT TOTAL' >&2; exit 1; fi
+for k in "$@"; do [[ "$k" =~ ^[0-9]+$ ]] || exit 1; done
+case "$1" in
+  1) f=courser.ps ;;
+  2) f=matinee.ps ;;
+  3) f=butterfly.ps ;;
+  4) f=offshore.ps ;;
+  5) f=rose.ps ;;
+  *) exit 1 ;;
+esac
+export TMPDIR="$PWD/.work"
+gs -dBATCH -dNOPAUSE -dSAFER -q -sDEVICE=ppmraw -g"${2}x${3}" -dGraphicsAlphaBits=4 -dNumRenderingThreads=1 -dMaxBitmap=128000000 -sOutputFile=%stdout \
+  "-dW=$2" "-dH=$3" "-dFirst=$4" "-dCount=$5" "-dTotal=$6" ink.ps "$f" expose.ps | .work/composite "$2" "$3" "$5"

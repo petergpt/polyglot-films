@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+gfortran -O3 -flto -ffast-math -ffree-line-length-none -ffp-contract=fast -fno-signed-zeros -fno-protect-parens -march=native -J .work -I .work brush.f90 terrain.f90 mesh.f90 clouds.f90 caldera.f90 storm.f90 glacier.f90 desert.f90 polar.f90 surf.f90 chute.f90 springs.f90 tropic.f90 delta.f90 alpine.f90 bolide.f90 cyclone.f90 autumn.f90 grotto.f90 main.f90 -o .work/atmosphere-new
+mv -f .work/atmosphere-new .work/atmosphere

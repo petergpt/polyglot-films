@@ -1,0 +1,453 @@
+#include "vector.inc"
+
+// White light enters a cut emerald. Four rays share a convex clipping loop,
+// then continue through the stone, reflecting at the critical angle.
+// The lights on the stage are evaluated in world space for every bounce.
+plate 11
+  .float 0,0,0,4,2,0,0,0
+  .float 0,0,0,4,2,0,0,0
+  .float 0,0,.96,.261,.48,1.21,2.8,2.235
+  pass greenroom,2,0,0
+  pass splitter,0,3728,10,473
+  pass scintilla,1,2621,4,143
+  pass glass,8,0,0
+finish
+
+kernel greenroom
+  affine 3,1,3.5555556,-1.7777778
+  affine 4,2,-2,1
+  sq 5,3
+  fma4 5,4,4
+  scale 5,5,1.654
+  fall 5,5
+  tint 5,.008,.019,.024
+  plus 16,16,.001
+  plus 17,17,.003
+  plus 18,18,.006
+  plus 5,4,.836
+  gauss 5,5,25
+  gauss 6,3,2.81
+  prod 5,5,6
+  spark 5,.022,.114,.081
+  // A projected caustic in the ground plane
+  plus 7,4,.885
+  scale 7,7,5.321
+  sq 8,7
+  fma4 8,3,3
+  root 8,8
+  scale 9,3,1.62
+  mad 9,0,-.86
+  co 9,9
+  mad 8,9,.14
+  plus 9,8,-.47
+  gauss 10,9,285
+  gauss 11,3,1.49
+  prod 10,10,11
+  spark 10,.041,.116,.037
+  plus 9,8,-.831
+  gauss 10,9,146
+  prod 10,10,11
+  spark 10,.025,.067,.064
+  zero 19
+next greenroom,1
+
+kernel splitter
+  // In a single sweep, ray bundles fan out and return to a pencil beam.
+  sin1 10,0,.5
+  quart 10,10
+  scale 11,2,14
+  frintm.4s v12,v11
+  diff 11,11,12
+  affine 12,12,.07142857,.042
+  sin1 15,12,5
+  mad 12,15,.019
+  mad 12,0,.137
+  affine 13,11,.024,-.012
+  fma4 12,10,13
+  mad 12,3,.013
+  co 16,12
+  si 17,12
+  affine 13,1,1.91,.31
+  prod 16,16,13
+  prod 17,17,13
+  zero 18
+  affine 19,4,2.41,.31
+  affine 13,10,.113,.0041
+  opp 14,1
+  sq 14,14
+  prod 13,13,14
+  prod 13,13,5
+  plus 14,11,-.18
+  gauss 14,14,16
+  prod 20,14,13
+  plus 14,11,-.463
+  gauss 14,14,11
+  prod 21,14,13
+  plus 14,11,-.76
+  gauss 14,14,18
+  prod 22,14,13
+  scale 10,11,9
+  si 10,10
+  pos 10,10
+  quart 10,10
+  quart 10,10
+  prod 10,10,13
+  light 10,.841,1.53,1.19
+next splitter
+
+kernel scintilla
+  affine 16,3,5.81,-2.9
+  affine 17,4,3.92,-1.945
+  affine 18,5,-1.83,-.34
+  mad 17,0,.54
+  mad 16,0,.076
+  quart 10,6
+  affine 19,10,1.97,.31
+  copy 10,7
+  mad 10,0,1.198
+  si 10,10
+  pos 10,10
+  quart 10,10
+  prod 10,10,8
+  rgb 10,.572,.792,.393
+next scintilla
+
+// Reproject a local direction through the two inverse rotations.
+.macro greenlight
+  loadv 24,2
+  loadv 25,3
+  neg 24,24
+  rot 20,22,25,24
+  loadv 24,0
+  loadv 25,1
+  neg 24,24
+  rot 21,22,25,24
+  // Absorption by distance, stored in the optical path register.
+  loadv 23,4
+  scale 24,23,4.328
+  fall 24,24
+  prod 24,24,19
+  storev 7,24
+  scale 24,23,.813
+  fall 24,24
+  prod 24,24,19
+  storev 8,24
+  scale 24,23,1.632
+  fall 24,24
+  prod 24,24,19
+  storev 9,24
+  affine 23,21,.47,.551
+  quart 23,23
+  affine 23,23,.182,.0021
+  // Two banks of pale windows
+  scale 24,20,.82
+  mad 24,22,.316
+  mad 24,21,-.182
+  plus 24,24,-.412
+  gauss 25,24,343
+  mad 23,25,1.9
+  plus 24,24,.131
+  gauss 25,24,3171
+  mad 23,25,4.31
+  plus 24,21,.176
+  mad 24,20,-.619
+  gauss 25,24,1184
+  mad 23,25,1.5
+  scale 24,20,4.053
+  mad 24,21,.713
+  mad 24,22,1.927
+  fract 24,24
+  plus 24,24,-.5
+  gauss 24,24,368
+  affine 25,21,-3.33,.12
+  smooth 25,25
+  prod 24,24,25
+  mad 23,24,.61
+  scale 24,22,13.77
+  mad 24,21,3.311
+  fract 24,24
+  plus 24,24,-.48
+  gauss 24,24,541
+  mad 23,24,.118
+  // Narrow panels of a barn-door reflector
+  scale 24,21,6.34
+  mad 24,20,-2.71
+  mad 24,22,.418
+  fract 24,24
+  plus 24,24,-.5
+  gauss 24,24,316
+  affine 25,21,3.21,.33
+  smooth 25,25
+  prod 24,24,25
+  mad 23,24,.68
+  // The moving scanner
+  affine 24,0,-1.76,.834
+  sum 24,24,20
+  mad 24,21,.16
+  gauss 25,24,513
+  mad 23,25,6.36
+  loadv 24,7
+  fma4 16,23,24
+  loadv 24,8
+  fma4 17,23,24
+  loadv 24,9
+  fma4 18,23,24
+.endm
+
+kernel glass
+  zero 16
+  zero 17
+  zero 18
+  zero 19
+  affine 6,1,3.5555556,-1.7777778
+  affine 7,2,-2,1
+  sin1 9,0,.833,.17
+  mad 7,9,-.061
+  // Early clip outside a conservative projection of the stone.
+  sq 10,6
+  fma4 10,7,7
+  fminv.4s s10,v10
+  fmov s11,#1.125
+  fcmp s10,s11
+  b.gt Lempty_glass
+  zero 3
+  zero 4
+  li 5,3.72
+  li 8,-3.72
+  unit3 6,7,8
+  affine 10,9,.039,-.049
+  si 24,10
+  co 25,10
+  storev 0,24
+  storev 1,25
+  rot 4,5,25,24
+  rot 7,8,25,24
+  affine 10,0,.367,.024
+  si 24,10
+  co 25,10
+  storev 2,24
+  storev 3,25
+  rot 3,5,25,24
+  rot 6,8,25,24
+  zero 9
+  li 10,99
+  zero 11
+  zero 12
+  zero 13
+  zero 15
+  adrp x14,Lwindows@PAGE
+  add x14,x14,Lwindows@PAGEOFF
+  mov w15,#58
+Lfront:
+  ld4r.4s {v17,v18,v19,v20},[x14],#16
+  dot3 21,17,18,19,3,4,5
+  diff 21,20,21
+  dot3 22,17,18,19,6,7,8
+  div4 21,21,22
+  fcmlt.4s v23,v22,#0
+  fmin.4s v25,v9,v21
+  fmax.4s v25,v15,v25
+  bit.16b v15,v25,v23
+  fcmgt.4s v24,v21,v9
+  and.16b v23,v23,v24
+  bit.16b v9,v21,v23
+  bit.16b v11,v17,v23
+  bit.16b v12,v18,v23
+  bit.16b v13,v19,v23
+  fcmgt.4s v23,v22,#0
+  fcmgt.4s v24,v10,v21
+  and.16b v23,v23,v24
+  bit.16b v10,v21,v23
+  subs w15,w15,#1
+  b.ne Lfront
+  fcmgt.4s v25,v10,v9
+  one 24
+  and.16b v25,v25,v24
+  storev 5,25
+  zero 17
+  zero 18
+  zero 19
+  umaxv.4s s26,v25
+  fmov w12,s26
+  cbz w12,Lempty_glass
+  fma4 3,6,9
+  fma4 4,7,9
+  fma4 5,8,9
+  diff 15,9,15
+  gauss 24,15,78941
+  affine 15,0,-2.2,1.1
+  mad 15,6,4.1
+  mad 15,7,.91
+  gauss 15,15,121
+  affine 15,15,2.1,.107
+  prod 24,24,15
+  tint 24,.301,.761,.49
+  // Tiny inclusions on the surface, stationary in crystal coordinates
+  scale 24,3,224
+  mad 24,5,47
+  scale 25,4,216
+  mad 25,5,-82
+  hash2 23,24,25
+  quart 23,23
+  quart 23,23
+  quart 23,23
+  quart 23,23
+  prod 23,23,15
+  spark 23,.376,.749,.463
+  dot3 14,6,7,8,11,12,13
+  // Fresnel reflection at the air/stone boundary
+  plus 19,14,1
+  quart 19,19
+  affine 19,19,.701,.074
+  opp 10,19
+  scale 15,14,-2
+  copy 20,6
+  copy 21,7
+  copy 22,8
+  fma4 20,15,11
+  fma4 21,15,12
+  fma4 22,15,13
+  zero 23
+  storev 4,23
+  greenlight
+  // Snell refraction for n = 1.625
+  sq 15,14
+  affine 15,15,.37869822,.62130178
+  root 15,15
+  mad 15,14,.61538462
+  scale 6,6,.61538462
+  scale 7,7,.61538462
+  scale 8,8,.61538462
+  fmls.4s v6,v11,v15
+  fmls.4s v7,v12,v15
+  fmls.4s v8,v13,v15
+  mov w11,#5
+Ltrace:
+  li 9,99
+  adrp x14,Lwindows@PAGE
+  add x14,x14,Lwindows@PAGEOFF
+  mov w15,#58
+Lback:
+  ld4r.4s {v20,v21,v22,v23},[x14],#16
+  dot3 24,20,21,22,3,4,5
+  diff 24,23,24
+  dot3 25,20,21,22,6,7,8
+  div4 24,24,25
+  fcmgt.4s v26,v25,#0
+  fcmgt.4s v27,v9,v24
+  and.16b v26,v26,v27
+  bit.16b v9,v24,v26
+  bit.16b v11,v20,v26
+  bit.16b v12,v21,v26
+  bit.16b v13,v22,v26
+  subs w15,w15,#1
+  b.ne Lback
+  pos 9,9
+  fma4 3,6,9
+  fma4 4,7,9
+  fma4 5,8,9
+  loadv 14,4
+  sum 14,14,9
+  storev 4,14
+  dot3 14,6,7,8,11,12,13
+  sq 15,14
+  affine 15,15,2.640625,-1.640625
+  // Zero throughput at total internal reflection.
+  scale 19,15,8.2
+  smooth 19,19
+  scale 19,19,.921
+  prod 19,19,10
+  diff 10,10,19
+  fmaxv.4s s26,v19
+  fcmp s26,#0.0
+  b.le Lreturn_glass
+  pos 15,15
+  root 15,15
+  mad 15,14,-1.625
+  scale 20,6,1.625
+  scale 21,7,1.625
+  scale 22,8,1.625
+  fma4 20,15,11
+  fma4 21,15,12
+  fma4 22,15,13
+  greenlight
+Lreturn_glass:
+  sum 14,14,14
+  fmls.4s v6,v14,v11
+  fmls.4s v7,v14,v12
+  fmls.4s v8,v14,v13
+  fmaxv.4s s26,v10
+  fmov s27,#0.125
+  fcmp s26,s27
+  b.lt Ltraced
+  subs w11,w11,#1
+  b.ne Ltrace
+Ltraced:
+  plus 16,16,.0007
+  plus 17,17,.0017
+  plus 18,18,.0018
+  loadv 19,5
+Lempty_glass:
+next glass,1
+
+// 8 girdle, 8 main crown, 8 upper crown, 8 pavilion, 2 tables and 24 scissor cuts.
+.p2align 4
+Lwindows:
+  .float 1,0,0,.733
+  .float .707107,0,.707107,.733
+  .float 0,0,1,.733
+  .float -.707107,0,.707107,.733
+  .float -1,0,0,.733
+  .float -.707107,0,-.707107,.733
+  .float 0,0,-1,.733
+  .float .707107,0,-.707107,.733
+  .float .831492,.43589,.344415,.686
+  .float .344415,.43589,.831492,.686
+  .float -.344415,.43589,.831492,.686
+  .float -.831492,.43589,.344415,.686
+  .float -.831492,.43589,-.344415,.686
+  .float -.344415,.43589,-.831492,.686
+  .float .344415,.43589,-.831492,.686
+  .float .831492,.43589,-.344415,.686
+  .float .65,.759934,0,.545
+  .float .459619,.759934,.459619,.545
+  .float 0,.759934,.65,.545
+  .float -.459619,.759934,.459619,.545
+  .float -.65,.759934,0,.545
+  .float -.459619,.759934,-.459619,.545
+  .float 0,.759934,-.65,.545
+  .float .459619,.759934,-.459619,.545
+  .float .769,-.639249,0,.575
+  .float .543765,-.639249,.543765,.575
+  .float 0,-.639249,.769,.575
+  .float -.543765,-.639249,.543765,.575
+  .float -.769,-.639249,0,.575
+  .float -.543765,-.639249,-.543765,.575
+  .float 0,-.639249,-.769,.575
+  .float .543765,-.639249,-.543765,.575
+  .float 0,1,0,.39
+  .float 0,-1,0,.769
+  .float .69136,-.663325,.28638,.576
+  .float .28638,-.663325,.69136,.576
+  .float -.28638,-.663325,.69136,.576
+  .float -.69136,-.663325,.28638,.576
+  .float -.69136,-.663325,-.28638,.576
+  .float -.28638,-.663325,-.69136,.576
+  .float .28638,-.663325,-.69136,.576
+  .float .69136,-.663325,-.28638,.576
+  .float .666667,-.745356,0,.606
+  .float .471405,-.745356,.471405,.606
+  .float 0,-.745356,.666667,.606
+  .float -.471405,-.745356,.471405,.606
+  .float -.666667,-.745356,0,.606
+  .float -.471405,-.745356,-.471405,.606
+  .float 0,-.745356,-.666667,.606
+  .float .471405,-.745356,-.471405,.606
+  .float .46194,.866025,.191342,.505
+  .float .191342,.866025,.46194,.505
+  .float -.191342,.866025,.46194,.505
+  .float -.46194,.866025,.191342,.505
+  .float -.46194,.866025,-.191342,.505
+  .float -.191342,.866025,-.46194,.505
+  .float .191342,.866025,-.46194,.505
+  .float .46194,.866025,-.191342,.505

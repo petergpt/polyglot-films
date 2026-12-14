@@ -1,0 +1,25 @@
+#!/usr/bin/perl
+use v5.32;
+use strict;
+use warnings;
+use FindBin;
+use DynaLoader;
+chdir $FindBin::Bin or die "$!";
+my $lib=DynaLoader::dl_load_file("$FindBin::Bin/.work/Pigment.bundle",0) or die "Run ./build first. ".DynaLoader::dl_error();
+my $boot=DynaLoader::dl_find_symbol($lib,"boot_Pigment") or die DynaLoader::dl_error();
+DynaLoader::dl_install_xsub("Pigment::bootstrap",$boot)->();
+our ($id,$width,$height,$first,$count,$total)=@ARGV;
+die "Usage: ./render ID WIDTH HEIGHT FIRST COUNT TOTAL\n" unless @ARGV==6 && !grep(!/^\d+$/,@ARGV) && $id>0 && $id<=15 && $width>=2 && $height>=2 && $first+$count<=$total && $total>0;
+binmode STDOUT, ':raw';
+require './Atelier.pl';
+require sprintf('./stories/%02d.pl',$id);
+_init($width,$height,1600,900);
+for my $n ($first..($first+$count-1)){
+    my $t = $total==1 ? 0 : $n/($total-1);
+    srand(117*$id+31);
+    _save();
+    my @paper=paint($t);
+    _restore();
+    @paper=(.82,.95,.65,.3,.35) if @paper!=5;
+    print STDOUT _finish(@paper) or die "Failed to write frame $n";
+}

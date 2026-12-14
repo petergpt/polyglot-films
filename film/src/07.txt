@@ -1,0 +1,8 @@
+0.02 Here’s what the C++ programmer got to leave out.
+3.56 They wrote instructions for building things like wheels and wings.
+7.32 A compiler turned those into
+8.85 the individual instructions for the chip.
+11.40 We actually kept that translation.
+13.74 Over 68,000 lines of assembly.
+16.95 And when we rebuilt the film from that file,
+19.22 every single pixel matched.

@@ -1,0 +1,105 @@
+%!PS
+% The alula, coverts, secondaries and primaries. Span coordinates a and b
+% follow the skeleton outwards and aft, with individual quill lag.
+/deployed {
+ 4 dict begin /b exch def /a exch def
+ /lag a .139 mul b .073 mul add sg .048 mul add def
+ 2.932 lag add 3.539 lag add s step3
+ 4.008 lag add 4.801 lag add s step3 sub end
+}bind def
+/wingPoint {
+ 20 dict begin /b exch def /a exch def /f a b deployed def
+ /h a 180 mul sin def /wide b 180 mul sin def /swish 180 b mul cos def
+ /base [.19 b .086 mul sub 2.614 b .251 mul sub .442 b .021 mul add] def
+ /endpt [-2.231 b 1.71 exp .889 mul add 2.429 b .446 mul sub .18 b .242 mul add] def
+ /flat base endpt a vmix
+  [.103 h mul b mul .286 h mul 1 b 1.7 mul sub mul
+  h .167 wide .22 mul add mul] v+ def
+ /joint [.155 b .521 mul sub 2.664 b .319 mul sub .393 b .059 mul add] def
+ /swing s 389 mul a 85 mul sub b 101 mul sub sg 71 mul add sin def
+ sg 0 gt {
+  /angle 22 b 82 mul sub def
+  /tip [-1.167 angle cos 1.575 mul sub b 1.68 exp .571 mul add
+    2.861 angle sin 1.481 mul add swing .173 mul add b 4 exp .106 mul add
+    2.108 b .312 mul sub swing .189 mul add]def
+  /camber [-.012 .329 b .409 mul sub .207]def
+ }{
+  /angle -2 b 78 mul add def
+  /tip [-.019 angle sin 2.164 mul sub
+    2.651 angle cos 1.882 mul add swing .139 mul add
+    2.186 b .346 mul sub swing .106 mul add]def
+  /camber [-.164 .147 .104]def
+ }ifelse
+ /full joint tip a vmix camber h va def
+ /q flat full f vmix def
+ [q vx q vy bob add cadence .011 mul add
+  s 3.412 .381 bump a mul .23 mul add s 4.577 .332 bump a mul .139 mul sub
+  danger .023 mul swing mul add
+  q vz sg mul lean add]
+ end
+}bind def
+/wingNormal {
+ 5 dict begin /b exch def /a exch def /f a b deployed def
+ [ .381 a .649 mul sub 1 b 2 mul sub .657 mul 1]
+ sg 0 gt {[.61 .027 .928]}{[-.22 .541 .938]}ifelse f vmix unit
+ end
+}bind def
+/wingRow {
+ 36 dict begin /feathertype exch def /w2 exch def /w1 exch def
+ /rise exch def /finish exch def /start exch def /n exch def
+ n -1 0 {
+ /i exch def /q i n div def /seed sg 42 mul i 5 mul add n 3 mul add feathertype add def
+ /off seed signed .014 mul def /S start q .054 mul add def
+ /T finish off add q 180 mul sin .037 mul add def
+ /u S q deployed def /f T q deployed def
+ /vbase q .84 mul .049 add def /vtip q def
+ /raw S vbase wingPoint def /far T vtip wingPoint def
+ /middle S T .5 blend def /vMiddle vbase vtip .5 blend def
+ /axisNormal middle vMiddle wingNormal def
+ /k 1 def
+ /h rise k mul def
+ /from raw axisNormal h va def
+ /fleck seed 79 mul s 731 mul add sin def
+ /to far axisNormal h .83 mul .012 add va
+  Y f fleck mul feathertype 0 eq {.034}{.018}ifelse mul va def
+ /bow middle vMiddle wingPoint axisNormal h .016 add va from to .5 vmix v- def
+ /width w1 w2 f blend def
+ feathertype 0 eq {
+  /c1 16#566079 def /c2 16#141B30 16#243D56 seed rnd fade def
+  /th .032 def /detail 1 def
+ }if
+ feathertype 1 eq {
+  /c1 16#A1B5C8 def /c2 16#202840 16#364F67 seed rnd fade def
+  /th .034 def /detail 1 def
+ }if
+ feathertype 2 ge {
+  /c1 16#BCCBDD 16#F8F1DE seed rnd .42 mul fade def
+  /c2 16#ECF1F6 16#FFFBE9 seed 4 add rnd fade def
+  /th .051 def /detail 1 def
+ }if
+ feathertype 4 ge {
+  /c1 16#D0D8E2 def /c2 white def /th .052 def /detail 0 def
+ }if
+ from to bow axisNormal width th c1 c2 detail vane
+ }for
+ end
+}bind def
+/oneWing {
+ 15 dict begin /sg exch def
+ % A rounded, deforming mantle fills the volume behind the individual plumes.
+ pearl silk
+ [[0 .06 .17 .301 .479 .573 .609]{
+  /a exch def /p a 0 wingPoint def /q a 1 wingPoint def
+  /n a .5 wingNormal def /m a .5 wingPoint def
+  /h a 291 mul sin 0 max def
+  [m n -.114 va p q v- .48 v* n .038 h .113 mul add v* pearl]
+ }forall] 32 4 loft
+ 10 .331 .968 .012 .111 .155 0 wingRow
+ 10 .218 .76 .056 .113 .146 1 wingRow
+ 9 .117 .622 .096 .12 .133 2 wingRow
+ 7 .05 .463 .134 .118 .133 3 wingRow
+ 5 .009 .338 .153 .122 .136 4 wingRow
+ 4 -.021 .19 .136 .093 .117 5 wingRow
+ end
+}bind def
+/wings { -1 oneWing 1 oneWing } bind def

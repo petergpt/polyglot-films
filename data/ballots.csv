@@ -1,0 +1,601 @@
+film,judge,board,seat,score,motion,image,brief,finish,note
+ruby-01,A1,01,TL,76.0,7,7.5,8.5,8,"At 3.17s all four feet clear the fading sparks convincingly, though the stiff straight forelegs and circular cheek read as hinged parts."
+perl-01,A1,01,TC,75.75,7,8,8,7.5,"At 3.08s the glowing mane streams behind the rising head, but the waist bends deeply and the gathered hooves crowd together."
+opencl-01,A1,01,TR,79.25,7.5,8,8.5,8,At 3.17s the hind hoof kicks up light over a beautifully broken reflection. The bright mesh flattens the shoulder into the barrel.
+java-01,A1,01,BL,75.25,7,7.5,8.5,7.5,"At 3s the long reach and trailing sparks sell speed, but the forelegs fold sharply underneath by 3.08s with little shoulder give."
+go-01,A1,01,BR,83.25,8,8.5,8.5,8.5,"At 3.08–3.17s the dark copper shoulder rolls into a bright forefoot strike, with clear weight transfer. The far legs sometimes fade into the hills."
+python-01,A1,02,TL,77.5,7,8,8.5,8,At 3.08s the four hooves gather almost into one knot. The tail pulse travels clearly out toward the tip by 3.5s.
+fortran-01,A1,02,TC,76.5,7,8,8,8,At 3.25s the rear landing sends a vivid spray across the mirrored hills. The rounded rump and lightly drawn legs feel undersized against the neck.
+sql-01,A1,02,TR,83.5,8,8.5,9,8,"At 3.08–3.25s the shoulder rolls over a planted forefoot before liftoff. The pulse crosses the back against moonlit peaks, briefly obscuring the fine strands."
+cpp-01,A1,02,BL,74.5,7.5,7,8,7.5,At 3.17s the rear hooves overlap just above their reflection before separating into a sparkling landing. The far legs fade against the dark ridge.
+postscript-01,A1,02,BR,79.25,7.5,8,8.5,8,At 3.25s two distinct hind contacts support the reaching foreleg. The mane turns nearly solid white as the pulse moves into the tail.
+three-01,A1,03,TL,87.5,8.5,9,9,8.5,At 3.08–3.25s the gathered legs unfold into a sparkling rear landing. Light follows the muscular contours and spills into individual tail strands.
+c-01,A1,03,TC,69.5,6.5,7,8,6.5,"At 3.25s the front impact glows in the ripples, but blurred, tapering legs make the hoof contact hard to read."
+glsl-01,A1,03,TR,70.25,6.5,7,8,7,"At 3.17s the limbs bunch under a very long, level neck. The mane pulse and rippled orange reflection stand out more than the weight shift."
+typescript-01,A1,03,BL,77.0,7.5,7.5,8.5,7.5,At 3.25s sparks fan behind a planted forefoot as the other reaches ahead. Thin angular legs and a pinched waist weaken the sense of mass.
+lua-01,A1,03,BR,78.25,7.5,8,8,8,"At 3.08–3.17s the bright mane floats above a clean suspension, though the hind and front hooves nearly merge and the reflection is faint."
+objc-01,A1,04,TL,73.5,7,7.5,8,7,At 3.17s the last foot rises above its bright broken reflection. Doubled outlines on the tucked hind hooves blur their separation.
+r-01,A1,04,TC,84.25,8,8.5,9,8.5,At 3.08–3.25s the chest moves over two sparkling forefoot strikes and lifts as the mane flash flows back toward the tail. The shoulder looks sharply faceted.
+metal-01,A1,04,TR,69.5,7,6.5,7.5,7,"At 3.17s the front strike sparkles clearly, but the dim transparent neck and wispy torso lose volume against the hills."
+torch-01,A1,04,BL,85.0,8.5,8.5,8.5,8.5,At 3.08–3.25s the hind push carries into a long foreleg reach and a convincing drop of the head. The glowing mane briefly loses strand detail.
+blender-01,A1,04,BR,83.5,8,8.5,9,8,At 3.25s a bright tail wave follows the mane flash as the near forefoot throws sparks into a jagged reflection. The stretched limbs read clearly against the blue peaks.
+swift-01,A1,05,TL,76.0,7,7.5,8.5,8,"At 3.25s a long forward reach follows the mane flash, but the thin sticklike legs open almost in parallel above the rippled reflection."
+rust-01,A1,05,TC,79.75,7.5,8.5,8,8,At 3.25s the head lowers into the forefoot landing while light rolls through the tail against misty hills. Airborne time is hard to pick out.
+arm64-01,A1,05,TR,74.25,7,7.5,8,7.5,At 3.17s the near hind hoof meets its reflection as the tail flares in fine waves. The bright grid over the rump looks rigid.
+kotlin-01,A1,05,BL,81.0,8,8,8.5,8,"At 3.08–3.25s the rear push carries through to a long, low forefoot landing. Intense shoulder bloom briefly obscures the strands."
+javascript-01,A1,05,BR,69.25,6.5,7,7.5,7,"At 3.17s the pale mane rises above the suspended body, but the knees fold into sharp angles and the oversized tail bends in a single wave."
+cpp-01,A2,01,TL,77.5,7,8,8.5,8,"At 3.25s the hind feet land under brightening strands. The crisp sparks and rippled reflection sell contact, though the shoulders look hinged."
+lua-01,A2,01,TC,86.0,8.5,8.5,9,8.5,At 3.08–3.25s the legs gather clear of the track and open into a hind landing as the mane flares. The bright contact pools look a little oversized.
+ruby-01,A2,01,TR,78.5,7.5,8,8.5,7.5,At 3.25s the forefoot releases into clear suspension. The pulse washes out fine mane detail and the rigid circular joints stand out.
+rust-01,A2,01,BL,87.5,8.5,9,9,8.5,At 3.17–3.25s the weight shifts forward into distinct splashes. Flowing strands describe the haunch and the pulse travels down the tail against layered hills.
+metal-01,A2,01,BR,74.25,7,7.5,8,7.5,"At 3.17s the reaching foreleg and scattering sparks read well, but thin angular legs and a nearly transparent barrel give the horse little mass."
+typescript-01,A2,02,TL,79.25,7.5,8,8.5,8,"At 3.25s the horse reaches into a sparkling forefoot strike. The bright mane and tail pulse reads clearly, though the lean body and angular knees feel light."
+go-01,A2,02,TC,84.25,8,8.5,9,8.5,At 3.08–3.25s the weight transfers smoothly onto the front feet with individual white splashes. Dark hind legs sometimes fade into the hills.
+swift-01,A2,02,TR,79.25,7.5,8,8.5,8,At 3.25s the forelegs extend almost in parallel above the broken reflection. The long stride reads clearly despite the stiff elbows.
+r-01,A2,02,BL,86.0,8.5,8.5,9,8.5,At 3.08–3.25s the shoulders take the load before the hind legs fold under. Crisp staggered sparks trace the footfalls and the tail catches the pulse.
+sql-01,A2,02,BR,80.75,7.5,8.5,8.5,8,At 3.25s a bright wave crosses the rump as the front hoof releases above trailing sparks. The oversized round haunch looks separate from the torso.
+torch-01,A2,03,TL,86.0,8.5,8.5,9,8.5,"At 3.25s the neck lowers and the horse opens into a powerful long stride. The mane briefly loses strand detail, but the grounded foot and reflected sparks stay distinct."
+postscript-01,A2,03,TC,74.25,7,7.5,8,7.5,At 3.08–3.25s the forelegs unfold against the dark hills. The hind foot lights up on a conspicuous flat white bar and the shoulder looks hinged.
+three-01,A2,03,TR,87.5,8.5,9,9,8.5,"At 3.08s the horse is fully gathered above drifting sparks. The haunch takes weight by 3.25s as the light flows into the tail, with convincing muscle depth."
+perl-01,A2,03,BL,76.5,7,8,8,8,At 3.08s the gathered legs clear the track before a bright landing at 3.25s. The round hip and shoulder rotate visibly against a relatively rigid torso.
+arm64-01,A2,03,BR,74.25,7,7.5,8,7.5,At 3.25s the lit tail fans out above a precise hind splash. The bright straight lower legs and abrupt bends in the forelimbs weaken the sense of weight.
+java-01,A2,04,TL,81.75,7.5,8.5,9,8,At 3.0s an emphatic stretch and at 3.5s a brilliant fan of tail strands stand out. The sharp foreleg bends at 3.08s look stiff under load.
+javascript-01,A2,04,TC,78.25,7.5,8,8,8,At 3.17s the feet tuck neatly above fading sparks and the mane turns white. The tail brightening is subtle and the hind knees form abrupt angles.
+objc-01,A2,04,TR,82.75,8,8.5,9,7.5,At 3.08–3.25s the body lifts off a vivid reflected footfall into suspension. Overlapping translucent outlines blur the lower legs.
+fortran-01,A2,04,BL,75.75,7,8,8,7.5,At 3.25s both hind hooves flare against a beautifully broken reflection. The long narrow body and small hindquarters make the landing feel light.
+glsl-01,A2,04,BR,79.25,7.5,8,8.5,8,"At 3.0–3.5s a distinct pulse crosses from mane to tail. The final long reach conveys speed, though the narrow muzzle and overlapping folded feet at 3.17s look awkward."
+kotlin-01,A2,05,TL,84.25,8,8.5,9,8.5,At 3.08–3.25s the hind push opens into a long foreleg reach as light sweeps back. The bright circular foot glows soften otherwise distinct impacts.
+blender-01,A2,05,TC,88.5,8.5,9,9.5,8.5,At 3.25s the head dips into a sparkling forefoot landing as the tail flashes white. Fine copper lines trace the working muscles against dark mountain layers.
+python-01,A2,05,TR,74.25,7,7.5,8,7.5,At 3.17s all four feet gather in midair and tail strands scatter embers. The clustered hooves and separate oval thigh make the pose look mechanical.
+c-01,A2,05,BL,76.25,7.5,7.5,8.5,7,At 3.25s the forefoot catches the track as the tail begins to flare. Soft doubled leg edges and indistinct hooves make the impact harder to follow.
+opencl-01,A2,05,BR,79.25,7.5,8,8.5,8,At 3.25s a clear hind push stretches the body over a lively broken reflection. The front hooves overlap and the bright gold mesh mutes the contrast of the pulse.
+metal-01,A3,01,TL,74.5,7.5,7,8,7.5,"At 3.21s the forehoof throws a sharp spray under a luminous tail, but the thin translucent chest and legs carry little weight."
+typescript-01,A3,01,TC,85.25,8.5,8.5,9,8,At 3.13–3.38s the long reach resolves into successive sparkling forefoot plants as light streams down the tail. The knees look sharply hinged.
+javascript-01,A3,01,TR,84.75,8,9,8.5,8.5,At 3.21s pale light picks out the shoulder fibers as the hind foot takes weight. The tail pulse is subtler and later than the mane.
+python-01,A3,01,BL,83.5,8,8.5,9,8,At 3.13–3.38s the whole horse gathers clear of the water then reaches wide over a rippled reflection. The shoulder looks like a separate plate.
+perl-01,A3,01,BR,81.0,8,8,8.5,8,At 3.29s the tail lights up as the forelegs unfold. Hoof flashes make contact clear but the lingering sparks form blurred clumps.
+opencl-01,A3,02,TL,79.25,7.5,8,8.5,8,At 3.29s the leading foreleg stretches over bright fragmented gold reflections. The sharply angled hind joints and uniformly wavy mane look mechanical.
+torch-01,A3,02,TC,86.5,8.5,9,8.5,8.5,"At 3.21–3.38s a lowered neck and distinct forefoot strikes give weight to the long stride. Fine sprays linger over the dark mirror, though the tail flash is subtle."
+lua-01,A3,02,TR,82.5,8,8.5,8.5,8,At 3.13–3.38s the gathered legs open wide as the bright wave passes into loose tail fibers. The track reflection is quite faint beyond the contact glow.
+swift-01,A3,02,BL,82.0,8,8,9,8,At 3.13–3.38s the flare travels from shoulder to rump as the forelegs reach and land. Pinpoint sparks and broken water read well despite angular knees.
+fortran-01,A3,02,BR,77.5,7.5,8,8,7.5,"At 3.29s the tail root flares and the legs stretch over a vivid reflection, but the small rounded haunch and rubbery forelegs weaken the push."
+glsl-01,A3,03,TL,77.0,7.5,7.5,8.5,7.5,At 3.21–3.38s the tight gather opens into a convincing reach and rear spray. The long muzzle and nearly level body flatten the sense of weight.
+kotlin-01,A3,03,TC,86.0,8.5,8.5,9,8.5,At 3.21–3.38s light travels over the rump into the tail as forefoot contact gives way to suspension. Nice depth in the mirrored blue water.
+postscript-01,A3,03,TR,82.5,8,8.5,8.5,8,"At 3.38s a clean long foreleg reaches past the planted one. White light picks out mane strands beautifully, though foot contact makes a flat yellow bar."
+ruby-01,A3,03,BL,76.0,7.5,7.5,8,7.5,"At 3.21s all four tuck clear before a bright rear landing. The rib grid, circular cheek and stiff shoulder give the horse a mechanical look."
+r-01,A3,03,BR,85.25,8.5,8.5,9,8,"At 3.13–3.38s the shoulders flex through the forefoot push, suspension and rear landing. The brilliant tail loses some strand detail at peak light."
+arm64-01,A3,04,TL,81.0,8,8,8.5,8,At 3.21–3.38s two rear plants give way to a wide foreleg reach and crisp spray. The tail strands wave in unusually uniform rows.
+cpp-01,A3,04,TC,76.0,7.5,7.5,8,7.5,"At 3.13s the mane brightens above tucked legs, then the tail flares at 3.38s. Dark feet merge with the hillside and contact flashes look flat."
+go-01,A3,04,TR,85.0,8.5,8.5,8.5,8.5,"At 3.21–3.38s the forelegs take weight in succession then fold clear of the blue reflection. Beautiful spray and mane, though the tail is short and faint outside the pulse."
+objc-01,A3,04,BL,77.75,7.5,8,8.5,7,At 3.38s paired hind impacts kick up convincing sparks as light reaches the tail. Multiple offset outlines blur the curling forefeet.
+c-01,A3,04,BR,72.0,7,7,8,7,"At 3.21–3.38s the long stride closes over a sparkling forehoof, but diffuse glow obscures the joints and the hooves look like thin cut ends."
+sql-01,A3,05,TL,81.75,8,8.5,8.5,7.5,At 3.29s all four hooves clear the moonlit track as an orange flare reaches the tail. The large isolated thigh and cheek look bolted on.
+java-01,A3,05,TC,78.5,7.5,8,8.5,7.5,"At 3.38s the tail lights up as a hind hoof meets its reflection. The bright, boxy lower legs fold stiffly and overlap the body."
+blender-01,A3,05,TR,86.0,8.5,8.5,9,8.5,At 3.21–3.38s the head lowers and forefeet strike in sequence under a white tail pulse. Sharp sparks and narrow broken reflections anchor the stride.
+three-01,A3,05,BL,89.25,9,9,9,8.5,"At 3.13–3.38s the horse gathers, loads the hindquarters and opens into a long reach as the pulse moves down the tail. Staggered sprays give the push real weight."
+rust-01,A3,05,BR,82.5,8,8.5,8.5,8,"At 3.38s the bright tail streams above four airborne hooves. Soft copper contours stand out against layered hills, though the impact sprays and reflection are subdued."
+javascript-01,A4,01,TL,79.25,7.5,8,8.5,8,At 3.17s the knees fold into a clear suspension as the mane turns white. The upward tail wave feels exaggerated.
+ruby-01,A4,01,TC,79.25,7.5,8,8.5,8,"At 3.08s the second forefoot bears weight before the tuck. Sparks and reflection align, though the round shoulder looks bolted onto the rib cage."
+c-01,A4,01,TR,73.5,7,7.5,8,7,At 3.17s the long foreleg reach reads clearly against the hills but the glowing lines blur together at the joints and obscure the hooves.
+sql-01,A4,01,BL,83.5,8,8.5,9,8,At 3.0–3.17s a bright wave runs down the back as the forefeet transfer weight above a broken reflection. The high-contrast cheek rings distract.
+torch-01,A4,01,BR,86.0,8.5,8.5,9,8.5,"At 3.17s the back lengthens into a powerful reach as the mane flashes. The reflection follows the foreleg precisely, though the impact glow is broad."
+lua-01,A4,02,TL,86.0,8.5,8.5,9,8.5,"At 3.0–3.17s the forefoot pushes off into a convincing gathered suspension, with a white mane flare and distinct trailing embers."
+python-01,A4,02,TC,77.5,7.5,8,8,7.5,At 3.08s the hooves bunch tightly together in flight. The pulse travels beautifully along the tail but the shoulder looks like a separate pivot.
+r-01,A4,02,TR,85.75,8,9,9,8.5,"At 3.0–3.17s the extended forelegs take the weight in sequence, with bright reflected splashes. Fine lines clearly model the haunch."
+arm64-01,A4,02,BL,76.5,7,8,8,8,"At 3.17s a rear hoof lands with a precise spark, but the rigid barrel and very thin straight legs lend the gallop little weight."
+java-01,A4,02,BR,75.75,7,8,8,7.5,"At 3.0s the near foreleg reaches out while the other hangs almost vertically. The broad tail flash at 3.5s is striking, but the legs look hinged."
+postscript-01,A4,03,TL,79.25,7.5,8,8.5,8,At 3.08s the rear hoof plants after a gathered leap. The bright flat dash under it looks less natural than the rippling reflection.
+objc-01,A4,03,TC,81.75,8,8.5,8.5,7.5,At 3.17s all four hooves clear the surface and the copper flare reflects below. Ghosted outlines obscure the folding legs.
+rust-01,A4,03,TR,84.75,8,9,8.5,8.5,"At 3.0–3.17s the haunch uncoils and the mane pulse reaches the tail. Lovely mist and fine contours, though sparks stay faint."
+opencl-01,A4,03,BL,78.25,7.5,8,8,8,At 3.0s the suspended horse casts a vivid broken reflection. At 3.17s both long back legs look stiff under the glowing mesh.
+typescript-01,A4,03,BR,76.0,7.5,7.5,8,7.5,"At 3.17s a bright forefoot strike follows the rear push. The white pulse stands out, though the oversized ears and angular knees feel stylized."
+blender-01,A4,04,TL,87.5,8.5,9,9,8.5,At 3.17s a forceful forefoot landing throws white sparks as the pulse reaches the tail root. Sweeping strands follow the flexing muscles.
+swift-01,A4,04,TC,81.0,8,8,8.5,8,At 3.0–3.17s the horse opens out from a tuck and sparks kick back from the hind feet. The very straight lower legs look mechanical.
+perl-01,A4,04,TR,77.5,7.5,8,8,7.5,At 3.08s the horse hangs clear above two lingering spark clusters. The mane lights beautifully but circular joints stand out.
+glsl-01,A4,04,BL,73.5,7,7.5,8,7,At 3.17s the legs crowd together inside a transparent barrel. A powerful reach at 5.96s sells the acceleration despite the elongated muzzle.
+cpp-01,A4,04,BR,76.75,7.5,7.5,8,8,At 3.08s the forefoot lifts into suspension and the mane begins to brighten. Dim legs blend with the hills and the shoulder reads as a separate plate.
+go-01,A4,05,TL,81.0,8,8,8.5,8,"At 3.08–3.17s the neck drops as the forefeet take over. Bright impacts read well against blue water, but the dark legs lose detail."
+three-01,A4,05,TC,87.5,8.5,9,9,8.5,At 3.08s the horse gathers above trailing embers then lands on a hind hoof at 3.17s. The contours convey muscle and weight through the flare.
+fortran-01,A4,05,TR,70.75,6.5,7.5,7.5,7,At 3.08s the high tucked legs and nearly cylindrical body feel buoyant. The strong broken reflection makes the next landing clearer.
+metal-01,A4,05,BL,73.5,7.5,7,7.5,7.5,"At 3.17s the forefeet spread convincingly and scatter sparks, though the faint transparent body and mane make the pulse hard to follow."
+kotlin-01,A4,05,BR,82.5,8,8.5,8.5,8,At 3.0–3.17s the horse unfolds into a long reach. The pulse sweeps across the back but briefly washes out the shoulder.
+swift-02,B1,01,TL,81.75,7.5,8.5,9,8,"At 4.25s a bright fan erupts right on the headlamp streak, though by 5s it hangs in long straight wisps."
+perl-02,B1,01,TC,83.5,8,8.5,9,8,"At 4.5s the curling blue spray has convincing volume as the cab banks past the poster, followed by very regular concentric rings."
+metal-02,B1,01,TR,67.25,6.5,7,6.5,7,At 4.25s thin streaks barely disturb the road beneath the leaning cab. The glowing frontage dominates and market awnings are hard to see.
+r-02,B1,01,BL,76.75,7,8,8.5,7.5,"At 4.25s the two bright jets frame the tyre precisely, but at 4.5s the rear appears suspended over the water."
+blender-02,B1,01,BR,90.25,9,9,9.5,8.5,At 4.5s the low camera catches spray trailing the turning wheel and by 5.5s the wake buckles the marquee reflection. Some bulb detail blows out.
+opencl-02,B1,02,TL,75.0,7,8,8,7,"At 4.25s the tyre splits the lamp streak neatly, though the rear wheel looks airborne at 4.5s and the wake forms perfect circles."
+postscript-02,B1,02,TC,76.75,7,8,8.5,7.5,At 4.25s a flat blue brush of spray shoots across the bright lobby. The sweeping bulb pattern and long reflection read clearly.
+torch-02,B1,02,TR,88.5,8.5,9,9.5,8.5,At 4.25s twin plumes rise through exceptionally deep layers of rain and market light. The foamy trail persists past 5.5s.
+typescript-02,B1,02,BL,82.5,8,8.5,8.5,8,"At 4.25s a brief spray catches the light under the driver, fading quickly by 4.5s. A broad wake rolls through the reflections at 5.5s."
+go-02,B1,02,BR,74.25,7,8,8,6.5,"At 4.25s the lamp lights the spray beautifully, but at 5s a white ripple crosses over the rear wheel and weakens the sense of depth."
+ruby-02,B1,03,TL,74.25,6.5,8,8.5,7,At 4.5s tall angular columns of spray obscure the windscreen. The impact is emphatic but the vertical spikes look rigid.
+fortran-02,B1,03,TC,83.5,8,8.5,9,8,At 4.25s the light breaks through a wide fan of droplets. By 5s the wake carries the curve of the turn across the shimmering street.
+arm64-02,B1,03,TR,73.25,6.5,8,8,7,At 4.25s the bright splash ends in a flat line and by 4.5s the cab slides almost broadside. The silhouetted umbrellas reflect beautifully.
+python-02,B1,03,BL,77.75,7.5,8,8.5,7,"At 4.25s the cab leans into a close pass with warm highlights on the spray, though a dark oval under the tyre stands out."
+glsl-02,B1,03,BR,78.5,7.5,8,8.5,7.5,At 4.25s dense jets rise beneath the garland and spread into a broad blue wake at 5s. The empty frontage and repeated stalls feel pared back.
+kotlin-02,B1,04,TL,78.5,7,8.5,9,7,"At 4.5s the passenger sweeps past against the glowing posters, but the transparent spray forms rigid arches and the wake spreads in perfect circles."
+javascript-02,B1,04,TC,75.0,7,8,8,7,At 4.25s a blue plume rises in the lamp streak while the rear wheel seems suspended. The deep blue road and red theatre reflections are striking.
+cpp-02,B1,04,TR,78.5,7.5,8,8.5,7.5,At 4.25s the tilted cab flings a crisp spray across the long white reflection. By 5s the wake looks mechanically circular.
+java-02,B1,04,BL,78.5,7.5,8,8.5,7.5,"At 4.25s warm and blue spray folds up beside the turning wheel. The marquee chevrons chase clearly, though the wake is faint by 5.5s."
+sql-02,B1,04,BR,82.75,8,8.5,9,7.5,At 4.5s a vivid blue plume sweeps across the near side of the cab against the orange cinema. The rings at 5.5s have unusually hard outlines.
+objc-02,B1,05,TL,80.0,7.5,8.5,8.5,7.5,At 4.25s the lamp draws a vivid gold path between fruit stalls and umbrellas. The spray spreads low and hangs in separate clouds at 5s.
+rust-02,B1,05,TC,87.5,8.5,9,9,8.5,At 4.25s fine spray rises beside the garlanded cab. The red umbrella pedestrian and distant traffic add depth through the rain as the cab sweeps by.
+lua-02,B1,05,TR,71.0,6.5,7.5,8,6.5,"At 4.25s two stiff angular sheets rise to one side of the tyre. The rounded cab is sharply drawn, though it seems to slide over the road."
+three-02,B1,05,BL,88.5,8.5,9,9.5,8.5,"At 4.5s a broad, almost symmetrical curtain frames the wheel before a dramatic close pass. At 5.5s the rolling wake visibly bends the gold reflections."
+c-02,B1,05,BR,80.0,7.5,8.5,8.5,7.5,"At 4.25s the banking cab throws a long diagonal plume, but glare masks the front tyre and the rear looks light on the surface."
+typescript-02,B2,01,TL,80.75,7.5,8.5,8.5,8,At 4.33s fine spray scatters through the lamp glow but subsides by 4.5s. Broad waves break up the teal and gold reflections at 5.5s.
+sql-02,B2,01,TC,82.75,8,8.5,9,7.5,At 4.33s the near wheel sends a long luminous plume toward the marquee as the cab rushes past. At 5.5s the ripples have conspicuously dark outlines.
+ruby-02,B2,01,TR,74.25,6.5,8,8.5,7,"At 4.5s two stiff vertical fountains obscure the lamp and rear wheel, then vanish by 5s. The reel emblem and bright posters read clearly."
+perl-02,B2,01,BL,83.5,8,8.5,9,8,At 4.5s uneven foamy crests spread from the dipping nose to the rear wheel. The wake settles into unusually even rings by 5.5s.
+lua-02,B2,01,BR,74.5,7,7.5,8.5,7,"At 4.33s translucent spray rises in angular folds around the wheel. The cab turns early and slides across the view, leaving a pale wake at 5s."
+java-02,B2,02,TL,76.0,7,8,8.5,7,"At 4.33s the driver and reflected lamp read clearly, but the tan spray looks like a ribbed solid sheet beside the wheel."
+glsl-02,B2,02,TC,79.25,7.5,8,8.5,8,At 4.33s droplets open around the turning wheel and leave expanding rings at 5s. The fruit stalls look flat and repetitive.
+swift-02,B2,02,TR,76.75,7,8,8.5,7.5,"At 4.5s a luminous fan trails the turn, though the rear wheel looks suspended and a sharp blue streak hangs over the road at 5s."
+rust-02,B2,02,BL,88.5,8.5,9,9.5,8.5,At 4.33s the wheel cuts cleanly through a widening spray beneath the reel marquee. The blurred pass at 5s leaves ripples breaking the gold reflection.
+torch-02,B2,02,BR,83.5,8,8.5,9,8,"At 4.33s spray rises above the stall fruit in convincing layers, though the two jets start in a very even V. Foam trails the rear tyre at 5s."
+r-02,B2,03,TL,78.5,7.5,8,8.5,7.5,At 4.33s fine droplets scatter across the reflected posters. The front wheel looks like a flat disc even as the body turns.
+c-02,B2,03,TC,83.5,8,8.5,9,8,At 4.33s the forward lean and long trailing sheet sell the speed. Headlamp glare swallows the near side of the splash.
+opencl-02,B2,03,TR,74.25,7,7.5,8,7.5,At 4.33s the spray thins quickly around the boxy cab. At 5s very regular rings warp the gold reflection.
+javascript-02,B2,03,BL,76.75,7,8,8.5,7.5,At 4.5s droplets travel well beyond the wheel but the blue mound beneath them has an abrupt straight base. Strong deep blue and amber contrast.
+arm64-02,B2,03,BR,73.25,6.5,8,8,7,"At 4.33s bright parallel streaks rise alongside the body, then nearly vanish at 4.5s. The shallower sideways pass reduces the sense of speed."
+python-02,B2,04,TL,73.5,7,7.5,8,7,At 4.33s a dark oval stays under the front tyre while low splashes catch the gold light. The repeated silhouettes make the foyer look flat.
+blender-02,B2,04,TC,92.5,9,9.5,9.5,9,"At 4.33s the cab banks into a curling wall of fine droplets. At 5s falling spray still breaks the marquee glow, with an umbrella walker receding along the steps."
+objc-02,B2,04,TR,83.5,8,8.5,9,8,"At 4.5s fine spray veils the whole passenger opening, then falls back across blue reflections at 5s. The cab rides high above the water."
+postscript-02,B2,04,BL,71.75,6.5,7.5,8,7,"At 4.33s bright horizontal spray crosses the side, but the cab stays nearly head-on as it slips left at 5s. Large rings persist in the hold."
+cpp-02,B2,04,BR,80.25,8,8,8.5,7.5,At 4.33s the wheel separates two sweeping sheets as the lamp races left. Parallel lines in the water look stiff against the finer droplets.
+three-02,B2,05,TL,89.25,8.5,9,9.5,9,At 4.5s spray rises almost to lamp height with a matching reflection. A close blurred pass at 5s leaves broad waves pulling apart the marquee colours.
+go-02,B2,05,TC,72.75,7,7.5,8,6.5,"At 4.33s bright droplets separate around the wheel, but a conspicuous white ripple crosses the rear wheel and body at 5s."
+kotlin-02,B2,05,TR,69.0,6,8,7.5,6,At 4.33s the spray forms repeated transparent arches that stay behind as the cab slides sideways. The passenger and poster detail are clear.
+fortran-02,B2,05,BL,80.75,7.5,8.5,8.5,8,"At 4.33s the wheel throws bright beads up against the dark cab. The low blue sheet underneath has a sharp edge, then the wake spreads across the marquee reflection."
+metal-02,B2,05,BR,67.25,6.5,7,6.5,7,At 4.33s the close pass has scale but only sparse streaks reach the side panel. The repetitive gold frontage and thin wake weaken the cinema and flood effect.
+c-02,B3,01,TL,85.0,8,9,9,8,At 4.33s the bright spray fans from a tight contact point against gorgeous broken gold reflections. The hard lean makes the back wheel look light.
+ruby-02,B3,01,TC,86.0,8,9,9.5,8,At 4.33s the two plumes catch distinct warm and cool light under the reel emblem. Their unusually straight streaks read as jets.
+postscript-02,B3,01,TR,78.25,7,8.5,8.5,7.5,"At 4.33s the blue spray streaks almost horizontally across the body, with little sense of lift. The silhouettes against the lobby glow are excellent."
+metal-02,B3,01,BL,72.25,7,7.5,7,7.5,"At 4.33s the very low pass feels close, but the fine mist barely rises around the exposed wheel and the entrance looks deserted."
+java-02,B3,01,BR,83.5,8,8.5,9,8,"At 4.33s the angled cab sweeps through a convincing two-tone bow wave, though the ochre spray breaks into regular parallel arcs."
+sql-02,B3,02,TL,82.75,8,8.5,9,7.5,At 4.33s the tight sweep sends a bright plume across the umbrellas. The wake at 5.5s looks like a tangle of dark outlines.
+objc-02,B3,02,TC,83.25,7.5,9,9,8,"At 4.33s the vivid market and sunbursts reflect beautifully, but the high chassis and spray hanging in separate clouds at 5s weaken the sense of weight."
+fortran-02,B3,02,TR,83.5,8,8.5,9,8,At 4.33s droplets catch the headlamp over a blue sheet that flattens abruptly under the cab. Broad ripples carry the marquee light at 5.5s.
+torch-02,B3,02,BL,91.0,9,9,9.5,9,"At 4.33s the fine fans widen into drifting mist, then the cab rushes very close at 5s. The churned water keeps moving under the warm lights after it clears."
+r-02,B3,02,BR,78.25,7,8.5,8.5,7.5,At 4.33s the bright fans spread wide but the rear wheel looks suspended over the rings. The gold poster reflections recover quickly after the pass.
+glsl-02,B3,03,TL,78.25,7.5,8,8,8,At 4.33s the garland and fine spray stand out against the hazy street. The wheel stays oddly exposed between the two sprays.
+opencl-02,B3,03,TC,75.75,7,8,8,7.5,At 4.5s the spray already disperses into very fine specks over a conspicuously neat circular wake. Strong depth in the amber light.
+perl-02,B3,03,TR,85.25,8.5,8.5,9,8,At 4.33s an irregular rolling sheet curls across the low nose and breaks into droplets. The outlined cab looks flat alongside that detailed water.
+cpp-02,B3,03,BL,81.0,8,8,8.5,8,"At 4.33s the spray trails back beautifully on the close turn, though the high, bare underbody makes the cab feel light."
+three-02,B3,03,BR,92.5,9,9.5,9.5,9,"At 4.5s the spray opens wide just before the rapid close pass. The red umbrella and stacked fruit give scale, and the wake still bends the lights at 5.96s."
+go-02,B3,04,TL,76.0,7,8,8.5,7,At 4.33s the white spray separates from the advancing wheel and leaves a conspicuous patterned fan beneath the chassis. Rich market detail.
+swift-02,B3,04,TC,85.0,8,9,9,8,"At 4.33s the sheet sweeps far back from the wheel under a brilliant marquee, but at 5s long pale strands hang across the road."
+javascript-02,B3,04,TR,78.25,7,8.5,8.5,7.5,"At 4.5s the cool spray hangs in a distinct mound beside the small cab. The reel sign and rainy blue distance read beautifully, but the pass feels distant."
+lua-02,B3,04,BL,81.0,7.5,8.5,9,7.5,At 4.33s the spray rises in translucent serrated panels around the wheels. The widening wake at 5.5s convincingly bends the peach reflections.
+python-02,B3,04,BR,77.5,7.5,8,8,7.5,"At 4.33s the splash picks up the warm lobby light, yet stays low and a hard dark oval under the tyre stands out against the water."
+blender-02,B3,05,TL,91.5,9,9.5,9,9,At 4.5s flecks scatter across the glossy body and a curling wake rolls toward the lens. The brilliant marquee bloom partly obscures individual bulbs.
+kotlin-02,B3,05,TC,75.0,6.5,8.5,8.5,6.5,At 4.33s the cab swings broadside and the spray forms repeated transparent arches with hard edges. Beautiful poster silhouettes and rich reflected color.
+rust-02,B3,05,TR,91.0,9,9,9.5,9,At 4.33s fine spray rises around the garlanded cab and falls back in its wake. The moving pedestrians and distant traffic give the close pass real depth.
+arm64-02,B3,05,BL,78.25,7,8.5,8.5,7.5,At 4.33s the spray forms regular bright diagonal ribs and fades by 4.5s. The arc of bulbs and queue of umbrellas frame the turn well.
+typescript-02,B3,05,BR,80.75,7.5,8.5,8.5,8,At 4.33s the lit spray spreads around the tyre but turns to haze very quickly. The wake at 5.5s breaks the teal and gold reflection beautifully.
+torch-02,B4,01,TL,82.0,8,8,9,8,"At 4.2s the fine spray opens cleanly around the tyre, though the broad headlamp haze washes out the driver."
+three-02,B4,01,TC,87.5,8.5,9,9,8.5,"At 4.5s bright fans frame the turning wheel beautifully, slightly too symmetrical. The wake visibly bends the gold reflections at 5.5s."
+blender-02,B4,01,TR,89.25,9,9,9,8.5,At 4.2s the cab leans into the pass with spray trailing down its flank. At 5.5s the broken reflections flare almost white.
+ruby-02,B4,01,BL,75.0,7,8,8,7,"At 4.5s upright streaks of water resemble fountains, followed by very regular rings at 5s. The cinema and market silhouettes read clearly."
+javascript-02,B4,01,BR,68.25,6,7.5,7.5,6.5,"At 4.1s the rear tyre appears suspended above the road while the spray starts ahead of the front wheel, weakening the impact."
+cpp-02,B4,02,TL,77.0,7.5,7.5,8.5,7.5,At 4.2s the wheel parts two distinct fans and the cab banks hard left. The very regular rings at 5s feel mechanical.
+typescript-02,B4,02,TC,75.5,7,8,7.5,8,"At 4.2s fine droplets frame a clearly drawn wheel and driver, but the spray has almost vanished by 4.5s, limiting the sense of depth."
+c-02,B4,02,TR,77.75,7.5,8,8.5,7,"At 4.2s the splash spreads convincingly along the body, though the white glare swallows the near half of the spray and wheel."
+swift-02,B4,02,BL,75.0,7,8,8,7,At 4.5s a sweeping blue sheet trails the cab against a vivid orange marquee. Long straight streaks linger over the water at 5s.
+fortran-02,B4,02,BR,77.5,7.5,8,8,7.5,"At 4.2s the textured splash spreads from the tyre, staying fairly low. The expanding wake still distorts the doorway lights at 5.5s."
+metal-02,B4,03,TL,68.25,6.5,7,7,7,At 4.2s the wheel produces a thin low mist that barely obscures the reflection. The long glowing facade crowds out much of the marquee.
+python-02,B4,03,TC,75.75,7,8,8,7.5,At 4.2s gold and blue droplets splash unevenly around the wheel. A dark oval beneath the tyre stands out against the bright water.
+sql-02,B4,03,TR,82.0,8,8.5,9,7,At 4.2s a dense plume climbs the turning cab and breaks across the side by 4.5s. The wake at 5.5s has conspicuous wiry outlines.
+opencl-02,B4,03,BL,76.0,7.5,7.5,8,7.5,"At 4.2s the cab banks into a widening fan of spray. The wake rolls across the orange reflections at 5s, though its rings are very uniform."
+rust-02,B4,03,BR,86.0,8.5,8.5,9,8.5,At 4.5s a rolling sheet of fine spray trails the front tyre and falls back through the reflected bulbs at 5s. Moving pedestrians give the street depth.
+lua-02,B4,04,TL,68.25,6,7.5,7.5,6.5,At 4.2s two angular ridges of spray separate from the tyre as the cab slides sideways. The umbrella queue gives the scene depth.
+r-02,B4,04,TC,73.5,7,7.5,8,7,"At 4.2s broad bright fans break into fine droplets, but the angular cab turns very abruptly from head-on at 3.5s."
+glsl-02,B4,04,TR,67.5,6.5,7,7,6.5,At 4.1s two small pale mounds flank the wheel before dispersing. The hazy street has depth but the dark market looks deserted.
+kotlin-02,B4,04,BL,77.5,7,8.5,8.5,7,At 4.5s the passenger and driver read clearly against the lit stalls. The spray curves in smooth repeated arches like a fountain.
+postscript-02,B4,04,BR,75.75,7,8,8,7.5,"At 4.2s blue spray spreads low across the front of the cab. The large rings bend the cinema lights nicely at 5.5s, though the lamp is a flat white disc."
+arm64-02,B4,05,TL,70.75,6.5,7.5,7.5,7,At 4.2s icy fans flare beside the front wheel then disappear by 4.5s. The rear tyre seems to glide over the water.
+java-02,B4,05,TC,78.5,7.5,8,8.5,7.5,"At 4.2s the splash picks up warm and cool reflections and travels along the side, though the trailing sheet at 4.5s has a rigid edge."
+go-02,B4,05,TR,73.5,7,7.5,8,7,At 4.2s bright spray draws a very even arc around the tyre. Busy ripples and intense whites compete with the lamp reflection.
+objc-02,B4,05,BL,82.5,8,8.5,8.5,8,"At 4.2s the low spray opens out along the turning cab, shedding a fine mist still falling at 5s. Excellent depth from the strings of market lights."
+perl-02,B4,05,BR,81.0,8,8,8.5,8,"At 4.5s a broken crest rolls along the side as the cab leans left, giving the impact weight. The wake resolves into very even circles at 5.5s."
+rust-03,C1,01,TL,89.25,8.5,9,9.5,9,At 3.6s a continuous waist opens between the beads and the cyan ridges fan through it. The wing has convincing depth and flex.
+three-03,C1,01,TC,85.25,8.5,8.5,9,8,"At 4s the merged bead leans and rebounds over a rolling wave of gold, though the diffuse lower reflection veils some ridges."
+c-03,C1,01,TR,80.75,7.5,8.5,8.5,8,At 3.6s the narrow link is visible under the bright bead but a strong dividing rim persists. Small satellite drops add depth.
+r-03,C1,01,BL,81.25,8,8,9,7.5,At 2.1s a distinct neck pulls in the smaller drop. A heavy dark ring and a milky band through the join make it look glassy.
+postscript-03,C1,01,BR,78.5,7.5,8,8.5,7.5,At 3.6s the gold ridges stretch across a broad neck with a sharp seam. The scale grid stays unusually regular as the bead rolls.
+perl-03,C1,02,TL,86.0,8.5,8.5,9,8.5,At 3.6s the pinched bridge widens between amber and green. The tilted oval at 2.5s gives the first impact weight.
+swift-03,C1,02,TC,82.5,8,8.5,8.5,8,"At 3.6s amber ridges curl clearly through the bead, though the smaller blue sphere keeps a distinct outline inside the join."
+metal-03,C1,02,TR,87.5,8.5,9,9,8.5,At 3.6s the lower glint stretches down the neck. The narrow focus plane picks out individual scalloped scales around the moving water.
+glsl-03,C1,02,BL,87.5,8.5,9,9,8.5,At 3.5s the focus comes onto the second drop as the bead crosses a deep fold. An offset bright crescent underneath slightly doubles the rim.
+kotlin-03,C1,02,BR,85.75,8,9,9,8.5,"At 3.6s a smooth waist links the drops across a dark wing vein. The enlarged parallel ridges are sharp, but the bright halo follows rather rigidly."
+fortran-03,C1,03,TL,89.25,8.5,9,9.5,9,"At 3.6s the smaller blue lobe draws into a broad transparent neck, with enlarged scalloped edges still readable across it."
+lua-03,C1,03,TC,81.0,8,8,8.5,8,At 3.6s turquoise ridges bow prominently through the join. The deep shadows give relief but mute the amber flash.
+python-03,C1,03,TR,79.25,7.5,8,8.5,8,At 3.6s the outline pinches together while a diagonal seam still separates two blue lenses. The bright jagged scales hold sharp detail.
+java-03,C1,03,BL,83.5,8,8.5,9,8,"At 3.6s the tiny waist catches a strong white glint. Magnified ridges curl at the rim, though the busy luminous field competes with the bead."
+arm64-03,C1,03,BR,79.0,7.5,8,8,8.5,"At 3.6s a clean neck spans the black vein. The arcing bands suggest a wing, but the color change and fine ridge bending are subdued."
+objc-03,C1,04,TL,87.5,8.5,9,9,8.5,At 3.6s the drops draw together with a distinct waist. Fine ridges curve around the rim as the amber band shifts across overlapping scales.
+cpp-03,C1,04,TC,84.25,8,8.5,9,8.5,"At 3.6s the turquoise bead stretches toward a rapidly shrinking amber lobe. The fine stripes stay clear, though the shadow is unusually dark."
+torch-03,C1,04,TR,83.5,8,8.5,9,8,"At 3.6s a broad bridge draws in the blue drop. Richly textured scales bend through the lens, with a soft doubled lower edge."
+typescript-03,C1,04,BL,79.25,7.5,8,8.5,8,"At 3.6s a neck joins the two drops, though separate dark rings remain beneath. The rolling wing has depth but the squares look patchy."
+opencl-03,C1,04,BR,85.25,8.5,8.5,9,8,At 3.6s a bright narrow neck opens between amber and cyan as the ridges bow. The offset glow beneath each bead is conspicuous.
+ruby-03,C1,05,TL,82.5,8,8.5,8.5,8,At 3.6s the blue droplets share a neck but a hard inner rim remains. Sweeping veins and overlapping scales give a convincing wing silhouette.
+go-03,C1,05,TC,85.25,8.5,8.5,9,8,At 3.6s the drops stretch into a clear hourglass before rounding by 4s. Strongly curved ridge patterns compete with two bright white reflections.
+sql-03,C1,05,TR,87.5,8.5,9,9,8.5,At 3.6s the smaller drop draws inward along a golden lower rim. A soft highlight crosses deep folds and the magnified scale edges are crisp.
+javascript-03,C1,05,BL,78.25,7.5,8,8,8,"At 3.6s the tiny blue drop is already a short bulge, with little visible neck. The dark border is heavy against the fine scalloped scales."
+blender-03,C1,05,BR,87.5,8.5,9,9,8.5,At 3.6s the bridge pulls a blue lobe into an amber bead. The rippling rows magnify clearly through the enlarged oval at 4s.
+r-03,C2,01,TL,74.75,7.5,7,8.5,7,"At 3.63s a thick pale streak crosses the joined drop. Clear elongation and magnification, but the heavy rim and broken scale rows distract."
+opencl-03,C2,01,TC,83.25,8,8.5,8.5,8.5,"At 3.54s a fine neck links amber and cyan before the right lobe pulls in. Rich changing light, though the displaced halo beneath the bead is conspicuous."
+fortran-03,C2,01,TR,86.75,8.5,8.5,9,9,At 2.13s the bead stretches diagonally and the bright scale edges bend across the join. The small satellite beads and moving color bands give convincing depth.
+swift-03,C2,01,BL,80.5,7.5,8.5,8,8.5,At 3.63s the turquoise drop still has a distinct rim against the amber one. Lovely curved ridges but the broad white glint hides some detail.
+sql-03,C2,01,BR,83.25,8,8.5,8.5,8.5,At 3.63s the smaller bead draws into a point with a gold glint underneath. The dark wing makes the fluted texture stand out but mutes the color shift.
+java-03,C2,02,TL,81.0,8,8,8.5,8,"At 3.63s the blue ridges curve through a broadening neck. Convincing stretch, though the intense cyan reflections compete with a busy background."
+kotlin-03,C2,02,TC,85.75,8,9,9,8.5,At 3.63s the neck widens over the dark vein and the gold crescent beneath follows the joined shape. Fine ridges and the eyespot give an excellent sense of scale.
+ruby-03,C2,02,TR,76.75,7.5,7.5,8,8,At 3.63s the blue lobe draws inward with a distinct highlight still across it. Veins frame the motion well but muted lighting limits the amber flash.
+three-03,C2,02,BL,85.25,8.5,8.5,9,8,"At 3.63s the two lobes share a broad waist and by 4s the bead is taller than wide. Strong rebound and wing flex, with a slightly cloudy shadow beneath."
+torch-03,C2,02,BR,81.5,7.5,8.5,8.5,8.5,"At 2.13s the first drop is already nearly absorbed. The second gives a clearer stretch at 3.63s, with vividly enlarged amber and green ridges."
+javascript-03,C2,03,TL,76.5,7,8,8,8,At 3.63s the tiny blue lobe tucks into the bead with little stretch. The ridges enlarge cleanly but the heavy dark rim looks rigid.
+postscript-03,C2,03,TC,82.0,8,8,9,8,"At 3.54s the bright amber bridge widens into a long oval, then rounds by 4s. Excellent magnification, though the highlights obscure some ridges."
+objc-03,C2,03,TR,88.25,8.5,9,9,9,At 3.63s the diagonal neck draws in both lobes and curves the blue scale edges through the water. Layered scales catch a convincing wave of light.
+lua-03,C2,03,BL,81.75,8,8,8.5,8.5,At 3.63s the turquoise ridges curl dramatically into the neck. The smooth recovery reads well but the regular rows and dark gaps feel manufactured.
+metal-03,C2,03,BR,80.5,7.5,8.5,8,8.5,At 2.13s the smaller drop narrows to a nub with little response in the larger one. The rolling amber band and narrow focus give striking depth.
+typescript-03,C2,04,TL,79.25,7.5,8,8.5,8,"At 3.63s a broad pear shape pulls amber ridges into the blue lobe. Strong flex, though the deep offset shadow makes the drop seem elevated."
+arm64-03,C2,04,TC,76.75,7.5,7.5,8,8,"At 3.54s a narrow bridge crosses the dark vein. The shift to green by 4s reads clearly, but very fine ridges get lost in the reflection."
+perl-03,C2,04,TR,86.0,8.5,8.5,9,8.5,At 2.13s a smooth neck joins amber and green with the highlight following its contour. The color sweeping under the bead gives the wing convincing movement.
+go-03,C2,04,BL,86.0,8.5,8.5,9,8.5,"At 3.54s the big lobe flattens against the smaller one before stretching across it. The ridges bend beautifully, though the repeated tight spirals feel exaggerated."
+c-03,C2,04,BR,83.25,8,8.5,8.5,8.5,At 3.63s the bead stretches downward and sharply magnifies the serrated edges. The bright white rim competes with that detail during the merge.
+glsl-03,C2,05,TL,87.5,8.5,9,9,8.5,At 3.63s the main bead bulges upward as the neck draws in the smaller one. The change of focus along the curved wing adds unusually convincing depth.
+blender-03,C2,05,TC,82.5,8,8.5,8.5,8,"At 3.63s the amber and navy lobes join with a sharp optical crease. Beautifully rippled rows, though the thin transparent rim nearly disappears against them."
+rust-03,C2,05,TR,83.25,8,8.5,8.5,8.5,At 3.63s the elongated drop stretches the pale blue ridges across the join. The layered wing flexes well but the gray reflection dulls the upper half of the bead.
+cpp-03,C2,05,BL,85.5,8,9,8.5,9,"At 2.13s the little drop pulls the bright turquoise bead sideways before it springs round by 2.5s. Excellent scalloped edges and contact shadows, modest size gain."
+python-03,C2,05,BR,81.75,8,8,8.5,8.5,"At 3.63s both blue lobes elongate along the diagonal. Cleanly curved ridges inside the drop, though the uniformly pointed scales look stylized."
+blender-03,C3,01,TL,82.5,8,8.5,8.5,8,"At 3.67s the lens spans amber and navy, bending the serrated edges beautifully. The fine glassy outline almost disappears against the bright pattern."
+perl-03,C3,01,TC,86.0,8.5,8.5,9,8.5,"At 3.58s a thin neck links the gold and green beads, then draws the green side in as the flex shifts the colours beneath both."
+lua-03,C3,01,TR,78.5,8,7.5,8,8,"At 3.67s the smaller lobe curls the turquoise lines back on themselves. The dark, regularly spaced rows look more like tiles than fine overlapping scales."
+torch-03,C3,01,BL,87.5,8.5,9,9,8.5,At 3.58s a wide neck pulls blue ridges into the main lens. The bead flattens at 3.67s before rounding over richly layered scales.
+r-03,C3,01,BR,78.75,8,7.5,8.5,7.5,"At 3.58s the bridge stretches the blue and gold lines clearly, though the heavy grey rim and black gaps between scales distract."
+postscript-03,C3,02,TL,74.5,7.5,7,8,7.5,At 3.58s a clear bridge pulls the amber ridges into a long lens. The strongly outlined scales look flat and the wing barely flexes.
+ruby-03,C3,02,TC,83.25,8,8.5,8.5,8.5,At 3.67s the second lobe folds into the bead over subtly rippling rows. Dark blue reflections partly hide the neck.
+swift-03,C3,02,TR,84.75,8,9,8.5,8.5,"At 3.67s amber and emerald curl together inside the joining drops. Convincing depth and shifting light, though the glide is very even."
+python-03,C3,02,BL,86.75,8.5,8.5,9,9,At 3.58–3.67s the narrow join swells smoothly into a pear shape with fine blue ridges still legible through it.
+typescript-03,C3,02,BR,81.0,8,8,8.5,8,At 3.67s the joined drop stretches diagonally and enlarges the serrated gold edges. A heavy dark ring makes it look raised off the wing.
+kotlin-03,C3,03,TL,87.5,8.5,9,9,8.5,"At 3.58s a distinct neck opens across the dark wing marking, then the trailing lobe draws in. The bright crescent under the bead is a little heavy."
+fortran-03,C3,03,TC,86.0,8.5,8.5,9,8.5,At 3.58s the green and cyan drops stretch together as a wave of gold comes through. The ridges stay visible in the lens even as the surrounding rows soften.
+cpp-03,C3,03,TR,80.5,7.5,8.5,8,8.5,"At 3.58s the amber satellite contracts to a small tip and by 3.67s the outline is already nearly round. Clear magnification, very little recoil."
+c-03,C3,03,BL,82.5,8,8.5,8.5,8,"At 3.58s the lower droplet pulls the bead down, briefly changing its silhouette. Bright white glare obscures some of the refracted detail."
+javascript-03,C3,03,BR,75.5,7,8,7.5,8,"At 3.58s the small blue drop makes a short pointed bulge which vanishes almost immediately. Crisp ridges, but the dark rim and minimal growth weaken the water effect."
+arm64-03,C3,04,TL,74.25,7.5,7,7.5,8,At 3.67s the bead stretches across a dark vein. The merge reads clearly but the broad colour bands stay largely fixed and fine ridges are faint.
+objc-03,C3,04,TC,88.25,8.5,9,9,9,"At 3.58s the narrow waist widens, bending the fine lines on the scalloped scales. The joined outline contracts smoothly by 4s."
+three-03,C3,04,TR,80.25,8,8,8.5,7.5,At 3.67s the double lobe spans a convincing fold of brightly lit scales. A hazy patch below the water obscures the surface and weakens contact.
+sql-03,C3,04,BL,83.25,8,8.5,8.5,8.5,"At 3.58s gold light pools beneath the neck and the fine grooves remain clear, though the satellite pulls in very quickly by 3.67s."
+glsl-03,C3,04,BR,85.0,8.5,8.5,8.5,8.5,"At 3.67s the second drop pinches into a small bump over a strongly curved wing. Excellent depth, though the paired highlights obscure some ridges."
+opencl-03,C3,05,TL,81.0,8,8,8.5,8,"At 3.58s the blue bead pulls a fine neck out of the amber one. Convincing colour change, though the repeated bright ring beneath each drop looks artificial."
+rust-03,C3,05,TC,87.5,8.5,9,9,8.5,At 3.67s the drops form one elongated lens with enlarged ridges running across the join. The overlapping scales catch light beautifully as the wing bows.
+go-03,C3,05,TR,77.75,8,7.5,8,7.5,At 3.58s the two lobes share a clear waist but a dark seam persists at 3.67s. The ridges curl into unusually strong concentric patterns.
+metal-03,C3,05,BL,86.5,8.5,9,8.5,8.5,"At 3.67s the smaller bead draws into a distinct rounded tip against the sharply focused blue scales. Soft edges give the wing depth, though the bright reflection masks part of the join."
+java-03,C3,05,BR,83.75,8.5,8,9,8,"At 3.58–3.67s a bright neck widens into a continuous tapered lens. The ridges bend clearly, though the busy high-contrast rows compete with the bead."
+go-03,C4,01,TL,83.75,8.5,8,9,8,At 2.13–2.21s the amber lobe retracts and the bead bulges upward. The pronounced concentric loops at the lens edge look stylised.
+torch-03,C4,01,TC,82.5,8,8.5,8.5,8,At 3.58s a short blue neck joins the two beads above richly layered scale tips. Some fine detail smears across the first join at 2.13s.
+glsl-03,C4,01,TR,84.75,8,9,8.5,8.5,"At 3.58s both drops reflect light against a convincing green fold. The slender bridge is clear, though an internal rim persists between the lobes."
+postscript-03,C4,01,BL,76.0,7.5,7.5,8,7.5,At 3.58s a broad amber neck stretches almost horizontally with a sharp line through it. The fixed patch of gold and regular scale pattern suggest little flex.
+fortran-03,C4,01,BR,88.25,8.5,9,9,9,"At 2.13s the pointed end draws back into a round drop. At 3.58s the scale edges bend continuously through the join, with tiny surrounding beads adding depth."
+cpp-03,C4,02,TL,86.5,8,9,9,9,"At 3.58s a narrow neck pulls the amber ridges into the turquoise lens. Beautiful scale relief, though the first drop rounds off very quickly at 2.17s."
+metal-03,C4,02,TC,87.5,8.5,9,9,8.5,"At 2.17s the highlight curls around a shrinking lobe. The moving band of sharp scales gives depth, with some detail lost to edge blur."
+r-03,C4,02,TR,78.5,7.5,8,8.5,7.5,"At 3.58s the enlarged ribs bend strongly across the join, but the broad grey rim and pale seam give the bead a metallic appearance."
+arm64-03,C4,02,BL,78.5,8,7.5,8,8,"At 2.08–2.17s the bridge widens smoothly over blue scales. Bold dark veins move with the wing, though the square scales show relatively little ribbing."
+ruby-03,C4,02,BR,83.25,8,8.5,8.5,8.5,"At 3.58s the fine ribs curve at the left edge of the joined drop. The wing veins frame it well, but the deep blue makes the smaller lobe hard to distinguish."
+three-03,C4,03,TL,85.25,8.5,8.5,9,8,"At 2.13s the bridge opens gradually over a pronounced fold. The rolling wave of colour is convincing, though the long blurry shadows make the drops appear raised."
+python-03,C4,03,TC,81.0,8,8,8.5,8,At 2.21s the small lobe draws in and the body stretches upright. Ridges curl into striking but rather regular concentric rings at 5.5s.
+javascript-03,C4,03,TR,75.5,7,8,7.5,8,"By 3.58s the second bead is already a tiny bump in the heavy dark rim. Crisp enlarged ribs stand out, but wing movement and rebound are subdued."
+opencl-03,C4,03,BL,82.5,8,8.5,8.5,8,At 3.58s a bright continuous neck joins amber to cyan over finely grooved scales. The repeated offset glow under each bead distracts.
+perl-03,C4,03,BR,86.0,8.5,8.5,9,8.5,"At 2.13–2.5s the green lobe shrinks into the amber drop and the bead tilts as it settles. Tiny surrounding droplets give scale, though the highlights look mirror-bright."
+swift-03,C4,04,TL,79.75,7.5,8.5,8,8,At 3.58s the amber and cyan lenses retain separate outlines across much of the join. The sweeping colour bands and curved vein give the wing depth.
+c-03,C4,04,TC,83.25,8,8.5,8.5,8.5,"At 3.58s a short neck stretches down to the second bead as the path steepens. The narrow focus shows individual ribs well, although the white glint obscures some."
+java-03,C4,04,TR,78.5,7.5,8,8.5,7.5,At 2.13s the amber and blue beads pull together across a visible waist. The tight high-contrast grid competes with the rippled detail in the water.
+blender-03,C4,04,BL,86.0,8.5,8.5,9,8.5,"At 2.21s the joined drop stretches into a broad oval before rounding again. The enlarged serrated tips track clearly through the water, though the rim fades over pale scales."
+objc-03,C4,04,BR,88.25,8.5,9,9,9,At 3.58s the waist and the light beneath it deform together. Delicate overlapping scales and the curling ribs at the rim keep the darker water legible.
+lua-03,C4,05,TL,78.5,8,7.5,8,8,At 3.58s the fine waist catches light and the turquoise ribs bow through the drop. The muted wing and dark water make the first merger hard to see.
+sql-03,C4,05,TC,83.25,8,8.5,8.5,8.5,"At 2.13s the neck contracts to a small point before the bead flattens. The moving gold glint underneath gives depth, though the last stretch is very dark."
+typescript-03,C4,05,TR,79.25,7.5,8,8.5,8,At 3.58s bright amber ridges fill the larger lobe as it meets the blue bead. The broad fixed highlight and deep shadow make the drop look quite solid.
+kotlin-03,C4,05,BL,85.75,8,9,9,8.5,"At 3.58s the water bridges the dark vein by the wing spot. Fine refracted stripes and scattered pinhead beads give scale, though the glowing crescent underneath is strong."
+rust-03,C4,05,BR,87.5,8.5,9,9,8.5,"At 2.13s the amber lobe draws inward and the bead tilts as it rounds. The layered fan of scales flexes convincingly, with a slight dividing line still visible at 3.58s."
+ruby-04,D1,01,TL,83.0,7.5,9,8.5,8.5,"At 3.79s the beautifully outlined hook hits cleanly, but the foam spreads back left as repeated round curls."
+arm64-04,D1,01,TC,77.75,7.5,8,8.5,7,At 2s the dark pocket opens convincingly beneath the ragged lip. At 5s the foam rises in a stiff marbled sheet.
+rust-04,D1,01,TR,83.25,8.5,8.5,8,8,"At 3.79s the thick falling lip meets textured chop with real weight, though much of the break stays near the left edge."
+torch-04,D1,01,BL,90.25,9,9,9.5,8.5,At 3.71s a compact splash erupts exactly under the lip and grows into a convincing travelling plume against the translucent wall.
+java-04,D1,01,BR,83.5,8,8.5,9,8,At 3.79s fine spray trails over a deep luminous barrel. By 5s the advancing foam forms rather uniform clumps.
+opencl-04,D1,02,TL,60.0,5.5,6.5,6.5,5.5,"At 3.71s a faceted slab of white water hangs over the trough with little visible hollow, then slides across the chop."
+sql-04,D1,02,TC,78.5,7.5,8,8.5,7.5,"At 3.79s foam surges from the left under a striking backlit fold, though the falling sheet has unusually regular vertical stripes."
+objc-04,D1,02,TR,73.5,7,7.5,8,7,At 3.79s the bright tip hits below a deep hollow. The splash expands back to the left at 4.5s before advancing right.
+cpp-04,D1,02,BL,87.5,8.5,9,9,8.5,At 3.71s droplets fall under a thick uneven lip as the first splash rises at left. The break travels convincingly across the luminous face.
+r-04,D1,02,BR,81.75,7.5,8.5,9,8,"At 3.79s spray kicks up beneath a precisely outlined curl, though the foam piles into angular clusters by 5s."
+perl-04,D1,03,TL,71.0,6.5,7.5,8,6.5,"At 3.63s a large splash is spreading from the left well before the narrow tip lands, then mottled foam obscures the barrel abruptly."
+c-04,D1,03,TC,75.25,7.5,7.5,8,7,"At 3.71s the low view gives the falling sheet imposing scale, but its lower edge looks cut straight across the chop."
+python-04,D1,03,TR,64.5,6,6.5,7.5,6,At 3.79s the hook has dwindled to a thin stream above conspicuously striped water. Two separated splash fronts follow at 4s.
+glsl-04,D1,03,BL,87.5,8.5,9,9,8.5,At 3.79s the heavy textured curtain churns up the left trough while golden reflections still move across the dark foreground.
+go-04,D1,03,BR,74.5,7,7.5,8.5,7,"At 3.79s spray streams back beautifully, but the round hollow holds almost unchanged as the lip trickles into comparatively flat water."
+postscript-04,D1,04,TL,73.25,6.5,8,8,7,"At 3.79s a brilliant rim touches down against dark chop, but the separate silver mound entering left at 4s looks metallic."
+lua-04,D1,04,TC,80.75,7.5,8.5,8.5,8,At 3.71s fine spray flies back over the deeply shaded spiral. Foam then balloons around the centre before spreading across the face.
+swift-04,D1,04,TR,66.75,6,7,7.5,6.5,"At 3.79s two splashes start at opposite ends of the streaked barrel, quickly joining into a flat wall of froth."
+metal-04,D1,04,BL,66.0,6,7,7.5,6,At 2s sky shows through under a long undulating lip. At 3.79s foam abruptly rises across almost the full span.
+fortran-04,D1,04,BR,78.5,7.5,8,8.5,7.5,"At 3.71s the plunging edge frames a vast dark opening with convincing spray, though a broad foam strip springs up across its base at once."
+typescript-04,D1,05,TL,75.0,7,8,8,7,At 2s the luminous lip overhangs a striking dark hollow. At 4s a compact splash grows back left away from its tip.
+three-04,D1,05,TC,84.25,8.5,8.5,8.5,8,"At 3.71s the plunging sheet nearly fills the left edge and spray scatters across the chop, though impact is partly below frame."
+kotlin-04,D1,05,TR,70.75,7,6.5,8.5,6.5,"At 3.79s a clear left-hand impact starts a travelling break, but the foreground ripples repeat in conspicuous parallel rows."
+javascript-04,D1,05,BL,74.25,7,7.5,8,7.5,At 3.79s a thin splash marks contact beneath a streaked curl. The barrel has a sharp vertical boundary against a relatively flat sea.
+blender-04,D1,05,BR,79.0,8,8,7.5,8,At 3.63s a lace of foam hangs over detailed chop at eye level. The close crop hides much of the hollow and the crest.
+swift-04,D2,01,TL,77.0,7,8,9,7,At 2s the brilliantly rimmed hollow reads clearly. The 4.5s whitewater rises abruptly into a nearly vertical slab.
+javascript-04,D2,01,TC,73.5,7,7.5,8,7,"At 3.75s the tip kicks up a precise plume, though the upright striped lip and flat surrounding sea weaken the weight."
+java-04,D2,01,TR,87.5,8.5,9,9,8.5,At 3.83s the left edge strikes as sunlight still penetrates the long open shoulder. Convincing rolling foam follows the break right.
+opencl-04,D2,01,BL,60.0,5.5,6.5,6.5,5.5,At 3.75s the pale angular lip looks suspended over the chop and settles with little upward impact spray.
+c-04,D2,01,BR,77.5,7.5,8,8,7.5,"At 3.83s small splashes grow into heavy mottled foam along the diagonal, though the mint lip has a sharply cut lower edge."
+objc-04,D2,02,TL,74.5,7,7.5,8.5,7,"At 3.83s the descending tip breaks into glittering spray, then a single central cloud expands rapidly in both directions."
+glsl-04,D2,02,TC,87.5,8.5,9,9,8.5,At 3.75s the lit curtain hits the far left and peels steadily right above gold reflections. The low viewpoint gives the break scale.
+fortran-04,D2,02,TR,72.75,7,7.5,8,6.5,At 3.67s foam already wells across the hollow ahead of the lip. Visible rings across the translucent barrel distract from the layered surge.
+typescript-04,D2,02,BL,72.5,6.5,8,8,6.5,At 2s a striking turquoise hook projects over the dark hollow. At 3.83s a separate round splash appears in front of the tip.
+arm64-04,D2,02,BR,67.0,6,7,8,6,At 4.5s the break tracks right convincingly but the whitewater curls in long marbled strands that look too viscous.
+rust-04,D2,03,TL,86.5,8.5,9,8.5,8.5,"At 3.75s a passing foreground swell partly hides the impact. Fine lacy spray then rolls over it convincingly, though the hollow stays near the left edge."
+cpp-04,D2,03,TC,82.0,8,8,9,8,At 3.75s spray rises under the first fold and travels right beneath a bright windblown crest. The smooth blue trough has conspicuous parallel streaks.
+go-04,D2,03,TR,71.0,6.5,7.5,8,6.5,At 3.83s several spray patches erupt across the still open hollow at once. The arch then disappears abruptly behind them by 4.5s.
+postscript-04,D2,03,BL,75.0,6.5,8,8.5,7.5,"At 3.83s the glowing outlined curl strikes precisely, but by 4.5s two separate glassy heaps of foam weaken the continuous break."
+three-04,D2,03,BR,82.5,8,8.5,8.5,8,At 3.75s the steep jade curtain fills the left foreground before a powerful rightward surge. Repeated vertical streaks flatten the falling water.
+kotlin-04,D2,04,TL,70.75,7,6.5,8.5,6.5,At 3.75s spray rises under the advancing lip. The regular metallic ridges in the foreground remain oddly separate from the impact.
+torch-04,D2,04,TC,84.25,8.5,8.5,8.5,8,"At 3.83s the first plume spreads sideways over rolling foreground chop, then races along the curling face. The hollow takes until 2.5s to read clearly."
+r-04,D2,04,TR,75.75,7,8,8,7.5,At 3.83s white flecks fly back into a finely outlined hollow. The foam then builds in chunky clusters largely toward the left.
+perl-04,D2,04,BL,62.0,5.5,6.5,7.5,5.5,"At 3.67s a broad speckled mass already fills much of the circular hollow before the narrow lip hits, obscuring the impact."
+lua-04,D2,04,BR,80.75,7.5,8.5,8.5,8,At 3.83s a small jet rebounds inside the deep green curl. The backlit contours and fine spray hold together as foam spreads in both directions.
+python-04,D2,05,TL,69.5,6.5,7,8,6.5,"At 3.83s the narrow tip makes a distinct splash. By 4s a second, disconnected plume rises at far left over conspicuously patterned chop."
+metal-04,D2,05,TC,61.0,5.5,6.5,7,5.5,At 2s the wavy lip projects far out over a black hollow. At 3.83s foam springs up across its entire width with jagged dark gaps.
+blender-04,D2,05,TR,76.5,7.5,8,7.5,7.5,At 3.83s a close curtain of lacy foam meets the chop and throws up convincing spray. The framing cuts off much of the hook at 2s.
+ruby-04,D2,05,BL,85.75,8,9,9,8.5,At 3.75s the translucent striped curl hits precisely behind the outlined chop. The layered foam rolls toward the viewer in distinctive spirals.
+sql-04,D2,05,BR,76.0,7,8,8.5,7,"At 3.75s the lit green shoulder stands out as foam advances from the left. The falling sheet has a stiff, nearly rectangular edge."
+java-04,D3,01,TL,83.5,8,8.5,9,8,"At 3.7s the luminous curtain hits at the left edge and peels convincingly right, though the foreground chop barely shifts."
+typescript-04,D3,01,TC,77.75,7.5,8,8.5,7,"At 3.8s a thick lip caps a beautifully dark hollow, but the splash grows into a single blunt mound by 5s."
+lua-04,D3,01,TR,83.5,8,8.5,9,8,"At 2s fine spindrift flies above a deeply shaded curl. The contour lines follow its turn beautifully, though the foam looks blocky at 5s."
+python-04,D3,01,BL,69.5,6.5,7,8,6.5,"At 3.7s the arch dwindles to a thin vertical trickle, then two separate banks of lumpy foam rise at 4s."
+cpp-04,D3,01,BR,86.0,8.5,8.5,9,8.5,"At 3.7s droplets precede the thick falling edge into the trough. The spray rolls right in uneven peaks, with some overly smooth streaks beneath the curl."
+fortran-04,D3,02,TL,81.25,8,8,9,7.5,"At 3.7s the rim lands over a deep hollow. The first splash spans much of the barrel at once, then rolls forward in convincing layers."
+perl-04,D3,02,TC,67.0,6,7,8,6,At 3.6s a mottled plume already obscures the left side before the thin hook lands. By 4s it almost completely hides the luminous arch.
+sql-04,D3,02,TR,74.5,7,7.5,8.5,7,"At 3.7s a luminous green shoulder rises against the dark hollow, but the lip falls like a pleated curtain above repetitive ripples."
+rust-04,D3,02,BL,91.5,9,9.5,9,9,At 3.8s the thick ragged lip folds into the chop beside the camera. Foam strands tumble across the moving foreground as the break recedes right.
+javascript-04,D3,02,BR,73.5,7,7.5,8,7,"At 3.8s a small isolated jet shoots up beneath a broad curling wall. Fine windblown spray gives scale, but the sea beneath looks flat."
+go-04,D3,03,TL,78.5,7.5,8,8.5,7.5,"At 3.8s the descending jade curl kicks up fine spray, but the larger foam erupts across the hollow away from the contact point."
+opencl-04,D3,03,TC,54.0,5,6,5.5,5,At 3.7s a jagged white slab hangs over the trough. The foreground swells convincingly but the lip barely curls or darkens.
+arm64-04,D3,03,TR,72.75,7,7.5,8,6.5,At 3.7s a heavy mottled curtain closes over a glowing face. By 5s the splash has a distracting marbled texture.
+kotlin-04,D3,03,BL,71.25,7,7,8,6.5,"At 3.7s the falling edge sweeps right over a luminous hollow, though the foreground ripples repeat in rigid rows."
+metal-04,D3,03,BR,66.0,6,7,7.5,6,At 2s the bright hook undulates like a ribbon above a black patch. At 3.8s foam rises across most of the barrel at once.
+blender-04,D3,04,TL,79.0,8,8,7.5,8,At 3.8s the fraying edge lands heavily beside the camera. The tight crop sells scale but obscures much of the hook at 2s.
+postscript-04,D3,04,TC,77.0,7,8,9,7,At 2s the bright rim curls crisply around a deep hollow. By 5s the foam looks like a heap of glass beads.
+c-04,D3,04,TR,77.5,7.5,8,8,7.5,"At 3.75s the broad falling sheet meets the chop and bursts outwards, though the lip has a sharply cut, angular lower edge."
+objc-04,D3,04,BL,81.25,8,8,9,7.5,At 3.8s spray kicks back into the dark barrel and rises into a convincing sunlit plume. Diagonal streaks across the face look coarse.
+torch-04,D3,04,BR,87.5,8.5,9,9,8.5,"At 3.75s a low splash fans out from the first contact and tracks right beneath an uneven translucent arch, with convincing depth from the nearby swells."
+r-04,D3,05,TL,83.5,8,8.5,9,8,At 3.7s the foamy tip strikes beneath a crisply outlined curl. The spray scatters naturally but the chop forms regular bands.
+ruby-04,D3,05,TC,85.75,8,9,9,8.5,"At 3.8s the thin lit arch releases a puff exactly at contact. The gold-edged swells frame it beautifully, though the foam repeats circular shapes."
+three-04,D3,05,TR,77.5,7.5,8,8,7.5,"At 3.7s the low viewpoint makes the plunging wall imposing, but long vertical streaks and the cropped hook make it look like a waterfall."
+swift-04,D3,05,BL,65.5,6,6.5,8,6,At 3.7s foam starts rising far left of the falling tip. By 5s it has become a nearly flat white screen with a straight right edge.
+glsl-04,D3,05,BR,83.5,8,8.5,9,8,"At 3.8s the thick lip sends up spray that travels right across the green face. The low golden reflection is vivid, but the foam turns stringy at 5.5s."
+javascript-04,D4,01,TL,82.0,8,8,9,8,"At 3.79s the descending lip kicks up a compact plume which spreads into dense foam, though the barrel has a conspicuously abrupt right edge."
+r-04,D4,01,TC,84.25,8,8.5,9,8.5,At 3.63s the bright rim meets the trough and curved bands lead deep inside the tube. The foam builds in slightly chunky clumps.
+postscript-04,D4,01,TR,76.0,7,8,8.5,7,"At 3.79s the glowing rim strikes below a deep shadow, but by 5s the spray forms oddly metallic tangled masses."
+arm64-04,D4,01,BL,76.75,7.5,8,8,7,"At 3.7s the broad diagonal falling sheet convincingly crosses the lit wall, though the foam at 5s looks like streaked paste."
+python-04,D4,01,BR,74.5,7,7.5,8.5,7,At 3.7s the end of a well-defined arch thins to a narrow stream. At 4s a separate rounded puff springs up underneath.
+cpp-04,D4,02,TL,86.0,8.5,8.5,9,8.5,"At 3.7s the nearest edge hits first, with droplets falling into the dark hollow ahead of a convincing rightward collapse."
+fortran-04,D4,02,TC,74.5,7,7.5,8.5,7,"At 3.7s a broad foam line rises inside the dark barrel before the bright tip lands, weakening the connection to impact."
+ruby-04,D4,02,TR,81.5,7.5,8.5,8.5,8.5,At 3.79s the tip splashes precisely against the foreground ridges. The clean striped curl resolves into very regular round foam shapes.
+c-04,D4,02,BL,72.5,7,7.5,7.5,7,"At 3.63s the low angle gives the falling lip real scale, though its sharp bottom edge and uniform bright green look like a sheet."
+kotlin-04,D4,02,BR,68.0,6.5,6.5,8,6.5,"At 3.7s the white front advances beneath a dark opening, but repeated ridges in the foreground and a straight hanging curtain flatten the scene."
+torch-04,D4,03,TL,86.0,8.5,8.5,9,8.5,At 3.71s the uneven lip strikes first at the left and a plume builds along the fold. Foreground swells passing in front give the impact scale.
+go-04,D4,03,TC,81.25,8,8,9,7.5,"At 3.79s droplets scatter below the dark arch. The foam rolls right convincingly, though at 5s the sea behind clears very abruptly."
+typescript-04,D4,03,TR,78.5,7.5,8,8.5,7.5,At 3.79s the luminous heavy tip lands beside a deep hollow. By 5s the white water forms a nearly uniform mottled mass.
+sql-04,D4,03,BL,74.5,7,7.5,8.5,7,At 3.71s a clean curtain drops beside a glowing jade patch. The regularly spaced ripples and chunky foam at 5s reduce the sense of scale.
+swift-04,D4,03,BR,69.5,6.5,7,8,6.5,"At 3.79s the streaks curl around a clear dark tube, but separate splashes merge by 4.5s into a flat wall with an abrupt vertical edge."
+glsl-04,D4,04,TL,87.5,8.5,9,9,8.5,At 3.79s the left edge strikes while gold reflections still run into a translucent green hollow. The break travels convincingly down the face.
+blender-04,D4,04,TC,72.5,7,7.5,7.5,7,"At 3.63s the huge near lip sheds long white strands, but the close crop hides much of the curling profile and the hollow."
+opencl-04,D4,04,TR,58.5,5.5,6,6.5,5.5,At 3.7s an opaque jagged slab of foam hangs over the face. By 4.5s it slides right with little impact spray or hollow visible.
+lua-04,D4,04,BL,83.5,8,8.5,9,8,At 3.7s contour lines wrap a deep hollow as the tip lands. At 4.5s the splash expands in distinct cloudlike chunks.
+rust-04,D4,04,BR,86.5,8.5,9,8.5,8.5,At 3.79s the falling wall meets uneven foreground swells and at 4.5s froth churns into them. The side angle partly hides the hook.
+metal-04,D4,05,TL,66.0,6,7,7.5,6,At 2s the wavy tip hovers above a black patch. At 3.79s dark flecks appear as a whole line of foam erupts at once.
+java-04,D4,05,TC,83.5,8,8.5,9,8,"At 3.7s the low edge begins to strike beneath a luminous crest. The impact travels right, though the remaining arch keeps a very regular shape."
+perl-04,D4,05,TR,67.0,6,7,8,6,"At 3.63s a high mottled splash already crosses the left foreground before the slender tip hits on the right, obscuring the tube abruptly."
+three-04,D4,05,BL,82.5,8,8.5,8.5,8,At 3.7s long streaks stretch down the close lip like a waterfall. The plume at 4.5s has convincing depth and weight.
+objc-04,D4,05,BR,77.0,7.5,7.5,8.5,7.5,At 3.79s the bright tip splashes below a strong dark arch. By 4.5s the spray has risen in one rather compact cloud.
+c-05,E1,01,TL,78.5,7,8,9,8,"At 3.3s gold folds travel in crisp waves, but the rigid overhead arms make the pivot look mechanical."
+fortran-05,E1,01,TC,83.25,8,8.5,8.5,8.5,"At 3.25s the broad hem dips in soft waves and rings distort the backlight beautifully, though the courtyard has little recession."
+r-05,E1,01,TR,82.5,8,8.5,8.5,8,"At 3.4s the face lingers through the shoulder turn and petals curl past the arms, but the water rings look drawn over the tiles."
+python-05,E1,01,BL,82.0,8,8,9,8,At 3.4s the shoulders lead the trailing leg and ripples break up the reflection. The angular hem feels a little stiff.
+go-05,E1,01,BR,87.5,8.5,9,9,8.5,"At 3.3s the free leg sweeps wide as the head holds its gaze, with clear rings under the toe and luminous folds curling upward."
+torch-05,E1,02,TL,90.25,9,9,9.5,8.5,"At 4.5–5.5s the hem tilts, dips on one side and hangs heavy again as the wrists unfurl. Raking light picks out every layer."
+objc-05,E1,02,TC,82.0,8,8,9,8,"At 3.3s the pivot sends broad rings across the tile borders, though the tiers bunch into sharp corners at the sides."
+glsl-05,E1,02,TR,80.25,7.5,8,9,8,"At 3.25s the toe and reflection meet convincingly amid fresh rings, but the shoulders and chin turn quite rigidly together."
+metal-05,E1,02,BL,77.75,7.5,7.5,8.5,8,"At 3.4s the bright rings expand clearly inside the mosaic, though the straight raised arms and shallow backdrop limit the sense of depth."
+kotlin-05,E1,02,BR,82.0,8,8,9,8,At 3.3s the head holds front while the arms sweep past and the hem rolls. Petals lose definition against the rose hedges.
+perl-05,E1,03,TL,76.75,7,8,8.5,7.5,"At 3.25s a broad wave sweeps across the skirt, but its outer edge straightens into a stiff blade above the convincing rings."
+javascript-05,E1,03,TC,81.0,8,8,8.5,8,At 3.4s the layers lift unevenly over crossed shoes and petals rise past her shoulders. The pale rings fade into a busy reflection.
+rust-05,E1,03,TR,88.5,8.5,9,9.5,8.5,At 3s the moving viewpoint reveals the tiled water under a tilted skirt. At 5s she draws her hands in before a particularly clear opening gesture.
+typescript-05,E1,03,BL,83.25,8,8.5,8.5,8.5,At 3.3s the ruffles undulate above an exceptionally clear toe ripple. Her head stays bowed even as the arms open at 5.5s.
+opencl-05,E1,03,BR,78.5,7.5,8,8.5,7.5,"At 3.4s the legs cross low with a pronounced knee bend, though the shoes look blocky and the gold tiers flatten together."
+cpp-05,E1,04,TL,78.0,7.5,7.5,9,7.5,At 3.3s the toe pivots through a tight ring while petals climb to eye level. The strong floor pattern competes with the reflection.
+ruby-05,E1,04,TC,78.25,7.5,8,8,8,"At 3.3s the wide skirt rolls in long waves framed by nested arches, but most petals stay near the feet and ripples nearly disappear."
+sql-05,E1,04,TR,87.5,8.5,9,9,8.5,At 3.25s the free leg extends through a shower of backlit petals and the toe makes a small splash. The outer skirt tips look pointed.
+three-05,E1,04,BL,90.25,9,9,9.5,8.5,At 3.4s deep folds trail the turning waist as the arches shift in perspective. The layered skirt keeps swinging after the 4.5s stop.
+postscript-05,E1,04,BR,75.25,7,7.5,8.5,7.5,"At 3.3s bright ripples surround the shoe, but the legs look straight and angular and the raised arms barely vary through the spin."
+arm64-05,E1,05,TL,76.0,7,7.5,8.5,8,"At 3.3s the toe sits squarely in a fine ring, though the evenly spaced wavy bands move together like a single sheet."
+java-05,E1,05,TC,83.5,8,8.5,9,8,At 3.4s the free foot sweeps behind as bright rings distort the reflection. The skirt folds are dramatic but settle quite early by 5s.
+blender-05,E1,05,TR,85.0,8.5,8.5,8.5,8.5,At 3.4s bright folds sweep past the lens and droplets leap off the toe. Shadow under the arcade makes her reflection difficult to see.
+lua-05,E1,05,BL,84.25,8,8.5,9,8.5,"At 3.3s her gaze lingers as the shoulders turn, and petals climb past the lanterns. The toe stays centered in the thin paired ripples."
+swift-05,E1,05,BR,79.25,7.5,8,8.5,8,"At 3.3s the crossed leg and wide rings read clearly, but the deep radial pleats make the dress look more like a folding fan than separate ruffles."
+ruby-05,E2,01,TL,78.25,7.5,8,8,8,"At 2.2s a wave rolls across the broad gold hem, but the reflection is so broken that the pivot rings lose definition."
+r-05,E2,01,TC,82.5,8,8.5,8.5,8,At 2.3s the layers spread successively above the toe ring. The upper tiers look quite stiff as they return to cones by 5.5s.
+metal-05,E2,01,TR,86.0,8.5,8.5,9,8.5,At 2.2s petals rise past the backlit folds while bright ripples visibly bend the reflected leg. The hands approach the top edge.
+swift-05,E2,01,BL,86.5,8.5,9,8.5,8.5,"At 4.5s the foot lowers ahead of the still billowing pleats, giving convincing weight. Raised fingers nearly leave the frame at 2.2s."
+perl-05,E2,01,BR,84.25,8,8.5,9,8.5,At 2.3s the two sides of the skirt undulate at different heights above spreading rings. The torso remains very upright throughout.
+fortran-05,E2,02,TL,83.25,8,8.5,8.5,8.5,At 3.875s the toe stays centered as the bright hem sweeps over expanding rings. The single dominant arch limits the sense of recession.
+glsl-05,E2,02,TC,85.25,8.5,8.5,9,8,"At 3.8s the arm sweeps around with the shoulders and the ruffles curl upward independently, though the edge looks sharply pointed."
+lua-05,E2,02,TR,84.25,8,8.5,9,8.5,"At 3.875s the fine gold piping stays distinct across rolling folds. The foot rings are thin, almost drawn circles."
+opencl-05,E2,02,BL,79.25,7.5,8,8.5,8,"At 3.875s the lead shoe lies nearly flat through the pivot, weakening the balance, but petals stand out well against the deep arcade."
+cpp-05,E2,02,BR,79.75,8,7.5,9,7.5,At 3.875s petals spiral well above the shoulders and the toe anchors ripples. Angular folds break up the bright gold bands.
+java-05,E2,03,TL,79.25,7.5,8,8.5,8,"At 3.875s the reflected calf follows the pivot cleanly, but the peaked hem draws in quite abruptly by 4.5s."
+rust-05,E2,03,TC,83.5,8,8.5,9,8,At 3.875s light from the distant arches breaks into ripples at her shoe. The tightly zigzagged tiers look unusually rigid.
+three-05,E2,03,TR,87.5,8.5,9,9,8.5,"At 3.875s layered folds sweep across the bright courtyard in a tilted wave, with good separation between petals, dancer and trees."
+go-05,E2,03,BL,82.5,8,8.5,8.5,8,"At 3.875s the extended leg swings clear of bright expanding rings, though the ruffles bunch into a very flat stack."
+torch-05,E2,03,BR,91.5,9,9.5,9,9,At 3.875s a long diagonal wave crosses the skirt as the feet cross over concentric rings. The hem still trails to one side at 5s in the slanting light.
+javascript-05,E2,04,TL,81.75,8,8,8.5,8.5,At 3.875s the free foot tucks neatly behind the pivot as the hem dips. The arcade looks shallow beyond the reflective floor.
+sql-05,E2,04,TC,87.5,8.5,9,9,8.5,At 3.875s light catches the waving skirt and fingertips against long floor shadows. The bright little splash at the pivot remains sharply legible.
+python-05,E2,04,TR,78.5,7.5,8,8.5,7.5,"At 3.875s ripples spread clearly through the mirrored columns, but the sharp zigzags of the hem look more like folded paper than heavy cloth."
+kotlin-05,E2,04,BL,83.5,8,8.5,9,8,At 3.875s concentric ripples broaden beneath the crossed legs. Petals blend into the flower borders and some gold edges look jagged.
+arm64-05,E2,04,BR,76.5,7,8,8,8,At 3.875s the gold bands follow nearly identical waves and the planted leg stays rod straight. The last frame shows a clear opening of both hands.
+objc-05,E2,05,TL,82.0,8,8,9,8,At 3.875s the raised foot crosses the supporting leg over bright spreading rings. The bodice remains rigid through the turn.
+blender-05,E2,05,TC,80.0,8,8,8,8,"At 3.875s foreground petals sweep across the flared skirt, but the shoe and reflection disappear into the very dark pool."
+typescript-05,E2,05,TR,86.0,8.5,8.5,9,8.5,At 3.875s successive folds roll over the crossing feet as rings spread almost to the tiled border. The final arm extension looks stiff.
+postscript-05,E2,05,BL,78.5,7.5,8,8.5,7.5,"At 3.875s the bright scalloped tiers billow above clearly reflected arches, but the raised shoe appears disconnected from the ankle."
+c-05,E2,05,BR,81.0,8,8,8.5,8,At 3.875s the lifted knee opens out over clear concentric ripples. The broad flaring tiers have stiff sawtooth edges.
+opencl-05,E3,01,TL,83.5,8,8.5,9,8,"At 3s the ruffles roll independently above a convincing reflection, though the raised knee stays quite fixed."
+arm64-05,E3,01,TC,83.25,7.5,8.5,9,9,"At 3s the gold lines sweep cleanly across the disc, but the tiers undulate in mechanical unison."
+objc-05,E3,01,TR,83.5,8,8.5,9,8,"At 3s the kicked-up hem and bright rings convincingly frame the pivot, with some sharp kinks in the trim."
+r-05,E3,01,BL,77.75,7.5,8,8.5,7,At 1.5s the bent leg breaks through the right side of the dress before a well-balanced spin.
+three-05,E3,01,BR,87.5,8.5,9,9,8.5,"At 2.9s a heavy fold travels across the shaded underside as petals spiral out, giving the skirt real weight."
+postscript-05,E3,02,TL,79.25,7.5,8,8.5,8,"At 3s the scalloped tiers and expanding rings read clearly, but the arms hold a stiff square pose."
+perl-05,E3,02,TC,81.0,8,8.5,8.5,7,"At 1.5s the leg protrudes through the skirt on the right, though the broad waves at 3s distort the reflection beautifully."
+java-05,E3,02,TR,79.25,7.5,8,8.5,8,"At 4.5s both feet are already together and the disc is collapsing quickly, shortening the sense of momentum."
+glsl-05,E3,02,BL,85.25,8.5,8.5,9,8,"At 3s the turning knee and curling hem stand out against softly lit arches, with slight roughness around the shoulders."
+python-05,E3,02,BR,82.0,8,8,9,8,"At 3s the lifted foot crosses neatly behind the pivot and rings spread outward, though the ruffles form rather sharp zigzags."
+kotlin-05,E3,03,TL,84.25,8,8.5,9,8.5,"At 3s the pivot stays centered in spreading rings as petals sweep past the lens, though some disappear against the roses."
+c-05,E3,03,TC,79.5,7.5,8,9,7.5,"At 3s the foot anchors the spin clearly, but the densely folded metallic trim looks rigid and jagged."
+ruby-05,E3,03,TR,78.25,7.5,8,8,8,At 3s the very wide hem rolls convincingly while the rings are hard to distinguish against the warm tiles.
+rust-05,E3,03,BL,86.75,8.5,9,9,8,"At 5s she draws her hands inward before opening them again as the skirt drops, a convincing finish in hazy side light."
+lua-05,E3,03,BR,82.5,7.5,8.5,9,8.5,"At 3s a clean rolling wave crosses the gold borders above distinct rings, though the torso remains exceptionally vertical."
+swift-05,E3,04,TL,78.5,7.5,8,8.5,7.5,"At 3s deep pleats rotate above convincing water, but the gold stripes break into disconnected dashes."
+torch-05,E3,04,TC,87.5,8.5,9,9,8.5,"At 4.5s the hem surges up in front then tips sideways at 5s as the feet land, giving the fabric convincing inertia."
+fortran-05,E3,04,TR,81.5,7.5,8.5,8.5,8.5,"At 3s the skirt sweeps wide against striking backlight, though the elbows hold a fixed angular shape."
+sql-05,E3,04,BL,81.75,8,8.5,8.5,7.5,"At 3s petals rise clearly against the luminous arches, but the hem stretches into sharp dangling points."
+typescript-05,E3,04,BR,84.25,8,8.5,9,8.5,"At 3s the asymmetric arms counterbalance a layered disc over distinct rings, with a slightly rigid supporting leg."
+go-05,E3,05,TL,83.5,8,8.5,9,8,"At 3s the vivid planted shoe stays centered in ripples, though the lifted leg swings rather stiffly under the disc."
+cpp-05,E3,05,TC,77.75,7.5,7.5,8.5,8,"At 3s the hem curls vividly and petals climb, but the busy tile pattern obscures the rings and reflection."
+javascript-05,E3,05,TR,81.0,8,8,8.5,8,"At 3s a deep asymmetric fold travels across the dress above a broken reflection, with relatively faint foot rings."
+blender-05,E3,05,BL,84.25,8.5,8.5,8.5,8,"At 5s her hands draw back then spread as the broad hem falls in waves, though dark water hides the foot contact."
+metal-05,E3,05,BR,84.25,8,8.5,9,8.5,"At 3s a clear spiral of petals and bright expanding rings surround the pivot, though the gold folds look sharply creased."
+typescript-05,E4,01,TL,88.25,8.5,9,9,9,"At 3.33s the gold hems undulate in distinct layers over a convincing toe pivot, though the torso stays quite upright."
+kotlin-05,E4,01,TC,85.75,8,9,9,8.5,At 3.25s petals pass in front of the luminous skirt and deep arcade. The raised leg holds a fairly fixed angle.
+cpp-05,E4,01,TR,79.5,7.5,8,9,7.5,"At 3.42s the toe anchors clear rings, but the dense broken gold highlights distract from the fabric motion."
+java-05,E4,01,BL,78.5,7.5,8,8.5,7.5,"At 3.33s the disc has dramatic reach but folds into sharp overlapping points, then closes early by 4.5s."
+r-05,E4,01,BR,78.25,7,8.5,8.5,7.5,"At 3.25s the petals sweep past a graceful crossed leg, but the lower tier twists into a thin stiff lip on the left."
+python-05,E4,02,TL,80.25,7.5,8,9,8,"At 3.33s the rings expand beautifully around the shoe, though the hem forms sharp zigzags and the lifted foot hangs stiffly."
+opencl-05,E4,02,TC,81.75,7.5,8.5,9,8,"At 3.42s the petal spiral stands out against softly receding columns, but the thick disc moves nearly as one unit."
+torch-05,E4,02,TR,92.5,9,9.5,9.5,9,"At 4.5–5.5s the hem keeps traveling after the torso stops, dipping unevenly into place in striking shafts of sunlight."
+ruby-05,E4,02,BL,80.5,7.5,8.5,8,8.5,"At 3.33s the wide sweep has a clean scalloped silhouette, though the petal spiral stays low and the ripple is faint."
+blender-05,E4,02,BR,82.5,8,8.5,8.5,8,"At 5–5.96s the wrists draw in and unfold expressively while the skirt bounces down, though dark water obscures the reflection."
+three-05,E4,03,TL,83.5,8,8.5,9,8,"At 3.33s the toe stays centered on the blue mosaic as rings spread, but the fast hem blurs into dark bands."
+swift-05,E4,03,TC,84.25,8,8.5,9,8.5,At 3.42s the supporting foot and widening rings align beautifully. The glossy skirt holds a fairly rigid dome.
+c-05,E4,03,TR,75.25,7,7.5,8.5,7.5,"At 3.33s petals rise high against the bright arch, but the elbows stay locked overhead and the ruffles form angular spikes."
+javascript-05,E4,03,BL,86.0,8.5,8.5,9,8.5,"At 3.25–3.42s successive folds curl across the front as the feet cross, with the pivot clearly mirrored in the water."
+glsl-05,E4,03,BR,83.5,8,8.5,9,8,"At 3.25s the vivid petal arc and rings outline the turn against soft arches, though the hem curls up stiffly at both ends."
+lua-05,E4,04,TL,84.25,8,8.5,9,8.5,"At 3.33s the smooth layered waves read clearly against teal walls, though the high arm pose changes little in the spin."
+go-05,E4,04,TC,83.5,8,8.5,9,8,"At 3.42s the free leg extends over beautifully reflected rings, but the bright ruffles bunch into a stiff upturned rim."
+perl-05,E4,04,TR,74.5,7,8,8.5,6,"At 1.5s the raised knee visibly pokes through multiple tiers on the right, distracting from the polished mirrored courtyard."
+objc-05,E4,04,BL,83.5,8,8.5,9,8,"At 3.33s a distinct sweep of petals follows the reaching hand, with convincing concentric rings and somewhat angular folds."
+sql-05,E4,04,BR,82.5,8,8.5,8.5,8,"At 3.25s the asymmetrical dipping hem and airborne petals give the turn energy, though the rings look drawn onto the tiles."
+metal-05,E4,05,TL,86.0,8.5,8.5,9,8.5,At 3.33s a broad spiral of petals clears the shoulders as the crossed feet pivot above bright rings. The hem feels a little rigid.
+postscript-05,E4,05,TC,79.5,7.5,8,9,7.5,"At 3.42s the gold edges break into speckles in motion, though the reflected ripples and rising petals read well."
+arm64-05,E4,05,TR,85.0,8,8.5,9,9,"At 3.33s the outstretched arm leads the turn and the gold borders form clean waves, albeit with very regular spacing."
+fortran-05,E4,05,BL,83.25,8,8.5,8.5,8.5,At 3.25s the large disc catches strong backlight over expanding rings. The single prominent arch gives little sense of recession.
+rust-05,E4,05,BR,87.5,8.5,9,9,8.5,"At 5–5.96s the hands fold toward the chest and open as the uneven hem settles, with soft light revealing the long arcade."
+objc-06,F1,01,TL,87.5,8.5,9,9,8.5,"At 3.25s the head dips as foam climbs and the crest streams back. The feather layers light beautifully, though the bike barely rocks."
+r-06,F1,01,TC,82.25,8,8.5,8,8.5,At 3.63s the far wing arcs up in crisp tiers while the near one fans back. The spray looks fluffy and the body rides very level.
+lua-06,F1,01,TR,82.5,8,8.5,8.5,8,At 3.25s the scarf buckles and the bill opens with the gust. The spray briefly forms stiff glassy spikes.
+kotlin-06,F1,01,BL,86.0,8.5,8.5,9,8.5,At 3.25s the bill dives toward the bars before a very wide recovery by 3.63s. The angular wave looks almost crystalline.
+cpp-06,F1,01,BR,86.5,8.5,9,8.5,8.5,"At 3s a blink anticipates the impact. By 4s the wings reach in opposite directions against glowing droplets, though the small crank is hard to read."
+go-06,F1,02,TL,86.0,8.5,8.5,9,8.5,"At 3.25s the eyelid shuts, then the eye snaps open as the pouch swings low. Expressive timing, though the wing tips fan quite rigidly."
+c-06,F1,02,TC,90.0,9,9,9,9,At 3s the rider crouches and by 3.63s the wing sweeps out through bright falling drops. Rim light separates even the overlapping feathers.
+metal-06,F1,02,TR,82.5,8,8.5,8.5,8,At 3.63s the round body dwarfs the frame beautifully against a towering crest. The far wing gets lost behind the head and the handlebars disappear into the breast.
+opencl-06,F1,02,BL,81.5,8,8.5,8,8,At 3.25s the bird squints into a convincing sheet of spray. By 3.63s the near wing still looks bunched into a fan behind the shoulder.
+javascript-06,F1,02,BR,78.25,7.5,8,8,8,At 3.63s the fine crest blows back as the water clears the wall. The near wing trails low and the torso hardly shifts under the gust.
+python-06,F1,03,TL,86.0,8.5,8.5,9,8.5,"At 3.25s the scarf kicks up just ahead of the wings and by 3.63s bright droplets cross the wheel. Strong depth, though the foam has angular chunks."
+blender-06,F1,03,TC,76.0,7.5,7.5,8,7.5,At 3.63s the startled gape reads well above the spray. The near wing looks like a thin continuous sheet and hides much of the far wing.
+glsl-06,F1,03,TR,82.5,8,8.5,8.5,8,"At 3.25s the eye shuts and bill drops convincingly. By 4s the dark primaries spread like thick spokes, drawing focus from the beautifully curved bike."
+three-06,F1,03,BL,83.25,8,8.5,8.5,8.5,"At 3.25s the crest streams back against glowing foam. The camera pulls quite far out by 4s, making the pedals small during the recovery."
+typescript-06,F1,03,BR,86.0,8.5,8.5,9,8.5,"At 3.25s a blink and deep duck lead into a huge asymmetric spread at 4s. The scarf gives wind direction, though the wave fades quickly."
+torch-06,F1,04,TL,82.5,8,8.5,8.5,8,"At 3.63s the ribbed pouch swings open and the bird hunkers down against a mist of spray. The stiff, pointed tips rise almost as one."
+perl-06,F1,04,TC,86.0,8.5,8.5,9,8.5,"At 2.5s a crest rolls in ahead of the rider and breaks behind it by 3.25s. Lovely layered wing lift, though the bike stays very level."
+fortran-06,F1,04,TR,81.0,8,8,8.5,8,At 3.63s a wide gape and uneven wings sell the surprise. The round body barely tips and the rising wave has a rigid striped edge.
+swift-06,F1,04,BL,82.25,8,8.5,8,8.5,At 3.63s the near wing fans beautifully against the sun but the splash has already subsided. The pullback makes the pedals small.
+rust-06,F1,04,BR,89.25,9,9,9,8.5,At 3.42s the eye shuts amid sunlit droplets as the scarf streams back. The broad wing sweep resolves into a particularly clear chin lift at 5.5s.
+java-06,F1,05,TL,81.0,8,8,8.5,8,"At 3.63s the dark far wing extends over the bars while the near wing lifts. Clear balancing pose, though the spray is a nearly featureless glow."
+postscript-06,F1,05,TC,83.25,8,8.5,8.5,8.5,"At 3.63s the pouch drops into a pronounced curve under the open bill. The feather fan is clean, but the thighs look like rigid cylinders."
+arm64-06,F1,05,TR,82.75,8.5,8,8.5,8,"At 3.25s the eyelid narrows and the scarf flips up before the wing sweep. The spray forms a small, very regular fan of beads."
+ruby-06,F1,05,BL,80.0,8,8,8,8,At 3.33s the blink and low bill convey the impact well. The splash resembles shards and both wings largely overlap by 4s.
+sql-06,F1,05,BR,82.0,7.5,9,8,8.5,"At 3.63s the glowing pouch and bright chain links stand out, but the far wing aligns with the open bill. The view stays nearly broadside throughout."
+javascript-06,F2,01,TL,82.5,8,8.5,8.5,8,"At 3.6s the staggered wings fan out beautifully against flying spray, though the torso stays unusually level over the saddle."
+objc-06,F2,01,TC,86.0,8.5,8.5,9,8.5,"At 3.3s the head dips into the gust before the layered wings spread, then the chin rises distinctly by 5s. The long wheel shadows ground the bike."
+postscript-06,F2,01,TR,82.5,8,8.5,8.5,8,At 3.25s a rather cylindrical wave rises behind beautifully lit red mudguards. The opening bill stretches the pouch as the wings rise.
+fortran-06,F2,01,BL,77.5,7.5,8,8,7.5,"At 4s the far wing reaches forward under the bill while the close wing reaches back. The surprised glance works well, but the body barely turns with the wings."
+three-06,F2,01,BR,81.5,8,8.5,8,8,At 3.25s the luminous spray silhouettes both legs. The pullback gives the wings space but leaves the bike smaller through the recovery.
+cpp-06,F2,02,TL,86.0,8.5,8.5,9,8.5,"At 3s the eye squeezes shut, then the bill opens and the near wing sweeps toward camera. The angled opening makes the move to profile particularly clear."
+java-06,F2,02,TC,76.0,7.5,7.5,8,7.5,"At 3.6s the far wing spreads above the handlebars, but the torso stays rigid and repeating dark rows on the sea weaken the depth."
+perl-06,F2,02,TR,81.5,8,8.5,8,8,At 3.6s long dark primaries separate cleanly over the breaking crest. The head and full pouch barely recoil as the wings rise.
+glsl-06,F2,02,BL,84.25,8.5,8.5,8.5,8,At 3.25s the rider ducks and blinks against a wall of spray before fanning the tips outward. The low curved frame and rotating wheel markers read clearly.
+opencl-06,F2,02,BR,80.0,8,8,8,8,At 3.25s the eye narrows and the bill pitches down while the feet keep driving. At 3.6s the near wing bunches into a bulky fan.
+rust-06,F2,03,TL,87.5,8.5,9,9,8.5,"At 3.4s the rider flinches shut-eyed in sunlit spray. The far wing follows the near one into a huge V, with the red scarf still streaming."
+python-06,F2,03,TC,74.0,7,8,7.5,7,At 3.6s both feet appear bunched at the top of the crank with the lower pedal exposed. The raised black tips stand out beautifully over the sea.
+c-06,F2,03,TR,83.25,8,8.5,8.5,8.5,At 3.6s the sunlight outlines individual lifted feathers and droplets over the red frame. The head remains unusually steady through the burst.
+lua-06,F2,03,BL,79.75,7.5,8.5,8,8,At 3.25s the splash rises in stiff pointed shards. By 3.6s the long layered wing sweeps over clearly splayed webbed toes.
+ruby-06,F2,03,BR,78.5,8,7.5,8,8,At 3.3s the bill drops and pouch bulges before the wings fan back. The two wings overlap heavily at 4s against a fairly flat cliff.
+sql-06,F2,04,TL,84.75,8,9,8.5,8.5,"At 3.6s the backlit pouch glows above a sharply detailed chain and red fenders. The far wing lines up behind the open bill, muddying its silhouette."
+torch-06,F2,04,TC,86.0,8.5,8.5,9,8.5,At 3.3s the head ducks and the crest blows back before the black tips shoot up. The feet keep turning clearly through the burst and the chin rises by 5.5s.
+blender-06,F2,04,TR,71.5,7,7.5,7,7,"At 3.6s fine droplets cross the rear wheel, but the near wing stretches into a blurry dark sheet and the far wing stays mostly hidden."
+metal-06,F2,04,BL,81.5,8,8.5,8,8,At 3.6s the near wing curls up in distinct rows against a large foaming wave. The pullback leaves the small bicycle and pedal action harder to read.
+kotlin-06,F2,04,BR,80.25,8,8,8.5,7.5,At 3.3s the bird bows toward the bars before spreading its wings nearly edge to edge. The splash behind it breaks into angular glassy spikes.
+typescript-06,F2,05,TL,86.0,8.5,8.5,9,8.5,At 3.25s the rider ducks into the scarf and blinks before throwing the wings across nearly the full frame. The pedals and chain stay legible beneath.
+go-06,F2,05,TC,81.0,8,8,8.5,8,At 3.6s the wide eye looks back over a dipped bill as golden spray climbs behind. The white outer feathers meet the black tips in an abrupt step.
+r-06,F2,05,TR,78.25,7.5,8,8,8,At 3.6s the sharply separated tips nearly touch the rear wheel while the far wing arches high. The white splash is diffuse and the body hardly rocks.
+arm64-06,F2,05,BL,79.25,8,8,8,7.5,At 3.25s the scarf kicks up and the pouch stretches as the bill opens. The spray forms a conspicuously round cluster of beads.
+swift-06,F2,05,BR,81.5,8,8.5,8,8,"At 3.6s the raised wing shows intricate overlapping feathers, though the far tips merge with the crest. The chin lift by 5.5s is particularly clear."
+blender-06,F3,01,TL,72.5,7,7.5,7.5,7,"At 3.33s the bill opens against glittering droplets, but the near wing lifts like a stiff sheet and hides most of the far one at 4s."
+arm64-06,F3,01,TC,81.0,8,8,8.5,8,"At 3.21s the bird squeezes its eye shut as the scarf snaps up. Both wings fan clearly by 4s, though the spray looks like rods tipped with beads."
+opencl-06,F3,01,TR,82.5,8,8.5,8.5,8,At 3.25s the rider ducks into a convincing curtain of spray. The near wing bunches into overlapping lobes before the long dark feathers spread at 4s.
+rust-06,F3,01,BL,89.25,9,9,9,8.5,At 3.33s the raised brow and opening bill lead into a wide two-wing brace against sunlit spray. The feet slow on the cranks during the scare and resume clearly by 5s.
+objc-06,F3,01,BR,82.5,8,8.5,8.5,8,"At 3.33s the crest sweeps back and the neck dips as the wings rise. The luminous breaker and long shadows give depth, though the white foam loses detail."
+perl-06,F3,02,TL,86.0,8.5,8.5,9,8.5,At 3.33s the far wing leads the near one as the beak opens. The rotating gold wheel reflectors stay clear through the brief pause in pedalling.
+lua-06,F3,02,TC,77.5,7.5,8,8,7.5,At 3.25s the bill flexes and the webbing is especially clear on the high foot. The burst thins into stiff isolated spikes by 3.33s.
+three-06,F3,02,TR,85.0,8.5,8.5,8.5,8.5,"At 3.21s the crest blows back against a luminous breaker. The rider shifts forward under unevenly raised wings at 4s, then lifts its chin decisively by 5.5s."
+sql-06,F3,02,BL,83.75,8,9,8,8.5,At 3.33s the light through the ribbed pouch and individual chain links is striking. The torso stays nearly horizontal and the far wing competes with the bill at 4s.
+go-06,F3,02,BR,80.0,8,8,8,8,"At 3.25s the bird shuts its eye and dips into the spray, then springs up. At 4s the far wing lines up with the head, obscuring its attachment."
+c-06,F3,03,TL,86.5,8.5,9,8.5,8.5,"At 3.21s the eye looks back at a tall turquoise breaker as the rider crouches. Strong contact shadows and the big feather fan sell the recovery, though the far wing is partly hidden."
+fortran-06,F3,03,TC,81.0,8,8,8.5,8,"At 3.25s the bird glances back with its bill wide open and feet braced. The staggered spread at 3.5s is expressive, though the torso stays very upright."
+kotlin-06,F3,03,TR,76.0,7.5,7.5,8,7.5,"At 3.21s the eye shuts and bill dips as the wave peaks. The black tips silhouette clearly at 4s, but the legs look stiff and the coat of feathers very uniform."
+typescript-06,F3,03,BL,82.5,8,8.5,8.5,8,"At 3.25s the bill drops and the scarf lifts as the bird coasts. Both wings stretch beautifully across the frame by 4s, though the small splash nearly disappears behind the rider."
+java-06,F3,03,BR,72.5,7,7.5,7.5,7,At 3.33s the spread starts with a small bill opening and little change in posture. The far wing merges with the handlebar at 4s and the sea shows conspicuous parallel bands.
+postscript-06,F3,04,TL,81.0,8,8,8.5,8,"At 3.33s the pouch stretches as the wings unfurl and the rider coasts. The red frame and moving spokes read clearly, though the wave has a hard domed top."
+metal-06,F3,04,TC,76.0,7.5,7.5,8,7.5,At 3.25s the eye springs open against a rising translucent wave. The bicycle is slight under the round body and the legs cross awkwardly above the crank.
+swift-06,F3,04,TR,82.5,8,8.5,8.5,8,At 3.33s sunlight catches the spray and separated neck feathers as the webbed feet brace on the curved frame bike. The far wing appears to sprout from the crown at 4s.
+cpp-06,F3,04,BL,85.0,8.5,8.5,8.5,8.5,"At 3.21s the eye looks back and the shoulder feathers lift before the wings reach out at different heights. The opening camera arc gives depth, though the bicycle looks small."
+python-06,F3,04,BR,85.25,8.5,8.5,9,8,"At 3.33s the scarf and wings lift as foam spills over the wall. The crouch and high chin at 5.5s give a clear recovery, though the foam breaks into angular chunks."
+r-06,F3,05,TL,78.25,7.5,8,8,8,"At 3.33s the wings begin a staggered fan against bright mist. The eye and short curved bill change little as the crest passes, weakening the surprise."
+glsl-06,F3,05,TC,84.25,8.5,8.5,8.5,8,"At 3.25s the head ducks, eyelid closes and neck feathers bristle in the spray. The near wing bunches into an awkward knot before the long dark tips fan out."
+ruby-06,F3,05,TR,81.0,8,8,8.5,8,"At 3.33s the scarf kicks up and the eyelid drops over a widening pouch. The crisp chain and spoke shadows help ground the bike, though the wave looks like blue shards."
+javascript-06,F3,05,BL,79.75,7.5,8.5,8,8,At 3.33s the fine crest bends and the wings separate against sweeping bright spray. The legs keep turning but the back and neck barely respond to the gust.
+torch-06,F3,05,BR,86.0,8.5,8.5,9,8.5,"At 3.21s the rider blinks and bends forward with the broad webbed foot down. The ribbed pouch opens, black tips sweep high by 4s and the bill rises proudly by 5.5s."
+ruby-06,F4,01,TL,80.0,8,8,8,8,"At 3.29s the scarf kicks up as the bird flinches, but at 4s the two wings overlap behind it and obscure the balance gesture."
+cpp-06,F4,01,TC,89.25,9,9,9,8.5,"At 3.63s the startled glance and asymmetric sweep of the primaries sell a genuine correction over the little bike, with sparkling backlit spray."
+go-06,F4,01,TR,82.5,8,8.5,8.5,8,"At 3.21s a blink leads into a bold V against the luminous spray, though the torso stays remarkably level through the gust."
+blender-06,F4,01,BL,77.5,7.5,8,8,7.5,"At 3.63s droplets scatter beautifully across the wall, but the near wing looks like one rippling sheet and masks much of the far wing."
+fortran-06,F4,01,BR,85.0,8.5,8.5,8.5,8.5,At 3.13s the blink and opening bill anticipate a remarkably clear two-wing spread at 4s. The wave is already drifting out of shot.
+swift-06,F4,02,TL,86.0,8.5,8.5,9,8.5,"At 3.13s the blink and dipping bill lead into a beautifully legible spread at 4s, though the wave has already passed out of shot."
+sql-06,F4,02,TC,81.5,8,8.5,8,8,At 3.63s the chain and opposed feet are particularly clear. The far wing shows through the open beak and the almost side-on start limits the camera move.
+objc-06,F4,02,TR,86.0,8.5,8.5,9,8.5,"At 3.5s the bird leans into the gust and the crest sweeps back against the spray, then the long neck straightens into a proud finish."
+c-06,F4,02,BL,86.5,8.5,9,8.5,8.5,At 3.63s sun picks out individual overlapping feathers and droplets cross the spokes. The wings tuck back quite abruptly by 4.5s.
+glsl-06,F4,02,BR,82.5,8,8.5,8.5,8,At 3.29s the bird shuts its eye and dips towards the bars as a convincing wall of water rises. The dark tips curl into a stiff fan at 4s.
+three-06,F4,03,TL,85.0,8.5,8.5,8.5,8.5,At 3.13s the crest kicks up and eye squeezes shut in the sunlit spray. The low head under raised wings at 4s makes the final lift convincing.
+rust-06,F4,03,TC,90.0,9,9,9,9,"At 3.63s the scarf trails between huge, clearly separated wings as spray crosses the turning feet. The lean and recovery give the bicycle weight."
+java-06,F4,03,TR,77.5,7.5,8,8,7.5,"At 3.63s sharply separated dark feathers fan out on both sides, though the stiff upright chest and striped sea weaken the impact."
+r-06,F4,03,BL,78.25,7.5,8,8,8,At 3.63s the near wing fans down towards the rear tyre with lovely layering. The small burst stays low and the face barely reacts.
+metal-06,F4,03,BR,80.0,8,8,8,8,"At 3.63s the plump bird cocks its head as white water rises. The soft distant hills give scale, though the far wing nearly disappears behind the head."
+kotlin-06,F4,04,TL,82.75,8.5,8,8.5,8,At 3.21s the head ducks almost onto the handlebar before both wings rise. The angular shards of water behind it look rather solid.
+javascript-06,F4,04,TC,77.5,7.5,8,8,7.5,"At 3.63s fine shaggy feather texture catches the light, though both wings sweep back like a long tail and the rider barely shifts weight."
+python-06,F4,04,TR,87.5,8.5,9,9,8.5,At 3.63s spray glints across the frame and spokes as the teal scarf lifts between the wings. The hilltop tower briefly crowds the eye.
+perl-06,F4,04,BL,83.25,8,8.5,8.5,8.5,At 3.63s the finely layered feathers fan out against the receding spray. The bicycle keeps a convincing cadence but the long bill barely lifts at the end.
+arm64-06,F4,04,BR,79.25,8,8,8,7.5,"At 3.21s the scarf snaps upward as the bird squints, then the wings unfurl beautifully. The spray forms an oddly regular ball of spikes."
+opencl-06,F4,05,TL,81.0,8,8,8.5,8,At 3.63s the wide eye and parted bill register the surprise against a convincing shower of drops. The near wing bunches awkwardly at the shoulder.
+typescript-06,F4,05,TC,85.0,8.5,8.5,8.5,8.5,"At 3.21s the scarf flicks up as the rider ducks. The broad spread at 4s is exceptionally clear, though the splash has already slipped away."
+torch-06,F4,05,TR,87.5,8.5,9,9,8.5,At 3.63s the ribbed pouch stretches below the open bill as fine mist silhouettes the pointed wings. Large webbed feet keep driving opposite pedals.
+postscript-06,F4,05,BL,82.5,8,8.5,8.5,8,At 3.63s the pouch drops dramatically and the feather layers catch warm light. The curling wave at 3.13s looks unusually smooth and solid.
+lua-06,F4,05,BR,81.5,8,8.5,8,8,At 3.63s sunlit drops frame the detailed feather edges against a deep coastal vista. The near wing obscures most of the far one through the spread.

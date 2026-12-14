@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+target=".work/field-$$"
+trap 'rm -f "$target"' EXIT
+objects=""
+for source in wildlife.c [01][0-9]_*.c; do
+    obj=".work/${source%.c}.o"
+    if [ ! -r "$obj" ] || [ "$obj" -ot "$source" ] || [ "$obj" -ot field.h ] || [ "$obj" -ot lens.h ] || [ "$obj" -ot forms.h ] || [ "$obj" -ot build ]; then
+        clang -std=c17 -Wall -Wno-unused-function -Wno-unused-variable -O3 -ffast-math -fno-math-errno -march=native -c "$source" -o "$target"
+        mv -f "$target" "$obj"
+    fi
+    objects="$objects $obj"
+done
+clang $objects -lm -o "$target"
+mv -f "$target" .work/field

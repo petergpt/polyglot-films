@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+[ -f .work/Pelican.jar ] || sh ./build
+export TMPDIR="$PWD/.work"
+exec java -Xms96m -Xmx880m -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -Djava.io.tmpdir="$PWD/.work" -cp ".work/Pelican.jar" RiderKt "$@"

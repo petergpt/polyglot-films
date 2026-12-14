@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+test "$(uname -m)" = arm64 || { printf 'Apple Silicon required\n' >&2; exit 1; }
+mkdir -p .work
+tmp=.work/sculpt.$$
+trap 'rm -f "$tmp" "$tmp.o"' EXIT
+set --
+for src in lens.c ./*.S; do
+    stem=${src##*/}
+    obj=.work/"$stem.o"
+    if [ ! -f "$obj" ] || [ "$src" -nt "$obj" ] || [ vector.inc -nt "$obj" ] || [ build -nt "$obj" ] || { [ "$src" = lens.c ] && [ plates.inc -nt "$obj" ]; }; then
+        clang -std=c11 -ffast-math -O3 -ffp-contract=fast -mcpu=apple-m1 -fno-math-errno -Wall -Wextra -Wno-unused-function -c "$src" -o "$tmp.o"
+        mv -f "$tmp.o" "$obj"
+    fi
+    set -- "$@" "$obj"
+done
+clang -o "$tmp" "$@" -lm
+mv -f "$tmp" .work/sculpt

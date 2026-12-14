@@ -1,0 +1,219 @@
+%!PS
+% A vermilion touring bicycle with cream sidewalls, gilded lugs and a dynamo lamp.
+/rear [-1.065 .66 0] def /front [1.126 .66 0] def /crank [-.119 .582 0] def
+/seat [-.485 1.648 0] def /seatlug [-.398 1.395 0] def
+/headlug [.738 1.499 0] def /forkTop [.859 1.209 0] def
+/radial {2 dict begin /a exch def /r exch def r a cos mul r a sin mul 0 v end}bind def
+/polar {radial v+}bind def
+/sleeve {6 dict begin /r exch def /endp exch def /startp exch def
+ /to exch def /from exch def
+ from to startp vmix from to endp vmix r link end}bind def
+/tyre {
+ 11 dict begin /hub exch def
+ tire .17 29 .02 .15 3 mat 160 14 hub .606 .054 hoop
+ 16#171929 matte 144 8 hub .651 .009 hoop
+ 16#5B433B matte 144 9 hub .588 .047 hoop
+ 16#F6C688 satin
+ [-1 1]{ /sg exch def
+  160 8 hub sg .046 mul zoff .599 .011 hoop
+ }forall
+ 16#292840 enamel 144 8 hub .563 .03 hoop
+ silver metal 144 10 hub .544 .026 hoop
+ brass metal 144 8 hub .529 .011 hoop
+ [-1 1]{
+ /sg exch def /shub hub sg .052 mul zoff def
+ 16#BDAF95 .39 57 .58 .29 1 mat
+ 0 1 11 {
+ /i exch def /angle wheelPhase i 30 mul add sg 7.5 mul add def
+ /a shub .052 angle i 2 mod 2 mul 1 sub 32 mul add polar def
+ /b hub .535 angle polar def a b .0042 thin
+ 6 b a b .908 vmix .005 .008 bar
+ }for
+ ink enamel 24 6 shub .053 .009 hoop
+ brass metal 24 shub sg -.012 mul zoff shub sg .012 mul zoff .06 .06 bar
+ silver metal 20 shub sg .009 mul zoff shub sg .085 mul zoff .033 .023 bar
+ }forall
+ silver metal 24 hub -.053 zoff hub .053 zoff .041 .041 bar
+ /angle wheelPhase 6.5 add def
+ brass metal hub .522 angle polar hub .472 angle polar .009 link
+ 16#3B2B32 matte hub .47 angle polar .011 ball
+ % Small gilded spoke reflectors, a visual cue to clockwise travel.
+ 0 180 180 { /a exch wheelPhase add 7.5 add def
+ gold enamel 10 hub .385 a polar .013 -.003 .021 v a rz Y .043 v* a rz Z .009 v* ell
+ }for
+ end
+}bind def
+/guard {
+ 10 dict begin /hi exch def /lo exch def /hub exch def
+ /body [lo 6 hi {/a exch def [hub .705 a polar .049 a radial Z .083 v* -1]}for]def
+ ruby satin body 16 2 loft
+ red enamel [lo 6 hi {/a exch def [hub .728 a polar .034 a radial Z .081 v* -1]}for]16 2 loft
+ [-1 1]{
+ /sg exch def
+ brass metal [lo 6 hi {hub .722 3 -1 roll polar sg .079 mul zoff}for] .005 Z 7 2 pipe
+ }forall
+ end
+}bind def
+/fork {
+ 14 dict begin
+ [-1 1]{
+ /sg exch def /here front sg .1 mul zoff def /there rear sg .106 mul zoff def
+ verm enamel
+ 18 there seatlug sg .036 mul zoff .023 .031 bar
+ 20 there crank sg .071 mul zoff .027 .041 bar
+ [here here -.09 xoff .087 yoff here -.135 xoff .216 yoff
+ forkTop .08 xoff -.143 yoff sg .094 mul zoff forkTop sg .077 mul zoff forkTop] .0368 Z 15 3 pipe
+ brass metal
+ there seatlug sg .036 mul zoff .038 .092 .028 sleeve
+ there crank sg .071 mul zoff .045 .117 .032 sleeve
+ here .053 .066 .032 24 egg there .067 .052 .035 24 egg
+ silver metal
+ [here there]{
+ /n exch def 6 n sg .032 mul zoff n sg .066 mul zoff .035 .035 bar
+ ink enamel n sg .066 mul zoff .018 ball silver metal
+ }forall
+ 16#937A61 metal
+ there rear .703 160 polar sg .077 mul zoff .008 thin
+ here front .699 151 polar sg .079 mul zoff .008 thin
+ }forall
+ verm enamel
+ 24 crank seatlug .048 .045 bar
+ 24 seatlug headlug .041 .043 bar
+ 28 crank forkTop .051 .062 bar
+ 28 headlug .053 yoff forkTop -.054 yoff .066 .069 bar
+ forkTop -.019 yoff .095 .064 .128 26 egg
+ seatlug .065 ball
+ brass metal
+ crank forkTop .08 .115 .056 sleeve crank forkTop .134 .145 .057 sleeve
+ crank forkTop .892 .937 .067 sleeve
+ crank seatlug .086 .101 .052 sleeve
+ seatlug headlug .045 .065 .045 sleeve seatlug headlug .912 .944 .048 sleeve
+ headlug .053 yoff forkTop -.054 yoff -.007 .074 .072 sleeve
+ headlug .053 yoff forkTop -.054 yoff .125 .148 .072 sleeve
+ headlug .053 yoff forkTop -.054 yoff .747 .791 .072 sleeve
+ headlug .053 yoff forkTop -.054 yoff .84 .904 .073 sleeve
+ % A glint of double coach line on the top tube.
+ [-1 1]{
+ /sg exch def seatlug sg .04 mul zoff headlug sg .041 mul zoff .082 .886 .0033 sleeve
+ crank sg .052 mul zoff forkTop sg .059 mul zoff .172 .876 .0037 sleeve
+ }forall
+ silver metal 20 seatlug seat .033 .037 bar
+ bronze metal seatlug crank .059 yoff -.024 .033 .057 sleeve
+ ink enamel 16 seat -.164 xoff -.053 yoff seat .163 xoff -.055 yoff .023 .02 bar
+ silver metal
+ [-1 1]{/sg exch def
+ [seat -.208 xoff sg .089 mul zoff seat -.118 xoff -.045 yoff sg .054 mul zoff
+ seat .057 xoff -.058 yoff sg .054 mul zoff seat .188 xoff] .011 Z 8 3 pipe
+ }forall
+ /sShape [
+ [seat -.303 xoff .046 yoff 0 0 -1][seat -.265 xoff .032 yoff .059 .162 -1]
+ [seat -.182 xoff .024 yoff .064 .204 -1][seat -.012 xoff .011 yoff .049 .162 -1]
+ [seat .127 xoff .005 yoff .044 .094 -1][seat .235 xoff .001 yoff .041 .076 -1]
+ [seat .279 xoff .006 yoff .006 .01 -1]] def
+ leather satin sShape 24 4 alongX
+ saddleTan satin [sShape{aload pop pop /d exch def /h exch def /p exch def
+ [p .023 yoff h .78 mul d 1.01 mul -1]}forall]24 4 alongX
+ brass metal
+ [-1 1]{/sg exch def seat -.17 xoff sg .2 mul zoff .016 pin seat -.22 xoff sg .181 mul zoff .016 pin}forall
+ end
+}bind def
+/handle {
+ 13 dict begin
+ /stem headlug -.078 xoff .214 yoff def
+ /neck [.835 1.769 0]def
+ silver metal headlug stem .031 link
+ [stem -.042 yoff stem neck -.082 xoff neck] .033 Z 16 4 pipe
+ brass metal stem .048 ball neck .049 ball
+ [-1 1]{
+ /sg exch def
+ /tip [.664 1.813 .49 sg mul] def
+ /grip [.805 1.838 .315 sg mul] def
+ silver metal
+ [neck [.854 1.775 .115 sg mul][.87 1.839 .263 sg mul] grip tip] .023 Y 14 5 pipe
+ leather satin 18 grip tip .037 .041 bar
+ saddleTan matte
+ 0 1 10 { /i exch def grip tip i .09 mul i .09 mul .066 add .042 sleeve }for
+ brass metal grip tip -.016 .058 .043 sleeve grip tip .964 1.031 .044 sleeve
+ tip .028 ball
+ silver metal
+ [grip .031 xoff [.868 1.799 .32 sg mul][.789 1.755 .448 sg mul]] .009 Y 8 4 pipe
+ ink matte
+ [grip .039 xoff [.972 1.744 .228 sg mul][.959 1.519 .183 sg mul]
+ [.785 1.407 .089 sg mul][.813 1.265 .073 sg mul]] .007 Z 8 4 pipe
+ }forall
+ % Bell and chromed tear-drop lamp.
+ brass metal [.846 1.866 .219] .063 .052 .064 24 egg
+ ink satin [.845 1.915 .22] .014 ball
+ brass metal [.843 1.856 .262][.834 1.889 .304] .009 thin
+ [.834 1.89 .305] .016 ball
+ /lamp [1.004 1.484 0] def
+ silver metal headlug -.045 yoff lamp -.033 yoff .02 link
+ ruby enamel
+ [[lamp -.151 xoff 0 0 -1][lamp -.115 xoff .049 .049 -1][lamp -.028 xoff .085 .085 -1]
+ [lamp .038 xoff .091 .091 -1][lamp .068 xoff .08 .08 -1]]24 4 alongX
+ brass metal 36 10 lamp .059 xoff Y .08 v* Z .08 v* .013 .013 ring
+ 16#FFF0B8 .91 15 .12 .64 3 mat lamp .06 xoff .029 .075 .075 24 egg
+ end
+}bind def
+
+% Solve the external tangents of the two gears, and parameterise the chain
+% by arc length. Each roller, connecting plate and tooth follows its gear.
+/chain {
+ 40 dict begin /r .096 def /R .216 def /A rear .161 zoff def /B crank .161 zoff def
+ /offset B A v- def /D offset len def
+ /gamma offset vy offset vx atan def /k r R sub D div def /alpha 1 k sq sub sqrt k atan def
+ /hi gamma alpha add def /lo gamma alpha sub def
+ /a A r hi polar def /b B R hi polar def /c B R lo polar def /d A r lo polar def
+ /straight a b v- len def /big R alpha mul PI mul 90 div def /small r 180 alpha sub mul PI mul 90 div def
+ /L straight 2 mul big add small add def /links L .0377 div round cvi def
+ /at {
+   3 dict begin /n exch links div wheelPhase neg PI mul r mul 180 div L div add fract L mul def
+   n straight lt {a b n straight div vmix}
+   {/n n straight sub def n big lt {B R hi n big div alpha mul 2 mul sub polar}
+    {/n n big sub def n straight lt {c d n straight div vmix}
+     {A r lo n straight sub small div 180 alpha sub mul 2 mul sub polar}ifelse
+    }ifelse
+   }ifelse end
+ }bind def
+ silver metal
+ 32 crank -.171 zoff crank .17 zoff .08 .08 bar
+ brass metal
+ 32 A -.019 zoff A .009 zoff .091 .091 bar
+ 64 8 B .198 .019 hoop
+ 0 1 4 { /i exch 72 mul crankPhase add def 12 B B .194 i polar .04 .021 bar }for
+ 16#65422F metal 56 6 B .21 .011 hoop
+ 0 1 35 { /i exch 10 mul crankPhase add def 6 B .208 i polar B .224 i polar .009 .005 bar}for
+ /linksPts [0 1 links {at}for] def
+ 16#352B33 metal
+ 0 1 links 1 sub { /i exch def linksPts i get linksPts i 1 add get .013 thin }for
+ silver metal
+ 0 2 links 1 sub { /i exch def linksPts i get .011 zoff linksPts i 1 add get .011 zoff .009 thin }for
+ 16#E6B879 metal
+ 0 1 links 1 sub { /i exch def linksPts i get .016 zoff .0065 pin }for
+ end
+}bind def
+/pedalPhase {0 lt {crankPhase 180 add}{crankPhase}ifelse}bind def
+/tilt {pedalPhase 26 add cos 8.5 mul -4 add}bind def
+/pedal {3 dict begin /sg exch def crank .302 sg pedalPhase polar sg .336 mul zoff end}bind def
+/transmission {
+ chain
+ 12 dict begin
+ [-1 1]{
+ /sg exch def /axis crank sg .209 mul zoff def /ped sg pedal def /theta sg tilt def
+ /endp ped sg -.127 mul zoff def
+ silver metal 20 axis endp .031 .024 bar axis .048 ball endp .028 ball endp ped .02 link
+ ink enamel 16 axis sg .034 mul zoff axis sg .059 mul zoff .027 .027 bar
+ brass metal axis sg .056 mul zoff .019 pin
+ /u X theta rz def /vY Y theta rz def
+ ink satin ped u .112 v* vY .023 v* Z .124 v* block
+ silver metal ped sg .124 mul zoff u .105 v* vY .018 v* Z .007 v* block
+ gold enamel ped sg .131 mul zoff u .075 v* vY .012 v* Z .005 v* block
+ }forall
+ end
+}bind def
+/cycle {
+ rear tyre front tyre
+ rear 30 204 guard front 72 162 guard
+ fork handle transmission
+}bind def
+

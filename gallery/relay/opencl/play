@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+case "${1-}" in
+    music) mode=0 ;;
+    world) mode=1 ;;
+    note) mode=2 ;;
+    *) echo 'Usage: ./play music|world|note' >&2; exit 1 ;;
+esac
+test "$#" = 1 || exit 1
+cd "$(dirname "$0")"
+mkdir -p .work
+if ! test -x .work/device || test device.c -nt .work/device; then
+    clang -std=c11 -Wall -Wextra -O2 -framework OpenCL device.c -o ".work/device.$$"
+    mv -f ".work/device.$$" .work/device
+fi
+exec nice -n 10 .work/device "$mode"

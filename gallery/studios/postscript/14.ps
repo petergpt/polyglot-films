@@ -1,0 +1,194 @@
+%!PS
+%%Title: Six in the Morning
+/night <111326> d /onyx <20162a> d /umber <533037> d /red <9d3932> d /gold <e49633> d
+/pearl <fff0b4> d /along <a6552b> d /skyblue <334870> d /mist <ca7662> d
+% A fantastical Thames skyline, seen through the open clock dial.
+/spire {5 dict begin /factor k g tr factor sz
+  night ink -23 -85 46 85 box -25 -94 52 17 box -19 -103 39 17 box
+  [0 -213 17 -103 -18 -103] p -2 -218 4 27 box 0 -209 3 disk
+  <93454d> ink [-17 -105 0 -211 -7 -106] p
+  gold ink 1.1 w -23 -97 24 -97 line 0 -215 0 -221 line
+  -18 8 19 { /xx k xx -69 3 35 box }for
+  u end} b
+/river {
+ g -57 t mul 0 tr
+  7145 srand -80 15 1790 { /xx k
+    g xx 669 tr
+      <7e5169> ink 0 -38 25 57 box
+      /ht r 83 mul 43 add d 0 ht neg r 31 mul 13 add ht 12 add box
+      r .6 gt {10 ht neg 20 sub 3 30 box}if
+      <d99668> ink 6 -50 6 12 box u
+  } for
+  421 663 .68 spire 1051 662 .51 spire
+  <653048> ink
+  772 611 53 43 box 872 591 42 71 box 896 578 17 21 box 903 564 5 34 box
+  871 660 .43 spire
+  g 595 614 tr
+    umber ink -75 -11 150 81 box
+    n -84 0 m -73 -107 -24 -96 -14 -139 c 0 -158 4 -147 16 -139 c
+       43 -83 73 -118 84 -1 c z f
+    night ink -8 -177 16 46 box -2 -189 4 21 box 0 -191 3.6 disk
+    -31 -167 68 7 box
+    n -75 3 m -75 -105 -31 -112 -13 -139 c 2.31 w gold ink s
+    gold ink -68 16 57 { 7 6 39 box}for
+    night ink -93 0 185 9 box -78 51 154 8 box
+    -63 13 66 { /xx k xx 9 9 34 box }for
+    .72 op n -74 15 65 { /xx k xx -3 m xx .74 mul -125 xx .11 mul -102 -3 -140 c}for .8 w s
+    u
+  1263 622 1.43 spire
+  g 1198 641 tr night ink -120 -41 222 74 box
+    0 1 14 { /ii k
+      g ii 16 mul -137 add 0 tr
+       night ink -3 -112 12 111 box 1 -128 3 30 box
+       gold ink 0 -72 2 20 box u
+    }for 0 0 1.09 spire u
+  942 649 .89 spire
+  night ink -135 651 1904 41 box
+  1062 srand 134 { /xx r 1772 mul d
+     g xx 653 tr r .5 gt {<683246>}{night} ifelse ink
+      /ht r 34 mul 6 add d -12 ht neg 44 ht 12 add box
+      [-14 ht neg 5 ht neg 12 sub 26 ht neg] p
+      r .6 gt { gold ink 2 -13 4 8 box 9 -14 4 8 box }if u}repeat
+  g .49 op pearl ink 6412 srand 27 {
+     r 1774 mul 80 sub t 142 mul add r 101 mul 556 add r 431 mul 203 add r 22 mul cloud}repeat u
+ u
+ g 0 661 1600 323 crop
+  gold night 660 878 vg
+  1002 srand .65 op 1.6 w n
+   834 { /xx r 1599 mul d /yy r 214 mul 661 add d
+      xx yy 5.3 mul t 651 mul add cos 16 mul add yy m r 55 mul 2 add -.19 rl
+      r .75 gt { r .45 gt {night}{pearl} ifelse ink s n } if}repeat s
+ u
+ g
+   154 t 1325 mul add 679 tr
+   night ink 0 -39 97 34 box 90 -30 15 29 box 16 -1 7 disk 84 -1 7 disk
+   <c43926> ink -2 -41 94 37 box 91 -21 13 17 box
+   gold ink 0 -24 93 3 box
+   1 11 78 {/dx k pearl ink dx -37 9 11 box dx -18 9 9 box
+      night ink dx 4 add -37 1 11 box dx 4 add -18 1 9 box} for
+   pearl ink 96 -19 5 6 box
+ u
+ g -121 t mul 0 tr
+  0 1 9 { /i k g i 203 mul 717 tr
+    n -4 -37 m 205 -37 l 205 74 l 195 74 l 180 -28 19 -28 11 74 c -4 74 l z night ink f
+    gold ink .94 w 0 -32 207 -32 line
+    darkbridge ink 0 -42 204 8 box -5 -69 4 33 box gold ink 0 -69 3 disk
+  u}for u
+} b
+/darkbridge <2c2536> d
+% Bronze spur wheels. The common pitch gives -N1/N2 as the speed ratio.
+/wheel {17 dict begin /angle k /teeth k g tr angle rot
+  /rad teeth 6.2 mul d /tooth 360 teeth div d
+  /gear {
+    n 0 rad neg 12 add m teeth {
+       tooth -.31 mul rot
+       0 rad neg 8 add l
+       tooth .147 mul rot 0 rad neg 9 sub l
+       tooth .327 mul rot 0 rad neg 9 sub l
+       tooth .146 mul rot 0 rad neg 8 add l
+       tooth .69 mul rot
+    }repeat z
+    0 rad .76 mul moveto 0 0 rad .76 mul 90 450 arc z
+  }def
+  gear g onyx ink eofill u 4.3 w along ink s
+  g gear eoclip n gold ink 1.31 w n
+    0 1 teeth 1 sub { /ii k
+       g ii tooth mul rot 0 rad neg 8 sub m
+         0 rad .19 mul rl s u
+    }for u
+  g 8 {
+     night ink [-14 0 -22 rad -.85 mul 17 rad -.85 mul 12 2] p
+     along ink -12 rad -.85 mul 4 rad .74 mul box
+     gold ink -9 rad -.76 mul 1.5 rad .72 mul box
+     gold ink -4 rad -.856 mul 3.6 disk
+     45 rot
+  }repeat u
+  g night ink 0 0 rad .28 mul disk
+   6 w gold ink 0 0 rad .29 mul circ
+   along ink 0 0 rad .16 mul disk
+   night ink 0 0 rad .135 mul disk
+   gold ink 0 -9 5.1 disk u
+ u end} b
+/clockring {
+  g 802 446 tr
+    n -985 -714 m 993 -714 l 977 677 l -999 693 l z
+     0 448 moveto 0 0 448 90 450 arc z
+    g eoclip n <6a3425> <131527> 4 56 706 glow
+      g gold ink .26 op 1.1 w -935 -539 1911 1214 757 8 hatch u
+      g .71 op onyx ink 1.51 w n -861 23 890 {-635 m 0 1331 rl}for s u u
+    0 1 9 { /ii k ii 2 mod 0 eq {night}{gold} ifelse ink
+      ii 2 mod 1 eq {1.5}{8.6} ifelse w 0 0 445 ii 5.1 mul add circ}for
+    0 1 59 { /ii k
+      g ii 6 mul rot
+        night ink ii 5 mod 0 eq {
+          [-18 -447 -5 -384 0 -374 7 -385 18 -447] p
+          gold ink 0 -415 8 disk
+          pearl ink 0 -415 3 disk
+          along ink 1.7 w n 0 -455 m 0 -427 l s
+          g 0 -484 tr 45 rot night ink -18 -18 36 36 box gold ink 1.7 w -15 -15 30 30 frame u
+        } { -3.7 -447 7.4 21 box }ifelse
+        night ink 0 -474 4 disk
+        gold ink 0 -475 1.93 disk
+      u
+    }for
+    g night ink 4.1 w 0 0 369 circ 1.89 w 0 0 361 circ u
+    g 12 {
+      night ink 4 w n 0 -370 m 0 -331 29 -338 0 -286 c -24 -332 0 -349 0 -370 c s
+      30 rot}repeat u
+  u
+} b
+/hand {6 dict begin /where0 k /sz0 k g where0 rot sz0 sz
+  night ink [0 -366 29 -293 9 -302 9 -91 16 -58 13 59 8 117 -10 117 -16 58 -16 -87 -8 -92 -8 -291 -29 -294] p
+  12 w n 0 -278 m -37 -218 -55 -181 0 -140 c 55 -181 37 -218 0 -278 c s
+  3.7 w along ink n 0 -331 m 0 -18 l 0 129 l s
+  gold ink [0 -341 -6 -314 7 -314] p
+  6 w 0 111 22 circ night ink 0 111 17 disk
+  u end} b
+/plate {
+  /dawn .04 .72 t tween d
+  <192444> <6e5361> dawn cross <bb4d56> <ff9e43> dawn cross 0 586 vg
+  g .87 op <ffbb47> 916 616 dawn 193 mul sub 462 flare u
+  pearl ink 916 666 dawn 197 mul sub 82 disk
+  g 994 srand pearl ink .47 op 39 {
+    r 1654 mul t 277 mul sub r 366 mul 86 add r 511 mul 118 add r 39 mul cloud}repeat u
+  river
+  g 2422 srand
+   /cue .611 1 t range d
+   0 1 41 { /ii k /dx rn 625 mul d /dy r 491 mul d
+      g .595 .654 t tween op night ink
+        957 dx cue mul add 612 dy cue .71 exp mul sub r 41 mul sub tr
+        cue .84 mul .24 add r .67 mul add sz
+        /wing t 1737 mul ii 173 mul add sin 13 mul d
+        n -16 wing m -7 wing .48 mul -3 -5 0 -1 c
+           5 -7 11 wing .31 mul 17 wing 1.17 mul c
+           12 wing .63 mul 5 1 0 3.42 c -6 1.11 -8 wing .77 mul -16 wing c f u
+   }for u
+  clockring
+  % The pendulum continues beneath an accelerated minute hand.
+  g 802 446 tr
+    /elapsed 0 .615 t tween d
+    .77 159 elapsed 21 mul add hand
+    1 -252 252 elapsed mul add hand
+    night ink 0 0 41 disk gold ink 4 w 0 0 37 circ
+    along ink 0 0 24 disk night ink 0 0 17 disk
+    gold ink -2 -5 6.2 disk
+  u
+  /q t 190 mul d
+  g 251 302 tr t 541 mul sin 13 mul rot night ink -13 0 26 649 box
+     gold ink -5 3 3 611 box
+     0 498 101 disk night ink 0 498 87 disk along ink 0 498 83 disk
+     gold ink 0 498 76 disk onyx ink 0 500 65 disk
+     gold ink .91 w n 0 1 30 { /ii k 0 498 tr 11.61 rot 50 0 m 15 0 rl 0 -498 tr}for s
+  u
+  138 164 35 q wheel 138 505 20 0 q 35 mul 20 div sub wheel
+  -8 740 24 q 35 mul 24 div 5.87 add wheel
+  1480 741 40 q neg wheel 1480 382 18 q 40 mul 18 div 10 add wheel
+  1635 129 30 q 40 mul 30 div neg 2.38 add wheel
+  g .26 op <f97822> 1003 358 301 flare u
+  g .08 .78 t tween .49 mul op <ed8a27> t 410 mul -45 add 89 416 flare u
+  g .06 .615 t tween .49 mul op <fa851c> 1617 t 320 mul sub 821 385 flare u
+  g .555 .62 t tween .75 .63 t tween mul op <ffce62> 805 79 211 flare u
+  g 1413 srand .46 op pearl ink 177 {
+     /vx r t .084 mul add frac 1780 mul 71 sub d /vy r t .47 mul sub frac 1086 mul 92 sub d
+     vx vy r 2.66 mul .31 add disk}repeat u
+} b

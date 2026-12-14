@@ -1,0 +1,281 @@
+#include "vector.inc"
+
+// A Cassini surface passes through its singular case. Two drifting vortices
+// carry a thin film around the neck. All intersections and optics are SIMD.
+plate 7
+  .float 0,0,0,4,2,0,0,0
+  .float 0,0,0,4,2,0,0,0
+  .float 0,0,1,.145,.31,.93,2.3,2.21
+  pass split,2,0,0
+  sheet recoil,prism,14,48,721,0,0,0,0,0,0,0,0,0,53
+finish
+
+.macro eddy x,y,locx,locy,k,spin,rate
+  plus 14,\x,\locx
+  plus 15,\y,\locy
+  sq 13,14
+  fma4 13,15,15
+  scale 13,13,\k
+  fall 13,13
+  affine 12,0,\rate,\spin
+  prod 13,13,12
+  spin 14,15,13
+  li 12,\locx
+  diff \x,14,12
+  li 12,\locy
+  diff \y,15,12
+.endm
+
+kernel split
+  affine 3,1,3.5555556,-1.7777778
+  affine 4,2,-2,1
+  // Hushed violet studio sweep
+  plus 5,4,.86
+  gauss 5,5,5
+  scale 6,3,1.16
+  mad 6,0,.42
+  sin1 6,6,.31
+  affine 6,6,.021,.039
+  prod 6,6,5
+  tint 6,.927,.52,1.23
+  plus 16,16,.006
+  plus 17,17,.004
+  plus 18,18,.018
+  storev 0,16
+  storev 1,17
+  storev 2,18
+
+  // Orthographic intersection with ((x^2+y^2+z^2)+a^2)^2-4a^2*x^2=b^4
+  sin1 5,0,.78,.133
+  scale 5,5,.041
+  storev 3,5
+  spin 3,4,5
+  affine 6,0,.94,.12
+  smooth 6,6
+  affine 7,6,.89,.24
+  affine 8,6,.26,.777
+  sq 7,7
+  quart 8,8
+  sq 9,3
+  prod 10,9,7
+  mad 8,10,4
+  root 8,8
+  diff 10,8,9
+  diff 10,10,7
+  fmls.4s v10,v4,v4
+  storev 4,10
+  pos 11,10
+  root 11,11
+  div4 12,7,8
+  affine 12,12,-2,1
+  prod 5,12,3
+  copy 6,4
+  copy 7,11
+  unit3 5,6,7
+  loadv 12,3
+  neg 12,12
+  spin 5,6,12
+
+  // Backtrace the pigment through the moving swirls.
+  copy 8,3
+  copy 9,4
+  mad 9,11,.167
+  mad 8,0,-.232
+  eddy 8,9,.466,-.13,7.56,-.37,-.61
+  eddy 8,9,-.334,.156,6.91,.422,.58
+  eddy 8,9,.84,.246,23,.49,.121
+  eddy 8,9,-.628,-.362,29,-.272,-.249
+  scale 10,8,1.35
+  mad 10,9,.69
+  mad 10,0,.312
+  si 10,10
+  mad 9,10,.086
+  scale 12,9,2.37
+  mad 12,8,-1.32
+  mad 12,0,-.472
+  si 12,12
+  mad 9,12,.035
+  // Smaller eddies unwind along the falling front.
+  eddy 8,9,.115,.219,41,.156,.352
+  eddy 8,9,-.293,.283,36,-.322,-.216
+  eddy 8,9,.565,-.272,20,.276,.337
+  eddy 8,9,-.752,.076,32,.128,.435
+  scale 14,8,5.73
+  mad 14,9,-1.91
+  mad 14,0,1.13
+  si 14,14
+  mad 9,14,.0191
+  scale 15,9,12.37
+  mad 15,8,4.316
+  mad 15,0,-.89
+  si 15,15
+  mad 9,15,.0114
+  scale 14,8,22.7
+  mad 14,9,25.9
+  mad 14,0,-.73
+  si 14,14
+  mad 9,14,.00421
+  scale 14,8,38.61
+  mad 14,9,-51.53
+  mad 14,0,.32
+  si 14,14
+  mad 9,14,.00274
+  // Optical path and transmitted angle of the film
+  sq 12,7
+  affine 12,12,.557,.443
+  root 12,12
+  affine 13,9,3.212,2.874
+  mad 13,0,-.36
+  prod 13,13,12
+  cos1 16,13,.88
+  cos1 17,13,1.006
+  cos1 18,13,1.168
+  affine 16,16,-.491,.517
+  affine 17,17,-.491,.515
+  affine 18,18,-.491,.551
+  // The enamel underlayer absorbs green at normal incidence.
+  scale 12,17,.71
+  mad 12,18,.24
+  mad 18,17,.48
+  mad 16,18,.066
+  copy 17,12
+  // Fresnel and studio softboxes
+  opp 11,7
+  sq 10,11
+  affine 10,10,1.325,.091
+  affine 14,6,.239,.931
+  prod 10,10,14
+  prod 16,16,10
+  prod 17,17,10
+  prod 18,18,10
+  sum 12,7,7
+  prod 20,5,12
+  prod 21,6,12
+  prod 22,7,12
+  plus 22,22,-1
+  plus 12,21,-.784
+  mad 12,20,-.161
+  gauss 13,12,4029
+  affine 14,22,4,.591
+  smooth 14,14
+  prod 13,13,14
+  plus 15,20,.426
+  gauss 15,15,4.271
+  prod 13,13,15
+  spark 13,1.617,1.72,1.98
+  plus 12,12,.049
+  gauss 13,12,16004
+  prod 13,13,14
+  prod 13,13,15
+  spark 13,.72,.72,.853
+  plus 12,20,.751
+  mad 12,21,.215
+  gauss 13,12,795
+  affine 14,21,3,.81
+  smooth 14,14
+  prod 13,13,14
+  affine 15,22,3.4,.141
+  smooth 15,15
+  prod 13,13,15
+  spark 13,.241,.412,.616
+  plus 12,20,-.908
+  gauss 13,12,1701
+  affine 15,21,-3.11,-.09
+  smooth 15,15
+  prod 13,13,15
+  spark 13,.516,.295,.403
+  plus 12,21,.662
+  mad 12,20,.139
+  gauss 13,12,511
+  spark 13,.122,.041,.159
+  gauss 13,7,493
+  spark 13,.521,.642,.830
+  // Curled lamellae catch light at glancing angles
+  scale 8,9,21
+  mad 8,0,-.31
+  si 8,8
+  pos 8,8
+  quart 8,8
+  sq 8,8
+  prod 8,8,10
+  spark 8,.036,.049,.064
+  plus 12,20,.406
+  plus 13,21,-.622
+  sq 12,12
+  fma4 12,13,13
+  scale 12,12,356
+  fall 12,12
+  spark 12,2.49,2.53,2.74
+  // One subpixel transition between surface and air
+  loadv 10,4
+  affine 10,10,529,.5
+  smooth 10,10
+  loadv 12,0
+  loadv 13,1
+  loadv 14,2
+  diff 16,16,12
+  diff 17,17,13
+  diff 18,18,14
+  fma4 12,16,10
+  fma4 13,17,10
+  fma4 14,18,10
+  copy 16,12
+  copy 17,13
+  copy 18,14
+  zero 19
+next split,1
+
+  
+kernel recoil
+  instance 3,4,5
+  scale 6,3,.47
+  mad 6,5,.168
+  affine 7,0,1,-.674
+  mad 7,5,-.031
+  pos 7,7
+  scale 8,7,38
+  smooth 8,8
+  quart 9,5
+  affine 10,9,.047,.005
+  prod 10,10,8
+  si 16,1
+  co 18,1
+  sin1 11,2,.5
+  prod 11,11,10
+  prod 16,16,11
+  prod 18,18,11
+  cos1 17,2,.5
+  prod 17,17,10
+  co 11,6
+  si 12,6
+  affine 13,4,1.28,.52
+  prod 13,13,7
+  fma4 16,11,13
+  scale 13,13,1.94
+  fma4 17,12,13
+  sq 14,7
+  mad 17,14,-1.69
+  copy 19,5
+  zero 20
+  zero 21
+  zero 22
+next recoil
+
+material prism
+  reflection
+  scale 10,6,.92
+  mad 10,4,.831
+  mad 10,0,.48
+  cos1 16,10,.867
+  cos1 17,10,1.01
+  cos1 18,10,1.43
+  affine 16,16,.078,.081
+  affine 17,17,.079,.082
+  affine 18,18,.093,.121
+  gauss 11,23,8
+  spark 11,.197,.224,.26
+  plus 12,21,-.671
+  mad 12,20,-.16
+  gauss 13,12,22
+  spark 13,.874,.94,1.06
+coat prism

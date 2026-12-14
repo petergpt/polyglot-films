@@ -1,0 +1,62 @@
+[
+  {
+    "name": "One brief, 25 versions",
+    "start": 0.0,
+    "end": 15.416666666666666
+  },
+  {
+    "name": "What each pelican cost",
+    "start": 15.416666666666666,
+    "end": 38.833333333333336
+  },
+  {
+    "name": "Time and blind scores",
+    "start": 38.833333333333336,
+    "end": 79.0
+  },
+  {
+    "name": "Five more tests",
+    "start": 79.0,
+    "end": 105.70833333333333
+  },
+  {
+    "name": "Cost, quality and the Pareto frontier",
+    "start": 105.70833333333333,
+    "end": 168.125
+  },
+  {
+    "name": "How SQL describes a drawing",
+    "start": 168.125,
+    "end": 204.875
+  },
+  {
+    "name": "Where the routes meet",
+    "start": 204.875,
+    "end": 239.75
+  },
+  {
+    "name": "What the C++ compiler did",
+    "start": 239.75,
+    "end": 263.375
+  },
+  {
+    "name": "Assembly and Rust",
+    "start": 263.375,
+    "end": 289.875
+  },
+  {
+    "name": "JavaScript with and without Three.js",
+    "start": 289.875,
+    "end": 313.7083333333333
+  },
+  {
+    "name": "Python, Blender and PyTorch",
+    "start": 313.7083333333333,
+    "end": 347.0833333333333
+  },
+  {
+    "name": "The last word",
+    "start": 347.0833333333333,
+    "end": 361.125
+  }
+]

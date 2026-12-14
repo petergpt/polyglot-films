@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+# Each scene defines the same rendering entry point.
+# Build a separate archive for each one, with its shared core.
+id=0
+for source in Courser.kt Monsoon.kt Butterfly.kt Offshore.kt Rose.kt
+do
+    id=$((id+1))
+    [ -f "$source" ] || continue
+    dst=".work/$id.jar"
+    [ ! -f "$dst" ] || [ "$source" -nt "$dst" ] || [ "Core.kt" -nt "$dst" ] || [ "build" -nt "$dst" ] || continue
+    out=".work/$id.$$.tmp.jar"
+    kotlinc -J-XX:ActiveProcessorCount=1 -J-Djava.awt.headless=true -J-Xmx600m \
+      -jvm-target 17 -include-runtime Core.kt "$source" -d "$out"
+    mv -f "$out" "$dst"
+done

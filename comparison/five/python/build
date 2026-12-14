@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work" PYTHONDONTWRITEBYTECODE=1
+py="${PYTHON:-python3}"
+command -v "$py" >/dev/null
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+exec "$py" -B - <<'PY'
+import ast, pathlib
+import numpy
+from PIL import Image
+for path in pathlib.Path('.').glob('*.py'):
+    ast.parse(path.read_text(),filename=str(path))
+PY

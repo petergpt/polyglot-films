@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+mkdir -p .work/cache
+export TMPDIR="$PWD/.work" CLANG_MODULE_CACHE_PATH="$PWD/.work/cache" SWIFT_MODULECACHE_PATH="$PWD/.work/cache"
+for pair in 1:Courser 2:Matinee 3:Wing 4:Offshore 5:Court; do
+    id=${pair%:*}
+    src=${pair#*:}.swift
+    [ -f "$src" ] || continue
+    out=.work/scene$id
+    shared=''
+    if [ "$id" != 3 ]; then shared=Canvas.swift; fi
+    if [ -x "$out" ] && [ "$out" -nt "$src" ] && [ "$out" -nt Common.swift ] && [ "$out" -nt main.swift ] && [ "$out" -nt build ] && { [ -z "$shared" ] || [ "$out" -nt "$shared" ]; }; then continue; fi
+    swiftc -O -j 1 -whole-module-optimization -module-cache-path .work/cache Common.swift main.swift $shared "$src" -o "$out.new"
+    mv -f "$out.new" "$out"
+done

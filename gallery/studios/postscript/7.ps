@@ -1,0 +1,179 @@
+%!PS
+%%Title: April on the Polder
+/pine <124539> d /deep <102f35> d /grass <78a842> d /butter <fff3c4> d
+/scarlet <e93c2c> d /brick <ae3225> d /gold <ffc748> d /ash <5b6356> d
+% Perspective foreshortening is applied to the oblique plane of the sails before rotation.
+/mill {12 dict begin /phase k /mag k g tr mag sz
+  n -124 0 m -106 -191 -68 -252 -65 -329 c 77 -331 l 120 0 l z
+  g cut <ebba6d> <854131> -117 42 hg
+   g .53 op deep ink .79 w n -346 8 0 { /yy k -158 yy m 314 0 rl 0 31 258 {yy 97 mul sin 7 mul add 127 sub yy m 0 7 rl}for }for s u
+   [58 -339 13 -69 -94 3 141 29 106 -343] deep ink p
+   0 1 3 { /ii k
+     g 0 ii -76 mul -38 add tr
+      deep ink -41 -27 27 39 box butter ink 1.8 w -40 -26 25 37 frame 0 -28 8 39 box
+      55 -23 15 33 box
+      pine ink -38 -21 20 25 box -59 -26 15 38 box
+      gold ink 1.73 w -28 -21 -28 8 line -36 -9 -16 -9 line u }for
+  u
+  % Timber gallery and braces.
+  g deep ink 5 w n
+    -140 28 141 { /xx k xx -203 m xx .74 mul -129 l xx -204 m xx .57 mul -162 l}for s
+    -152 -211 303 14 box
+    1.7 w n -142 16 151 { -207 m 0 -33 rl}for s
+    -151 -240 302 4 box
+    butter ink -152 -240 303 1.5 box -144 -211 292 3 box u
+  g 0 -340 tr
+    deep ink n -101 29 m -75 -22 -46 -72 -1 -72 c 54 -71 82 -33 113 31 c z f
+    n -104 22 m -53 -76 -26 -53 -6 -76 c 18 -78 64 -49 103 22 c z pine ink f
+    g .74 op grass ink 1.8 w n -94 11 88 {/xx k xx 18 m xx .21 mul -68 0 -70 0 -73 c}for s u
+    deep ink -104 19 216 11 box
+    butter ink 0 -74 6 disk -99 28 202 3 box
+    deep ink -5 -129 5 54 box
+    g 0 -129 tr 1 t 937 mul phase add sin .29 mul add 1 sc 0 129 tr
+    n 0 -131 m -26 -123 -33 -145 -71 -122 c -59 -134 -63 -119 -95 -116 c
+      -70 -99 -38 -113 -29 -113 c -16 -114 -5 -109 0 -112 c z
+    scarlet ink f u
+    g .79 1 sc
+      t -292 mag 134 mul sub mul phase add t 201 mul sin 18 mul add rot
+      4 {
+        g 0 -2 tr
+         deep ink -7 -408 14 411 box
+         butter ink -3 -406 3 336 box
+         [3 -390 62 -388 53 -90 3 -87] path z
+         g cut butter ink -13 -417 97 350 box
+           [25 -403 32 -186 5 -134 7 -397] <f3c77a> ink p
+           g .4 op <d59f67> ink 1.23 w n
+             -397 12 -86 {5 exch m 65 1 rl}for s u
+         u
+         deep ink 3.89 w [5 -394 62 -391 54 -90 4 -87] wire
+         n -382 23 -67 { /yy k -11 yy m 75 1 rl }for 2 w s
+         g .63 op deep ink 1.2 w n 13 10 53 { dup -390 m .91 mul -84 l}for s u
+         redwood ink -7 -401 12 19 box 3 -389 57 11 box
+         butter ink 1.93 w 8 -374 55 -372 line
+         deep ink .88 w 3 -84 -8 -9 line 54 -90 3 -23 line
+        u 90 rot
+      }repeat
+      deep ink 0 0 37 disk butter ink 3 w 0 0 27 circ scarlet ink 0 0 21 disk
+      gold ink 0 0 11 disk
+    u
+  u
+  u end} b
+/redwood <a5312d> d
+/barn {6 dict begin /scale0 k g tr scale0 sz
+  <e47a3e> ink 0 -62 169 63 box brick ink 0 -62 62 63 box
+  [0 -62 32 -110 62 -62] p
+  <41503a> ink [32 -110 133 -110 178 -57 60 -57] p
+  butter ink 3 w [-8 -57 31 -114 136 -112 178 -57] wire
+  deep ink 16 -47 34 46 box 94 -122 12 33 box 18 -75 21 14 box
+  butter ink 2 w 17 -46 32 44 frame 19 -3 47 -44 line 48 -3 19 -45 line
+  77 23 149 { /vx k butter ink vx -41 13 25 box deep ink vx 2 add -39 9 20 box }for
+  u end} b
+/sloop {
+  g 1391 t 475 mul sub 629 t 632 mul sin 2 mul add tr t 682 mul cos 1.4 mul rot
+    darkboat ink [-115 -25 86 -30 69 -4 -75 -3] p
+    scarlet ink -14 -39 79 12 box
+    2.4 w deep ink -15 -217 -15 -26 line
+    butter ink n -10 -202 m 64 -129 59 -86 99 -55 c -11 -44 l z f
+    n -22 -187 m -114 -52 l -22 -47 l -39 -119 -14 -169 -22 -187 c f
+    gold ink [ -20 -137 -26 -112 -74 -105 -56 -129] p
+    brick ink [-16 -216 -16 -203 34 -211] p
+    deep ink .74 w -114 -22 -14 -212 line -16 -215 92 -27 line
+    butter ink 2.1 w -110 -24 86 -29 line
+  u
+} b
+/darkboat <222d39> d
+% A tulip head curls around the stamen. The sway is a travelling wave across the bed.
+/bloom {6 dict begin /shade k /pal k /sway k /q k g tr q sz sway rot
+   g pine ink 3 w n 0 1 m -2 -14 5 -50 0 -73 c s
+     grass ink n -1 -4 m -22 -18 -8 -29 -31 -53 c -6 -38 -4 -32 -1 -4 c f
+     n 2 -12 m 18 -33 8 -38 26 -66 c 21 -37 15 -20 2 -12 c f
+   u
+   g 0 -58 tr sway .39 mul rot
+     shade ink n -19 -36 m -13 -28 -8 -40 -1 -39 c 7 -39 13 -28 19 -35 c
+      16 -12 16 -1 0 2 c -20 -1 -13 -21 -19 -36 c f
+     pal ink n -15 -33 m -4 -23 5 -33 14 -34 c 0 -29 4 -2 -9 -7 c -14 -12 -13 -25 -15 -33 c f
+     pal butter .32 tint n -18 -34 m -8 -21 -17 -15 -6 -7 c -15 -13 -17 -24 -18 -34 c f
+     q 1.7 gt {
+     shade ink n -3 0 m 13 -5 8 -19 18 -37 c 19 -16 16 -2 -3 1 c f
+     pal butter .18 tint n 2 -1 m -4 -15 4 -23 12 -31 c 5 -19 13 -10 2 -1 c f
+     g butter ink .47 op .31 w n 9 { /dx r 20 mul 11 sub d
+       dx -29 m dx -22 dx -12 1 -3 c} repeat s u
+    } if
+   u u end} b
+/stripe {11 dict begin /pal k /idx k
+  /xx idx 173 mul 725 add shift sub d
+  /cx 817 shift .12 mul sub idx 11 mul add d
+  [cx 678 cx 11 add 678 xx 173 add 970 xx 970] pal ink p
+  deep ink .76 w cx 678 xx 969 line
+  g .4 op deep ink n 0 1 6 { /i k cx i 1.57 mul add 678 m xx i 24.7 mul add 970 l}for s u
+  g .39 op butter ink n
+   67 {
+     /dd r d /off r d cx xx dd mix 11 173 dd mix off mul add 682 dd 300 mul add m dd 9 mul .44 add .49 rl
+   }repeat 1.67 w s u
+end} b
+/plate {
+  <2c97ab> <ffe8ac> 0 494 vg
+  g t 307 mul neg 0 tr <fff0c9> ink
+    298 184 1003 148 cloud 698 186 1224 64 cloud 1023 138 528 105 cloud
+    1602 179 608 153 cloud 1710 289 1277 63 cloud
+    <f8d5a1> ink 360 204 848 22 cloud 903 185 639 26 cloud 1436 198 713 31 cloud
+  u
+  g .33 op butter ink 1.28 w n 10 12 590 {0 exch m 1676 0 rl}for s u
+  g deep ink 0 559 1600 371 box
+    802 srand
+    -21 7 1641 { /xx k xx 571 r 24 mul 8 add r 48 mul 17 add ell } for
+  u
+  g 1211 srand 21 t mul neg 0 tr
+    72 570 .43 69 mill 174 578 .24 barn 277 568 .22 barn 671 568 .24 barn
+    789 557 .57 barn 1142 567 .26 -19 mill 1486 567 .48 39 mill
+    368 583 .84 45 mill
+  u
+  grass ink 0 572 1633 102 box
+  g <66a19d> ink 0 591 1683 96 box
+    .8 op butter ink 1.25 w n
+    339 { /yy r 64 mul 601 add d r 1730 mul -88 add yy 19 mul t 513 mul sub sin 41 mul add yy m
+      r 88 mul 4 add -.75 rl }repeat s
+    .8 op pine ink 2.1 w n 131 {r 1672 mul -62 add r 61 mul 597 add m r 113 mul 0 rl}repeat s u
+  g .5 op darkboat ink 2.2 w n
+    68 { /yy r 29 mul 627 add d 1337 t 475 mul sub yy 13 mul t 403 mul add cos 34 mul add yy m r 75 mul .241 rl }repeat s u
+  g sloop .45 op butter ink 1.3 w n
+    66 { 1420 t 475 mul sub r 194 mul add r 22 mul 633 add m r 47 mul 0 rl}repeat s u
+  g .61 op <52a52a> ink 0 661 1683 76 box
+     1024 srand pine ink 1.4 w n 343 {r 1620 mul 689 m rn 8 mul r -39 mul rl}repeat s u
+  /shift t 361 mul d
+  /tulips [ <e83726> <ffae23> <eb4781> <fef4c5> <fd6647> <d82a27> <ef7598> <fff3c6> <ee5028> <ffc52a> <d52a4e> <fb8641> ] d
+  pine ink 0 678 1600 318 box
+  43 srand -20 1 22 { /ix k ix tulips ix 24 add 12 mod get stripe }for
+  g 53 srand
+  0 1 8 { /j k
+     /depth j 8 div d /size .19 depth sq 1.96 mul add d
+     -44 1 122 { /idx k
+       j 8927 mul idx add 387 mul 124801 add srand /xx idx size mul 20 mul shift size mul .54 mul sub 626 add rn 9 mul size mul add d
+       /yy depth sq 298 mul 736 add size rn mul 7 mul add d
+       /shade tulips idx 72 add 7 idiv j add 12 mod get d
+       /angle xx .347 mul t 795 mul sub j 89 mul add sin 9 mul rn 11 mul add d
+       xx -106 gt xx 1770 lt and
+        { xx yy size angle shade shade deep .46 cross bloom } if
+     }for
+   }for u
+  g
+    0 1 24 { /q0 k g
+       1731 q0 187639 mul add srand r pop r pop
+       /xf q0 112 mul rn 16 mul add shift 2.48 mul sub -78 add d
+       /yf 1092 rn 74 mul add d
+       /sa xf .241 mul t 638 mul sub sin 11 mul rn 9 mul add d
+       /q0shade tulips q0 11 mod get d
+       xf -202 gt xf 1814 lt and {
+        xf yf r 1.48 mul 2.45 add sa q0shade q0shade deep .41 cross bloom
+       } if u
+    }for
+  u
+  g 918 srand 57 {
+    /xx r t .92 mul add frac 2010 mul -224 add d
+    /phase r 3241 mul d /cy r 400 mul 519 add d
+    /col tulips r 12 mul cvi get d
+    g xx cy phase t 923 mul add sin 39 mul add tr
+      phase t 782 mul add rot r .6 mul .3 add sz
+      col ink n 0 0 m -9 -11 1 -22 14 -11 c 13 -3 4 4 0 0 c f u
+  }repeat u
+} b

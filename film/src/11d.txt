@@ -1,0 +1,14 @@
+0.02 So what did SQL actually do here?
+3.01 Our coder wrote the outline of this foot
+4.96 in SVG,
+6.21 a way of describing shapes with text.
+8.51 That outline stays the same.
+10.44 For each frame,
+11.51 the SQL query uses the time
+13.70 to calculate where the pedal is,
+15.55 and how the leg has to bend
+17.20 to reach it.
+18.72 It writes those new positions
+20.00 into a fresh SVG drawing.
+22.26 A separate program paints that drawing,
+24.17 pixel by pixel.

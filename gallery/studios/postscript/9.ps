@@ -1,0 +1,157 @@
+%!PS
+%%Title: Alignment at Giza
+/gold <f5b63f> d /sand <ffd97f> d /white <ffface> d /lapis <112b45> d /night <080f25> d
+/ochre <c57529> d /brown <863b24> d /jasper <b84321> d /turquoise <1b837f> d
+% Gold leaf sun, a moving dark body and a corona carved into the sky.
+/eclipse {11 dict begin
+  g 807 197 tr
+    g 4181 srand
+      1.2 w 0 1 288 { /ix k
+        g ix 1.25 mul rot
+         /len r 177 mul 59 add sw mul 9 add d
+         /alpha0 r .51 mul .17 add sw .72 mul .18 add mul d
+         alpha0 op white ink
+         n 0 -132 m 0 len neg rl s
+         ix 9 mod 0 eq { .95 sw mul op n -4 -136 m 0 len 1.64 mul neg 143 sub l 4 -136 l z f }if
+        u
+      }for
+    u
+    white ink 0 0 136 disk
+    g .33 op <fff190> 0 0 254 flare u
+    g
+      /dx 1 t 2 mul sub 284 mul d
+      n 0 0 136 0 360 arc cut
+      sky night sw .74 mul .22 add tint dx 1 141 disk
+    u
+    g sw .76 mul .17 add op white ink 2.85 w 0 0 137 circ
+      5.4 w .61 sw mul op 0 0 143 circ u
+    .65 .98 sw tween .115 add 1 min op
+    g .75 sw mul op n 0 0 134 0 360 arc 0 0 491 360 0 arcn eoclip n
+      <d7edf7> 0 0 197 flare u
+    g
+      /df dx abs 5 sub abs 28 div 1 min d
+      1 df sub dx abs 11 div sat mul op t .5 ge {0}{180}ifelse rot <fffbb2> 135 0 181 flare
+      white ink 136 0 12 disk
+    u
+  u end} b
+/pyramid {15 dict begin /ht k /wd k /s2 k /s1 k g tr wd ht sc
+   [0 0 .58 -1 1.02 0] path z
+   g cut s1 ink -.08 -1.3 1.26 1.46 box
+     s2 ink [.58 -1 .69 .02 1.04 .02] p
+     g .48 op s2 ink .002 w n 0 1 67 {
+       /jj k /yy jj -67 div d -.05 yy m 1.18 0 rl
+       jj 2 mod 1 eq {.024}{0}ifelse .036 1 {yy m 0 .016 rl}for
+     }for s u
+     g .52 op gold ink .0024 w n 87 {r r neg m r .052 mul 0 rl}repeat s u
+     g .51 op lapis ink .00181 w .56 -1 .56 1.03 .12 .013 hatch u
+     white gold sw tint [.49 -.84 .58 -1 .7 -.84] p
+     g .48 op <614633> ink [.58 -1 .586 -.839 .677 -.839] p u
+     white ink .009 w n 0 0 m .58 -1 l s
+   u
+  u end} b
+/horizon {6 dict begin
+   /sand1 <d88029> <8c4e30> sw cross d
+   /sand2 <9b4c21> <1b2942> sw cross d
+   0 619 sand1 sand2 573 192 pyramid
+   879 594 <d39a4e> <735141> sw cross <924426> lapis sw cross 727 259 pyramid
+   344 632 <e6a03c> <855636> sw cross <7d3426> lapis sw cross 799 299 pyramid
+   n -80 593 m 164 592 303 562 516 611 c 747 666 932 571 1084 598 c 1287 628 1512 589 1700 526 c
+     1700 949 l -80 949 l z
+   g cut <e8a748> <533747> sw cross <a9491e> <142339> sw cross 582 833 vg u
+   g .71 op <ffce6a> <a95f34> sw tint
+     n 0 633 m 441 552 889 761 1439 582 c 1036 781 314 615 -73 722 c z f u
+   g .84 op <be581e> <39283c> sw tint
+     n -42 653 m 253 632 803 774 1640 580 c 920 793 473 728 -12 748 c z f u
+   g .43 op gold ink .97 w n 760 {
+     /xx r t .018 mul add frac 1898 mul 98 sub d xx r 124 mul 627 add m r 51 mul -.72 rl }repeat s u
+ end} b
+% Lotus capitals, reeded shafts and bands of inlaid stone.
+/lotus {7 dict begin /mult k g tr mult sz
+   g n -101 -604 m -88 -377 -95 -173 -112 -39 c 105 -39 l 93 -365 80 -413 103 -604 c z cut
+    night light -84 71 hg
+    g .47 op deepstone ink .79 w n 213 {
+       /xx rn 124 mul d xx r 672 mul neg m r 38 mul 6 add rn .64 mul rl}repeat s u
+    g .46 op deepstone ink 6 w n -109 15 103 { /xx k xx -595 m xx 1.16 mul -26 l }for s
+       gold ink .89 w n -109 15 103 { /xx k xx -594 m xx 1.16 mul -37 l }for s u
+    -587 23 -493 { /yy k deepstone ink -145 yy 287 17 box
+       gold ink -129 yy 228 3 box
+       turquoise night sw .55 mul tint -121 yy 7 add 251 6 box}for
+    g .56 op lapis ink -106 -426 222 97 box u
+    g 2.2 w -89 31 99 { /xx k
+      gold ink [xx -349 xx 14 add -374 xx 31 add -349 xx 14 add -403] wire
+      jasper ink xx 14 add -368 4 disk
+      turquoise ink xx 14 add -382 4 disk
+      gold ink xx 14 add -400 7 disk }for u
+    gold ink -117 -428 232 4 box -115 -331 239 4 box
+    deepstone ink -132 -145 258 18 box -131 -175 262 14 box
+    gold ink -142 -168 288 5 box -139 -143 279 2 box
+    g .45 op deepstone ink 1 w n
+      -422 46 -41 {-113 exch m 246 0 rl}for s u
+   u
+   g n -108 -579 m -112 -640 -153 -684 -177 -746 c 179 -746 l 149 -673 108 -631 99 -579 c z cut
+     deepstone light -137 105 hg
+     g 1.82 w 0 1 9 { /ix k /xx ix 34 mul 152 sub d
+      n xx -731 m xx .93 mul -663 xx .76 mul -623 xx .58 mul -606 c
+        xx .74 mul 29 add -637 xx .96 mul 29 add -683 xx 28 add -733 c z
+        g ix 2 mod 1 eq {turquoise}{jasper}ifelse deepstone sw .45 mul tint f u gold ink s
+      n xx 14 add -725 m xx .67 mul -622 l s }for u
+     deepstone ink -155 -618 307 21 box gold ink -162 -608 316 3 box
+   u
+   g
+    0 -247 tr
+    g deepstone ink 0 0 59 disk gold ink 1.66 w 0 0 54 circ 0 0 48 circ
+      0 0 26 disk jasper ink 0 0 22 disk
+      24 { gold ink [ 0 -43 -2 -29 3 -30] p 15 rot }repeat
+      turquoise ink 0 0 9 disk gold ink 0 0 5 disk
+    u
+    g -66 0 tr gold ink 1.9 w [-13 34 1 8 1 -39 -13 -49] wire
+       jasper ink -8 25 4 disk u
+    g 66 0 tr gold ink 1.9 w [13 34 -1 8 -1 -39 13 -49] wire
+       jasper ink 8 25 4 disk u
+   u
+   deepstone ink -176 -777 355 41 box -126 -79 249 27 box
+    -150 -52 296 53 box
+   gold ink -171 -746 343 5 box -114 -79 233 3 box -149 -44 296 6 box
+   g .3 op gold ink .77 w n -137 6 132 { -33 m 0 26 rl}for s u
+  u end} b
+/plate {
+  /phase t .5 sub abs d /sw .377 .027 phase tween d
+  /sky <198898> <09102a> sw cross d
+  /hline <ffdc6e> <c76b34> sw cross d
+  /light <de8b31> <6b3934> sw cross d
+  /deepstone <582534> <0e1c35> sw cross d
+  sky hline 0 578 vg
+  g .64 sw mul op white ink 489 { r 1650 mul r 421 mul r 2.1 mul disk}repeat u
+  g 1 sw .52 mul sub op <ffb146> 807 269 649 flare u
+  eclipse
+  g 85 srand horizon u
+  g 1281 srand deepstone ink 446 368 668 17 246 18 flock u
+  g .72 op .85 w gold ink n
+    296 { /xx t .37 mul r add frac 1780 mul 190 sub d xx r 162 mul 566 add m
+    r 66 mul rn 3 mul rl }repeat s u
+  % Main axis and the foreshortened blocks of paving.
+  g
+   [750 655 878 655 1640 963 -81 961] path z cut
+   light deepstone 662 973 vg
+   deepstone ink 2 w n -1120 146 2920 { 971 m 807 627 l}for s
+   0 1 25 { /ix k /yy 630 769 ix 1.9 add t .78 mul sub div add d
+     gold ink 1.41 w -42 yy 1683 yy line deepstone ink 1 w -40 yy 3 add 1688 yy 3 add line
+   }for
+  u
+  g .4 op lapis ink n -155 9 1644 { /hx k hx 794 m 0 128 rl }for .91 w s u
+  g 273 srand
+  0 1 1 { /mirror k
+   g mirror 1 eq {1608 0 tr -1 1 sc} if
+    0 1 3 { /ii k /mag 1 2.6 ii .58 mul sub t .511 mul sub div d
+      /px 805 mag 543 mul sub d /py 602 mag 219 mul add d
+      g .79 op deepstone ink [px mag 121 mul add py 795 mag 102 mul add 1034 93 1094 px 308 sub py] p u
+      g .29 op gold ink .86 w n
+        1 1 8 { /j k px 317 sub py 16 j mul add m mag 493 mul 1 rl }for s u
+      px py mag lotus
+    }for
+   u
+  }for u
+  g 572 srand <f9bf56> ink .53 op 1 w
+    n 133 { /xx r t .74 mul add frac 1984 mul 263 sub d /yy r 335 mul 592 add d
+    xx yy m r 27 mul rn 4 mul rl}repeat s u
+} b

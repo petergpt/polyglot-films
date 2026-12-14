@@ -1,0 +1,295 @@
+#include "vector.inc"
+
+// A compressed six seconds either side of totality. The screen is in
+// sun-centred units, so a foreground mask can occult moving lines one by one.
+plate 3
+  .float 0,0,0,4,2,0,0,0
+  .float 0,0,0,4,2,0,0,0
+  .float 0,0,1,.48,.96,.91,3.05,2.29
+  pass aureole,2,0,0
+  pass convection,0,5300,68,817
+  pass streamer,0,7300,64,317
+  pass ejecta,1,5800,4,334
+  pass prominence,0,302,120,23,.125,.335,.047,.285
+  pass prominence,0,219,136,238,.512,.407,-.052,.617
+  pass prominence,0,228,96,698,.813,.168,-.042,.08
+  pass prominence,0,154,104,83,.693,.27,.063,.848
+  pass prominence,0,108,72,93,.04,.114,.039,.24
+  pass prominence,0,256,100,567,.234,.118,-.179,.448
+  pass prominence,0,60,84,312,.842,.279,-.144,.709
+  pass prominence,0,122,98,390,.36,.189,.062,.131
+  pass prominence,0,108,88,240,.86,.182,.03,.521
+  sheet umbra,umbra_ink,5,728,0,0,0,0,0,0,0,0,0,0
+  pass aurelia,0,32,790,772
+  pass diamond,0,156,84,16,1,.418
+  pass diamond,0,156,84,43,-1,.582
+finish
+
+kernel aureole
+  affine 10,1,3.5555556,-1.7777778
+  affine 11,2,-2,1
+  sq 12,10
+  fma4 12,11,11
+  root 12,12
+  div4 13,10,12
+  div4 14,11,12
+  mad 13,0,.081
+  mad 14,0,-.06
+  // Azimuthal wind folds back into the faint amber veil.
+  scale 15,13,4.01
+  mad 15,14,1.31
+  mad 15,12,.09
+  si 15,15
+  scale 19,14,5.39
+  mad 19,13,-.63
+  mad 19,12,-.06
+  co 19,19
+  affine 15,15,.21,.68
+  mad 15,19,.14
+  scale 19,13,18.1
+  mad 19,14,10.31
+  mad 19,0,-1.52
+  si 19,19
+  mad 15,19,.045
+  plus 24,12,-.493
+  pos 24,24
+  scale 25,24,4.96
+  fall 25,25
+  prod 25,25,15
+  tint 25,.281,.062,.018
+  plus 16,16,.0021
+  plus 17,17,.0012
+  plus 18,18,.0029
+  gauss 25,24,395
+  spark 25,.361,.096,.039
+  affine 25,12,-522,258.29
+  smooth 25,25
+  spark 25,7.2,3.5,1.29
+  zero 19
+next aureole,1
+
+kernel convection
+  // One end rooted in a turbulent chromosphere, the other end lifted.
+  scale 10,4,.077
+  sq 11,7
+  mad 10,11,.056
+  affine 12,1,.5,0
+  si 12,12
+  affine 13,5,.06,.011
+  prod 13,13,12
+  mad 13,7,.033
+  plus 13,13,.46
+  copy 14,3
+  mad 14,0,.021
+  mad 14,1,.008
+  affine 15,1,2,.15
+  mad 15,0,-1.6
+  sum 15,15,4
+  si 15,15
+  mad 13,15,.0038
+  mad 14,15,.0008
+  co 16,14
+  si 17,14
+  prod 16,16,13
+  prod 17,17,13
+  zero 18
+  affine 19,6,.466,.13
+  affine 10,6,.17,.043
+  prod 10,10,8
+  rgb 10,1.7,.126,.024
+  quart 11,8
+  prod 11,11,10
+  light 11,.61,.32,.21
+next convection
+
+kernel streamer
+  // Long radial streamers get bent by the moving wind.
+  scale 10,3,6.2
+  mad 10,0,.12
+  si 10,10
+  quart 11,4
+  affine 12,10,.282,.71
+  prod 12,12,11
+  plus 12,12,.068
+  prod 12,12,1
+  plus 13,12,.468
+  copy 14,3
+  mad 14,0,.022
+  prod 11,12,10
+  mad 14,11,.042
+  affine 11,5,.022,-.011
+  fma4 14,12,11
+  scale 11,12,3.29
+  mad 11,0,-1.53
+  mad 11,3,31
+  si 11,11
+  mad 14,11,.0017
+  co 16,14
+  si 17,14
+  prod 16,16,13
+  prod 17,17,13
+  zero 18
+  affine 19,7,.77,.25
+  scale 11,12,4.27
+  fall 11,11
+  opp 13,1
+  prod 11,11,13
+  prod 11,11,9
+  affine 10,10,.096,.176
+  prod 10,10,11
+  rgb 10,.94,.41,.19
+  quart 11,8
+  prod 11,11,10
+  light 11,1.95,.74,.11
+next streamer
+
+kernel ejecta
+  affine 10,7,.72,.134
+  copy 11,6
+  fma4 11,0,10
+  fract 11,11
+  quart 12,11
+  affine 13,12,1.21,.472
+  copy 14,3
+  mad 14,11,.024
+  co 16,14
+  si 17,14
+  prod 16,16,13
+  prod 17,17,13
+  zero 18
+  quart 19,9
+  affine 19,19,1.09,.223
+  opp 10,11
+  prod 10,10,8
+  rgb 10,.87,.42,.177
+next ejecta
+
+kernel prominence
+  param 10,0
+  param 11,1
+  param 12,2
+  param 13,3
+  diff 14,0,13
+  gauss 14,14,19.7
+  affine 14,14,.96,.11
+  prod 11,11,14
+  affine 13,6,1.21,.18
+  prod 11,11,13
+  scale 15,1,.5
+  si 13,15
+  co 15,15
+  fma4 10,15,12
+  mad 10,0,.032
+  mad 10,5,.032
+  affine 15,9,.42,-.23
+  prod 15,15,11
+  fma4 10,15,13
+  prod 13,13,11
+  plus 13,13,.464
+  scale 11,1,3.665
+  mad 11,3,.57
+  mad 11,0,-1.53
+  si 11,11
+  mad 10,11,.0031
+  mad 13,11,.015
+  co 16,10
+  si 17,10
+  prod 16,16,13
+  prod 17,17,13
+  zero 18
+  affine 19,9,.69,.33
+  prod 10,8,14
+  prod 10,10,9
+  rgb 10,.55,.038,.011
+  affine 11,1,1.2,.18
+  mad 11,0,-2
+  mad 11,3,.41
+  si 11,11
+  pos 11,11
+  quart 11,11
+  prod 11,11,10
+  light 11,1.42,.46,.14
+next prominence
+
+kernel umbra
+  affine 10,1,.5,-.25
+  si 16,10
+  co 17,10
+  affine 11,2,2,-1
+  prod 17,17,11
+  affine 12,0,.34,-.17
+  scale 16,16,.522
+  scale 17,17,.522
+  sum 16,16,12
+  mad 17,12,.4
+  zero 18
+  zero 19
+  zero 20
+  zero 21
+  zero 22
+next umbra
+
+material umbra_ink
+  li 16,.00076
+  li 17,.00057
+  li 18,.00119
+coat umbra_ink
+
+kernel diamond
+  param 10,0
+  param 11,1
+  diff 11,0,11
+  gauss 12,11,1417
+  ab 15,11
+  affine 15,15,-56,3.72
+  smooth 15,15
+  prod 12,12,15
+  // Six aperture blades and a long horizontal anamorphic streak
+  scale 13,2,6
+  frintm.4s v13,v13
+  scale 13,13,.1666667
+  mad 13,3,.003
+  co 16,13
+  si 17,13
+  quart 14,16
+  affine 14,14,.78,.225
+  prod 14,14,1
+  affine 15,4,.88,.35
+  prod 14,14,15
+  prod 16,16,14
+  prod 17,17,14
+  affine 13,0,.34,-.17
+  mad 13,10,.48467
+  sum 16,16,13
+  mad 17,13,.4
+  zero 18
+  affine 19,5,9,.5
+  affine 14,1,9.9,0
+  fall 14,14
+  prod 14,14,12
+  rgb 14,2.1,1.21,.685
+next diamond
+
+
+kernel aurelia
+  affine 10,0,.34,-.17
+  co 16,1
+  si 17,1
+  affine 11,4,.003,.5212
+  sin1 12,1,79
+  mad 11,12,.00053
+  prod 16,16,11
+  prod 17,17,11
+  sum 16,16,10
+  mad 17,10,.4
+  zero 18
+  affine 19,5,.87,.33
+  plus 12,0,-.5
+  gauss 12,12,142
+  affine 13,1,11,.015
+  mad 13,0,.31
+  si 13,13
+  affine 13,13,.055,.113
+  prod 12,12,13
+  rgb 12,.79,.42,.29
+next aurelia

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+tmp=.work/heliotrope.$$
+trap 'rm -f "$tmp"' EXIT
+TMPDIR="$PWD/.work" clang -O3 -mcpu=apple-m1 -ffast-math -ffp-contract=fast -fno-math-errno -Wall -Wextra -Wno-unused-function lens.c airmail.S -o "$tmp" -lm
+mv -f "$tmp" .work/heliotrope

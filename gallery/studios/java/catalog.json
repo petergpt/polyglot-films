@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "The Mountain Mail",
+    "description": "Three escort planes salute a passenger airship as it clears a high mountain pass.",
+    "technique": "Each linen bay bows between metal ribs and the aircraft leave ribbons traced from their recent flight paths.",
+    "poster": 39,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "Red Skimmer",
+    "description": "A scarlet floatplane lifts clear of a lagoon and banks between striped race pylons.",
+    "technique": "A second camera mirrored across the sea provides reflections, which the surface ripples displace before the spray is drawn.",
+    "poster": 28,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "Heliotrope",
+    "description": "A satellite unfolds ten gold sails above a planet just as the sun comes over its rim.",
+    "technique": "A pleated surface relaxes between extending booms while a ray–sphere intersection locates the atmosphere and cloud belts.",
+    "poster": 89,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "Night Crossing",
+    "description": "Two cable cars pass high above a wet street as a blue spark jumps from the overhead wire.",
+    "technique": "The trolley follows the local slope of a sagging cable and its suspended cabin sways beneath the rollers.",
+    "poster": 36,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "Firebreak",
+    "description": "A rescue helicopter splits its belly tank open and sends a column of water into a burning forest.",
+    "technique": "Each droplet starts at a different point along the flight path and becomes spray or steam on impact.",
+    "poster": 65,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "The Pollinator",
+    "description": "A clockwork dragonfly settles on a blossom and sends a burst of pollen into the sunlight.",
+    "technique": "Four translucent wings twist on separate phases and the landing feet solve for contact on the curved petals.",
+    "poster": 86,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "The Sounding",
+    "description": "A survey glider sends two ripples of blue light through an ice field beneath the aurora.",
+    "technique": "A moving wavefront picks out the boundaries between jittered Voronoi cells in the reflective ice.",
+    "poster": 120,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "Perigee",
+    "description": "A moon rises above the launch towers as the service arms swing clear and a rocket climbs away.",
+    "technique": "Hinged gantry arms and launch clamps share a timeline with the engine flare, rolling vapour and camera tilt.",
+    "poster": 41,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "Salt Run",
+    "description": "Three land yachts race past a wind farm, their wheels carving parallel grooves in the salt.",
+    "technique": "The sail mesh flexes in the wind while a flattened second projection casts its shadow across the ground.",
+    "poster": 43,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "The Collector",
+    "description": "A storm balloon catches lightning from a hovering probe and sheds its charge in a second arc.",
+    "technique": "A pulse of light travels along individually sewn gores between two forked electrical discharges.",
+    "poster": 43,
+    "loop": true
+  },
+  {
+    "id": 11,
+    "title": "Clear the Ring",
+    "description": "Four engine bells ignite as a spacecraft slips its clamps and banks through a rotating dock above a banded planet.",
+    "technique": "A chase camera accelerates along the launch rail while hinged fins deploy and rotating vanes light up inside the exhaust bells.",
+    "poster": 59,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "The Ivory Courier",
+    "description": "A mechanical crane beats its wings past two rows of sunlit arches hung with scarlet banners.",
+    "technique": "Each stroke drives linked shoulder and wrist joints while individual curved feathers fan apart in the updraft.",
+    "poster": 48,
+    "loop": true
+  },
+  {
+    "id": 13,
+    "title": "Pressure Drop",
+    "description": "A test jet sweeps its wings back and sheds two cones of condensation before banking away.",
+    "technique": "Camera rays intersect both surfaces of the moving vapour cones and the depth buffer keeps their turbulent edges clear of the aircraft skin.",
+    "poster": 77,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "Cloud Harbour",
+    "description": "Six rowers guide a red junk between floating islands as lanterns light along a waiting pier.",
+    "technique": "The cloth billows between battens and each rower’s arms follow a handle linked to the feathering oar below.",
+    "poster": 82,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "The Blossom Line",
+    "description": "A magnetic express emerges from a tunnel and sweeps a cloud of petals across an elevated curve.",
+    "technique": "Each coach follows a chord of the raised track and the moving nose triggers the passing gust at every tree.",
+    "poster": 39,
+    "loop": false
+  }
+]

@@ -1,0 +1,642 @@
+% Monsoon Matinee | The last show, Fort, blue hour
+% The passing cab, the street and the water share the same projected horizon.
+/cabMotion {
+  /scaleCab 1.11 5.96 t 5.58 lo sub div def
+  /turn 2.75 4.9 t step def /slide 4.45 5.75 t step def
+  /side 76 350 turn mul add 125 slide mul add def
+  /xcab 829 scaleCab 75 440 turn mul add 790 slide mul add mul sub def
+  /ycab 632 188 scaleCab mul add def
+  /impact 4 def /age t impact sub def
+  /strikeX 628 def /strikeY 738.5 def
+  /shock .01 .115 age step .37 .115 age step mul def
+  /bounce t 616 mul sin 2.6 mul t 493 mul sin 1.7 mul add shock 15 mul add def
+} bd
+/lamplit {
+  5 dict begin /level d /rad d /yy d /xx d
+  [195 91 33] level ink xx yy rad 1.37 mul disk
+  [255 225 119] level ink xx yy rad disk
+  [255 251 206] level 1.16 mul ink xx yy rad .65 mul disk end
+} bd
+/background {
+  [0 0 0 637] [32 66 124] [108 159 178] linear
+  21132 srand
+  % Distant tiers of poured concrete and laundry.
+  0 1 2 {
+    /row d
+    0 1 16 {
+      /j d /x j 80 mul 200 add def /y 260 rng 113 mul add row 71 mul add def
+      /w1 73 rng 51 mul add def
+      [62 109 147] 1 row .18 mul sub ink x y w1 640 y sub box
+      [39 71 106] 1 row .18 mul sub ink x 3 sub y w1 5 add 8 box
+      x 23 add y 31 sub 24 31 box x 36 add y 54 sub 2 54 box
+      y 15 add 37 611 {
+        /yp d x 9 add 23 x w1 add 14 sub {
+          /xp d rng .19 lt {[241 206 142] .68 rng .27 mul add ink}{[21 51 81] 1 row .13 mul sub ink}ifelse
+          xp yp 11 18 box
+        }for
+        [47 79 108] 1 row .14 mul sub ink x yp 21 add w1 3 box
+      }for
+    }for
+  }for
+  % Distant dome, onion cupola, little palms above the bazaar.
+  28 57 85 rgb 920 401 62 230 box
+  n 896 408 m 886 371 936 370 945 327 c 954 370 1000 371 997 408 c cp f
+  944 311 2 96 box 945 321 6 disk
+  15 41 62 rgb 909 409 76 6 box
+  4293 srand
+  [693 831 1031] {
+    /px d /py 398 rng 44 mul add def
+    6 lw n px 640 m px 17 sub 514 px 21 add 480 px py c s
+    0 1 14 {
+      /i d g px py tr i 14 div 243 mul 123 sub rot
+      /len 48 rng 49 mul add def
+      n 0 0 m 23 -21 len -31 len 8 c len 14 sub -15 16 -9 0 0 c f
+      1 lw 12 4 len {
+        /x d x x 2 mul sin -15 mul x 8 add x 1.7 mul sin -14 mul 13 add line
+      }for r
+    }for
+  }forall
+  31 58 78 rgb 468 553 526 121 box
+  442 17 1023 { /i d i 578 rng 47 mul add 1.3 rng 2.7 mul add 1 lamplit }for
+  % Far wet pavement, merging into a sheen at lens height.
+  n 0 626 m 1920 626 l 1920 1080 l 0 1080 l cp
+  inpath [0 612 0 1100] [47 75 99] [6 16 38] linear outpath
+} bd
+/windows {
+  16 dict begin /yy d /xx d /wide d /height d
+  5 18 35 rgb xx yy wide height box
+  rng .25 lt {[255 185 95] .5 rng .49 mul add ink}{[31 55 82] .55 rng .43 mul add ink}ifelse
+  xx 4 add yy 5 add wide 8 sub height 10 sub box
+  13 30 47 rgb 4 lw
+  xx wide .5 mul add yy xx wide .5 mul add yy height add line
+  xx yy height .33 mul add wide 3 box
+  50 71 80 rgb xx 8 sub yy 5 sub wide 16 add 3 box
+  xx 10 sub yy height add wide 20 add 6 box
+  end
+} bd
+/bazaar {
+  1742863 srand
+  % Weathered sea-green apartment blocks stepping away from the lens.
+  5 -1 0 {
+    /j d /xx j 109 mul def /yy j 74 mul 82 sub def /pitch 1 j .12 mul sub def
+    [13 28 50] [40 84 108] j 5 div blend clr xx yy 183 630 yy sub box
+    9 22 38 rgb xx 6 sub yy 209 12 box
+    43 66 80 rgb xx 3 sub yy 9 add 199 5 box
+    yy 24 add 125 pitch mul 550 {
+      /wy d
+      0 1 1 {
+        /jj d
+        80 pitch mul 58 pitch mul xx 20 add jj 76 pitch mul mul add wy windows
+      }for
+      9 22 38 rgb xx wy 86 pitch mul add 187 13 box
+      2 lw xx wy 58 pitch mul add 195 3 box
+      xx 8 xx 186 add { /x d x wy 58 pitch mul add x wy 89 pitch mul add line }for
+      [44 83 94] clr xx wy 99 pitch mul add 187 2 box
+    } for
+  }for
+  6 20 31 rgb
+  3 lw n 94 0 m 479 14 701 490 1457 -32 c s
+  2 lw n 262 -41 m 762 239 964 335 1241 -142 c s
+  4 lw n 30 105 m 375 387 566 315 1359 140 c s
+  n -21 -70 m 765 514 794 280 1753 -51 c s
+  % Rows of festival lamps sag on a slack wire.
+  2.5 lw n 172 81 m 595 408 934 381 1224 206 c s
+  1 1 19 {
+    /jj d /u jj 20 div def /v 1 u sub def
+    /x 172 v 3 exp mul 1785 u mul v sq mul add 2802 u sq mul v mul add 1224 u 3 exp mul add def
+    /y 81 v 3 exp mul 1224 u mul v sq mul add 1143 u sq mul v mul add 206 u 3 exp mul add def
+    18 32 44 rgb x y 2 14 box
+    x y 16 add 3.3 1 lamplit
+  }for
+  16 29 47 rgb 654 565 36 67 box
+  42 61 76 rgb 679 326 5 282 box 651 365 61 3 box 651 370 59 2 box
+  % Striped awnings, hanging brass shades and the fruit market.
+  5 -1 0 {
+    /stall d /v stall 5 div def /ws 290 82 v mix def
+    /x0 stall 174 mul stall sq 12 mul sub 73 sub def
+    /y0 290 515 v mix def /bottom 669 636 v mix def
+    /depth 95 29 v mix def
+    7 20 30 rgb x0 y0 ws bottom y0 sub box
+    102 58 32 rgb x0 y0 depth add ws 11 box
+    /cut 19 5 v mix def
+    0 1 8 {
+      /j d /left x0 ws 9 div j mul add def /right left ws 9 div add def
+      stall 2 mod 0 eq {
+        j 2 mod 0 eq {[133 35 29]}{[238 147 49]}ifelse
+      }{
+        j 2 mod 0 eq {[16 80 88]}{[37 152 151]}ifelse
+      }ifelse
+      /cloth d /y1 y0 depth add v .1 sub j mul 2 mul sub def
+      cloth .86 1 v mix ink
+      n left y0 m right 1 add y0 l right cut add y1 l left cut add y1 2 add l cp f
+      cloth .58 ink
+      n left cut add y1 m right cut add y1 l right cut add y1 depth .46 mul add
+      left cut add y1 depth .41 mul add left cut add y1 c cp f
+      cloth 1.5 ink 1.35 lw left y0 left cut add y1 line
+    }for
+    0 1 2 {
+      /j d /xx x0 ws j .45 add 3 div mul add def
+      /yy y0 depth 1.62 mul add rng 17 mul add def
+      9 15 18 rgb xx y0 depth 1.15 mul add 2 38 box
+      n xx 12 sub yy m xx yy 13 sub l xx 12 add yy l cp f
+      xx yy 3 add 8 2 v mix 1.04 lamplit
+    }for
+    0 1 18 {
+      /j d /xx x0 rng ws mul add def /yy bottom rng 71 mul sub 66 sub def
+      [[164 98 31][248 151 28][91 92 48][255 195 95]] j 4 mod get .46 rng .52 mul add ink
+      xx yy 6 3 v mix disk
+    }for
+    38 33 33 rgb x0 bottom 70 sub ws 63 box
+    170 96 41 rgb x0 bottom 72 sub ws 4 box
+    0 1 3 { /i d
+      /xx x0 ws 4 div i mul add def
+      9 17 25 rgb xx bottom 65 sub ws .24 mul 45 box
+      0 1 24 {pop
+        [[144 99 33][203 75 25][241 143 28][122 93 45]] i get .5 rng .52 mul add ink
+        xx rng ws .21 mul mul add bottom 65 sub 8 jitter add 6 3 v mix disk
+      }for
+    }for
+    4 14 27 rgb x0 7 add y0 depth add 6 bottom y0 sub depth sub box
+  }for
+  % Woven crates and suspended strings of flowers.
+  0 1 4 {
+    /j d g 14 j 117 mul add 402 j 37 mul add tr 1 j .115 mul sub dup sc
+    0 1 3 {
+      /p d 0 1 9 { /k d
+        k 4 mod 0 eq {[158 58 26]}{[239 148 62]}ifelse .46 rng .37 mul add ink
+        p 13 mul 3 jitter add k 8 mul 21 add 4 rng 3 mul add disk
+      }for
+    }for r
+  }for
+  % Silk umbrellas and silhouettes in the arcade.
+  4 -1 0 {
+    /j d /xx 105 j 126 mul add def
+    g xx j 90 mul t 146 mul add sin 4 mul add 660 5 j mul sub tr 1 j .135 mul sub dup sc
+    6 13 23 rgb -10 -123 18 disk
+    n -27 -105 m 27 -105 l 38 -34 l 19 -13 l 11 0 l -28 0 l -21 -37 l -40 -49 l cp f
+    3 lw 14 -134 12 -65 line 14 -131 tr t 107 mul j 73 mul add sin 4 mul rot -14 131 tr
+    [[18 42 62][129 43 41][17 36 43][154 87 34][18 33 47]] j get clr
+    n -85 -118 m -57 -201 68 -185 85 -118 c
+    85 -34 -50 {/ux d ux 15 sub -124 ux 26 sub -125 ux 34 sub -117 c}for cp f
+    3 lw 66 103 125 rgb n -87 -119 m -55 -194 68 -189 84 -118 c s r
+  }for
+  11 22 34 rgb n 0 645 m 648 628 l 683 646 l 0 707 l cp f
+  86 111 126 rgb 3 lw 0 702 669 642 line
+} bd
+% An old fan-shaped picture palace with a fluted tower, double canopy
+% and a canopy underside lit in receding rows.
+/gold [250 168 82] def /wine [91 33 31] def
+/bottomEdge {1810 exch sub .118 mul 391 add} bd
+/topEdge {1810 exch sub .225 mul 230 add} bd
+/chaser {
+  5 dict begin /i d /rad d /yy d /xx d
+  /on i 48 mul t 474 mul sub cos .61 mul .69 add .17 hi def
+  xx yy rad on lamplit end
+} bd
+/palace {
+  1008 srand
+  n 953 643 m 953 253 l 1250 110 l 1570 -47 l 1990 -30 l 1990 719 l cp
+  inpath [974 180 1889 167] [21 55 74] [49 85 90] linear outpath
+  0 1 18 {
+    /j d /xx 971 j 53 mul add def /yy 260 j 27 mul sub def
+    [11 31 43] clr xx yy 41 330 box
+    [50 78 83] clr xx 2 add yy 5 add 31 314 box
+    [9 35 49] clr xx 7 add yy 13 add 26 290 box
+    [109 99 72] clr xx yy 3 302 box
+    xx 37 add yy 2 262 box
+    yy 23 add 36 323 { /yp d
+      rng .41 lt {[206 122 58] .61 rng .36 mul add ink}{[29 61 69] clr}ifelse
+      xx 10 add yp 18 30 box
+    }for
+  }for
+  % Rounded corner drum and the vertical stepped crest.
+  109 95 73 rgb 1370 -3 458 355 box
+  n 1365 0 m 1365 299 l 1814 234 l 1814 0 l cp
+  inpath [1362 0 1820 0] [20 49 55] [74 105 101] linear outpath
+  0 1 5 {
+    /i d /yy 40 i 46 mul add def
+    n 1334 yy 22 add m 1461 yy 9 add 1627 yy 65 sub 1840 yy 12 sub c
+    24 48 58 rgb 14 lw g s r 199 124 61 rgb 2 lw s
+  }for
+  0 1 6 {
+    /i d /xx i 39 mul 1419 add def /yy i 3 sub abs 24 mul 145 sub def
+    12 38 52 rgb xx yy 48 403 box
+    138 113 71 rgb xx 2 add yy 33 398 box
+    91 71 55 rgb xx 5 add yy 26 394 box
+    237 158 72 rgb xx 10 add yy 4 352 box
+    255 216 133 rgb xx 17 add yy 6 351 box
+  }for
+  % The colonnade below the canopy.
+  n 960 437 m 1920 276 l 1920 721 l 960 635 l cp
+  inpath [980 603 1873 586] [95 48 32] [245 156 68] linear outpath
+  0 1 9 {
+    /i d /v i 10 div def /xx 977 v 1.43 exp 991 mul add def
+    /ww i 1 add .1 mul 1.43 exp 991 mul 977 add xx sub def /yy 640 v 1.69 exp 45 mul add def
+    39 26 32 rgb xx 445 ww 3 sub yy 442 sub box
+    g xx ww .45 mul add yy tr ww 94 div 1 sc
+    219 121 43 rgb -37 -150 74 145 box
+    113 34 30 rgb -32 -144 64 139 box
+    n -29 -147 m -8 -124 -24 -64 -19 -33 c -22 -20 -26 -12 -25 -7 c
+    25 -7 l 19 -32 20 -90 26 -147 c cp
+    inpath [0 -144 0 -20] [254 146 39] [229 85 23] linear outpath
+    51 32 33 rgb -2 -155 4 155 box -35 -68 70 3 box
+    246 174 69 rgb -36 -148 2 144 box 32 -148 2 144 box
+    -36 -149 73 5 box -34 -141 69 2 box
+    r
+    253 184 80 rgb xx ww add 9 sub 499 14 yy 499 sub box
+    112 52 32 rgb xx ww add 1 sub 506 4 yy 506 sub box
+    252 198 102 rgb xx ww add 12 sub yy 23 sub 21 21 box
+    xx 5 sub 536 5 .94 lamplit
+  }for
+  % Illuminated deep soffit.
+  n 922 488 m 1885 324 l 1947 326 l 1941 496 l 984 542 l cp
+  inpath [1411 389 1415 538] [70 21 27] [254 144 54] linear outpath
+  7 -1 0 {
+    /j d /v j 7 div def
+    67 26 26 rgb 2.4 lw 950 490 40 v mul add 1920 368 v 131 mul add line
+    0 1 13 {
+      /i d /u i 13 div def
+      /xx 967 u 1.4 exp 987 mul add v 42 mul add def
+      /yy xx bottomEdge 9 add v 18 u 72 mul add mul add def
+      80 36 27 rgb xx yy u 7 mul 5 add 3.5 oval
+      [255 241 147] clr xx yy u 5 mul 4 add 2.6 oval
+    }for
+  }for
+  n 921 427 m 1662 193 l 1789 156 1886 154 1980 180 c 1980 405 l
+  1937 392 1833 390 1736 407 c 921 509 l cp
+  inpath [1187 379 1746 261] [69 32 33] [148 49 33] linear outpath
+  % Brass arched sunbursts, teal glazed insets, warm tracer bulbs.
+  0 1 7 {
+    /j d /u j 8 div def /xx u 1.49 exp 1086 mul 941 add def
+    /ww j 1 add 8 div 1.49 exp 1086 mul 941 add xx sub def
+    /yt xx topEdge 9 add def /yb xx bottomEdge 9 sub def
+    g xx ww .5 mul add yb 9 sub tr ww 110 div yb yt sub 100 div sc
+    57 27 29 rgb -51 -83 102 91 box
+    219 143 55 rgb -49 -81 98 88 box
+    40 67 70 rgb -47 -79 94 83 box
+    15 44 54 rgb n -43 -6 m -43 -48 -24 -73 0 -76 c 24 -73 43 -48 43 -6 c cp f
+    247 164 64 rgb 2.1 lw
+    -6 1 6 {
+      /k d g k 11 mul rot 0 -4 0 -69 k abs 5 mul add line
+      0 -59 k abs 5 mul add 1.9 disk r
+    }for
+    222 108 45 rgb 0 -7 14 disk 247 177 61 rgb 0 -7 10 disk
+    255 222 111 rgb 0 -7 4.5 disk
+    r
+  }for
+  0 1 3 {
+    /k d
+    n 925 8 1928 {
+      /xx d xx k 2 lt {xx topEdge k 17 mul sub}{xx bottomEdge k 2 sub 15 mul add}ifelse
+      xx 925 eq {m}{l}ifelse
+    }for
+    g 86 38 28 rgb 17 lw s r
+    g 221 128 44 rgb 9 lw s r
+    g 102 43 25 rgb 6 lw s r
+    255 184 74 rgb 2 lw s
+    0 1 69 {
+      /i d /xx i 69 div 1.18 exp 1005 mul 929 add def
+      /yy k 2 lt {xx topEdge k 17 mul sub}{xx bottomEdge k 2 sub 15 mul add}ifelse def
+      xx yy 3 i 69 div 3.3 mul add i k 2 mul add chaser
+    }for
+  }for
+  45 29 30 rgb n 965 637 m 1930 683 l 1930 741 l 923 647 l cp f
+  3.3 lw 183 110 60 rgb 958 639 1940 690 line 946 641 1930 706 line
+  251 162 74 rgb 936 645 1920 728 line
+  % Waiting patrons, in twos and threes, under the golden portico.
+  91693 srand
+  [1041 1107 1134 1172 1264 1294 1317 1469 1505 1588 1614 1664 1771 1806 1850 1895] {
+    /xx d /v xx 982 sub 890 div def
+    /patronStyle rng def /size .93 .12 jitter add def
+    /phase rng 360 mul def /hand t 143 mul phase add sin def
+    g xx 637 v 47 mul add tr v .51 mul .44 add size mul dup sc
+    rng .5 lt {-1 1 sc}if
+    /suit [14 21 35] [70 31 33] rng blend def
+    /swing 18 jitter def
+    suit clr 11 lw -7 -45 -10 -7 line 5 -43 swing -4 line
+    10 lw -10 -4 -2 -4 line swing -3 swing 9 add -4 line
+    g phase t 116 mul add sin 2 mul rot
+    patronStyle .54 lt {
+      n -20 -18 m -13 -78 -23 -92 -15 -104 c
+        -8 -112 9 -110 15 -104 c 23 -82 14 -59 24 -21 c cp f
+      [149 63 44] .8 ink 3 lw n -13 -102 m 9 -82 18 -54 18 -25 c s
+      suit clr
+    }{
+      n -16 -100 m -2 -111 11 -109 18 -100 c 17 -48 l -16 -45 l cp f
+    }ifelse
+    -6 -113 12 13 box -1 -119 11 14 oval 8 -117 5 4 oval
+    patronStyle .42 lt {-9 -127 7 disk -12 -113 4 8 oval}if
+    8 lw -16 -97 -18 -64 line
+    7 lw 14 -98 18 -78 line 18 -78 31 hand 8 mul add -85 line
+    [220 133 71] .75 ink 1.7 lw n -12 -107 m -7 -104 -4 -108 -6 -112 c s
+    r r
+  }forall
+} bd
+/tar [6 12 21] def /rubber [4 8 16] def
+/hub {
+  g tr /rx d /ry d
+  rubber clr 0 0 rx ry oval
+  54 63 66 rgb 3 lw 0 0 rx .93 mul ry .95 mul ellipse s
+  34 41 43 rgb 0 0 rx .68 mul ry .71 mul oval
+  115 113 96 rgb 0 0 rx .46 mul ry .55 mul oval
+  39 48 51 rgb 0 0 rx .35 mul ry .47 mul oval
+  214 169 99 rgb 0 0 rx .16 mul ry .21 mul oval
+  0 1 7 {
+    /ii d ii 45 mul speedA add rot
+    101 112 115 rgb 2 lw 0 11 0 29 line
+    ii 45 mul speedA add neg rot
+  }for r
+} bd
+/sidepanel {
+  g 256 -58 tr side 385 div 1 sc
+  % Tubular door frame and a glimpse of the bench in the open side.
+  15 22 29 rgb n 0 -834 m 288 -773 l 365 -660 392 -541 385 -346 c
+  380 -119 l 231 -38 l 0 -50 l cp f
+  126 88 51 rgb n 15 -665 m 263 -610 l 283 -160 l 10 -116 l cp f
+  24 28 36 rgb n 38 -655 m 251 -607 l 267 -156 l 39 -134 l cp f
+  33 59 69 rgb n 68 -597 m 228 -574 l 238 -380 l 65 -381 l cp f
+  14 25 36 rgb n 17 -220 m 246 -222 l 246 -138 l 14 -98 l cp f
+  118 77 51 rgb n 25 -286 m 240 -287 l 270 -248 l 54 -218 l cp f
+  26 43 45 rgb 62 -248 162 38 box
+  10 22 31 rgb n 62 -602 m 227 -572 l 229 -569 l 64 -588 l cp f
+  52 81 89 rgb n 78 -401 m 140 -531 l 152 -532 l 95 -407 l cp f
+  12 22 29 rgb 74 -462 52 93 oval 96 -443 18 19 oval
+  n 63 -393 m 115 -395 141 -348 150 -246 c 66 -231 l cp f
+  72 80 77 rgb 5 lw n 128 -364 m 158 -344 140 -258 237 -283 c s
+  179 115 58 rgb 7 lw n 79 -533 m 86 -526 109 -534 120 -485 c s
+  43 45 48 rgb 8 lw 136 -208 226 -218 line 121 -195 224 -205 line
+  230 154 79 rgb 7 lw 65 -646 73 -117 line 246 -604 245 -145 line
+  68 50 40 rgb 3 lw 154 -633 159 -157 line
+  26 29 33 rgb n 0 -128 m 392 -191 l 380 -63 l 0 -14 l cp f
+  253 185 62 rgb 6 lw 0 -113 371 -179 line
+  170 123 74 rgb 3 lw 12 -69 380 -130 line
+  235 77 34 rgb 358 -246 17 36 box
+  255 182 51 rgb 353 -235 16 16 box
+  6 13 23 rgb n 29 -852 m 268 -850 391 -811 380 -612 c 286 -540 l 0 -566 l cp f
+  88 109 120 rgb 3 lw n 27 -854 m 310 -820 367 -781 379 -617 c s
+  240 176 63 rgb n 23 -662 m 369 -666 l 362 -595 l 18 -568 l cp f
+  r
+} bd
+/rickshaw {
+  t 5.56 lt {
+  /speedA t 1895 mul def
+  g xcab ycab tr scaleCab dup sc
+  8 15 24 rgb side .23 mul -23 side .52 mul 317 add 39 oval
+  9 14 19 rgb side .43 mul -61 side .51 mul 295 add 49 oval
+  4 8 14 rgb n -271 -208 m side 265 add -229 l side 247 add -126 l 208 -73 l -216 -91 l cp f
+  15 25 32 rgb -205 -116 399 19 box
+  108 50 -244 -127 hub 97 78 side 197 add -153 hub
+  8 14 25 rgb -233 -21 79 12 oval side 201 add -55 107 13 oval
+  g 25 turn mul bounce tr shock 2 mul t 248 mul sin .68 mul add rot
+  sidepanel
+  % The black canvas hood and the pressed-steel yellow visor.
+  n -296 -695 m -306 -855 -260 -891 -174 -906 c
+  -4 -933 154 -919 284 -914 c
+  320 -873 359 -821 332 -715 c 280 -186 l -286 -171 l cp
+  inpath [-277 -417 319 -463] [5 9 15] [26 34 41] linear outpath
+  46 76 92 rgb 6 lw n -288 -758 m -290 -866 -224 -899 -146 -900 c
+  -5 -918 162 -920 286 -893 c s
+  187 130 59 rgb 4 lw n 25 -909 m 198 -911 309 -910 330 -776 c s
+  n -297 -746 m -270 -788 -199 -792 -119 -797 c 15 -804 177 -797 292 -770 c
+  308 -746 310 -708 305 -675 c 268 -663 l -286 -660 l cp
+  inpath [-296 -697 303 -716] [222 144 25] [255 189 26] linear outpath
+  255 213 106 rgb 5 lw n -288 -747 m -165 -819 201 -792 284 -767 c s
+  28 37 43 rgb 4 lw n -263 -713 m -117 -735 151 -739 266 -708 c s
+  252 206 77 rgb n -258 -701 m -137 -719 138 -716 272 -694 c
+    277 -455 l -277 -454 l cp f
+  % Side mirrors.
+  [-1 1] {
+    g 1 sc
+    10 16 23 rgb 8 lw 266 -535 324 -598 line
+    82 95 101 rgb 2 lw 271 -535 326 -592 line
+    5 13 21 rgb 327 -613 25 37 oval
+    74 103 112 rgb 322 -619 19 28 oval
+    191 169 97 rgb 334 -625 6 15 oval r
+  }forall
+  % Windscreen with driver silhouette, reflected strips of sky and wiper.
+  /screenPath {
+    n -260 -467 m -271 -585 -263 -674 -206 -682 c
+    -71 -693 121 -691 215 -682 c 260 -670 273 -573 266 -466 c cp
+  }def
+  screenPath g 15 26 36 rgb 22 lw s r
+  inpath [-240 -676 256 -488] [69 124 151] [22 46 59] linear
+  19 37 43 rgb -184 -629 8 150 box 183 -647 12 185 box
+  12 22 30 rgb 33 -590 42 54 oval
+  117 71 48 rgb 41 -582 29 42 oval
+  23 25 27 rgb n -4 -611 m 4 -647 74 -651 78 -601 c
+  64 -610 34 -604 15 -586 c 12 -566 l -5 -578 l cp f
+  134 81 55 rgb 43 -580 22 34 oval
+  34 27 28 rgb 5 lw n 24 -587 m 27 -590 33 -592 40 -589 c s
+  n 52 -591 m 56 -595 63 -595 66 -592 c s
+  33 25 25 rgb 3.8 lw 30 -582 40 -582 line 56 -586 63 -585 line
+  191 130 82 rgb 34 -583 1.3 disk 60 -587 1.3 disk
+  211 133 77 rgb 2 lw 65 -589 67 -573 line
+  32 26 25 rgb 3 lw 11 -586 16 -565 line
+  231 147 80 rgb 2 lw 51 -580 54 -569 line
+  42 29 27 rgb n 34 -560 m 44 -572 65 -568 68 -559 c 45 -563 l cp f
+  16 28 36 rgb n -57 -441 m -54 -532 -2 -543 20 -541 c
+  38 -524 52 -520 70 -542 c 120 -544 155 -480 146 -431 c cp f
+  54 76 79 rgb 4 lw -21 -505 -53 -476 line 45 -523 59 -501 line
+  143 97 56 rgb -69 -471 22 13 oval 131 -469 21 14 oval
+  17 27 35 rgb 1 lw -11 -685 -11 -614 line
+  255 146 22 rgb -10 -607 5 disk -10 -599 4 disk
+  75 129 155 rgb n -300 -575 m -147 -705 l -110 -705 l -265 -558 l cp f
+  145 156 135 rgb 4 lw 235 -687 174 -469 line 254 -679 192 -471 line
+  246 172 84 rgb 2 lw 238 -681 176 -477 line
+  16 29 38 rgb g -75 -461 tr t 448 mul sin 56 mul 22 add rot 7 lw
+    0 0 0 -130 line 12 lw 0 -56 0 -195 line r
+  172 184 166 rgb 3 lw -240 -487 240 -487 line
+  7742 srand
+  173 {
+    /u rng 500 mul 250 sub def /yy rng t .21 mul add frac 221 mul 685 sub def
+    /rid rng def /wid rng def /hgt rng def
+    u abs 163 gt yy -653 lt or {
+      [152 191 201] .42 rid .42 mul add ink u yy wid 1.97 mul .81 add hgt 3 mul 1.4 add oval
+    }if
+  }repeat
+  outpath
+  screenPath 5 lw 103 112 105 rgb s
+  % Black apron, trim and the single headlamp.
+  n -277 -442 m -267 -469 -226 -473 -203 -469 c
+    57 -480 264 -463 284 -433 c
+    295 -382 296 -249 268 -191 c
+    219 -155 103 -163 15 -171 c -108 -161 -233 -156 -277 -202 c cp
+  inpath [-255 -373 281 -341] [6 19 33] [36 42 41] linear outpath
+  243 175 24 rgb 8 lw n -274 -442 m -87 -429 142 -429 282 -438 c s
+  76 95 98 rgb 3 lw n -249 -405 m -240 -290 -253 -228 -214 -210 c s
+  249 189 93 rgb 4 lw n 269 -426 m 259 -362 277 -250 245 -225 c s
+  15 24 35 rgb -96 -443 192 39 box
+  235 158 35 rgb -104 -451 208 7 box
+  % Ribbed panels of the engine cowling and amber turn signals.
+  [-1 1] {
+    g 1 sc
+    4 11 18 rgb 134 -391 104 168 box
+    113 124 118 rgb 3 lw 134 -384 134 -231 line
+    0 1 5 {
+      /i d 53 75 82 rgb 3 lw 145 -306 i 15 mul add 218 -311 i 15 mul add line
+    }for
+    93 73 50 rgb 185 -353 46 29 oval
+    229 101 24 rgb 185 -353 38 21 oval
+    255 212 87 rgb 184 -353 28 11 oval
+    230 153 53 rgb 5 lw 265 -167 285 -251 line
+    r
+  }forall
+  111 133 136 rgb 16 lw n -269 -216 m -176 -174 179 -166 274 -212 c s
+  255 220 132 rgb 3 lw n -269 -221 m -173 -178 167 -172 272 -215 c s
+  5 17 27 rgb 0 -305 96 disk
+  152 150 116 rgb 0 -305 80 disk 44 57 64 rgb 0 -305 75 disk
+  0 -305 62 1.45 lamplit
+  255 255 242 rgb 0 -305 45 disk
+  % Tiny marigolds below the windscreen.
+  0 1 26 {
+    /j d /x j 9 mul 114 sub def /yy -443 j 27 div 180 mul sin 41 mul add def
+    j 3 mod 1 eq {239 112 25 rgb}{253 175 35 rgb}ifelse
+    x yy 7.7 disk
+  }for
+  r
+  % The tyre contacts the road independently of the sprung body.
+  g 14 turn mul neg -119 tr
+  5 11 16 rgb 0 6 68 115 oval 0 64 51 55 oval
+  31 38 43 rgb 22 7 40 108 oval
+  77 88 90 rgb 29 8 30 84 oval
+  20 31 33 rgb 29 8 22 66 oval
+  4 8 14 rgb -42 -87 42 187 box
+  33 42 46 rgb 4 lw
+  speedA 19 div frac 15 mul -77 add 15 96 { /y d -48 y -26 y 9 add line -26 y 9 add -13 y 4 add line }for
+  134 144 132 rgb 6 lw 38 -83 45 19 line
+  n -97 -13 m -91 -103 -19 -139 62 -94 c 83 -72 85 -47 89 -24 c
+  49 -62 -31 -70 -78 -8 c cp
+  inpath [-91 -28 52 -90] [180 94 14] [237 166 28] linear outpath
+  251 210 87 rgb 5 lw n -91 -22 m -76 -118 -7 -119 67 -86 c s
+  63 65 53 rgb 3 lw -87 -13 -45 -52 line
+  r r
+  }if
+} bd
+% A shallow rough reflector. The impact generates a travelling envelope
+% superimposed on the shorter waves from wind and falling rain.
+/roadPoint {
+  /y d /x d
+  /u y 623 sub 460 div def
+  /edge 632 656 x sub .11 mul 0 hi add x 936 sub .108 mul 0 hi add def
+  /rel x xcab sub scaleCab div def
+  /under -393 -297 rel step 337 side add 253 side add rel step mul def
+  /rim edge ycab edge hi under mix def
+  /depth y rim sub def
+  /ph1 x .95 mul y 17 mul add t 118 mul add def
+  /ph2 x 3.4 mul y 44 mul sub t 297 mul sub def
+  /ph3 x .39 mul y 47 mul add t 226 mul sub def
+  /rip x strikeX sub sq y strikeY sub 2.31 mul sq add root def
+  /basin x strikeX sub 278 div sq y strikeY sub 41 div sq add .55 1.24 3 -1 roll step 1 exch sub def
+  /wave rip age 499 mul sub def
+  /amp 0 .24 age step 2.76 1.52 age step mul wave 226 div sq 1 exch sub sat mul def
+  /tilt wave 3.02 mul cos amp mul def
+  /a ph1 sin .58 mul ph2 cos .42 mul add ph3 sin .42 mul add tilt .97 mul add def
+  /b ph1 cos ph2 sin .52 mul add ph3 cos .61 mul add tilt 1.5 mul add def
+  /dx b u 14 mul 5 add mul def /dy a u 33 mul 6 add mul def
+  /fade 1 u .45 mul sub def
+  /strength .7 a .2 mul add b .15 mul add fade mul basin .17 mul sub def
+  /glow x xcab sub dx add abs 77 scaleCab mul u 93 mul add 15 add div def
+  /band 1 glow sq sub sat sq def
+  /lit band .72 b .41 mul add 1 a mul .25 mul add sat mul scaleCab .65 hi 1.4 lo mul def
+  x dx add rim depth 1.15 mul sub dy add strength
+  /froth .77 1 amp wave 2.33 mul sin mul step 48 mul def
+  lit 271 mul 4 add froth add lit 177 mul 11 add froth add lit 84 mul 19 add froth add
+  -1 5 depth step
+} bd
+% The spray is seeded at one patch of ground, not attached to the cab.
+/curtain {
+  32 dict begin 45569 srand
+  age 0 gt age 1.33 lt and {
+    0 1 46 {
+      /j d /lag j 47 div .156 mul def /dt age lag sub def
+      /vh rng 95 mul 988 add def /amp 1 dt 1.15 mul sub sat dt .042 div sat mul def
+      dt 0 gt dt .75 lt and {
+        /v2 j 47 div def /inside false def
+        n
+        0 1 46 {
+          /k d /w k 46 div def
+          /xx strikeX 135 1412 w mul add dt mul add 24 v2 mul add def
+          /yy strikeY dt vh w 150 mul 4 add sin .75 mul .24 add mul 1512 dt mul sub mul sub
+            w 657 mul j 2 mul add sin 49 dt mul mul add def
+          yy strikeY lt {inside {xx yy l}{xx yy m /inside true def}ifelse}{/inside false def}ifelse
+        }for
+        [118 176 213] amp .34 mul ink 1.35 lw s
+      }if
+    }for
+    0 1 7582 {
+      /j d /k rng def /u rng def /far j 6 mod 0 ne def
+      /speed 381 1430 k mul add def
+      /flight age rng .152 mul sub def
+      /vx speed far {1}{-.73}ifelse mul def
+      /vy 242 942 k 136 mul 14 add sin mul add .79 rng .44 mul add mul def
+      /vy vy .14 u .46 exp .86 mul add mul def
+      /dz 51 jitter def /gravity 1456 dz 1.7 mul add def
+      /px strikeX vx flight mul 1 flight .27 mul sub mul add 44 jitter add def
+      /py strikeY vy flight mul sub flight sq gravity mul add dz add def
+      /w0 rng sq 4.2 mul .66 add def
+      /energy rng .51 mul .42 add def
+      flight 0 gt py strikeY dz add lt and {
+        [103 174 218] [255 201 133] 775 1450 px step blend
+        energy flight .014 div sat mul 1.1 .74 flight step mul ink
+        w0 lw px py px vx .012 mul sub py vy 2 gravity mul flight mul sub .012 mul add line
+      }if
+    }for
+  }if end
+} bd
+/weather {
+  52 dict begin
+  % Rain, with differently scaled streaks at three focus depths.
+  75315 srand
+  0 1 3600 {
+    /j d /z rng sq def /speed 1.5 z 2.68 mul add def /bright rng sq def
+    /v rng speed t mul add frac def /yy v 1260 mul 110 sub def
+    /xx rng v .14 mul sub frac 2140 mul 130 sub def
+    /len 14 z 64 mul add def
+    [102 158 221] [250 163 83] 615 1140 xx step 273 523 yy step mul blend
+    .058 .39 bright mul add z .63 mul .37 add mul ink
+    z 1.92 mul .58 add lw xx yy xx len .227 mul sub yy len add line
+  }for
+  8119 srand
+  0 1 1534 {
+    /j d /xx rng 1940 mul def /z rng def /yy 650 z sq 442 mul add def
+    /phase rng t 2.16 mul add frac def
+    /ra z phase mul 18 mul 2 add def /energy rng .67 mul .11 add def
+    /edge 636 657 xx sub .111 mul 0 hi add xx 922 sub .11 mul 0 hi add def
+    yy edge gt {
+      [119 182 232] [255 177 98] 726 1394 xx step blend
+      energy phase 14 mul sat mul 1 phase sub mul ink
+      .65 z .85 mul add lw xx yy ra ra .18 mul ellipse s
+      phase .27 lt {xx yy xx 2 sub yy z 15 mul sub line}if
+    }if
+  }for
+  % Ripples travelling away from the wheel after the splash.
+  age 0 gt {
+    12 1 100 {
+      /i d /angle rng 360 mul def /rho age 480 mul i 2.2 mul sub def
+      /xx strikeX rho angle cos mul add def /yy strikeY rho .42 mul angle sin mul add def
+      rho 0 gt yy 704 gt and {
+        [149 188 199] .59 rng mul ink 2 lw xx yy xx rng 52 mul add yy 3 jitter add line
+      }if
+    }for
+  }if
+  curtain
+  t 5.5 lt {
+    g xcab scaleCab 25 turn mul mul add ycab -305 bounce add scaleCab mul add tr
+    scaleCab dup sc
+    241 168 95 rgb 2.6 lw -165 0 165 0 line 0 -141 0 109 line
+    236 202 115 rgb 0 0 97 6 oval
+    112 82 45 rgb 0 0 85 disk
+    r
+  }if end
+} bd
+/film {
+  cabMotion background bazaar palace rickshaw pass
+  0 1 copylayer
+  0 1 0 624 1920 457 169 101 /roadPoint load mesh
+  1 2 119 threshold 2 3 12 2 blur 3 1 .47 1 addlayer
+  2 4 42 2 blur 4 1 .31 1 addlayer
+  stage 0 setgray bg weather pass
+  0 1 .87 1 addlayer
+  0 2 17 2 blur 2 1 .31 1 addlayer
+  1 finish
+} bd

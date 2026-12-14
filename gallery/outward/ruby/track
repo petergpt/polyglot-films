@@ -1,0 +1,9 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+require_relative 'camera'
+include Camera
+puts '0.5 0.5 1 0'
+(1..47).each do |f|
+  x,y,z,a=stamp(f)
+  puts [x/1600.0,y/900.0,z,a*180.0/Math::PI].join(' ')
+end

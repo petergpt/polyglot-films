@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "The Last Unlit Lantern",
+    "description": "A dragon finds one dark lantern among the rooftops and sets it alight with a breath of fire.",
+    "technique": "Rows of turquoise scales follow a travelling curve while separate brush strokes stream back from the jaw.",
+    "poster": 65,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "Up by the Roots",
+    "description": "A blossoming island lifts clear of the lake as waterfalls spill from its edges and petals blow east.",
+    "technique": "The same lift curve drives the rock face, the growing columns of spray and the rippled reflection beneath them.",
+    "poster": 112,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "The Sky Fisher",
+    "description": "A brass tower catches a falling star and a leaping stag lights up across the night sky.",
+    "technique": "A damped recoil travels through the arm and its swinging net, then a moving front joins the scattered stars.",
+    "poster": 121,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "Wake, Little Fox",
+    "description": "A golden moth settles on a sleeping snow fox and draws its gaze into the trees.",
+    "technique": "A moving point on the muzzle anchors the moth while independent curves steer the ears, eyelids and combed fans of fur.",
+    "poster": 82,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "A Ship Between the Pages",
+    "description": "A little galleon fills its sails and rides a growing sea across a lamplit atlas.",
+    "technique": "Curved vellum leaves cradle six wave fronts whose spray rises and falls around the pitching hull.",
+    "poster": 104,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "The Rain Carver",
+    "description": "A vine-covered stone face opens one eye and its first tear turns into a waterfall that wakes the lotuses.",
+    "technique": "Hundreds of mineral facets surround the moving eyelid and the first drop sets the timing for the spray and opening petals.",
+    "poster": 128,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "The Gate of Salt",
+    "description": "A lantern boat passes beneath crystal ribs as the cave door opens onto a sunlit harbour.",
+    "technique": "Reciprocal depth sets each arch’s size while a rotating iris uncovers the harbour in the water as well as the air.",
+    "poster": 136,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "The Spore Queen",
+    "description": "A great green moth fans her wings over glowing caps and lifts a swarm of smaller moths into the air.",
+    "technique": "Wing angles shift the iridescent bands across hundreds of scales and the lift sends a widening shower of spores from the gills.",
+    "poster": 68,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "The Flying Tea Merchant",
+    "description": "A winged pot pours golden tea over the waterfront and a garden springs out of the cup.",
+    "technique": "The pour follows a rotating porcelain spout and individual flowers unfold on delayed curves.",
+    "poster": 117,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "The Tide Beneath the Sand",
+    "description": "A star-marked whale vaults over a desert caravan and dives through the next dune.",
+    "technique": "A flexing tail and rolling fins follow the breach while separate showers of sand trace the takeoff and the plunge.",
+    "poster": 76,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "A Bell for the Fishes",
+    "description": "A curious koi nudges the clapper of a submerged bronze bell and sends luminous rings through the ruins.",
+    "technique": "The nose meets the clapper on frame 57 and the pendulum releases concentric rings of bubbles as it recoils.",
+    "poster": 69,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "A Town Takes Fright",
+    "description": "An acorn bounces across a mossy branch and the startled snail rocks the village on its shell.",
+    "technique": "One impact curve shortens the eyestalks and tilts the houses while independent ripples pass along the foot.",
+    "poster": 78,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "The Aurora Express",
+    "description": "Sections of a frozen viaduct rise through the snow just ahead of a steam engine.",
+    "technique": "The viaduct, wheel treads and chimney share a perspective projection that also locates each puff at the instant it escapes.",
+    "poster": 114,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "The Firebird's First Breath",
+    "description": "A flame in an enamelled basin unfurls into a long-tailed firebird and sheds a shower of sparks.",
+    "technique": "Each bowed feather follows a delayed wing stroke from the shoulder to its tapering golden tip.",
+    "poster": 128,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "A Garden Above the River",
+    "description": "A paper lotus opens on the river and releases an ember that flowers into fireworks above a lantern bridge.",
+    "technique": "Individual sparks follow curved petal patterns under drag and gravity, with rippling reflections drawn from the live sky.",
+    "poster": 91,
+    "loop": false
+  }
+]

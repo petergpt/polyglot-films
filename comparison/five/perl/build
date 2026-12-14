@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+p=.work/ink.$$
+trap 'rm -f "$p"' EXIT
+if [ ! -x .work/ink ] || [ ink.c -nt .work/ink ]; then
+  clang -O3 -ffast-math -std=c11 -Wall -Wextra -o "$p" ink.c $(pkg-config --cflags --libs cairo) -lm
+  mv -f "$p" .work/ink
+fi
+for src in *.shader.pl; do
+  [ -f "$src" ] || continue
+  perl -I. "$src" --build
+done

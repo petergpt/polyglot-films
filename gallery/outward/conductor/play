@@ -1,0 +1,13 @@
+#!/bin/bash
+# Usage: ./play OUT.wav [worlds] [rotation in frames] [trim in dB] [mix|score|action]
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+work="$here/.work"
+mkdir -p "$work"
+worlds="${2:-20}"
+tclsh "$here/score.tcl" "$worlds" "${5:-mix}" > "$work/notes-$$"
+cc -std=c11 -O3 -ffp-contract=off "$here/synth.c" -lm -o "$work/air-$$"
+"$work/air-$$" "$((4*worlds))" "${3:-48}" "${4:-0}" < "$work/notes-$$" > "$1.part-$$"
+mv "$1.part-$$" "$1"
+mv "$work/notes-$$" "$1.notes"
+rm -f "$work/air-$$"

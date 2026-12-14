@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+exec clang -std=gnu17 -fobjc-arc -fno-modules -O3 -ffast-math -mcpu=native -Wall -Wno-unused-function -Wno-unused-variable -framework Foundation Pelican.m -o .work/ride

@@ -1,0 +1,74 @@
+%!PS
+%%Title: The Cloud Line | the gust
+% Coordinates on a shallow, twisting sheet. The bowed edges and the seams
+% use the same surface so the red and blue edging follows the paper.
+/uv {5 dict begin /v0 k /u0 k
+  /persp 1 v0 rake mul .0014 mul add u0 roll0 mul .00051 mul add d
+  u0 v0 shear mul add persp div
+  v0 curl 1 u0 .01 mul sq sub mul add u0 v0 mul twist mul .0014 mul add
+  persp div end} b
+/um {uv m} b /ul {uv l} b
+/page {n -100 -55 um -90 10 100 {-55 ul}for
+    100 55 ul 90 -10 -100 {55 ul}for z} b
+/express {
+  g
+    page <f6d79b> ink f
+    g page cut
+      <fffbe2> <f5d498> -57 59 vg
+      % Border stripes are clipped to the folded corners.
+      0 1 16 { /jj k /xx jj 13.1 mul 107 sub d
+        jj 2 mod 0 eq {<c63328>}{<185078>}ifelse ink
+        [-55 47] { /yy k
+          n xx yy um xx 7 add yy ul xx 12 add yy 8 add ul xx 5 add yy 8 add ul z f }forall
+      }for
+      0 1 7 { /jj k /yy jj 13.17 mul 57 sub d
+        jj 2 mod 0 eq {<1d4a70>}{<df3329>} ifelse ink
+        [-100 92] {/xx k
+          n xx yy um xx 8 add yy 5 add ul xx 8 add yy 12 add ul xx yy 7 add ul z f }forall
+      }for
+      <f1ce8f> ink n -91 45 um 0 -13 ul 91 45 ul 75 -15 -90 {45 ul}for z f
+      <b68153> ink 1.1 w n -91 45 um -8 -12 ul 91 45 ul s
+      <fff2c8> ink n -91 45 um -8 -10 ul 91 45 ul 75 -15 -90 {45 ul}for z f
+      g .34 op <824830> ink n -92 -41 um 0 21 ul 91 -41 ul 0 -20 ul z f u
+      n -92 -45 um 0 15 ul 91 -45 ul 80 -10 -90 {-45 ul}for z
+       <fffcec> ink f
+      <c99760> ink 1 w n -92 -45 um 0 15 ul 91 -45 ul s
+      g 0 11 uv tr
+        <9e5234> ink .3 op 2 2 17 disk 1 op
+        <891b23> ink 0 0 15.4 disk <e82b1b> ink 0 -1 14.2 disk
+        <ff7939> ink 0 -2 11.5 disk <cb1e20> ink 0 -.5 10.3 disk
+        <fa3920> ink -1 -1 7.9 disk <fff199> ink -6 -10 4 1.2 ell
+      u
+    u
+    1.53 w <813e25> ink page s
+    g page cut
+      4790 srand .182 op <c2834d> ink .3 w
+      n 277 {rn 110 mul rn 60 mul m rn 2.91 mul rn .74 mul rl}repeat s
+    u
+  u
+} b
+/letter {22 dict begin
+  fr 17 ge {
+    /lx [17 937 -41 20 727 -67 24 534 -44 32 281 -11 39 307 13
+       50 477 20 64 829 28 77 1221 19 85 1286 -7 96 1086 -31
+       107 729 -24 114 602 -4 124 731 22 136 946 3 143 909 -12] through d
+    fr 24 lt {/lx O .394 windowScale mul 800 mul add d}if
+    /ly [17 756 -46 20 625 -32 24 531 -18 32 393 -21 39 233 -14
+       50 135 -2 64 187 9 75 249 11 86 361 0 97 289 0
+       107 361 13 114 465 3 124 279 -21 136 165 1.2 143 197 6] through d
+    /size0 [17 248 -12 24 147 -8 33 106 1 49 166 1.7 64 145 -1
+      78 203 4 90 233 6 102 329 9 114 385 0 125 243 -13 143 119 -2] through d
+    /rake fr 10.1 mul 246 sub sin d
+    /roll0 fr 6.26 mul sin d
+    /spin0 [17 0 1.6 28 23 1 44 -25 -1.6 62 12 2.1 75 41 1
+      92 -8 -3.1 109 -19 1.9 118 11 3 143 5 -2] through d
+    /lift [17 1 0 34 .86 .01 45 .31 0 56 1 0 75 .14 0 87 .93 0
+      97 .55 0 108 1 0 117 .68 -.049 123 .19 0 133 .96 0 143 .75 -.02] through d
+    /curl fr 14.68 mul sin 13.8 mul d
+    /twist fr 10.63 mul cos .97 mul d /shear fr 5.37 mul cos .234 mul d
+    g
+      fr 24 lt {0 0 1600 V windowScale 440 mul add crop}if
+      lx ly tr spin0 rot size0 .005 mul sz
+      1 lift sc express
+    u
+  }if end} b

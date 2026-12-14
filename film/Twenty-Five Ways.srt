@@ -1,0 +1,689 @@
+1
+00:00:00,383 --> 00:00:02,733
+This pelican was written in C++.
+
+2
+00:00:03,723 --> 00:00:04,861
+Now watch.
+
+3
+00:00:04,883 --> 00:00:07,671
+Twenty-five versions of
+the same six seconds.
+
+4
+00:00:07,693 --> 00:00:10,041
+We gave AI coders the same brief,
+
+5
+00:00:10,063 --> 00:00:12,761
+and a different language
+or tool each time.
+
+6
+00:00:12,783 --> 00:00:14,001
+Which would you pick,
+
+7
+00:00:14,023 --> 00:00:15,111
+if you were paying for it?
+
+8
+00:00:15,665 --> 00:00:17,573
+Java was the cheapest.
+
+9
+00:00:17,595 --> 00:00:19,688
+$3.83.
+
+10
+00:00:19,710 --> 00:00:21,468
+Swift was the most expensive.
+
+11
+00:00:21,490 --> 00:00:23,783
+$7.74.
+
+12
+00:00:23,805 --> 00:00:26,193
+That’s the estimated
+cost of the AI work.
+
+13
+00:00:26,215 --> 00:00:27,963
+Writing the code, testing it,
+
+14
+00:00:27,985 --> 00:00:29,363
+and making changes.
+
+15
+00:00:29,385 --> 00:00:32,003
+Swift took about a quarter
+more lines of code,
+
+16
+00:00:32,025 --> 00:00:34,533
+but more than twice as many requests.
+
+17
+00:00:34,555 --> 00:00:35,933
+Most of the extra cost
+
+18
+00:00:35,955 --> 00:00:38,553
+came from the AI reading
+earlier work again.
+
+19
+00:00:39,123 --> 00:00:42,031
+Did paying twice as much
+buy a better ride?
+
+20
+00:00:42,053 --> 00:00:43,991
+We hid the names and prices.
+
+21
+00:00:44,013 --> 00:00:46,831
+Four AI judges saw five films at a time.
+
+22
+00:00:46,853 --> 00:00:48,781
+They scored each one out of a hundred,
+
+23
+00:00:48,803 --> 00:00:50,706
+with the most weight on motion.
+
+24
+00:00:50,728 --> 00:00:52,576
+This time, yes.
+
+25
+00:00:52,598 --> 00:00:55,478
+Swift beat Java by just over six points.
+
+26
+00:00:55,908 --> 00:00:58,156
+But the highest score went to Rust.
+
+27
+00:00:58,178 --> 00:00:59,466
+Eighty-nine points,
+
+28
+00:00:59,488 --> 00:01:01,838
+for $5.33.
+
+29
+00:01:02,385 --> 00:01:05,683
+Even speed depends on
+which clock you look at.
+
+30
+00:01:05,705 --> 00:01:08,263
+The AI spent three and
+a half minutes less
+
+31
+00:01:08,285 --> 00:01:10,877
+writing and testing the SQL version.
+
+32
+00:01:10,965 --> 00:01:12,563
+Then we ran the code.
+
+33
+00:01:12,585 --> 00:01:14,173
+Metal used the graphics chip,
+
+34
+00:01:14,195 --> 00:01:16,243
+and finished in 35 seconds.
+
+35
+00:01:16,265 --> 00:01:18,615
+SQL took nearly eleven minutes.
+
+36
+00:01:19,438 --> 00:01:21,466
+Here’s what won the other five tests.
+
+37
+00:01:21,488 --> 00:01:24,800
+In a gallop, all four
+hooves leave the ground.
+
+38
+00:01:24,835 --> 00:01:26,393
+Our rickshaw had to hit the puddle
+
+39
+00:01:26,415 --> 00:01:28,765
+exactly four seconds in.
+
+40
+00:01:29,535 --> 00:01:32,543
+Then we asked for water at
+two very different scales.
+
+41
+00:01:32,565 --> 00:01:35,423
+First, two drops meeting
+on a butterfly wing.
+
+42
+00:01:35,445 --> 00:01:38,109
+Then, the lip of a wave folding over.
+
+43
+00:01:39,700 --> 00:01:41,818
+And watch the timing here.
+
+44
+00:01:41,840 --> 00:01:44,428
+We wanted the dancer to
+stop before her skirt did.
+
+45
+00:01:46,062 --> 00:01:47,770
+What did the money buy?
+
+46
+00:01:47,792 --> 00:01:50,450
+Each dot is the average for six films.
+
+47
+00:01:50,472 --> 00:01:51,740
+Cheaper on the left.
+
+48
+00:01:51,762 --> 00:01:53,580
+Higher scores at the top.
+
+49
+00:01:53,602 --> 00:01:55,500
+The red line connects the best scores
+
+50
+00:01:55,522 --> 00:01:57,290
+we got as the budget rose.
+
+51
+00:01:57,312 --> 00:01:59,120
+Across all six films,
+
+52
+00:01:59,142 --> 00:02:02,310
+Rust beat PyTorch by
+less than half a point.
+
+53
+00:02:02,452 --> 00:02:03,630
+Leave out the pelican,
+
+54
+00:02:03,652 --> 00:02:05,510
+and PyTorch wins.
+
+55
+00:02:05,532 --> 00:02:08,916
+Now look at the time it
+took to render all six.
+
+56
+00:02:09,272 --> 00:02:11,410
+Rust needed 26 minutes.
+
+57
+00:02:11,432 --> 00:02:13,770
+GLSL, a language for the graphics chip,
+
+58
+00:02:13,792 --> 00:02:15,620
+needed less than three.
+
+59
+00:02:15,642 --> 00:02:17,410
+It cost less to write, too.
+
+60
+00:02:17,432 --> 00:02:19,370
+Here’s how we scored efficiency.
+
+61
+00:02:19,392 --> 00:02:20,250
+Double the cost,
+
+62
+00:02:20,272 --> 00:02:21,630
+lose four points.
+
+63
+00:02:21,652 --> 00:02:22,880
+Double the rendering time,
+
+64
+00:02:22,902 --> 00:02:24,090
+lose two.
+
+65
+00:02:24,112 --> 00:02:26,030
+So when we gave credit for lower cost
+
+66
+00:02:26,052 --> 00:02:27,300
+and faster renders,
+
+67
+00:02:27,322 --> 00:02:29,390
+GLSL came first.
+
+68
+00:02:29,412 --> 00:02:31,280
+That’s for these particular programs,
+
+69
+00:02:31,302 --> 00:02:32,633
+on one Mac.
+
+70
+00:02:32,655 --> 00:02:34,753
+There’s a catch in those names.
+
+71
+00:02:34,775 --> 00:02:35,833
+Take TypeScript.
+
+72
+00:02:35,855 --> 00:02:37,663
+It built and moved this bird.
+
+73
+00:02:37,685 --> 00:02:40,035
+Then 191 lines of C++
+
+74
+00:02:40,315 --> 00:02:42,723
+turned those triangles into pixels.
+
+75
+00:02:42,745 --> 00:02:45,095
+Eight entries besides C++ itself
+
+76
+00:02:45,215 --> 00:02:47,763
+used a C++ renderer for the pelican.
+
+77
+00:02:48,270 --> 00:02:50,646
+So what did SQL actually do here?
+
+78
+00:02:51,260 --> 00:02:53,188
+Our coder wrote the outline of this foot
+
+79
+00:02:53,210 --> 00:02:54,438
+in SVG,
+
+80
+00:02:54,460 --> 00:02:56,738
+a way of describing shapes with text.
+
+81
+00:02:56,760 --> 00:02:58,668
+That outline stays the same.
+
+82
+00:02:58,690 --> 00:02:59,738
+For each frame,
+
+83
+00:02:59,760 --> 00:03:01,928
+the SQL query uses the time
+
+84
+00:03:01,950 --> 00:03:03,778
+to calculate where the pedal is,
+
+85
+00:03:03,800 --> 00:03:05,428
+and how the leg has to bend
+
+86
+00:03:05,450 --> 00:03:06,948
+to reach it.
+
+87
+00:03:06,970 --> 00:03:08,228
+It writes those new positions
+
+88
+00:03:08,250 --> 00:03:10,488
+into a fresh SVG drawing.
+
+89
+00:03:10,510 --> 00:03:12,398
+A separate program paints that drawing,
+
+90
+00:03:12,420 --> 00:03:13,665
+pixel by pixel.
+
+91
+00:03:13,687 --> 00:03:14,745
+In this file,
+
+92
+00:03:14,767 --> 00:03:17,431
+about 70% of the characters were SQL.
+
+93
+00:03:18,457 --> 00:03:21,193
+Fifteen percent were SVG instructions.
+
+94
+00:03:21,577 --> 00:03:24,595
+Most of the rest described
+colours and names.
+
+95
+00:03:25,030 --> 00:03:27,203
+Blender skips SVG.
+
+96
+00:03:27,225 --> 00:03:29,369
+Our code set up 3D shapes,
+
+97
+00:03:29,391 --> 00:03:31,075
+lights and a camera.
+
+98
+00:03:31,097 --> 00:03:32,275
+Blender’s own renderer
+
+99
+00:03:32,297 --> 00:03:33,962
+turned that scene into pixels.
+
+100
+00:03:33,984 --> 00:03:35,472
+The PyTorch version calculated
+
+101
+00:03:35,494 --> 00:03:37,844
+the colours directly.
+
+102
+00:03:37,938 --> 00:03:39,036
+Here’s where they meet.
+
+103
+00:03:39,058 --> 00:03:40,796
+Each frame is a grid of pixels,
+
+104
+00:03:40,818 --> 00:03:42,958
+with red, green and blue values.
+
+105
+00:03:42,980 --> 00:03:45,055
+We send those grids to FFmpeg,
+
+106
+00:03:45,077 --> 00:03:46,289
+the video encoder.
+
+107
+00:03:46,311 --> 00:03:48,231
+Twenty-four for each second of film.
+
+108
+00:03:48,253 --> 00:03:48,921
+Watch.
+
+109
+00:03:48,943 --> 00:03:50,918
+C++.
+
+110
+00:03:50,940 --> 00:03:52,928
+Java.
+
+111
+00:03:52,950 --> 00:03:54,808
+Assembly.
+
+112
+00:03:54,830 --> 00:03:56,638
+Three programs drew the pictures.
+
+113
+00:03:56,660 --> 00:03:58,638
+One encoder ran the whole time.
+
+114
+00:03:59,812 --> 00:04:03,268
+Here’s what the C++
+programmer got to leave out.
+
+115
+00:04:03,352 --> 00:04:07,090
+They wrote instructions for building
+things like wheels and wings.
+
+116
+00:04:07,112 --> 00:04:08,620
+A compiler turned those into
+
+117
+00:04:08,642 --> 00:04:11,170
+the individual instructions
+for the chip.
+
+118
+00:04:11,192 --> 00:04:13,510
+We actually kept that translation.
+
+119
+00:04:13,532 --> 00:04:15,882
+Over 68,000 lines of assembly.
+
+120
+00:04:17,117 --> 00:04:19,365
+And when we rebuilt the
+film from that file,
+
+121
+00:04:19,387 --> 00:04:21,295
+every single pixel matched.
+
+122
+00:04:23,645 --> 00:04:24,733
+With assembly,
+
+123
+00:04:24,755 --> 00:04:27,733
+the coder picks the individual
+chip instructions.
+
+124
+00:04:27,755 --> 00:04:30,523
+Even with a C++ helper
+to draw the shapes,
+
+125
+00:04:30,545 --> 00:04:33,137
+the program ran to over 3,000 lines.
+
+126
+00:04:33,735 --> 00:04:36,353
+Rust gives you the same
+close control over memory,
+
+127
+00:04:36,375 --> 00:04:38,273
+with a useful safeguard.
+
+128
+00:04:38,295 --> 00:04:40,203
+We tried giving two
+parts of this program
+
+129
+00:04:40,225 --> 00:04:43,203
+exclusive access to the
+same picture at once.
+
+130
+00:04:43,225 --> 00:04:45,253
+Rust refused to compile it.
+
+131
+00:04:45,275 --> 00:04:46,563
+We moved one line,
+
+132
+00:04:46,585 --> 00:04:48,543
+so the second had to wait its turn.
+
+133
+00:04:48,565 --> 00:04:49,453
+That passed.
+
+134
+00:04:50,135 --> 00:04:53,763
+Sometimes the biggest difference
+is what comes with the language.
+
+135
+00:04:53,785 --> 00:04:56,503
+Both of these birds were
+made in JavaScript.
+
+136
+00:04:56,525 --> 00:04:58,553
+On the left, the coder had to work out
+
+137
+00:04:58,575 --> 00:05:01,043
+which surfaces were
+hidden behind others.
+
+138
+00:05:01,065 --> 00:05:01,913
+On the right,
+
+139
+00:05:01,935 --> 00:05:04,527
+they used a library called Three.js.
+
+140
+00:05:05,425 --> 00:05:06,703
+Freeze the spray.
+
+141
+00:05:06,725 --> 00:05:08,393
+Now move the camera.
+
+142
+00:05:08,415 --> 00:05:10,323
+We didn’t draw a second bird.
+
+143
+00:05:10,345 --> 00:05:13,225
+Three.js works out what comes into view.
+
+144
+00:05:13,927 --> 00:05:15,405
+Here’s another pair.
+
+145
+00:05:15,427 --> 00:05:17,105
+Both written in Python.
+
+146
+00:05:17,127 --> 00:05:20,535
+This time, watch the pattern
+inside the raindrop.
+
+147
+00:05:20,557 --> 00:05:22,645
+The first coder built a butterfly wing
+
+148
+00:05:22,667 --> 00:05:24,525
+and a bead of water in Blender.
+
+149
+00:05:24,547 --> 00:05:26,225
+Blender already knows how light bends
+
+150
+00:05:26,247 --> 00:05:28,225
+as it passes through water.
+
+151
+00:05:28,247 --> 00:05:30,125
+The second used PyTorch,
+
+152
+00:05:30,147 --> 00:05:32,495
+a toolkit people use to train AI.
+
+153
+00:05:32,517 --> 00:05:33,875
+We didn’t train anything.
+
+154
+00:05:33,897 --> 00:05:35,525
+We used it to do the same calculation
+
+155
+00:05:35,547 --> 00:05:37,395
+across a whole grid of numbers.
+
+156
+00:05:37,417 --> 00:05:39,825
+So who worked out how to bend the light?
+
+157
+00:05:39,847 --> 00:05:41,835
+This time, the coder did.
+
+158
+00:05:41,857 --> 00:05:44,593
+We can even turn that calculation off.
+
+159
+00:05:45,142 --> 00:05:46,070
+And back on.
+
+160
+00:05:47,353 --> 00:05:48,551
+For a new project,
+
+161
+00:05:48,573 --> 00:05:50,661
+I’d start with Three.js.
+
+162
+00:05:50,683 --> 00:05:53,301
+It came third for quality
+and second all round.
+
+163
+00:05:53,323 --> 00:05:55,251
+And I can still move the camera.
+
+164
+00:05:55,273 --> 00:05:56,691
+For this ride, though?
+
+165
+00:05:56,713 --> 00:05:58,011
+I’d pick Rust.
+

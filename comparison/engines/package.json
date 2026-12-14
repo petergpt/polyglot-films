@@ -1,0 +1,8 @@
+{
+  "name": "polyglot-engines",
+  "private": true,
+  "dependencies": {
+    "three": "0.180.0",
+    "playwright": "^1.55.0"
+  }
+}

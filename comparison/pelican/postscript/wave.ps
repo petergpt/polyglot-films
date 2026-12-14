@@ -1,0 +1,163 @@
+%!PS
+% Breaker against the masonry. A travelling crest deforms a sheet, then
+% parts of the rim detach in cascades of ballistic spray.
+/surgePoint {
+ 5 dict begin /t exch def
+ /y t 118 mul sin h mul .264 sub def
+ /z -2.339 t 163 mul sin .474 mul sub t 4 exp .541 mul add
+    t 284 mul i 27 mul add s 205 mul add cos .104 mul add def
+ /x q t 2.281 exp .434 mul t 157 mul sin .127 mul sub h mul add t 236 mul i 24 mul add sin .042 mul add def
+ [x y z] end
+}bind def
+/waveProfile {
+ 15 dict begin /i exch def
+ /q originX i .082 mul add def
+ /a i 4.61 mul travel .29 mul add def
+ /form i i 0 gt {3.581}{1.948}ifelse mul -89.99 89.99 clampWave cos def
+ /splash .993 i 17 mul travel sub sin .062 mul add i 46 mul travel 1.561 mul add cos .035 mul add
+   i 109 mul travel .77 mul add sin .024 mul add def
+ /h height form 1.191 exp splash mul mul .042 add def
+ /rip i 45 mul travel 1.428 mul add sin .016 mul i 129 mul travel sub cos .008 mul add
+   i 227 mul travel 2 mul add sin .004 mul add def
+ [0 1 17{
+  /j exch def /t j 14 min 14 div j 12 gt {rip add}if def
+  /tone [
+   16#173D69 16#164C65 16#145F78 16#176D81
+   16#157F93 16#1595A5 16#0B9EAC 16#11B4BC
+   16#33B6BA 16#49B6BB 16#7EC7BF 16#C8DECD
+   16#E6EFCA 16#E5EFE1 16#FFF7D6 16#B6DFD7 16#83B9C8 16#7AADC2
+  ] j get def
+  /shine i 41 mul j 5 mul add travel sub cos .159 mul
+         i 22 mul j 4 mul sub travel .388 mul add sin .12 mul add def
+  /tone tone shine 0 gt {16#FFFFE3}{16#144A8A}ifelse shine abs fade def
+  /sp t surgePoint def
+  j 14 gt {
+   /sp sp [[.007 -.012 -.012][-.002 -.018 -.027][-.011 -.011 -.048]] j 15 sub get h va def
+  }if
+  [sp tone]
+ }for] /curve exch def
+ [curve 13 get 0 get q h curve] end
+}bind def
+/clampWave {3 1 roll max min}bind def
+/rimLine {
+ 30 dict begin
+ /data [ -44 .5 44 {waveProfile}for ] def
+ 16#46C2CC .14 41 .06 .58 16 mat
+ [data {3 get}forall]grid
+ % The white lip is broken into overlapping patches with a darker underside.
+ 1 2 175 {
+  /i exch def /entry data i get def /point entry 3 get 14 get 0 get def /h entry 2 get def
+  h .713 gt {
+   /j i 41 mul def /u i 9 div def
+   /rad i rnd .043 mul .023 add h .51 mul 1 min mul def
+   16#FFF4D8 .115 15 .027 .642 16 mat
+   point rad 1.24 mul rad .714 mul rad .787 mul 8 egg
+   0 1 4{
+    /j exch 17 mul i 49 mul add def
+    /p point [j signed .119 mul j 13 add signed .077 mul j 19 add signed .094 mul] v+ def
+    /smallR j 12 add rnd .022 mul .011 add def
+    p smallR pin
+   }for
+   i 3 mod 0 eq {
+    16#85E1D6 .195 32 .079 .62 16 mat
+    /firstStep i 5 mod 1 add def
+    [firstStep 1 12 {
+     /j exch def
+     /r j firstStep sub 180 mul 12 firstStep sub div sin .009 i 31 add rnd .006 mul add mul .0004 add def
+     [entry 3 get j get 0 get .002 zoff X r v* Z r .629 mul v*
+       16#318DA7 16#C8EEE2 j 12 div fade]
+    }for]8 2 loft
+   }if
+   % Rags of foam snagging on the underside of the curl.
+   i 3 mod 1 eq {
+    /hang i 17 mul rnd .12 mul .036 add def
+    /p point i 4 mul signed .05 mul xoff def
+    16#C2E6D8 .143 28 .047 .69 16 mat
+    [[p hang .22 mul yoff .042 .047 16#FFF1CE]
+     [p .036 .041 16#F9FADC]
+     [p hang -.42 mul yoff .019 xoff .012 .017 16#DCEBD9]
+     [p hang neg yoff .044 xoff .014 .014 16#B0D1CB]
+     [p hang neg yoff .012 neg yoff .045 xoff .001 .001 16#BEDED4]] 8 2 alongY
+   }if
+  }if
+ }for
+ end
+}bind def
+/spray {
+ 27 dict begin
+ % A small interval of launch times and a rightward wind.
+ 0 1 1387{
+  /j exch def /k j 4.412 mul def
+  /a s 2.778 sub k 12 add rnd .464 mul sub def
+  a 0 gt a 1.196 lt and {
+   /span k 46 add signed def
+   /dx k 15 add signed def /dy k 71 add rnd def
+   /velocityX dx 4.066 mul 1.667 add def
+   /vy0 dy 8.239 mul 4.329 add span abs 2.847 mul sub def
+   /vz0 k 66 add rnd 3.981 mul .271 sub def
+   /x 11.961 distance sub span 2.62 mul add a velocityX mul add a sq 2.299 mul add def
+   /y .593 a vy0 mul add a sq 11.127 mul sub def
+   /z -2.529 vz0 a mul add def
+   y .219 gt x -5.6 gt and x 4.52 lt and {
+    /r k 22 add rnd 3 exp .026 mul .005 add def
+    /dir [velocityX a 4.598 mul add vy0 a 22.254 mul sub vz0]def
+    /long dir len .0023 mul r 1.13 mul add def
+    /n dir unit def /w n Z cross unit def /l w n cross unit def
+    /tint dy .71 gt {16#FFF5CC}{16#61BAD1 16#F4F8DB k 92 add rnd fade}ifelse def
+    tint 1.13 25 .31 1.13 16 mat
+    10 [x y z] n long v* w r .852 mul v* l r v* ell
+    r .024 gt {
+     16#FFF4D5 farPaint [x y z] Y r .548 mul va Z r .72 mul va r .27 mul pin
+    }if
+   }if
+  }if
+ }for
+ end
+}bind def
+/tongues {
+ 29 dict begin
+ 0 1 35{ /i exch def
+  /k i 8.631 mul def /a s 2.849 sub k 39 add rnd .244 mul sub def
+  a 0 gt a .531 lt and {
+   /offset k 23 add signed def
+   /velocityX k signed 3.692 mul 1.936 add def
+   /vY k 37 add rnd 3.433 mul 8.491 add offset abs 2.654 mul sub def
+   /origin [11.187 distance sub offset 2.159 mul add .361 -2.528] def
+   /sizeT k 82 add rnd .014 mul .003 add 1 .201 .531 a step3 sub mul def
+   /pointAt {
+    4 dict begin /u exch def /h a .029 add u mul def
+    origin [velocityX h mul u 180 mul sin .318 mul sub
+      h vY mul h sq 11.312 mul sub u .362 mul add
+      u .956 mul u 190 mul sin .307 mul sub] v+ end
+   }bind def
+   /endP 1 pointAt def
+   endP vy .635 gt {
+    16#71C9C7 .318 34 .08 .89 16 mat
+    [0 1 9{
+     /j exch def /u j 9 div def
+     /w sizeT 1 u .885 mul sub mul 1 u 827 mul i 41 mul add cos .184 mul add mul def
+     [u pointAt X w v* Z w .608 mul v* 16#5AC1CA 16#FFF8D9 u fade]
+    }for] 8 2 loft
+    16#FFF6D3 .374 26 .11 .93 16 mat
+    endP sizeT .31 mul pin
+    0 1 4{ /j exch def /seed k j 22 mul add def
+     endP [seed signed .118 mul seed 37 add rnd .213 mul seed 76 add signed .12 mul] v+
+     sizeT seed 13 add rnd .276 mul .044 add mul pin
+    }for
+   }if
+  }if
+ }for
+ end
+}bind def
+/breaker {
+ s 2.409 gt s 4.634 lt and {
+  16 dict begin
+  /travel s 211 mul def
+  /originX 10.993 distance sub s 2.87 sub 1.393 mul add def
+  /height 2.462 2.955 s step3 .874 mul
+   2.831 3.106 s step3 2.481 mul add 3.16 3.896 s step3 3.37 mul sub def
+  height .13 gt {rimLine}if
+  tongues spray
+  end
+ }if
+}bind def

@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+export TMPDIR=.work OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+exec Rscript --vanilla render.R "$@"

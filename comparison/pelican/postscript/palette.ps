@@ -1,0 +1,99 @@
+%!PS
+% Pelican Express — geometry, colour & immediate-mode surface vocabulary
+/PI 3.14159265 def
+/X [1 0 0] def /Y [0 1 0] def /Z [0 0 1] def /O [0 0 0] def
+/str 42 string def
+/out {dup type /arraytype eq {{out} forall}
+ {dup type /stringtype eq {print}{str cvs print}ifelse ( ) print} ifelse} bind def
+/cr {(\n) print}bind def
+/emit {out cr} bind def
+/sq {dup mul} bind def
+/max {2 copy lt {exch}if pop}bind def
+/min {2 copy gt {exch}if pop}bind def
+/sat {1 min 0 max}bind def
+/fract {dup floor sub} bind def
+/ease {sat dup dup mul exch 2 mul 3 exch sub mul}bind def
+/blend {3 1 roll 1 index sub 3 -1 roll mul add}bind def
+% a b t step3 -> eased interpolation coordinate of t in [a,b]
+/step3 {3 dict begin /t exch def /b exch def /a exch def t a sub b a sub div ease end}bind def
+/bump {3 dict begin /r exch def /b exch def /a exch def 1 a b sub abs r div sub ease end}bind def
+/rnd {93.43 mul 31.88 add sin 1792.132 mul fract}bind def
+/signed {rnd 2 mul 1 sub}bind def
+/v {3 array astore}bind def
+/vx {0 get}bind def /vy {1 get}bind def /vz {2 get}bind def
+/v+ {2 dict begin /b exch def /a exch def a vx b vx add a vy b vy add a vz b vz add v end}bind def
+/v- {2 dict begin /b exch def /a exch def a vx b vx sub a vy b vy sub a vz b vz sub v end}bind def
+/v* {2 dict begin /k exch def /a exch def a vx k mul a vy k mul a vz k mul v end}bind def
+/va {v* v+}bind def
+/dot {2 dict begin /b exch def /a exch def a vx b vx mul a vy b vy mul add a vz b vz mul add end}bind def
+/cross {2 dict begin /b exch def /a exch def a vy b vz mul a vz b vy mul sub
+ a vz b vx mul a vx b vz mul sub a vx b vy mul a vy b vx mul sub v end}bind def
+/len {dup dot sqrt}bind def
+/unit {dup len .000001 max 1 exch div v*}bind def
+/vmix {3 dict begin /m exch def /b exch def /a exch def a b a v- m va end}bind def
+/rx {2 dict begin /t exch def /p exch def p vx p vy t cos mul p vz t sin mul sub p vz t cos mul p vy t sin mul add v end}bind def
+/ry {2 dict begin /t exch def /p exch def p vx t cos mul p vz t sin mul add p vy p vz t cos mul p vx t sin mul sub v end}bind def
+/rz {2 dict begin /t exch def /p exch def p vx t cos mul p vy t sin mul sub p vx t sin mul p vy t cos mul add p vz v end}bind def
+/fade {4 dict begin /f exch sat def /b exch def /a exch def /j 0 def
+ -16 8 0 {/k exch def /j j 256 mul a k bitshift 255 and b k bitshift 255 and f blend round cvi add def}for j end}bind def
+
+% Surface responses. Flags are cast, receive, unshaded, omit aerial perspective.
+/mat {6 array astore (M ) print emit}bind def
+/silk {.10 19 0 .69 3 mat}bind def
+/plume {.066 23 0 .86 3 mat}bind def
+/satin {.21 28 0 .42 3 mat}bind def
+/enamel {.75 115 .13 .48 3 mat}bind def
+/metal {.95 82 .88 .50 3 mat}bind def
+/matte {.04 20 0 .25 3 mat}bind def
+/farPaint {0 1 0 0 12 mat}bind def
+/litBack {.025 22 0 .25 0 mat}bind def
+/brush {(N ) print 3 array astore emit}bind def
+
+/ell {(S ) print 5 array astore emit}bind def
+/egg {5 dict begin /n exch def /r3 exch def /r2 exch def /r1 exch def /origin exch def
+ n origin X r1 v* Y r2 v* Z r3 v* ell end}bind def
+/ball {dup dup 16 egg}bind def
+/pin {dup dup 8 egg}bind def
+/bar {(R ) print 5 array astore emit}bind def
+/link {12 4 1 roll dup bar}bind def
+/thin {6 4 1 roll dup bar}bind def
+/ring {(T ) print 7 array astore emit}bind def
+/hoop {5 dict begin /d exch def /r exch def /a exch def /n exch def /m exch def
+ m n a X r v* Y r v* d d ring end}bind def
+/loft { % rings sectors subdivisions
+ (C ) print exch out out dup length out emit
+}bind def
+/grid {(Q ) print dup 0 get length out dup length out emit}bind def
+/pipe { % array of centres, constant radius, reference vector, facets, subdivisions
+ 12 dict begin /subdiv exch def /sides exch def /ref exch def /rad exch def /ps exch def
+ /n ps length 1 sub def [
+ 0 1 n { /i exch def /p ps i get def
+ /t ps i 1 add n min get ps i 1 sub 0 max get v- unit def
+ /a ref t cross unit def /b t a cross unit def
+ [p a rad v* b rad v* -1] }for ] sides subdiv loft end
+}bind def
+% Elliptical rings laid out along coordinate axes
+/alongX {8 dict begin /steps exch def /sides exch def /items exch def
+ [items {aload pop /tint exch def /depth exch def /height exch def /p exch def
+ [p Y height v* Z depth v* tint]}forall] sides steps loft end}bind def
+/alongY {8 dict begin /steps exch def /sides exch def /items exch def
+ [items {aload pop /tint exch def /depth exch def /width exch def /p exch def
+ [p X width v* Z depth v* tint]}forall] sides steps loft end}bind def
+% Solid rectangular pieces, including their bevel-free sides.
+/block {8 dict begin /z exch def /y exch def /x exch def /o exch def
+ /a [o x v- y v- z v- o x v+ y v- z v- o x v+ y v+ z v- o x v- y v+ z v-
+     o x v- y v- z v+ o x v+ y v- z v+ o x v+ y v+ z v+ o x v- y v+ z v+] def
+ [[0 1 3 2][4 7 5 6][0 4 1 5][2 6 3 7][0 3 4 7][1 5 2 6]]
+ { /f exch def [[ [a f 0 get get -1] [a f 1 get get -1] ][ [a f 2 get get -1] [a f 3 get get -1] ]] grid }forall end
+}bind def
+/box {4 dict begin /d exch def /h exch def /w exch def /p exch def p X w v* Y h v* Z d v* block end}bind def
+/zoff {Z exch va}bind def /xoff {X exch va}bind def /yoff {Y exch va}bind def
+/ink 16#18243A def /tire 16#202438 def /coal 16#111925 def
+/cream 16#FFF0C8 def /white 16#FFFDF6 def /coral 16#F44321 def /blush 16#F5945B def
+/verm 16#E51922 def /red 16#FA2C24 def /ruby 16#A80B23 def
+/skyGrey 16#C2D1DF def /shadow 16#889AB3 def /pearl 16#FCF8EE def
+/leather 16#803A2C def /saddleTan 16#BA6031 def
+/brass 16#EEAE53 def /gold 16#FFCF72 def /bronze 16#AB6340 def /silver 16#B7CCDA def
+/orange 16#F47825 def /billGold 16#FFA735 def /yellow 16#FFCA52 def
+/berry 16#751A2B def /navy 16#1A2840 def
+

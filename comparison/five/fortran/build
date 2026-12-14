@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+scratch=".work/build.$$"
+mkdir -p "$scratch"
+trap 'rm -rf "$scratch"' EXIT
+compiler="${FC:-gfortran}"
+for film in courser monsoon scales wind court; do
+    [ -f "$film.f90" ] || continue
+    libs=''
+    if [ "$film" != scales ] && [ -f ink.f90 ]; then libs=ink.f90; fi
+    if [ -f ".work/$film" ] && [ ".work/$film" -nt "$film.f90" ] && [ ".work/$film" -nt optics.f90 ] && [ ".work/$film" -nt main.f90 ] && [ ".work/$film" -nt build ] && { [ -z "$libs" ] || [ ".work/$film" -nt "$libs" ]; }; then continue; fi
+    "$compiler" -J"$scratch" -I"$scratch" -O3 -ffree-line-length-none -fno-range-check -fwrapv optics.f90 $libs "$film.f90" main.f90 -o "$scratch/$film"
+    mv -f "$scratch/$film" ".work/$film"
+done

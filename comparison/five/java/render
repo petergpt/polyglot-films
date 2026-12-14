@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+[ -s .work/current ] || sh ./build
+export TMPDIR="$PWD/.work"
+exec java -Xms32m -Xmx512m -Djava.awt.headless=true -Djava.io.tmpdir="$TMPDIR" -XX:-UsePerfData -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -cp "$(cat .work/current)" Film "$@"

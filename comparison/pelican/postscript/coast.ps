@@ -1,0 +1,166 @@
+%!PS
+% The edge of a warm sea. Coordinates on land and water are fixed to
+% the coast and translated by the integrated distance of the ride.
+/fixed {distance neg xoff}bind def
+/gilt 16#FFD485 def /chalk 16#F4CA93 def /terracotta 16#C66643 def
+/mauve 16#847384 def /indigo 16#485073 def
+/seaFoam 16#B0D9CC def /teal 16#2489A1 def /deep 16#225C83 def
+/limestone 16#D5AE90 def
+/pavers {
+ 24 dict begin
+ /offset distance 1.714 div floor cvi def
+ /start offset 7 sub def /lastTile offset 6 add def
+ % Long flagstones with a narrow inlaid border along the water.
+ 16#905E58 0 21 0 0 34 mat
+ 0 1 4{ /j exch def
+ [ [ [ [-14 -.004 j .872 mul 2 sub] -1 ][ [9 -.004 j .872 mul 2 sub] -1 ] ]
+   [ [ [-14 -.004 j 1 add .872 mul 2 sub] -1 ][ [9 -.004 j 1 add .872 mul 2 sub] -1 ] ] ]grid
+ }for
+ 0 1 4{ /j exch def
+ /z j .872 mul 1.564 sub def /dx j 2 mod .857 mul def
+ start 1 lastTile{ /i exch def
+ /x i 1.714 mul dx add distance sub def /k i 16.37 mul j add def
+ /shade 16#C6A182 16#E6C196 k rnd fade def
+ shade .093 37 0 0 34 mat
+ /z1 z .428 sub def /z2 z .428 add def /x1 x .849 sub def /x2 x .849 add def
+ [ [[[x1 0 z1] shade] [[x2 0 z1] shade]]
+   [[[x1 0 z2] shade 16#E1A977 .15 fade] [[x2 0 z2] shade]] ]grid
+ % Shapes of light and hand-painted flecks in the stone.
+ -1 1 1{ /r exch def /k k 18.651 add def
+  /mx x k signed .773 mul add def /mz z k 31 add signed .34 mul add def
+  /lenA k 12 add rnd .061 mul .016 add def
+  /dust shade r 0 lt {16#F3DAC4}{16#8F7669}ifelse .19 fade def
+  [[[[mx lenA sub .001 mz] dust][[mx .001 mz .011 sub] dust]]
+   [[[mx .001 mz .015 add]dust][[mx lenA add .001 mz]dust]]]grid
+ }for
+ }for
+ }for
+ 16#AC693F .054 28 .14 0 34 mat
+ [-1.306 1.214]{/z exch def
+ [ [[[-12 .002 z] -1][[9 .002 z] -1]]
+   [[[-12 .002 z .054 add]-1][[9 .002 z .054 add]-1]] ]grid
+ }forall
+ % Soft grounding pools under the two tyres and the suspended weight.
+ [(D) rear -.657 yoff [2.21 0 0] [0 0 .57] [.12 .121 .093]
+  (D) front -.657 yoff [1.709 0 0] [0 0 .49] [.121 .132 .104]]emit
+ [front rear]{ /c exch def
+  [(D) c -.66 yoff [.377 0 0][0 0 .131][.348 .394 .376]
+   (D) c -.66 yoff [.213 0 0][0 0 .056][.651 .684 .619]]emit
+ }forall
+ end
+}bind def
+/breakwater {
+ 24 dict begin
+ /i0 distance 1.588 div floor cvi def
+ i0 8 sub 1 i0 6 add{ /i exch def
+  /x i 1.588 mul distance sub def
+  16#987D77 matte [x .258 -1.875] .81 .266 .16 box
+  /shade 16#A49691 16#CBB599 i 15 mul rnd fade def
+  shade .025 17 0 .061 2 mat
+  [x .295 -1.875] .784 .229 .183 box
+  16#D8B68F .037 24 0 .13 2 mat
+  [x .525 -1.865] .794 .043 .228 box
+  16#F3D09E .05 22 0 .16 2 mat
+  [x .59 -1.87] .788 .045 .249 box
+  16#8C705F matte [x .077 -1.861] .795 .059 .212 box
+  16#E2B991 .02 19 0 .08 2 mat [x .119 -1.861] .795 .019 .224 box
+  16#AE9D8B matte
+  0 1 7 { /j exch def /seed i 24 mul j add def
+   [x seed signed .677 mul add .334 seed 7 add signed .145 mul add -1.692]
+     seed 6 add rnd .076 mul .013 add .008 .002 6 egg
+  }for
+ }for
+ end
+}bind def
+
+% Elliptic wisps of cloud arranged in an angular panorama.
+/clouds {
+ 21 dict begin
+ 0 1 22{ /i exch def
+ /d 129 i 11 mul rnd 75 mul add def /a i 1.707 mul rnd 1.454 mul 1.04 sub def
+ /h i 2 mul 23 add rnd .176 mul .036 add def
+ /o [a d mul distance .273 mul sub s .09 mul sub h d mul d neg]def
+ /sizeX i 5 mul rnd .091 mul .047 add d mul def
+ /tint h .143 gt {16#FFBA8E}{16#FFDAA0}ifelse def
+ /c o vx d div .344 add abs .116 lt {16#FFE19E}{tint}ifelse def
+ /depth sizeX .041 mul def
+ c farPaint
+ [[o sizeX -.77 mul xoff 0 0 c][o sizeX -.231 mul xoff depth .37 mul .09 c]
+  [o depth .43 mul .11 c][o sizeX .4 mul xoff depth .25 mul .09 c]
+  [o sizeX .885 mul xoff 0 0 c]] 8 3 alongX
+ 1 1 4{ /j exch def
+  /seed i j 49 mul add def
+  /m o sizeX seed signed .417 mul mul xoff depth seed 18 add rnd 2.79 mul mul yoff def
+  /r sizeX .319 mul seed 7 add rnd .389 max mul def
+  /dy depth .081 seed 43 add rnd .891 mul add mul r .077 mul min def
+  [ [m r neg xoff 0 0 c][m .17 r mul neg xoff dy .16 c]
+    [m r .427 mul xoff dy .522 mul .15 c][m r xoff 0 0 c]]8 2 alongX
+ }for
+ }for
+ end
+}bind def
+/hills {
+ 24 dict begin
+ 0 1 1 { /j exch def
+ /depth 164 j 41 mul sub def
+ /shade j 0 eq {16#D89789}{16#AC8184}ifelse def shade farPaint
+ [0 1 1{/r exch def
+ [ -143 1 91{/i exch def
+ /a i .01182 mul def
+ /y a 479 mul j 450 mul add sin .011 mul a 211 mul 132 add cos .008 mul add
+  i 5 mul j add signed .0022 mul add j 0 eq {.022}{.009}ifelse add def
+ [[a depth mul distance sub r 0 eq {-.758}{y depth mul}ifelse depth neg]
+  r 0 eq {16#F2AC8A}{shade}ifelse]
+ }for]}for]grid
+ }for
+ end
+}bind def
+% Shifting warm reflection across broad bands of cooler water.
+/ocean {
+ 28 dict begin
+ 16#40869B farPaint
+ /water [
+  [-.451 -5 16#4397A1][-.449 -11 16#379EAD][-.464 -17 16#277A95][-.504 -24 16#30748C]
+  [-.537 -37 16#356684][-.55 -58 16#555B79][-.55 -98 16#90788B]
+  [-.549 -163 16#CA998F][-.55 -900 16#D1A89B]]def
+ [water{aload pop /shade exch def /z exch def /y exch def
+   [-75 1 33{/i exch def /a i .0181 mul def
+   /x cam vx cam vz z sub a mul add def
+   /warm a sun vx sub abs .184 div 1 exch sub sat dup mul def
+   [[x y z] shade 16#F9A260 warm .87 mul fade]
+   }for]
+ }forall]grid
+ % Discrete rolling ripples. Anchored longitudinally so the highlights
+ % track the water while the camera travels and swings.
+ 0 1 38{/j exch def
+ /z 1.062 j exp -8.935 mul def
+ /dz cam vz z sub def /stepSize dz .0328 mul def
+ /centerX distance aim vx add yaw tanDeg z mul add def
+ /start centerX stepSize div floor cvi def
+ start 23 sub 1 start 23 add { /i exch def
+  /seed i j 72 mul add def
+  /phase seed 49.8 mul s 115 mul add def
+  /x i seed signed .437 mul add stepSize mul distance sub phase cos .076 mul add def
+  /a x cam vx sub dz div def
+  /warm a sun vx sub abs .106 div 1 exch sub sat def
+  /o [x -.392 seed 13 add signed .067 mul add phase sin .039 mul add z seed 68 add signed dz mul .018 mul add]def
+  /q seed 23 add rnd def
+  /w stepSize .066 .673 q mul add mul def
+  /h dz .00039 seed 51 add rnd .000381 mul add mul def
+  /shade j 17 lt {16#164E73 16#9ED1C6}{16#324C74 16#9193A6}ifelse
+    seed 86 add rnd phase 45 add cos .19 mul add sat fade def
+  warm 0 gt {
+   /shine phase sin .37 mul seed 42 add rnd .51 mul add warm 1.19 mul add sat def
+   /shade shade 16#FFCE7C shine fade def
+   shine .85 gt { /shade 16#FFF2C3 def /h h 1.94 mul def }if
+  }if
+  [[ [o w neg xoff shade] [o h yoff shade] ]
+    [ [o h neg yoff shade] [o w xoff shade] ]]grid
+ }for
+ }for
+ end
+}bind def
+/tanDeg {dup sin exch cos div}bind def
+/panorama { clouds hills ocean landfall pavers breakwater }bind def
+/breaker {}bind def
+

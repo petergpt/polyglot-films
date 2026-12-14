@@ -1,0 +1,184 @@
+#include "vector.inc"
+
+// Eight scarlet cables follow a common, breathing trefoil. Their own
+// counter-twist releases and restores the stitch as a wave passes through it.
+plate 8
+  .float -18,4,-7,4.60,2.02,-.04,.008,0
+  .float 16,-8,14,4.81,2.09,.04,-.012,0
+  .float .11,8,1,.081,.39,.401,2.17,3.25
+  pass vellum,2,0,0
+  sheet knot,satin,29,872,831,0,0,0,0,0,0,0,0,1,9,1
+  shadow .036,.063,.029,.407,.558,.51
+  shadow .011,.019,.011,.212,.279,.281
+finish
+
+kernel vellum
+  affine 10,2,-.331,1.22
+  mad 10,1,-.291
+  scale 11,1,1091
+  scale 12,2,618
+  hash2 13,11,12
+  mad 10,13,.031
+  tint 10,1.096,1.045,.985
+  zero 19
+next vellum,1
+
+kernel knot
+  instance 3,4,5
+  // Base curve and tangent of the torus knot
+  scale 6,1,2
+  mad 6,0,.181
+  scale 7,1,3
+  mad 7,0,.137
+  co 8,6
+  si 9,6
+  co 10,7
+  si 11,7
+  affine 12,10,.339,.567
+  prod 16,12,8
+  prod 17,12,9
+  scale 18,11,.333
+  scale 13,11,-1.017
+  prod 14,13,8
+  prod 15,13,9
+  sum 12,12,12
+  fmls.4s v14,v12,v9
+  fma4 15,12,8
+  copy 13,10
+  dot3 6,14,15,13,14,15,13
+  root 6,6
+  storev 0,6
+  unit3 14,15,13
+  storev 1,14
+  storev 2,15
+  storev 3,13
+  neg 9,14
+  copy 8,15
+  zero 10
+  unit3 8,9,10
+  // Transport an orthonormal pair along the spine
+  prod 10,13,9
+  neg 10,10
+  prod 11,13,8
+  prod 12,14,9
+  fmls.4s v12,v15,v8
+  // Bloom, bend, return
+  sin1 6,0,.5
+  quart 6,6
+  affine 7,1,3,.41
+  mad 7,0,-1.37
+  si 7,7
+  affine 7,7,.066,.082
+  prod 7,7,6
+  plus 7,7,.101
+  // Project a round section on the normal plane of each wound ply.
+  affine 4,3,-1,8
+  sat 4,4
+  prod 7,7,4
+  scale 14,3,.125
+  mad 14,1,6
+  mad 14,0,1.13
+  co 13,14
+  si 14,14
+  loadv 15,0
+  scale 6,7,6
+  div4 6,6,15
+  sq 15,6
+  plus 15,15,1
+  root 15,15
+  affine 4,4,.017,.0225
+  si 20,2
+  prod 20,20,4
+  div4 20,20,15
+  prod 21,20,6
+  co 22,2
+  fma4 7,22,4
+  prod 23,7,13
+  fmls.4s v23,v20,v14
+  prod 7,7,14
+  fma4 7,20,13
+  fma4 16,8,23
+  fma4 16,10,7
+  fma4 17,9,23
+  fma4 17,11,7
+  fma4 18,12,7
+  loadv 15,1
+  fmls.4s v16,v15,v21
+  loadv 15,2
+  fmls.4s v17,v15,v21
+  loadv 15,3
+  fmls.4s v18,v15,v21
+  copy 23,22
+  // Squeeze and stretch between three axes
+  sin1 15,0,1.08,.18
+  affine 6,15,.143,1.39
+  prod 16,16,6
+  affine 6,15,-.073,.844
+  prod 17,17,6
+  mad 18,15,.065
+  copy 19,3
+  copy 20,1
+  copy 21,2
+  copy 22,5
+next knot
+
+material satin
+  reflection
+  // Long spun highlights and occasional irregular strands.
+  scale 13,10,63
+  mad 13,9,44
+  scale 14,9,21
+  hash2 15,13,14
+  si 13,13
+  affine 15,15,.521,.722
+  mad 15,13,.164
+  scale 24,10,13
+  mad 24,9,-17
+  si 24,24
+  mad 15,24,.097
+  scale 10,5,-.47
+  mad 10,6,.56
+  mad 10,7,.552
+  pos 10,10
+  sq 14,10
+  mad 10,14,.51
+  affine 10,10,.77,.105
+  prod 10,10,15
+  prod 10,10,8
+  affine 11,11,.44,.59
+  prod 10,10,11
+  affine 13,12,.341,.517
+  prod 10,10,13
+  tint 10,.92,.015,.029
+  // A moving radiance travels along the loosened braid
+  scale 24,9,3
+  mad 24,0,-1.37
+  plus 24,24,.41
+  si 24,24
+  affine 24,24,.43,.57
+  sin1 25,0,.5
+  quart 25,25
+  prod 24,24,25
+  opp 25,12
+  prod 25,25,24
+  prod 25,25,8
+  spark 25,.473,.047,.011
+  // Satin glints sit across the fibres.
+  scale 13,20,-.75
+  mad 13,21,.31
+  mad 13,22,.59
+  pos 13,13
+  quart 13,13
+  prod 13,13,8
+  prod 13,13,15
+  spark 13,.49,.181,.116
+  opp 14,23
+  quart 14,14
+  prod 14,14,8
+  spark 14,.19,.062,.048
+  plus 25,4,-7
+  sat 25,25
+  affine 24,24,7.1,.131
+  prod 25,25,24
+  spark 25,1.62,.681,.267
+coat satin

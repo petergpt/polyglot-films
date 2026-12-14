@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+cc -O3 -ffast-math -march=native -Wall -Wextra -std=c11 -fno-math-errno -o .work/undertow.$$.bin depth.c $(pkg-config --cflags --libs lua)
+mv -f .work/undertow.$$.bin .work/undertow

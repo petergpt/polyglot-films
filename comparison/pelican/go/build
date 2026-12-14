@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+if command -v go >/dev/null 2>&1; then
+  go=go
+else
+  echo "Go is required" >&2 && exit 127
+fi
+export GOCACHE="$PWD/.work/cache" GOTMPDIR="$PWD/.work" CGO_ENABLED=0 GOMAXPROCS=1 GOENV=off
+exec "$go" build -trimpath -o .work/ride ./*.go

@@ -1,0 +1,296 @@
+%!PS
+%%Title: Night Pour at the Ruhr
+/iron <110f1b> d /dark <26202c> d /oxide <863226> d /mill <482336> d
+/heat <e34820> d /gold <ffc436> d /hot <fff9be> d /haze <86605b> d
+% The foundry is a nave of backlit louvres, mezzanines and roof trusses.
+/truss {9 dict begin /pitch k /ht k /wid k g tr
+  0 0 wid ht .11 mul box 0 ht wid ht -.14 mul box
+  n 0 pitch wid pitch sub { /xx k xx 0 m xx ht l xx pitch add 0 l }for
+  ht .116 mul w s
+  g heat ink .68 op .79 w n
+     0 pitch wid pitch sub { /xx k xx ht .08 mul m 0 ht .92 mul rl pitch ht -.84 mul rl }for s u
+  u end} b
+/rivet {g 3 1 roll tr sz iron ink 0 0 1 disk haze ink -.31 -.41 .53 disk u} b
+/stack { 5 dict begin /ht k /wd k g tr
+  [wd -.56 mul 0 wd -.33 mul ht neg wd .33 mul ht neg wd .6 mul 0] iron ink p
+  oxide ink wd -.47 mul ht neg wd .96 mul 5 box
+  gold ink 3 12 ht 18 sub { /ii k wd -.42 mul ii neg wd .19 mul 1.3 box} for
+  u end} b
+/works {
+  g
+    <173545> <f09c51> 0 565 vg
+    /Screen .setblendmode .68 op <db7532> 1011 503 577 flare
+    <f4b462> ink .27 op
+    46 { /xx r 2438 mul 360 sub t 185 mul add d
+      xx r 624 mul 10 sub r 437 mul 186 add r 107 mul cloud }repeat
+  u
+  g 911 srand .81 op 0 58 1766 { /xx k xx 697 r 62 mul 24 add r 410 mul 146 add stack }for u
+  g -41 t mul 0 tr
+    mill ink -88 289 1955 58 61 truss
+    g 0 412 tr 9 rot -240 -58 2160 65 64 truss u
+    1.47 w n -18 33 1911 {0 m 0 770 rl}for s
+    n 0 45 701 {-51 exch m 1978 0 rl}for s
+    -131 282 1728 { /xx k
+      g xx 0 tr iron ink 0 -99 34 912 box 30 -99 13 912 box
+      u}for
+    g .78 op oxide ink
+    -10 37 1877 { /xx k 39 45 562 { /yy k r .74 gt {xx yy 34 39 box} if }for }for u
+    iron ink -100 673 2065 259 box
+    -131 116 1728 { /xx k xx 678 r 97 mul 34 add r 91 mul 19 add box
+      g .45 op -39 36 247 { pop gold ink xx r 104 mul 633 add r 59 mul 11 add 3 box }for u }for
+    g -132 610 tr iron ink 0 0 2032 48 53 truss
+      -12 -8 1998 9 box 0 -32 1979 2.43 box
+      -33 32 1943 { -34 1.8 41 box }for u
+  u
+} b
+/beam {5 dict begin /wid k /length0 k g tr
+   iron ink 0 -56 wid length0 box
+   dark ink 5 -59 wid .43 mul length0 box
+   oxide ink wid .71 mul -62 2.47 length0 box
+   g .44 op <dc5032> ink n .55 w 199 {r wid mul r length0 mul m 1 52 rl} repeat s u
+   0 88 length0 { /yy k -2 yy wid 7 add 9 box
+     11 yy 3.9 rivet wid .73 mul yy 3.9 rivet }for
+  u end} b
+/cable {g tr
+   iron ink n -7 -767 m 0 -71 l 11 -71 l 3 -767 l z f
+   heat ink 1.4 w 2 -762 9 -64 line
+   iron ink 0 -32 42 disk
+   dark ink 0 -32 34 disk
+   3 w oxide ink 0 -32 33 circ
+   g 0 -32 tr t 225 mul rot
+     n 8 { -34 0 m 34 0 l 45 rot }repeat s u
+   iron ink -18 -49 36 62 box 0 -41 19 disk 0 13 18 disk
+   haze ink 0 -39 8 disk 0 12 9 disk u} b
+/ladle {
+  g
+   n -191 -130 m 208 -130 l 147 178 l -144 178 l z
+   g cut <191823> <8e2d27> -68 189 hg
+     g .4 op <d44923> ink n 2 w
+       231 {r 387 mul 200 sub r 337 mul 168 sub m rn 4 mul r 59 mul rl}repeat s u
+     0 1 10 { /ii k /xx ii 37 mul 178 sub d
+       iron ink 5 w n xx -142 m xx .72 mul 179 l s
+       gold ink .34 op .99 w n xx 2 add -139 m xx .72 mul 3 add 179 l s 1 op
+     }for
+     g burn .8 mul op <fa3c12> 207 -96 350 flare u
+     iron ink -200 -88 415 30 box -170 129 362 23 box
+     mill ink -205 -79 416 9 box -172 135 357 8 box
+     gold ink .71 op -201 -59 421 2 box -178 152 374 2 box 1 op
+     -180 29 190 { /xx k xx -74 4.7 rivet xx 139 4.7 rivet }for
+     13 w iron ink -190 166 174 166 line
+   u
+   iron ink 7 w n -190 -129 m -145 178 l 145 178 l 208 -122 l s
+   <fac243> ink 2 w -121 173 138 173 line 145 172 204 -116 line
+   g
+     iron ink -207 -147 437 34 box
+     dark ink 11 -147 209 14 ell
+     heat ink 6 -148 204 10 ell gold ink 12 -148 197 4.8 ell
+     [173 -133 230 -157 247 -151 215 -105 193 -106] <c64220> ink p
+     heat ink n -196 -123 m 401 0 rl 18 -16 rl 4 w s
+     hot ink .54 op 0 1 19 { pop r 398 mul 183 sub -154 1.3 r 7 mul add r 26 mul neg box}for
+   u
+   % Steel yoke turns on a fixed journal.
+   iron ink -9 0 109 disk <4e3030> ink -9 0 95 disk
+   iron ink -9 0 69 disk
+   oxide ink 4 w -9 0 92 circ
+   g -9 0 tr 16 {0 -81 6 rivet 22.5 rot} repeat u
+   g .3 op heat ink 2.17 w
+     n -82 7 80 { /xx k xx 0 m xx .53 mul 69 rl }for s u
+  u
+} b
+% Sample the journal at the instant a parcel crossed the lip. Times are
+% in frames on a 24 fps clock, independent of the proof's sampling rate.
+/journal {5 dict begin /q k /temp .054 .31 q tween 1.021 .749 q tween mul d
+  /angle0 q 381 mul sin .23 mul temp 52 mul add 4 add d
+  /px0 527 q 111 mul add d /py0 447 q 221 mul sin 48 mul sub d
+  px0 py0 angle0
+  px0 angle0 cos 207 mul add angle0 sin 142 mul add
+  py0 angle0 sin 207 mul add angle0 cos 142 mul sub end} b
+/lipAt {143 div journal 5 2 roll pop pop pop} b
+% y = lipY + 9*age + 2.05*age^2. Solve for the time at the bath.
+/flightTime {743 exch sub 8.2 mul 81 add sqrt 9 sub 4.1 div} b
+/discharge {1 dict begin /born k startPour 38 born tween endPour 114 born tween mul end} b
+/atBath {1 dict begin /when k
+   firstHit 46 when tween lastHit 123 when tween mul end} b
+/nozzle {
+  t journal /lipy k /lipx k /angle k /py k /px k
+  /clock t 143 mul d /startPour 20 d /endPour 128 d
+  /firstHit startPour lipAt flightTime exch pop startPour add d
+  /lastHit endPour lipAt flightTime exch pop endPour add d
+  /flowing clock discharge d /impact clock atBath d
+} b
+% Each sampled point remembers its birth, distance down the jet and
+% local diameter. Older metal keeps falling as the ladle swings back.
+/parcel {10 dict begin /age0 k /born clock age0 sub d
+  born lipAt /y0 k /x0 k /timeDown y0 flightTime d
+  /pct age0 timeDown div sat d
+  /streamX x0 941 pct mix d
+  /streamY y0 age0 9 mul add age0 sq 2.05 mul add d
+  /mass born discharge d
+  [streamX streamY pct mass 4.2 mass .34 .98 pct mix mul 39 mul add] end} b
+/sampleFlow {8 dict begin
+  /a0 clock endPour sub 0 max d
+  /a1 clock startPour sub d
+  clock firstHit ge {
+    % Locate the first intersection with the bath rather than truncating
+    % all the strands to the depth of the newest parcel.
+    /lo a0 d /hi 13 d
+    13 { /test lo hi add .5 mul d
+      test parcel 1 get 743 lt {/lo test d}{/hi test d}ifelse }repeat
+    /a1 hi d
+  }if
+  /steps a1 a0 sub 3 mul ceiling cvi 2 max d
+  [0 1 steps { steps div a0 a1 3 -1 roll mix parcel }for]
+  end} b
+% Thin alternating threads make the white core and copper outer streaks.
+/filament {8 dict begin /phase k /drift k
+  n 0 1 track length 1 sub { /idx k /v track idx get d
+    /progress v 2 get d
+    /wave phase progress 307 mul add clock 17 mul sub sin 3.2 mul
+      progress mul v 3 get mul d
+    v 0 get v 4 get drift mul add wave add
+    v 1 get drift 5 mul 1 progress sub mul sub
+    idx 0 eq {m}{l}ifelse
+  }for s end} b
+/flow {12 dict begin
+  /track sampleFlow d
+  /tail track 0 get d /head track track length 1 sub get d
+  g
+    % A continuous core with a taper on both the leading and trailing end.
+    n tail 0 get tail 1 get m
+    track { /v k v 0 get v 4 get .8 mul add v 1 get l }forall
+    track length 1 sub -1 0 { /idx k /v track idx get d
+      v 0 get v 4 get .75 mul sub v 1 get l }for z gold ink f
+    0 1 32 { /ii k /offset rn d
+      heat gold offset abs 1 exch sub tint
+      r 8 mul 2 add burn mul 1.11 add w offset ii 101 mul filament
+      g .91 op hot ink r 4 mul .33 add burn mul .53 add w
+        offset .56 mul ii 101 mul filament u
+    }for
+    % A rounded, heavier bead on the advancing front. It reaches the
+    % liquid surface before the sparks are allowed to leave the bath.
+    clock firstHit lt {
+      g head 0 get head 1 get tr
+        head 1 get startPour lipAt exch pop sub 61 div 1 add 1.48 min /elong k
+        gold ink 0 0 7.2 7.3 elong mul ell
+        hot ink 0 -2 4.4 5.6 elong mul ell
+        .65 op <ff9d14> 0 0 42 flare u
+    }if
+    clock endPour ge {
+      g tail 0 get tail 1 get tr
+        gold ink 0 0 5.3 8.3 ell hot ink 0 1 3.4 6.7 ell
+        .45 op <ffb11a> 0 0 31 flare u
+    }if
+  u end} b
+% A short, local spray as the first bead breaks the surface. No sparks
+% from this impact can be airborne before the stream reaches the bath.
+/firstSplash {11 dict begin g 8372 srand
+  /elapsed clock firstHit sub d
+  elapsed 0 ge elapsed 16 lt and {
+    g 0 .91 elapsed tween 6 1.43 elapsed tween mul op
+      <ffb82c> 941 741 135 flare hot ink
+      941 740 14 elapsed 8 mul add 9 ell u
+    63 { /lived elapsed r 1.48 mul sub d
+      /vx rn 16 mul d /vy 6 r 16 mul add d /rad r 1.9 mul .92 add d
+      /yy 742 lived vy mul sub lived sq 1.45 mul add d
+      lived 0 gt yy 746 lt and {
+        g 13 3 lived tween op hot gold 0 9 lived tween tint
+          941 lived vx mul add yy tr
+          rad w n 0 0 m vx -.45 mul vy lived 2.9 mul sub .45 mul rl s
+          0 0 rad disk u
+      }if
+    }repeat
+  }if
+  u end} b
+/fountain {14 dict begin
+  0 1 452 { /ii k
+    /seed r d /speed r 4.1 mul 1.21 add d
+    /age seed t speed mul add frac d
+    /born clock age 143 mul speed div sub d
+    /dx rn 679 mul d /dy r 781 mul 134 add d
+    /xx 944 age dx mul add d
+    /yy 742 age dy mul sub age sq 1166 mul add d
+    /q r 2.81 mul .64 add d
+    born firstHit ge born lastHit le and {
+      g born atBath .67 exp 1 age sub mul op
+       hot heat age tint q w
+       n xx yy m dx -.032 mul dy age 2332 mul sub .032 mul rl s
+       gold ink xx yy q .82 mul disk
+      u
+    }if
+  }for end} b
+/plate {
+  /burn .054 .31 t tween 1.021 .749 t tween mul d
+  nozzle
+  g 811 449 tr -5 t 2.37 mul add rot 1.151 t .07 mul add sz -800 -450 tr
+  works
+  g iron ink 0 -181 1800 270 box
+    -110 93 2023 126 119 truss
+    g 893 77 tr -19 rot 0 63 1189 82 93 truss u
+    37 -86 1033 104 beam 1158 -25 921 85 beam
+    1482 -25 932 127 beam
+    -40 711 1921 47 51 truss
+  u
+  g 442 srand
+    165 {
+      /x0 r 1656 mul d /y0 r t r .59 mul .37 add mul sub frac 1172 mul -156 add d
+      g .36 op heat ink .77 w n x0 y0 m r 8 mul r 29 mul rl s u
+    }repeat
+  u
+  g iron ink -56 708 2056 602 box
+   0 1 22 { /i k /xx i 183 mul 1276 sub d
+     2 w oxide ink n xx 1176 m 1057 660 l s}for
+   716 28 990 { /yy k .83 w n -10 yy m 2002 0 rl s }for
+   .6 op <fb4a1a> 943 715 392 flare u
+  g 114 srand
+    97 { /ff r t 1.32 mul add frac d /vx rn 312 mul ff mul 964 add ff 119 mul add d
+      g .078 ff 180 mul sin mul impact .28 add mul op heat ink vx 735 ff 850 mul sub
+      ff 154 mul r 86 mul add ff 81 mul 14 add ell u}repeat
+  u
+  g px py tr angle rot ladle u
+  g px py tr
+    -69 -485 118 27 31 truss
+    iron ink -36 -551 68 536 box dark ink -28 -522 21 463 box
+    oxide ink -39 -509 4 494 box
+    -500 33 -75 { /yy k -26 yy 4 rivet 23 yy 4 rivet }for
+    iron ink 0 0 64 disk oxide ink 4 w 0 0 53 circ
+    dark ink 0 0 40 disk iron ink 0 0 28 disk 0 0 18 rivet
+    g .58 op <fa5224> ink 2.5 w n 0 0 59 -48 67 arc s u
+    -47 -419 cable 31 -417 cable
+  u
+  g iron ink
+    [508 760 674 709 1644 724 1732 829] p
+    [573 768 701 721 1734 737 1751 867] heat ink p
+    [626 752 692 728 1671 742 1351 806] gold ink p
+    g .76 op 109 {
+      /xx r 890 mul 694 add d /yy r 45 mul 726 add d
+      hot ink xx yy r 97 mul 4 add r 4 mul .7 add ell }repeat u
+  u
+  474 srand
+  g burn .72 mul op <f04414> lipx lipy 331 flare u
+  g impact .72 mul op <ea4013> 984 763 570 flare u
+  clock startPour gt clock lastHit lt and {g flow u} if
+  % A hot bead wells at the spout, then recedes as the valve closes.
+  g 18 22 clock tween 129 124 clock tween mul op
+    hot ink lipx 4 add lipy 1 sub
+    9 19 flowing mix 7 11 flowing mix ell
+    <ffbb2d> lipx 14 add lipy 45 flare u
+  firstSplash
+  g 875 srand fountain u
+  g
+   .51 op <fa4c19> 964 751 461 flare
+   .28 impact .59 mul add op <ffba1d> 949 747 192 flare
+   1 op hot ink 950 745 76 20 ell
+  u
+  g [515 752 1641 781 1769 991 633 1060] iron ink p
+    [502 748 1770 776 1812 804 506 762] <6c201d> ink p
+    4.81 w heat ink 506 747 1687 780 line
+    g 540 763 tr 1.47 rot 33 83 1032 { /xx k dark ink xx 0 16 222 box
+       xx 19 7 rivet xx 104 7 rivet }for u
+  u
+  g 5032 srand t 29 mul neg 0 tr
+    99 91 294 { /xx k xx 0 952 39 beam }for
+    iron ink 0 783 655 71 77 truss
+    g 112 444 tr 38 rot 0 -16 687 74 69 truss u
+  u
+  u
+} b

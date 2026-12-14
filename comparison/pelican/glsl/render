@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+if [ ! -x .work/player ] || [ driver.c -nt .work/player ]; then sh ./build; fi
+exec .work/player "$@"

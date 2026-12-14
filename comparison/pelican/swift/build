@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+mkdir -p .work/cache
+swiftc -O -whole-module-optimization -num-threads 1 -module-cache-path .work/cache ./*.swift -o .work/rider

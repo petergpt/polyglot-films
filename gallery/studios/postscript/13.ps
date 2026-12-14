@@ -1,0 +1,152 @@
+%!PS
+%%Title: Out of the Gate
+/vermilion <dc3e24> d /blaze <ff8e45> d /rust <822c2a> d /shade <4c2832> d /pine <1f3945> d
+/bay <0e5666> d /spruce <128889> d /ivory <fff0c8> d /sun <ffcd64> d /sand <f3ad79> d
+% Camera in bridge coordinates. x along deck, y above water, z across deck.
+/project {11 dict begin /dz exch eyeZ sub d /dy exch eyeY sub d /dx exch eyeX sub d
+  /vx dx co mul dz si mul sub d /dist dx si mul dz co mul add d
+  /up dy cp mul dist sp mul sub d /scale0 877 dist cp mul dy sp mul add 28 max div d
+  vx scale0 mul 800 add up scale0 mul neg 452 add end} b
+/rib {7 dict begin /zp k /h1 k /h0 k /e1 k /e0 k
+  e0 h0 zp project e0 h1 zp project e1 h1 zp project e1 h0 zp project quad end} b
+/tie {7 dict begin /xp k /h1 k /h0 k /z1 k /z0 k
+ xp h0 z0 project xp h1 z0 project xp h1 z1 project xp h0 z1 project quad end} b
+% A pair of hanging cables is modelled separately from hundreds of vertical suspenders.
+/arcY {abs 521 div dup 1 gt {1 sub .92 div 1 min 1 exch sub}if sq 128 mul 91 add} b
+/wires {14 dict begin /trusscolor k /zp k
+  trusscolor ink 1.5 w n
+  -953 14.2 1083 { /xx k xx xx arcY zp project m xx 74 zp project l}for s
+  n -1060 -1060 arcY zp project m -1057 4 1080 { /xx k xx xx arcY zp project l}for 5.3 w s
+  n -1060 -1060 arcY zp project m -1057 6 1080 { /xx k xx xx arcY 1 add zp project l}for
+     blaze ink 1.1 w s
+  n -951 37.9 953 { /xx k xx xx arcY zp project 2 copy m 0 2.79 rl pop pop }for
+    trusscolor ink 4 w s end} b
+/tower {10 dict begin /xx k g
+  % Pier cap, sea deflectors and plinth blocks.
+  pine ink -49 49 -7 12 xx 18 sub tie
+  shade ink xx 21 sub xx 22 add -6 11 -50 rib
+  ivory ink -49 49 9 12 xx 22 sub tie
+  blaze ink xx 21 sub xx 22 add 9 12 -50 rib
+  inkA ink -40 40 12 19 xx 15 sub tie
+  % Through girders of a portal tower.
+  [28 51 92 126 161 197 215] { /ht k
+    vermilion ink -31 31 ht ht 7 add xx 8 sub tie
+    rust ink -33 33 ht 2 sub ht xx 8 sub tie
+    blaze ink -31 31 ht 6.4 add ht 7.3 add xx 8 sub tie
+    shade ink n xx 8 sub ht 31 project m xx 8 sub ht 2 add -31 project l 1.2 w s
+  }forall
+  [29 -29] { /side k
+   shade ink xx 9 sub xx 9 add 15 224 side 5 sub rib
+   vermilion ink side 5 sub side 5 add 14 226 xx 9 sub tie
+   rust ink side 4 sub side 1.4 sub 20 218 xx 9.28 sub tie
+   blaze ink side 4 sub side 3.08 sub 15 225 xx 9.41 sub tie
+   rust ink xx 8 sub xx 5 sub 14 224 side 5.22 sub rib
+   g .55 op blaze ink .6 w n
+     18 4 220 { /h0 k xx 9 sub h0 side 5 sub project m xx 3 add h0 side 5 sub project l}for s u
+   rust ink side 6 sub side 6 add 223 227 xx 10 sub tie
+   blaze ink xx 10 sub xx 10 add 225 227 side 6 sub rib
+   ivory ink xx 228 side project 2.1 disk
+   g .87 op <ff8a39> xx 228 side project 10 flare u
+  }forall
+  u end} b
+/inkA <6a3435> d
+/deck {
+  shade ink x0 1536 60 74 -15 rib
+  vermilion ink x0 1393 61 62.6 -16 rib x0 1393 71 74 -16 rib
+  blaze ink x0 1393 73 74.1 -16 rib
+  rust ink .94 w n -1009 14 1337 { /xx k xx 71 -16 project m xx 62 -16 project l xx 12 add 71 -16 project l}for s
+  blaze ink .85 w n -999 18 1342 { /xx k xx 73 -16 project m xx 62 -16 project l xx 16 add 73 -16 project l}for s
+  % Cars coming out of the mist.
+  82 srand
+  31 { /xx r t .095 mul add frac 2116 mul 1013 sub d
+    [ivory bay rust sun] pick ink xx xx 7 add 74 76 -11 rib
+    ivory ink xx xx 1.2 add 74 75.3 -11 rib }repeat
+  g pine ink 1.3 w n -912 41 1111 { /xx k xx 74 -14 project m xx 79 -14 project l
+    xx 80 -9 project l }for s u
+} b
+/headland {8 dict begin /contrast k /base k /seed k g seed srand
+  n -279 779 m -279 9 1973 { /xx k xx base xx .414 mul seed add sin 28 mul add
+   xx .159 mul cos 37 mul add xx 1.23 mul sin 7 mul add rn 6 mul add l }for
+  1973 779 l z contrast ink f u end} b
+/liner {8 dict begin /ratio k g tr ratio sz
+   % A pair of funnels sending blue smoke astern.
+   g 76 srand
+   0 1 38 { /ii k /age ii 39 div t 1.27 mul add frac d
+      g age 180 mul sin .47 mul op <9a6860> ink age 277 mul -62 sub
+        age -76 mul 128 sub rn 11 mul add age 50 mul 6 add age 23 mul 8 add ell u }for u
+   pine ink 1.95 w -143 -23 -143 -171 line 126 -21 136 -129 line
+   .92 w n -202 -52 m -143 -159 l 41 -53 l 136 -126 l 183 -33 l s
+   g 0 -60 tr
+    -49 71 28 { /xx k g xx 0 tr 6 rot
+      vermilion ink -17 -69 35 65 box pine ink -17 -71 35 16 box blaze ink -13 -56 8 53 box u }for
+    ivory ink -106 -17 225 43 box -137 -2 281 44 box
+    pine ink -95 -9 199 5 box -142 11 270 4 box
+    -134 9 129 { /xx k xx 15 3 6 box }for
+    gold0 ink -109 -14 163 2 box
+   u
+   pine ink n -228 -62 m -177 -42 154 -37 216 -48 c 201 -5 l -185 -1 l z f
+   vermilion ink [-201 -16 199 -16 196 -3 -186 -1] p
+   ivory ink 1.64 w -174 -42 205 -40 line n -164 11 189 { -31 m 1.96 0 rl}for s
+   g 1241 srand gold0 ink 71 14 121 { /xx k xx -59 6 4 box}for
+    .73 op ivory ink 2 w n
+     133 {/ix r 296 mul -213 add d ix t 913 mul ix 14 mul add sin 5 mul r 11 mul add m r 42 mul -1 rl }repeat s u
+   g .72 op ivory ink 1 w n -225 12 168 { /px k px r 5 mul m r 42 mul 2 rl }for s u
+   g .87 op ivory ink 1.91 w n -189 -2 m -198 -17 -235 -13 -257 9 c s u
+   g .61 op navy0 ink 2 w n -172 9 211 { /px k px r 42 mul m r 17 mul 0 rl}for s u
+  u end} b
+/gold0 <dba04b> d /navy0 <0a3d52> d
+/plate {
+  /eyeX t 306 mul -944 add d /eyeZ -531 t 295 mul add d /eyeY 8 t 151 mul sin 4 mul add d
+  /yaw 62 t 8 mul sub d /pitch 9 t 4.2 mul add d
+  /x0 eyeX eyeZ .31 mul add d
+  /si yaw sin d /co yaw cos d /cp pitch cos d /sp pitch sin d
+  /waterline 452 877 pitch sin mul pitch cos div add d
+  <235678> <ffd488> 0 567 vg
+  g 1125 t 134 mul add 324 tr <fff7c1> ink 0 0 94 disk 0 0 98 circ
+    g .58 op <ffbe53> 0 0 363 flare u u
+  g 704 srand .54 op ivory ink t 355 mul neg 0 tr
+   31 {r 2103 mul r 505 mul 82 add r 542 mul 317 add r 81 mul 19 add cloud}repeat u
+  g 1171 srand t 94 mul 0 tr
+   998 waterline 107 sub <b47867> headland
+   411 waterline 47 sub <66465a> headland
+   96 waterline 14 sub <433c51> headland u
+  g 0 waterline 1607 679 crop <228688> <072639> waterline 950 vg
+    g .57 op 2143 srand
+    861 {
+      /yy r 439 mul waterline add d /xx r 1935 mul 102 sub t 809 mul yy 7 mul add cos 17 mul add d
+      /hotspot xx 1150 t 133 mul add sub abs 189 div 1 min d ivory bay hotspot tint
+      n xx yy m r 56 mul 3 add rn 2 mul rl r 3.4 mul .52 add w s
+    }repeat u
+  u
+  g 3412 srand .53 op ivory ink .8 w n
+     604 { /ff r t .49 mul add frac d /ix r 1776 mul 48 sub d
+       ix ff 366 mul waterline add m r 46 mul 2 add rn 2 mul rl }repeat s
+     .36 op navy0 ink 2.8 w n 292 {r 1747 mul r 334 mul waterline add m r 66 mul rn 3 mul rl}repeat s u
+  g .64 op ivory ink 1017 srand 28 {
+     r 2217 mul 196 sub t 245 mul sub waterline 52 sub rn 54 mul add r 617 mul 238 add r 72 mul cloud}repeat u
+  29 rust wires
+  deck 521 tower -521 tower -29 vermilion wires
+  g /fh waterline 1 sub d /fw 953 159 t mul add d
+    fw fh tr
+    <78414a> ink [0 -1 52 -49 141 -68 177 -58 202 -78 228 -77 301 -131 372 -141 401 -129 478 -153 671 -113 772 19] p
+    <b56454> ink [0 -1 117 -63 75 -33 188 -59 289 -49 412 -76 691 -171 761 -28 698 6] p
+    g 5723 srand .43 op ivory ink 2 w n 246 { /vx r 552 mul 69 add d vx r -36 mul 7 sub m r 7 mul 1 add -.45 rl }repeat s u
+  u
+  g 7624 srand
+    [-521 521] { /tx k tx 5 -24 project tr
+      g .52 op rust ink 2.3 w n 66 {
+        r 104 mul 41 sub t 502 mul r 360 mul add sin 23 mul add r 203 mul 40 add m r 46 mul rn 2 mul rl}repeat s u
+      tx 5 -24 project neg exch neg exch tr
+    }forall
+  u
+  g 114 srand ivory ink 1141 216 -773 9 289 20 flock u
+  g 5338 srand
+    0 1 14 { /ii k
+      g .23 op ivory ink r 2121 mul 270 sub t 396 mul add waterline 301 sub r 243 mul add
+       r 671 mul 394 add r 71 mul 17 add cloud u}for u
+  1428 t 569 mul sub waterline 79 add t 40 mul sub .93 t .336 mul add liner
+  g ivory ink .69 op n
+    132 { /dist r d /xx dist 408 mul t 569 mul sub 1641 add d
+       xx waterline 79 add t 40 mul sub dist 18 mul add rn 7 mul add m r 64 mul rn 3.74 mul rl }repeat
+  1.89 w s u
+} b

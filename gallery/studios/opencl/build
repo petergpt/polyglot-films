@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+clang -std=c11 -O2 -Wall -Wextra -framework OpenCL camera.c -o .work/camera.new
+mv -f .work/camera.new .work/camera

@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+JAVA=${JAVA:-${JAVA_HOME:+$JAVA_HOME/bin/}java}
+LIB=${KOTLIN_LIB:-${GRADLE_HOME:+$GRADLE_HOME/lib}}
+: "${LIB:?Set KOTLIN_LIB to the Gradle lib directory containing the Kotlin compiler}"
+exec "$JAVA" -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -Xms96m -Xmx520m -Djava.awt.headless=true -cp ".work/pictures.jar:$LIB/*" MainKt "$@"

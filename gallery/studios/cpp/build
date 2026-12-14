@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+case "$(uname -m)" in
+    arm64|aarch64) cpu=-mcpu=native ;;
+    *) cpu=-march=native ;;
+esac
+set --
+for unit in studio.cpp [0-9][0-9]_*.cpp; do
+    obj=".work/${unit%.cpp}.o"
+    for source in "$unit" *.hpp *.inl build; do
+        if [ ! -f "$obj" ] || [ "$source" -nt "$obj" ]; then
+            clang++ -std=c++20 -O3 -DNDEBUG -ffast-math "$cpu" -Wall -Wextra -Wno-unused-parameter -Wno-unused-function -Wno-unused-variable -Wno-missing-field-initializers -fno-math-errno -c "$unit" -o "$obj.$$"
+            mv "$obj.$$" "$obj"
+            break
+        fi
+    done
+    set -- "$@" "$obj"
+done
+clang++ "$@" -o ".work/stage.$$"
+mv ".work/stage.$$" .work/stage

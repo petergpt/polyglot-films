@@ -1,0 +1,203 @@
+% Rain on a Butterfly | Interference colours and moving liquid lenses
+% Colour sequence across the reflected orders of the structured surface.
+/order [
+ [5 11 29] [16 32 83] [22 63 167] [4 134 227] [6 183 198]
+ [7 155 101] [72 143 58] [198 100 19] [243 139 46] [250 197 93]
+] def
+/spectrum {
+  4 dict begin 0 hi 8.99 lo /z d /h z floor cvi def
+  order h get order h 1 add get z h sub ss blend end
+} bd
+% The fringe of each scale consists of four to six little teeth.
+/edge {/ex d ex abs 40 gt {ex abs 40 sub sq -.045 mul}{0}ifelse
+ ex pitch mul wob add cos tooth mul add ex 7 mul wob add sin 4.8 mul add
+ ex sq -.0027 mul add ex tiptilt mul add} bd
+/plate {
+  40 dict begin /row d /col d row 54 add 87289 mul col 102 add 154927 mul add srand
+  /xx col 117 mul row 2 mod abs 57 mul add 9 jitter add def
+  /yy row 69 mul 10 jitter add xx .22 mul row 4 mul add sin 17 mul add def
+  /theta xx .078 mul yy -.06 mul add 27 add wobble add def
+  /motion theta sin 19 mul def
+  /xx xx motion add def /yy yy theta 85 add cos 15 mul add def
+  /lean xx .085 mul yy .045 mul add sin 14 mul 6.5 jitter add theta cos 4 mul add def
+  /wob rng 360 mul def /tiptilt .2 jitter def /tooth 4.6 2.2 jitter add def /pitch 15 4.5 jitter add def
+  /sw 1.05 .10 jitter add def /sh 1 .16 jitter add def
+  /swing xx .17 mul yy .072 mul add 50 add def
+  /hue swing sin 1.65 mul 3.5 add theta cos 1.14 mul add
+        xx -.052 mul yy .23 mul add sin .45 mul add .52 jitter add
+        xx .14 mul yy -.119 mul add 76 add cos .2 add 0 hi 2.06 mul add def
+  /hue hue 8.65 lo .2 hi def
+  /shade .78 theta 110 add sin .19 mul add .10 jitter add def
+  /refl hue spectrum def
+  /bright .67 rng .45 mul add def
+  /skip rng .035 lt def
+  g xx yy tr lean rot sw sh sc
+  0 -76 transform exch SX div exch H exch sub SY div /py d /px d
+  px -142 gt px 2060 lt and py -145 gt and py 1224 lt and {
+    % Pigmented underside, margin, and dark interstices.
+    n -35 -192 m -60 -140 -75 -66 -64 -26 c
+    -64 2 64 {dup edge l}for
+    75 -67 60 -140 35 -192 c cp
+    5 8 22 rgb g 0 7 tr 11 lw s r
+    refl .63 shade mul ink f
+    skip {/shade shade .4 mul def}if
+    /phase 9 jitter def
+    -60 6.2 61 {
+      /ex d /ey ex edge def
+      /ex1 ex 1.045 mul def
+      /mid ex 1.16 mul def
+      /ac hue ex .014 mul add .12 jitter add spectrum def
+      /lum shade ex 1.6 mul phase add theta cos 30 mul add sin .26 mul 1 add mul
+          .86 rng .32 mul add mul def
+      /arcpath {
+        n ex .53 mul -150 m ex1 -110 mid -53 ex ey c
+      } def
+      arcpath ac .21 lum mul ink 2.55 lw s
+      g 1.58 0 tr arcpath ac 1.8 lum mul ink 1.72 lw s r
+      % Broken lamellae and high-specular heads.
+      /ax ex 1.078 mul def
+      /shine 1.08 theta 10 add sin .35 mul add bright mul def
+      1.4 lw
+      ac [240 250 255] rng .37 mul blend shine lum mul ink
+      n 1 1 4 {pop /yp rng 85 mul neg ey add def
+        /xp ax yp 80 add sq -.000012 mul 1 add mul def
+        xp 1.2 sub yp m xp 1.7 add yp 1.9 jitter add l
+      }for s
+      ac [255 234 174] rng .56 mul blend bright shade mul 1.32 mul ink
+      2.2 lw ex 1.6 sub ey ex 1.4 add ey .5 sub line
+      ac 1.7 lum mul ink
+      ex 1.5 add ey ex 1.8 add ey 2 add rng 7 mul sub line
+    } for
+  }if r end
+} bd
+/wing {
+  5 9 16 rgb bg
+  /wobble t 61 mul 14 add sin 65 mul t 107 mul 94 add cos 15 mul add def
+  g 960 540 tr -32 t 61 mul sin 1.7 mul add rot
+  -1 1 sc
+  17 -1 -16 { /rr d -11 1 11 {rr plate}for }for r
+} bd
+% Shared motion of the surface. Axes of the main drop are not screen locked.
+/dx {227 mul 257 add} bd
+/dy {dup 101 mul 209 add exch 95 mul sin 26 mul add} bd
+/expand {3 dict begin /delay d delay 0 gt {
+   delay 520 mul sin 2.718 delay -4 mul exp mul}{0} ifelse end} bd
+/trajectory {
+  /shiftx t 74 mul sin 14 mul def /shifty t 105 mul cos 11 mul def
+  /a t 2 sub def /b t 3.5 sub def
+  /mass1 0 .47 a step def /mass2 0 .47 b step def
+  /R 141 mass1 17 mul add mass2 17 mul add def
+  /ballspin t 173 mul def
+  /deform a expand b expand add .23 mul ballspin cos .026 mul add 1.034 add def
+  /cx t dx shiftx add a expand 11 mul add def
+  /cy t dy shifty add b expand 12 mul add def
+} bd
+% A regular surface parameterization displaced by a smoothly joined pair
+% of implicit ellipsoidal fields. Normals steer magnification, sky reflections
+% and the warm crescent of concentrated transmitted light.
+/waterpoint {
+  /yy d /xx d /qx xx ax sub asp div def /qy yy ay sub asp mul def
+  /qa qx sq qy sq add root def /da qa ra sub def
+  /wa 1 def /dist da def /rad ra def
+  pair {
+   /uz xx bx sub def /vz yy by sub def
+   /qb uz sq vz sq add root def /db qb rb sub def
+   /wa .5 db da sub .5 mul kk div add sat def
+   /dist db da wa mix kk wa mul 1 wa sub mul sub def
+   /rad rb ra wa mix def
+  }if
+  /fx xx ax sub def /fy yy ay sub def
+  pair {/fx uz fx wa mix def /fy vz fy wa mix def}if
+  /sd dist rad div def
+  sd .69 gt {xx yy 1 0 0 0 0} {
+    /rr sd 1 add 0 hi def
+    /ux fx rad div def /uy fy rad div def
+    /lit ux -.58 mul uy -.81 mul add def
+    /shad sd .14 add lit .18 mul add def
+    /shade .14 .65 shad step def
+    /shade .32 .94 shade mix sd -.08 add 0 1 3 -1 roll step .06 mul add def
+    /hot sd -.03 sub lit .09 mul sub 3.5 mul sq 1 exch sub sat sq lit neg 0 hi mul def
+    sd .014 gt {xx yy shade hot 110 mul hot 79 mul hot 45 mul 1}{
+      /rr rr 1 lo def
+      /nz 1 rr sq sub root def
+      /lens .47 nz .09 mul add .23 rr 6 exp mul add def
+      /refx xx fx lens mul sub def /refy yy fy lens mul sub def
+      /edgeLit .86 1 rr step def
+      /shine .75 .99 rr step lit 1.3 mul .72 add sat mul def
+      /rim .97 1 rr step def
+      /caus rr .76 sub 6 mul sq 1 exch sub sat sq lit neg .18 sub 1.5 mul sat mul def
+      /stripe uy ux .34 mul add .54 add ux .67 add sq .39 mul sub abs def
+      /gloss .108 .017 stripe step -.9 -.49 ux step mul .28 -.22 ux step mul def
+      /pin ux .47 add sq uy .41 add sq .41 mul add def
+      /spot .033 .009 pin step def
+      /tick ux .14 sub sq uy .79 add sq 2.1 mul add def
+      /spot spot .0037 .001 tick step hi def
+      /halo lit .55 mul .38 add sat sq def
+      /band rr .875 sub abs .04 div 1 exch sub sat sq lit neg .4 add sat mul def
+      /gain 1.04 .65 edgeLit mix halo .42 mul sub .095 .022 sd neg step .46 mul sub def
+      /spec gloss 105 mul spot 230 mul add shine 90 mul add rim 123 mul add band 97 mul add def
+      /opacity .016 -.02 sd step def
+      refx refy gain
+        spec halo 45 mul add caus 115 mul add
+        spec halo 88 mul add caus 107 mul add
+        spec halo 117 mul add caus 77 mul add opacity
+    }ifelse
+  }ifelse
+} bd
+/lenspass {
+  110 dict begin /pair d /asp d /ra d /ay d /ax d
+  pair {/kk d /rb d /by d /bx d}if
+  /x0 ax ra 1.35 mul sub def /x1 ax ra 1.6 mul add def
+  /y0 ay ra 1.35 mul sub def /y1 ay ra 1.65 mul add def
+  pair {
+     /x0 x0 bx rb 1.35 mul sub lo def /x1 x1 bx rb 1.6 mul add hi def
+     /y0 y0 by rb 1.35 mul sub lo def /y1 y1 by rb 1.65 mul add hi def
+  }if
+  /spacing 2.65 SX .37 hi .78 lo div def
+  1 2 x0 y0 x1 x0 sub y1 y0 sub x1 x0 sub spacing div ceiling cvi y1 y0 sub spacing div ceiling cvi /waterpoint load mesh
+  end
+} bd
+/drops {
+  /x1d 2 dx shiftx add 171 add def /y1d 2 dy shifty add 171 add def
+  /x2d 3.5 dx shiftx add 263 add def /y2d 3.5 dy shifty add 1 sub def
+  /joined false def
+  a -.135 lt {x1d y1d 96 1 false lenspass} {
+    a .49 lt {
+      x1d cx mass1 mix y1d cy mass1 mix 96 1 mass1 .24 mul sub mul
+      12 83 -.10 .12 a step mul add
+      /joined true def
+    }if
+  }ifelse
+  b -.135 lt {x2d y2d 101 1 false lenspass} {
+    b .49 lt {
+      x2d cx mass2 mix y2d cy mass2 mix 101 1 mass2 .24 mul sub mul
+      12 83 -.1 .12 b step mul add
+      /joined true def
+    }if
+  }ifelse
+  cx cy R deform joined lenspass
+} bd
+/film {
+  wing pass
+  % Reset the warp destination so floating-point interpolation never
+  % depends on a pixel from the previously requested frame.
+  0 1 0 0 addlayer
+  0 1 0 0 1920 1080 56 38 {
+    /yy d /xx d /wx xx 960 sub def /wy yy 540 sub def
+    /wa wx .123 mul wy .245 mul add wobble .5 mul add def
+    /wb wx .402 mul wy -.182 mul add wobble sub def
+    /jx wa sin 23 mul wb cos 6 mul add def
+    /jy wb sin 8 mul wa cos 35 mul add def
+    /lum wx 960 div sq wy 540 div sq add -.16 mul 1.04 add wa cos .065 mul add def
+    xx jx add 1920 24 sub 1920 div mul 12 add
+    yy jy add .925 mul 39 add lum 2 2 5 1
+  }mesh
+  1 3 6.2 2 blur
+  3 1 0 0 1920 1080 38 26 {
+    /yy d /xx d /focal yy xx .43 mul sub 140 sub abs def
+    xx yy .68 0 0 0 176 590 focal step
+  }mesh
+  1 2 copylayer trajectory drops
+  2 3 136 threshold 3 4 11 2 blur 4 2 .28 1 addlayer
+  2 finish
+} bd

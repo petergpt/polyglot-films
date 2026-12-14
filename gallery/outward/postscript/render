@@ -1,0 +1,32 @@
+#!/bin/bash
+set -eo pipefail
+cd "$(dirname "$0")"
+if [ "$#" != 4 ]; then echo "usage: ./render WIDTH HEIGHT FIRST COUNT" >&2; exit 2; fi
+for arg in "$@"; do case "$arg" in *[!0-9]*|'') echo "integer arguments only" >&2; exit 2;; esac; done
+w=$((10#$1))
+h=$((10#$2))
+first=$((10#$3))
+last=$((first+10#$4))
+(( w > 0 && h > 0 && last <= 144 )) || exit 2
+(( last > first )) || exit 0
+raster() {
+  gs -q -dSAFER -dNOPAUSE -dBATCH -dALLOWPSTRANSPARENCY -sstdout=%stderr \
+    -sDEVICE="$1" -dGrayValues=256 -dGraphicsAlphaBits=4 -dNumRenderingThreads=1 \
+    -dMaxBitmap=155000000 -g"${w}x${h}" -r72 -sOutputFile=- \
+    -dW="$w" -dH="$h" -dStart="$2" -dN="$3" \
+    -f inks.ps flight.ps landscape.ps railway.ps locomotive.ps letter.ps scene.ps
+}
+pixels() {
+  ffmpeg -nostdin -loglevel error -threads 1 "$@" -i pipe:0 -filter_threads 1 \
+    -threads 1 -pix_fmt rgba -f rawvideo pipe:1
+}
+# The window has cleared the screen at 37. The same PostScript page can
+# then be delivered uncompressed, with opaque alpha supplied by the packer.
+if (( first < 37 )); then
+  stop=$((last<37 ? last : 37))
+  raster pngalpha "$first" "$((stop-first))" | pixels -f image2pipe -c:v png
+  first=$stop
+fi
+if (( last > first )); then
+  raster bitrgb "$first" "$((last-first))" | pixels -f rawvideo -pix_fmt rgb24 -s "${w}x${h}"
+fi

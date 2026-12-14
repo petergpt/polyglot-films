@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+clang -std=c11 -Wall -Wextra -O2 -framework OpenCL gate.c -o .work/gate.$$
+mv -f .work/gate.$$ .work/gate

@@ -1,0 +1,2600 @@
+{
+  "arm64-01": {
+    "folder": "five/arm64",
+    "source": "five/arm64/1-courser.s",
+    "files": [
+      "five/arm64/1-courser.s"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "ARM64 assembly",
+    "lines": 571,
+    "countedFiles": [
+      "five/arm64/1-courser.s"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "arm64-02": {
+    "folder": "five/arm64",
+    "source": "five/arm64/2-monsoon.s",
+    "files": [
+      "five/arm64/2-monsoon.s"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "ARM64 assembly",
+    "lines": 959,
+    "countedFiles": [
+      "five/arm64/2-monsoon.s"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "arm64-03": {
+    "folder": "five/arm64",
+    "source": "five/arm64/3-butterfly.s",
+    "files": [
+      "five/arm64/3-butterfly.s"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "ARM64 assembly",
+    "lines": 189,
+    "countedFiles": [
+      "five/arm64/3-butterfly.s"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "arm64-04": {
+    "folder": "five/arm64",
+    "source": "five/arm64/4-offshore.s",
+    "files": [
+      "five/arm64/4-offshore.s"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "ARM64 assembly",
+    "lines": 365,
+    "countedFiles": [
+      "five/arm64/4-offshore.s"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "arm64-05": {
+    "folder": "five/arm64",
+    "source": "five/arm64/5-court.s",
+    "files": [
+      "five/arm64/5-court.s"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "ARM64 assembly",
+    "lines": 855,
+    "countedFiles": [
+      "five/arm64/5-court.s"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "arm64-06": {
+    "folder": "pelican/arm64",
+    "source": "pelican/arm64/rider.S",
+    "files": [
+      "pelican/arm64/rider.S",
+      "pelican/arm64/atelier.inc",
+      "pelican/arm64/bicycle.inc",
+      "pelican/arm64/breaker.inc",
+      "pelican/arm64/build",
+      "pelican/arm64/coast.inc",
+      "pelican/arm64/face.inc",
+      "pelican/arm64/legs.inc",
+      "pelican/arm64/motion.inc",
+      "pelican/arm64/plumage.inc",
+      "pelican/arm64/raster.cpp",
+      "pelican/arm64/render",
+      "pelican/arm64/silk.inc",
+      "pelican/arm64/wings.inc"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "ARM64 assembly",
+    "lines": 3425,
+    "countedFiles": [
+      "pelican/arm64/rider.S",
+      "pelican/arm64/atelier.inc",
+      "pelican/arm64/bicycle.inc",
+      "pelican/arm64/breaker.inc",
+      "pelican/arm64/build",
+      "pelican/arm64/coast.inc",
+      "pelican/arm64/face.inc",
+      "pelican/arm64/legs.inc",
+      "pelican/arm64/motion.inc",
+      "pelican/arm64/plumage.inc",
+      "pelican/arm64/raster.cpp",
+      "pelican/arm64/render",
+      "pelican/arm64/silk.inc",
+      "pelican/arm64/wings.inc"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "blender-01": {
+    "folder": "engines/studios/blender-01",
+    "source": "engines/studios/blender-01/scene.py",
+    "files": [
+      "engines/studios/blender-01/scene.py"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Blender",
+    "lines": 1069,
+    "countedFiles": [
+      "engines/studios/blender-01/scene.py"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "blender-02": {
+    "folder": "engines/studios/blender-02",
+    "source": "engines/studios/blender-02/scene.py",
+    "files": [
+      "engines/studios/blender-02/scene.py"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Blender",
+    "lines": 1300,
+    "countedFiles": [
+      "engines/studios/blender-02/scene.py"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "blender-03": {
+    "folder": "engines/studios/blender-03",
+    "source": "engines/studios/blender-03/scene.py",
+    "files": [
+      "engines/studios/blender-03/scene.py"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Blender",
+    "lines": 576,
+    "countedFiles": [
+      "engines/studios/blender-03/scene.py"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "blender-04": {
+    "folder": "engines/studios/blender-04",
+    "source": "engines/studios/blender-04/scene.py",
+    "files": [
+      "engines/studios/blender-04/scene.py"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Blender",
+    "lines": 748,
+    "countedFiles": [
+      "engines/studios/blender-04/scene.py"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "blender-05": {
+    "folder": "engines/studios/blender-05",
+    "source": "engines/studios/blender-05/scene.py",
+    "files": [
+      "engines/studios/blender-05/scene.py"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Blender",
+    "lines": 912,
+    "countedFiles": [
+      "engines/studios/blender-05/scene.py"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "blender-06": {
+    "folder": "engines/studios/blender-06",
+    "source": "engines/studios/blender-06/scene.py",
+    "files": [
+      "engines/studios/blender-06/scene.py"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Blender",
+    "lines": 1391,
+    "countedFiles": [
+      "engines/studios/blender-06/scene.py"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "c-01": {
+    "folder": "five/c",
+    "source": "five/c/courser.c",
+    "files": [
+      "five/c/courser.c"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "C",
+    "lines": 376,
+    "countedFiles": [
+      "five/c/courser.c"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "c-02": {
+    "folder": "five/c",
+    "source": "five/c/monsoon.c",
+    "files": [
+      "five/c/monsoon.c"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "C",
+    "lines": 774,
+    "countedFiles": [
+      "five/c/monsoon.c"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "c-03": {
+    "folder": "five/c",
+    "source": "five/c/wing.c",
+    "files": [
+      "five/c/wing.c"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "C",
+    "lines": 276,
+    "countedFiles": [
+      "five/c/wing.c"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "c-04": {
+    "folder": "five/c",
+    "source": "five/c/offshore.c",
+    "files": [
+      "five/c/offshore.c"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "C",
+    "lines": 397,
+    "countedFiles": [
+      "five/c/offshore.c"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "c-05": {
+    "folder": "five/c",
+    "source": "five/c/court.c",
+    "files": [
+      "five/c/court.c"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "C",
+    "lines": 769,
+    "countedFiles": [
+      "five/c/court.c"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "c-06": {
+    "folder": "pelican/c",
+    "source": "pelican/c/rider.c",
+    "files": [
+      "pelican/c/rider.c",
+      "pelican/c/bird.h",
+      "pelican/c/breaker.h",
+      "pelican/c/build",
+      "pelican/c/coast.h",
+      "pelican/c/cycle.h",
+      "pelican/c/form.h",
+      "pelican/c/lens.h",
+      "pelican/c/optics.h",
+      "pelican/c/render",
+      "pelican/c/wing.h"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "C",
+    "lines": 1768,
+    "countedFiles": [
+      "pelican/c/rider.c",
+      "pelican/c/bird.h",
+      "pelican/c/breaker.h",
+      "pelican/c/build",
+      "pelican/c/coast.h",
+      "pelican/c/cycle.h",
+      "pelican/c/form.h",
+      "pelican/c/lens.h",
+      "pelican/c/optics.h",
+      "pelican/c/render",
+      "pelican/c/wing.h"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "cpp-01": {
+    "folder": "five/cpp",
+    "source": "five/cpp/courser.cpp",
+    "files": [
+      "five/cpp/courser.cpp"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "C++",
+    "lines": 462,
+    "countedFiles": [
+      "five/cpp/courser.cpp"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "cpp-02": {
+    "folder": "five/cpp",
+    "source": "five/cpp/monsoon.cpp",
+    "files": [
+      "five/cpp/monsoon.cpp",
+      "five/cpp/monsoon.hpp"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "C++",
+    "lines": 746,
+    "countedFiles": [
+      "five/cpp/monsoon.cpp",
+      "five/cpp/monsoon.hpp"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "cpp-03": {
+    "folder": "five/cpp",
+    "source": "five/cpp/butterfly.cpp",
+    "files": [
+      "five/cpp/butterfly.cpp"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "C++",
+    "lines": 242,
+    "countedFiles": [
+      "five/cpp/butterfly.cpp"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "cpp-04": {
+    "folder": "five/cpp",
+    "source": "five/cpp/offshore.cpp",
+    "files": [
+      "five/cpp/offshore.cpp"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "C++",
+    "lines": 272,
+    "countedFiles": [
+      "five/cpp/offshore.cpp"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "cpp-05": {
+    "folder": "five/cpp",
+    "source": "five/cpp/rose.cpp",
+    "files": [
+      "five/cpp/rose.cpp",
+      "five/cpp/rose.hpp"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "C++",
+    "lines": 787,
+    "countedFiles": [
+      "five/cpp/rose.cpp",
+      "five/cpp/rose.hpp"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "cpp-06": {
+    "folder": "pelican/cpp",
+    "source": "pelican/cpp/rider.cpp",
+    "files": [
+      "pelican/cpp/rider.cpp",
+      "pelican/cpp/bird.h",
+      "pelican/cpp/build",
+      "pelican/cpp/coast.h",
+      "pelican/cpp/dance.h",
+      "pelican/cpp/forms.h",
+      "pelican/cpp/light.h",
+      "pelican/cpp/optics.h",
+      "pelican/cpp/render",
+      "pelican/cpp/surf.h",
+      "pelican/cpp/velo.h",
+      "pelican/cpp/wings.h"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "C++",
+    "lines": 1622,
+    "countedFiles": [
+      "pelican/cpp/rider.cpp",
+      "pelican/cpp/bird.h",
+      "pelican/cpp/build",
+      "pelican/cpp/coast.h",
+      "pelican/cpp/dance.h",
+      "pelican/cpp/forms.h",
+      "pelican/cpp/light.h",
+      "pelican/cpp/optics.h",
+      "pelican/cpp/render",
+      "pelican/cpp/surf.h",
+      "pelican/cpp/velo.h",
+      "pelican/cpp/wings.h"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "fortran-01": {
+    "folder": "five/fortran",
+    "source": "five/fortran/courser.f90",
+    "files": [
+      "five/fortran/courser.f90"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Fortran",
+    "lines": 394,
+    "countedFiles": [
+      "five/fortran/courser.f90"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "fortran-02": {
+    "folder": "five/fortran",
+    "source": "five/fortran/monsoon.f90",
+    "files": [
+      "five/fortran/monsoon.f90"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Fortran",
+    "lines": 693,
+    "countedFiles": [
+      "five/fortran/monsoon.f90"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "fortran-03": {
+    "folder": "five/fortran",
+    "source": "five/fortran/scales.f90",
+    "files": [
+      "five/fortran/scales.f90"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Fortran",
+    "lines": 257,
+    "countedFiles": [
+      "five/fortran/scales.f90"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "fortran-04": {
+    "folder": "five/fortran",
+    "source": "five/fortran/wind.f90",
+    "files": [
+      "five/fortran/wind.f90"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Fortran",
+    "lines": 343,
+    "countedFiles": [
+      "five/fortran/wind.f90"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "fortran-05": {
+    "folder": "five/fortran",
+    "source": "five/fortran/court.f90",
+    "files": [
+      "five/fortran/court.f90"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Fortran",
+    "lines": 880,
+    "countedFiles": [
+      "five/fortran/court.f90"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "fortran-06": {
+    "folder": "pelican/fortran",
+    "source": "pelican/fortran/rider.f90",
+    "files": [
+      "pelican/fortran/rider.f90",
+      "pelican/fortran/atelier.f90",
+      "pelican/fortran/build",
+      "pelican/fortran/littoral.f90",
+      "pelican/fortran/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Fortran",
+    "lines": 1584,
+    "countedFiles": [
+      "pelican/fortran/rider.f90",
+      "pelican/fortran/atelier.f90",
+      "pelican/fortran/build",
+      "pelican/fortran/littoral.f90",
+      "pelican/fortran/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "glsl-01": {
+    "folder": "five/glsl",
+    "source": "five/glsl/courser.glsl",
+    "files": [
+      "five/glsl/courser.glsl"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "GLSL",
+    "lines": 429,
+    "countedFiles": [
+      "five/glsl/courser.glsl"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "glsl-02": {
+    "folder": "five/glsl",
+    "source": "five/glsl/matinee.glsl",
+    "files": [
+      "five/glsl/matinee.glsl"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "GLSL",
+    "lines": 714,
+    "countedFiles": [
+      "five/glsl/matinee.glsl"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "glsl-03": {
+    "folder": "five/glsl",
+    "source": "five/glsl/butterfly.glsl",
+    "files": [
+      "five/glsl/butterfly.glsl"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "GLSL",
+    "lines": 238,
+    "countedFiles": [
+      "five/glsl/butterfly.glsl"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "glsl-04": {
+    "folder": "five/glsl",
+    "source": "five/glsl/offshore.glsl",
+    "files": [
+      "five/glsl/offshore.glsl"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "GLSL",
+    "lines": 406,
+    "countedFiles": [
+      "five/glsl/offshore.glsl"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "glsl-05": {
+    "folder": "five/glsl",
+    "source": "five/glsl/court.glsl",
+    "files": [
+      "five/glsl/court.glsl"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "GLSL",
+    "lines": 811,
+    "countedFiles": [
+      "five/glsl/court.glsl"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "glsl-06": {
+    "folder": "pelican/glsl",
+    "source": "pelican/glsl/rider.glsl",
+    "files": [
+      "pelican/glsl/rider.glsl",
+      "pelican/glsl/build",
+      "pelican/glsl/captain.glsl",
+      "pelican/glsl/coach.glsl",
+      "pelican/glsl/coast.glsl",
+      "pelican/glsl/driver.c",
+      "pelican/glsl/fleece.glsl",
+      "pelican/glsl/grade.glsl",
+      "pelican/glsl/light.glsl",
+      "pelican/glsl/pearl.glsl",
+      "pelican/glsl/plumes.glsl",
+      "pelican/glsl/quad.glsl",
+      "pelican/glsl/render",
+      "pelican/glsl/surge.glsl"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "GLSL",
+    "lines": 1542,
+    "countedFiles": [
+      "pelican/glsl/rider.glsl",
+      "pelican/glsl/build",
+      "pelican/glsl/captain.glsl",
+      "pelican/glsl/coach.glsl",
+      "pelican/glsl/coast.glsl",
+      "pelican/glsl/driver.c",
+      "pelican/glsl/fleece.glsl",
+      "pelican/glsl/grade.glsl",
+      "pelican/glsl/light.glsl",
+      "pelican/glsl/pearl.glsl",
+      "pelican/glsl/plumes.glsl",
+      "pelican/glsl/quad.glsl",
+      "pelican/glsl/render",
+      "pelican/glsl/surge.glsl"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "go-01": {
+    "folder": "five/go",
+    "source": "five/go/courser.go",
+    "files": [
+      "five/go/courser.go"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Go",
+    "lines": 440,
+    "countedFiles": [
+      "five/go/courser.go"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "go-02": {
+    "folder": "five/go",
+    "source": "five/go/matinee.go",
+    "files": [
+      "five/go/matinee.go",
+      "five/go/auto.go"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Go",
+    "lines": 1123,
+    "countedFiles": [
+      "five/go/matinee.go",
+      "five/go/auto.go"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "go-03": {
+    "folder": "five/go",
+    "source": "five/go/wing.go",
+    "files": [
+      "five/go/wing.go"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Go",
+    "lines": 390,
+    "countedFiles": [
+      "five/go/wing.go"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "go-04": {
+    "folder": "five/go",
+    "source": "five/go/swell.go",
+    "files": [
+      "five/go/swell.go"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Go",
+    "lines": 539,
+    "countedFiles": [
+      "five/go/swell.go"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "go-05": {
+    "folder": "five/go",
+    "source": "five/go/court.go",
+    "files": [
+      "five/go/court.go",
+      "five/go/sculpture.go",
+      "five/go/dancer.go",
+      "five/go/falda.go",
+      "five/go/patio.go"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Go",
+    "lines": 1257,
+    "countedFiles": [
+      "five/go/court.go",
+      "five/go/sculpture.go",
+      "five/go/dancer.go",
+      "five/go/falda.go",
+      "five/go/patio.go"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "go-06": {
+    "folder": "pelican/go",
+    "source": "pelican/go/shot.go",
+    "files": [
+      "pelican/go/shot.go",
+      "pelican/go/build",
+      "pelican/go/coast.go",
+      "pelican/go/forms.go",
+      "pelican/go/gaze.go",
+      "pelican/go/main.go",
+      "pelican/go/optics.go",
+      "pelican/go/pelican.go",
+      "pelican/go/raster.go",
+      "pelican/go/render",
+      "pelican/go/riviera.go",
+      "pelican/go/roadster.go",
+      "pelican/go/spray.go",
+      "pelican/go/wing.go"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Go",
+    "lines": 2076,
+    "countedFiles": [
+      "pelican/go/shot.go",
+      "pelican/go/build",
+      "pelican/go/coast.go",
+      "pelican/go/forms.go",
+      "pelican/go/gaze.go",
+      "pelican/go/main.go",
+      "pelican/go/optics.go",
+      "pelican/go/pelican.go",
+      "pelican/go/raster.go",
+      "pelican/go/render",
+      "pelican/go/riviera.go",
+      "pelican/go/roadster.go",
+      "pelican/go/spray.go",
+      "pelican/go/wing.go"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "java-01": {
+    "folder": "five/java",
+    "source": "five/java/Courser.java",
+    "files": [
+      "five/java/Courser.java"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Java",
+    "lines": 583,
+    "countedFiles": [
+      "five/java/Courser.java"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "java-02": {
+    "folder": "five/java",
+    "source": "five/java/Matinee.java",
+    "files": [
+      "five/java/Matinee.java"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Java",
+    "lines": 830,
+    "countedFiles": [
+      "five/java/Matinee.java"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "java-03": {
+    "folder": "five/java",
+    "source": "five/java/Wing.java",
+    "files": [
+      "five/java/Wing.java"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Java",
+    "lines": 276,
+    "countedFiles": [
+      "five/java/Wing.java"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "java-04": {
+    "folder": "five/java",
+    "source": "five/java/Offshore.java",
+    "files": [
+      "five/java/Offshore.java"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Java",
+    "lines": 422,
+    "countedFiles": [
+      "five/java/Offshore.java"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "java-05": {
+    "folder": "five/java",
+    "source": "five/java/Rose.java",
+    "files": [
+      "five/java/Rose.java"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Java",
+    "lines": 803,
+    "countedFiles": [
+      "five/java/Rose.java"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "java-06": {
+    "folder": "pelican/java",
+    "source": "pelican/java/Pelican.java",
+    "files": [
+      "pelican/java/Pelican.java",
+      "pelican/java/Bicycle.java",
+      "pelican/java/Coast.java",
+      "pelican/java/Light.java",
+      "pelican/java/build",
+      "pelican/java/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Java",
+    "lines": 1519,
+    "countedFiles": [
+      "pelican/java/Pelican.java",
+      "pelican/java/Bicycle.java",
+      "pelican/java/Coast.java",
+      "pelican/java/Light.java",
+      "pelican/java/build",
+      "pelican/java/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "javascript-01": {
+    "folder": "five/javascript",
+    "source": "five/javascript/courser.js",
+    "files": [
+      "five/javascript/courser.js"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "JavaScript",
+    "lines": 310,
+    "countedFiles": [
+      "five/javascript/courser.js"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "javascript-02": {
+    "folder": "five/javascript",
+    "source": "five/javascript/matinee.js",
+    "files": [
+      "five/javascript/matinee.js"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "JavaScript",
+    "lines": 521,
+    "countedFiles": [
+      "five/javascript/matinee.js"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "javascript-03": {
+    "folder": "five/javascript",
+    "source": "five/javascript/butterfly.js",
+    "files": [
+      "five/javascript/butterfly.js"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "JavaScript",
+    "lines": 213,
+    "countedFiles": [
+      "five/javascript/butterfly.js"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "javascript-04": {
+    "folder": "five/javascript",
+    "source": "five/javascript/wind.js",
+    "files": [
+      "five/javascript/wind.js"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "JavaScript",
+    "lines": 261,
+    "countedFiles": [
+      "five/javascript/wind.js"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "javascript-05": {
+    "folder": "five/javascript",
+    "source": "five/javascript/rose.js",
+    "files": [
+      "five/javascript/rose.js"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "JavaScript",
+    "lines": 608,
+    "countedFiles": [
+      "five/javascript/rose.js"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "javascript-06": {
+    "folder": "pelican/javascript",
+    "source": "pelican/javascript/rider.js",
+    "files": [
+      "pelican/javascript/rider.js",
+      "pelican/javascript/build",
+      "pelican/javascript/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "JavaScript",
+    "lines": 1156,
+    "countedFiles": [
+      "pelican/javascript/rider.js",
+      "pelican/javascript/build",
+      "pelican/javascript/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "kotlin-01": {
+    "folder": "five/kotlin",
+    "source": "five/kotlin/Courser.kt",
+    "files": [
+      "five/kotlin/Courser.kt"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Kotlin",
+    "lines": 522,
+    "countedFiles": [
+      "five/kotlin/Courser.kt"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "kotlin-02": {
+    "folder": "five/kotlin",
+    "source": "five/kotlin/Monsoon.kt",
+    "files": [
+      "five/kotlin/Monsoon.kt"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Kotlin",
+    "lines": 975,
+    "countedFiles": [
+      "five/kotlin/Monsoon.kt"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "kotlin-03": {
+    "folder": "five/kotlin",
+    "source": "five/kotlin/Butterfly.kt",
+    "files": [
+      "five/kotlin/Butterfly.kt"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Kotlin",
+    "lines": 214,
+    "countedFiles": [
+      "five/kotlin/Butterfly.kt"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "kotlin-04": {
+    "folder": "five/kotlin",
+    "source": "five/kotlin/Offshore.kt",
+    "files": [
+      "five/kotlin/Offshore.kt"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Kotlin",
+    "lines": 336,
+    "countedFiles": [
+      "five/kotlin/Offshore.kt"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "kotlin-05": {
+    "folder": "five/kotlin",
+    "source": "five/kotlin/Rose.kt",
+    "files": [
+      "five/kotlin/Rose.kt"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Kotlin",
+    "lines": 1041,
+    "countedFiles": [
+      "five/kotlin/Rose.kt"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "kotlin-06": {
+    "folder": "pelican/kotlin",
+    "source": "pelican/kotlin/rider.kt",
+    "files": [
+      "pelican/kotlin/rider.kt",
+      "pelican/kotlin/Breaker.kt",
+      "pelican/kotlin/Core.kt",
+      "pelican/kotlin/Lagoon.kt",
+      "pelican/kotlin/Pelican.kt",
+      "pelican/kotlin/Roadster.kt",
+      "pelican/kotlin/Wing.kt",
+      "pelican/kotlin/build",
+      "pelican/kotlin/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Kotlin",
+    "lines": 1456,
+    "countedFiles": [
+      "pelican/kotlin/rider.kt",
+      "pelican/kotlin/Breaker.kt",
+      "pelican/kotlin/Core.kt",
+      "pelican/kotlin/Lagoon.kt",
+      "pelican/kotlin/Pelican.kt",
+      "pelican/kotlin/Roadster.kt",
+      "pelican/kotlin/Wing.kt",
+      "pelican/kotlin/build",
+      "pelican/kotlin/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "lua-01": {
+    "folder": "five/lua",
+    "source": "five/lua/courser.lua",
+    "files": [
+      "five/lua/courser.lua"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Lua",
+    "lines": 435,
+    "countedFiles": [
+      "five/lua/courser.lua"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "lua-02": {
+    "folder": "five/lua",
+    "source": "five/lua/matinee.lua",
+    "files": [
+      "five/lua/matinee.lua"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Lua",
+    "lines": 751,
+    "countedFiles": [
+      "five/lua/matinee.lua"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "lua-03": {
+    "folder": "five/lua",
+    "source": "five/lua/rain.lua",
+    "files": [
+      "five/lua/rain.lua"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Lua",
+    "lines": 315,
+    "countedFiles": [
+      "five/lua/rain.lua"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "lua-04": {
+    "folder": "five/lua",
+    "source": "five/lua/offshore.lua",
+    "files": [
+      "five/lua/offshore.lua"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Lua",
+    "lines": 655,
+    "countedFiles": [
+      "five/lua/offshore.lua"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "lua-05": {
+    "folder": "five/lua",
+    "source": "five/lua/court.lua",
+    "files": [
+      "five/lua/court.lua"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Lua",
+    "lines": 887,
+    "countedFiles": [
+      "five/lua/court.lua"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "lua-06": {
+    "folder": "pelican/lua",
+    "source": "pelican/lua/rider.lua",
+    "files": [
+      "pelican/lua/rider.lua",
+      "pelican/lua/build",
+      "pelican/lua/raster.cpp",
+      "pelican/lua/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Lua",
+    "lines": 1629,
+    "countedFiles": [
+      "pelican/lua/rider.lua",
+      "pelican/lua/build",
+      "pelican/lua/raster.cpp",
+      "pelican/lua/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "metal-01": {
+    "folder": "five/metal",
+    "source": "five/metal/scene1.metal",
+    "files": [
+      "five/metal/scene1.metal"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Metal Shading Language",
+    "lines": 384,
+    "countedFiles": [
+      "five/metal/scene1.metal"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "metal-02": {
+    "folder": "five/metal",
+    "source": "five/metal/scene2.metal",
+    "files": [
+      "five/metal/scene2.metal"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Metal Shading Language",
+    "lines": 633,
+    "countedFiles": [
+      "five/metal/scene2.metal"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "metal-03": {
+    "folder": "five/metal",
+    "source": "five/metal/scene3.metal",
+    "files": [
+      "five/metal/scene3.metal"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Metal Shading Language",
+    "lines": 210,
+    "countedFiles": [
+      "five/metal/scene3.metal"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "metal-04": {
+    "folder": "five/metal",
+    "source": "five/metal/scene4.metal",
+    "files": [
+      "five/metal/scene4.metal"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Metal Shading Language",
+    "lines": 381,
+    "countedFiles": [
+      "five/metal/scene4.metal"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "metal-05": {
+    "folder": "five/metal",
+    "source": "five/metal/scene5.metal",
+    "files": [
+      "five/metal/scene5.metal"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Metal Shading Language",
+    "lines": 743,
+    "countedFiles": [
+      "five/metal/scene5.metal"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "metal-06": {
+    "folder": "pelican/metal",
+    "source": "pelican/metal/rider.metal",
+    "files": [
+      "pelican/metal/rider.metal",
+      "pelican/metal/build",
+      "pelican/metal/host.m",
+      "pelican/metal/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Metal Shading Language",
+    "lines": 1360,
+    "countedFiles": [
+      "pelican/metal/rider.metal",
+      "pelican/metal/build",
+      "pelican/metal/host.m",
+      "pelican/metal/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "objc-01": {
+    "folder": "five/objc",
+    "source": "five/objc/Courser.m",
+    "files": [
+      "five/objc/Courser.m"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Objective-C",
+    "lines": 616,
+    "countedFiles": [
+      "five/objc/Courser.m"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "objc-02": {
+    "folder": "five/objc",
+    "source": "five/objc/Matinee.m",
+    "files": [
+      "five/objc/Matinee.m"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Objective-C",
+    "lines": 1050,
+    "countedFiles": [
+      "five/objc/Matinee.m"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "objc-03": {
+    "folder": "five/objc",
+    "source": "five/objc/Wing.m",
+    "files": [
+      "five/objc/Wing.m"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Objective-C",
+    "lines": 296,
+    "countedFiles": [
+      "five/objc/Wing.m"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "objc-04": {
+    "folder": "five/objc",
+    "source": "five/objc/Offshore.m",
+    "files": [
+      "five/objc/Offshore.m"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Objective-C",
+    "lines": 525,
+    "countedFiles": [
+      "five/objc/Offshore.m"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "objc-05": {
+    "folder": "five/objc",
+    "source": "five/objc/Court.m",
+    "files": [
+      "five/objc/Court.m",
+      "five/objc/Loom.h"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Objective-C",
+    "lines": 1018,
+    "countedFiles": [
+      "five/objc/Court.m",
+      "five/objc/Loom.h"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "objc-06": {
+    "folder": "pelican/objc",
+    "source": "pelican/objc/Pelican.m",
+    "files": [
+      "pelican/objc/Pelican.m",
+      "pelican/objc/Bird.m",
+      "pelican/objc/Coast.m",
+      "pelican/objc/Feathers.m",
+      "pelican/objc/Harbour.m",
+      "pelican/objc/Legs.m",
+      "pelican/objc/Print.m",
+      "pelican/objc/Spindrift.m",
+      "pelican/objc/build",
+      "pelican/objc/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Objective-C",
+    "lines": 1663,
+    "countedFiles": [
+      "pelican/objc/Pelican.m",
+      "pelican/objc/Bird.m",
+      "pelican/objc/Coast.m",
+      "pelican/objc/Feathers.m",
+      "pelican/objc/Harbour.m",
+      "pelican/objc/Legs.m",
+      "pelican/objc/Print.m",
+      "pelican/objc/Spindrift.m",
+      "pelican/objc/build",
+      "pelican/objc/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "opencl-01": {
+    "folder": "five/opencl",
+    "source": "five/opencl/courser.cl",
+    "files": [
+      "five/opencl/courser.cl"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "OpenCL C",
+    "lines": 409,
+    "countedFiles": [
+      "five/opencl/courser.cl"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "opencl-02": {
+    "folder": "five/opencl",
+    "source": "five/opencl/matinee.cl",
+    "files": [
+      "five/opencl/matinee.cl"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "OpenCL C",
+    "lines": 641,
+    "countedFiles": [
+      "five/opencl/matinee.cl"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "opencl-03": {
+    "folder": "five/opencl",
+    "source": "five/opencl/butterfly.cl",
+    "files": [
+      "five/opencl/butterfly.cl"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "OpenCL C",
+    "lines": 189,
+    "countedFiles": [
+      "five/opencl/butterfly.cl"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "opencl-04": {
+    "folder": "five/opencl",
+    "source": "five/opencl/offshore.cl",
+    "files": [
+      "five/opencl/offshore.cl"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "OpenCL C",
+    "lines": 377,
+    "countedFiles": [
+      "five/opencl/offshore.cl"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "opencl-05": {
+    "folder": "five/opencl",
+    "source": "five/opencl/rose.cl",
+    "files": [
+      "five/opencl/rose.cl"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "OpenCL C",
+    "lines": 719,
+    "countedFiles": [
+      "five/opencl/rose.cl"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "opencl-06": {
+    "folder": "pelican/opencl",
+    "source": "pelican/opencl/rider.cl",
+    "files": [
+      "pelican/opencl/rider.cl",
+      "pelican/opencl/base.cl",
+      "pelican/opencl/bridge.c",
+      "pelican/opencl/build",
+      "pelican/opencl/coast.cl",
+      "pelican/opencl/light.cl",
+      "pelican/opencl/mesh.cl",
+      "pelican/opencl/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "OpenCL C",
+    "lines": 1439,
+    "countedFiles": [
+      "pelican/opencl/rider.cl",
+      "pelican/opencl/base.cl",
+      "pelican/opencl/bridge.c",
+      "pelican/opencl/build",
+      "pelican/opencl/coast.cl",
+      "pelican/opencl/light.cl",
+      "pelican/opencl/mesh.cl",
+      "pelican/opencl/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "perl-01": {
+    "folder": "five/perl",
+    "source": "five/perl/courser.pl",
+    "files": [
+      "five/perl/courser.pl"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Perl",
+    "lines": 368,
+    "countedFiles": [
+      "five/perl/courser.pl"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "perl-02": {
+    "folder": "five/perl",
+    "source": "five/perl/matinee.pl",
+    "files": [
+      "five/perl/matinee.pl",
+      "five/perl/street.shader.pl",
+      "five/perl/splash.shader.pl"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Perl",
+    "lines": 620,
+    "countedFiles": [
+      "five/perl/matinee.pl",
+      "five/perl/street.shader.pl",
+      "five/perl/splash.shader.pl"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "perl-03": {
+    "folder": "five/perl",
+    "source": "five/perl/butterfly.pl",
+    "files": [
+      "five/perl/butterfly.pl",
+      "five/perl/ridges.shader.pl",
+      "five/perl/glass.shader.pl"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Perl",
+    "lines": 247,
+    "countedFiles": [
+      "five/perl/butterfly.pl",
+      "five/perl/ridges.shader.pl",
+      "five/perl/glass.shader.pl"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "perl-04": {
+    "folder": "five/perl",
+    "source": "five/perl/offshore.pl",
+    "files": [
+      "five/perl/offshore.pl",
+      "five/perl/swell.shader.pl"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Perl",
+    "lines": 357,
+    "countedFiles": [
+      "five/perl/offshore.pl",
+      "five/perl/swell.shader.pl"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "perl-05": {
+    "folder": "five/perl",
+    "source": "five/perl/court.pl",
+    "files": [
+      "five/perl/court.pl",
+      "five/perl/ballerina.pl",
+      "five/perl/cloth.pl",
+      "five/perl/stone.pl",
+      "five/perl/pool.shader.pl",
+      "five/perl/triangles.shader.pl",
+      "five/perl/triangles.c"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Perl",
+    "lines": 853,
+    "countedFiles": [
+      "five/perl/court.pl",
+      "five/perl/ballerina.pl",
+      "five/perl/cloth.pl",
+      "five/perl/stone.pl",
+      "five/perl/pool.shader.pl",
+      "five/perl/triangles.shader.pl",
+      "five/perl/triangles.c"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "perl-06": {
+    "folder": "pelican/perl",
+    "source": "pelican/perl/rider.pl",
+    "files": [
+      "pelican/perl/rider.pl",
+      "pelican/perl/build",
+      "pelican/perl/prism.cpp",
+      "pelican/perl/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Perl",
+    "lines": 1633,
+    "countedFiles": [
+      "pelican/perl/rider.pl",
+      "pelican/perl/build",
+      "pelican/perl/prism.cpp",
+      "pelican/perl/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "postscript-01": {
+    "folder": "five/postscript",
+    "source": "five/postscript/courser.ps",
+    "files": [
+      "five/postscript/courser.ps"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "PostScript",
+    "lines": 380,
+    "countedFiles": [
+      "five/postscript/courser.ps"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "postscript-02": {
+    "folder": "five/postscript",
+    "source": "five/postscript/matinee.ps",
+    "files": [
+      "five/postscript/matinee.ps"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "PostScript",
+    "lines": 642,
+    "countedFiles": [
+      "five/postscript/matinee.ps"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "postscript-03": {
+    "folder": "five/postscript",
+    "source": "five/postscript/butterfly.ps",
+    "files": [
+      "five/postscript/butterfly.ps"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "PostScript",
+    "lines": 203,
+    "countedFiles": [
+      "five/postscript/butterfly.ps"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "postscript-04": {
+    "folder": "five/postscript",
+    "source": "five/postscript/offshore.ps",
+    "files": [
+      "five/postscript/offshore.ps"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "PostScript",
+    "lines": 436,
+    "countedFiles": [
+      "five/postscript/offshore.ps"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "postscript-05": {
+    "folder": "five/postscript",
+    "source": "five/postscript/rose.ps",
+    "files": [
+      "five/postscript/rose.ps"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "PostScript",
+    "lines": 720,
+    "countedFiles": [
+      "five/postscript/rose.ps"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "postscript-06": {
+    "folder": "pelican/postscript",
+    "source": "pelican/postscript/rider.ps",
+    "files": [
+      "pelican/postscript/rider.ps",
+      "pelican/postscript/bicycle.ps",
+      "pelican/postscript/bird.ps",
+      "pelican/postscript/build",
+      "pelican/postscript/coast.ps",
+      "pelican/postscript/landfall.ps",
+      "pelican/postscript/palette.ps",
+      "pelican/postscript/render",
+      "pelican/postscript/surface.cc",
+      "pelican/postscript/wave.ps",
+      "pelican/postscript/wings.ps"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "PostScript",
+    "lines": 1825,
+    "countedFiles": [
+      "pelican/postscript/rider.ps",
+      "pelican/postscript/bicycle.ps",
+      "pelican/postscript/bird.ps",
+      "pelican/postscript/build",
+      "pelican/postscript/coast.ps",
+      "pelican/postscript/landfall.ps",
+      "pelican/postscript/palette.ps",
+      "pelican/postscript/render",
+      "pelican/postscript/surface.cc",
+      "pelican/postscript/wave.ps",
+      "pelican/postscript/wings.ps"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "python-01": {
+    "folder": "five/python",
+    "source": "five/python/courser.py",
+    "files": [
+      "five/python/courser.py"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Python",
+    "lines": 495,
+    "countedFiles": [
+      "five/python/courser.py"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "python-02": {
+    "folder": "five/python",
+    "source": "five/python/monsoon.py",
+    "files": [
+      "five/python/monsoon.py"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Python",
+    "lines": 791,
+    "countedFiles": [
+      "five/python/monsoon.py"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "python-03": {
+    "folder": "five/python",
+    "source": "five/python/rain.py",
+    "files": [
+      "five/python/rain.py"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Python",
+    "lines": 246,
+    "countedFiles": [
+      "five/python/rain.py"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "python-04": {
+    "folder": "five/python",
+    "source": "five/python/offshore.py",
+    "files": [
+      "five/python/offshore.py"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Python",
+    "lines": 444,
+    "countedFiles": [
+      "five/python/offshore.py"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "python-05": {
+    "folder": "five/python",
+    "source": "five/python/rose.py",
+    "files": [
+      "five/python/rose.py",
+      "five/python/court.py",
+      "five/python/stage.py"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Python",
+    "lines": 925,
+    "countedFiles": [
+      "five/python/rose.py",
+      "five/python/court.py",
+      "five/python/stage.py"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "python-06": {
+    "folder": "pelican/python",
+    "source": "pelican/python/rider.py",
+    "files": [
+      "pelican/python/rider.py",
+      "pelican/python/build",
+      "pelican/python/raster.cpp",
+      "pelican/python/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Python",
+    "lines": 1645,
+    "countedFiles": [
+      "pelican/python/rider.py",
+      "pelican/python/build",
+      "pelican/python/raster.cpp",
+      "pelican/python/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "r-01": {
+    "folder": "five/r",
+    "source": "five/r/courser.R",
+    "files": [
+      "five/r/courser.R"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "R",
+    "lines": 325,
+    "countedFiles": [
+      "five/r/courser.R"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "r-02": {
+    "folder": "five/r",
+    "source": "five/r/monsoon.R",
+    "files": [
+      "five/r/monsoon.R"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "R",
+    "lines": 661,
+    "countedFiles": [
+      "five/r/monsoon.R"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "r-03": {
+    "folder": "five/r",
+    "source": "five/r/wing.R",
+    "files": [
+      "five/r/wing.R"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "R",
+    "lines": 255,
+    "countedFiles": [
+      "five/r/wing.R"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "r-04": {
+    "folder": "five/r",
+    "source": "five/r/offshore.R",
+    "files": [
+      "five/r/offshore.R"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "R",
+    "lines": 469,
+    "countedFiles": [
+      "five/r/offshore.R"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "r-05": {
+    "folder": "five/r",
+    "source": "five/r/rose.R",
+    "files": [
+      "five/r/rose.R"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "R",
+    "lines": 704,
+    "countedFiles": [
+      "five/r/rose.R"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "r-06": {
+    "folder": "pelican/r",
+    "source": "pelican/r/rider.R",
+    "files": [
+      "pelican/r/rider.R",
+      "pelican/r/build",
+      "pelican/r/cycle.R",
+      "pelican/r/geometry.R",
+      "pelican/r/plumage.R",
+      "pelican/r/promenade.R",
+      "pelican/r/raster.cpp",
+      "pelican/r/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "R",
+    "lines": 1375,
+    "countedFiles": [
+      "pelican/r/rider.R",
+      "pelican/r/build",
+      "pelican/r/cycle.R",
+      "pelican/r/geometry.R",
+      "pelican/r/plumage.R",
+      "pelican/r/promenade.R",
+      "pelican/r/raster.cpp",
+      "pelican/r/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "ruby-01": {
+    "folder": "five/ruby",
+    "source": "five/ruby/courser.rb",
+    "files": [
+      "five/ruby/courser.rb"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Ruby",
+    "lines": 402,
+    "countedFiles": [
+      "five/ruby/courser.rb"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "ruby-02": {
+    "folder": "five/ruby",
+    "source": "five/ruby/monsoon.rb",
+    "files": [
+      "five/ruby/monsoon.rb"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Ruby",
+    "lines": 771,
+    "countedFiles": [
+      "five/ruby/monsoon.rb"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "ruby-03": {
+    "folder": "five/ruby",
+    "source": "five/ruby/butterfly.rb",
+    "files": [
+      "five/ruby/butterfly.rb"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Ruby",
+    "lines": 307,
+    "countedFiles": [
+      "five/ruby/butterfly.rb"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "ruby-04": {
+    "folder": "five/ruby",
+    "source": "five/ruby/offshore.rb",
+    "files": [
+      "five/ruby/offshore.rb"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Ruby",
+    "lines": 496,
+    "countedFiles": [
+      "five/ruby/offshore.rb"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "ruby-05": {
+    "folder": "five/ruby",
+    "source": "five/ruby/rose.rb",
+    "files": [
+      "five/ruby/rose.rb"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Ruby",
+    "lines": 791,
+    "countedFiles": [
+      "five/ruby/rose.rb"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "ruby-06": {
+    "folder": "pelican/ruby",
+    "source": "pelican/ruby/rider.rb",
+    "files": [
+      "pelican/ruby/rider.rb",
+      "pelican/ruby/build",
+      "pelican/ruby/coast.rb",
+      "pelican/ruby/cycle.rb",
+      "pelican/ruby/pelican.rb",
+      "pelican/ruby/performance.rb",
+      "pelican/ruby/plumage.rb",
+      "pelican/ruby/raster.cc",
+      "pelican/ruby/render",
+      "pelican/ruby/shapes.rb"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Ruby",
+    "lines": 1576,
+    "countedFiles": [
+      "pelican/ruby/rider.rb",
+      "pelican/ruby/build",
+      "pelican/ruby/coast.rb",
+      "pelican/ruby/cycle.rb",
+      "pelican/ruby/pelican.rb",
+      "pelican/ruby/performance.rb",
+      "pelican/ruby/plumage.rb",
+      "pelican/ruby/raster.cc",
+      "pelican/ruby/render",
+      "pelican/ruby/shapes.rb"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "rust-01": {
+    "folder": "engines/studios/rust-01",
+    "source": "engines/studios/rust-01/scene.rs",
+    "files": [
+      "engines/studios/rust-01/scene.rs"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Rust",
+    "lines": 999,
+    "countedFiles": [
+      "engines/studios/rust-01/scene.rs"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "rust-02": {
+    "folder": "engines/studios/rust-02",
+    "source": "engines/studios/rust-02/scene.rs",
+    "files": [
+      "engines/studios/rust-02/scene.rs"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Rust",
+    "lines": 1696,
+    "countedFiles": [
+      "engines/studios/rust-02/scene.rs"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "rust-03": {
+    "folder": "engines/studios/rust-03",
+    "source": "engines/studios/rust-03/scene.rs",
+    "files": [
+      "engines/studios/rust-03/scene.rs"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Rust",
+    "lines": 596,
+    "countedFiles": [
+      "engines/studios/rust-03/scene.rs"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "rust-04": {
+    "folder": "engines/studios/rust-04",
+    "source": "engines/studios/rust-04/scene.rs",
+    "files": [
+      "engines/studios/rust-04/scene.rs"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Rust",
+    "lines": 912,
+    "countedFiles": [
+      "engines/studios/rust-04/scene.rs"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "rust-05": {
+    "folder": "engines/studios/rust-05",
+    "source": "engines/studios/rust-05/scene.rs",
+    "files": [
+      "engines/studios/rust-05/scene.rs"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Rust",
+    "lines": 1602,
+    "countedFiles": [
+      "engines/studios/rust-05/scene.rs"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "rust-06": {
+    "folder": "engines/studios/rust-06",
+    "source": "engines/studios/rust-06/scene.rs",
+    "files": [
+      "engines/studios/rust-06/scene.rs"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Rust",
+    "lines": 1505,
+    "countedFiles": [
+      "engines/studios/rust-06/scene.rs"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "sql-01": {
+    "folder": "pair/studios/sql-01",
+    "source": "pair/studios/sql-01/scene.sql",
+    "files": [
+      "pair/studios/sql-01/scene.sql"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "SQL",
+    "lines": 684,
+    "countedFiles": [
+      "pair/studios/sql-01/scene.sql"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "sql-02": {
+    "folder": "pair/studios/sql-02",
+    "source": "pair/studios/sql-02/scene.sql",
+    "files": [
+      "pair/studios/sql-02/scene.sql"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "SQL",
+    "lines": 982,
+    "countedFiles": [
+      "pair/studios/sql-02/scene.sql"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "sql-03": {
+    "folder": "pair/studios/sql-03",
+    "source": "pair/studios/sql-03/scene.sql",
+    "files": [
+      "pair/studios/sql-03/scene.sql"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "SQL",
+    "lines": 460,
+    "countedFiles": [
+      "pair/studios/sql-03/scene.sql"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "sql-04": {
+    "folder": "pair/studios/sql-04",
+    "source": "pair/studios/sql-04/scene.sql",
+    "files": [
+      "pair/studios/sql-04/scene.sql"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "SQL",
+    "lines": 610,
+    "countedFiles": [
+      "pair/studios/sql-04/scene.sql"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "sql-05": {
+    "folder": "pair/studios/sql-05",
+    "source": "pair/studios/sql-05/scene.sql",
+    "files": [
+      "pair/studios/sql-05/scene.sql"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "SQL",
+    "lines": 834,
+    "countedFiles": [
+      "pair/studios/sql-05/scene.sql"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "sql-06": {
+    "folder": "pair/studios/sql-06",
+    "source": "pair/studios/sql-06/scene.sql",
+    "files": [
+      "pair/studios/sql-06/scene.sql"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "SQL",
+    "lines": 1129,
+    "countedFiles": [
+      "pair/studios/sql-06/scene.sql"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "swift-01": {
+    "folder": "five/swift",
+    "source": "five/swift/Courser.swift",
+    "files": [
+      "five/swift/Courser.swift"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Swift",
+    "lines": 422,
+    "countedFiles": [
+      "five/swift/Courser.swift"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "swift-02": {
+    "folder": "five/swift",
+    "source": "five/swift/Matinee.swift",
+    "files": [
+      "five/swift/Matinee.swift"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Swift",
+    "lines": 677,
+    "countedFiles": [
+      "five/swift/Matinee.swift"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "swift-03": {
+    "folder": "five/swift",
+    "source": "five/swift/Wing.swift",
+    "files": [
+      "five/swift/Wing.swift"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Swift",
+    "lines": 230,
+    "countedFiles": [
+      "five/swift/Wing.swift"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "swift-04": {
+    "folder": "five/swift",
+    "source": "five/swift/Offshore.swift",
+    "files": [
+      "five/swift/Offshore.swift"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Swift",
+    "lines": 310,
+    "countedFiles": [
+      "five/swift/Offshore.swift"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "swift-05": {
+    "folder": "five/swift",
+    "source": "five/swift/Court.swift",
+    "files": [
+      "five/swift/Court.swift"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Swift",
+    "lines": 868,
+    "countedFiles": [
+      "five/swift/Court.swift"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "swift-06": {
+    "folder": "pelican/swift",
+    "source": "pelican/swift/Pelican.swift",
+    "files": [
+      "pelican/swift/Pelican.swift",
+      "pelican/swift/Bay.swift",
+      "pelican/swift/Bicycle.swift",
+      "pelican/swift/Breaker.swift",
+      "pelican/swift/Colour.swift",
+      "pelican/swift/Face.swift",
+      "pelican/swift/Form.swift",
+      "pelican/swift/Headland.swift",
+      "pelican/swift/Noise.swift",
+      "pelican/swift/Plumes.swift",
+      "pelican/swift/Raster.swift",
+      "pelican/swift/Shot.swift",
+      "pelican/swift/Wings.swift",
+      "pelican/swift/build",
+      "pelican/swift/main.swift",
+      "pelican/swift/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Swift",
+    "lines": 1881,
+    "countedFiles": [
+      "pelican/swift/Pelican.swift",
+      "pelican/swift/Bay.swift",
+      "pelican/swift/Bicycle.swift",
+      "pelican/swift/Breaker.swift",
+      "pelican/swift/Colour.swift",
+      "pelican/swift/Face.swift",
+      "pelican/swift/Form.swift",
+      "pelican/swift/Headland.swift",
+      "pelican/swift/Noise.swift",
+      "pelican/swift/Plumes.swift",
+      "pelican/swift/Raster.swift",
+      "pelican/swift/Shot.swift",
+      "pelican/swift/Wings.swift",
+      "pelican/swift/build",
+      "pelican/swift/main.swift",
+      "pelican/swift/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "three-01": {
+    "folder": "engines/studios/three-01",
+    "source": "engines/studios/three-01/scene.js",
+    "files": [
+      "engines/studios/three-01/scene.js"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "Three.js",
+    "lines": 1050,
+    "countedFiles": [
+      "engines/studios/three-01/scene.js"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "three-02": {
+    "folder": "engines/studios/three-02",
+    "source": "engines/studios/three-02/scene.js",
+    "files": [
+      "engines/studios/three-02/scene.js"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "Three.js",
+    "lines": 1318,
+    "countedFiles": [
+      "engines/studios/three-02/scene.js"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "three-03": {
+    "folder": "engines/studios/three-03",
+    "source": "engines/studios/three-03/scene.js",
+    "files": [
+      "engines/studios/three-03/scene.js"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "Three.js",
+    "lines": 610,
+    "countedFiles": [
+      "engines/studios/three-03/scene.js"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "three-04": {
+    "folder": "engines/studios/three-04",
+    "source": "engines/studios/three-04/scene.js",
+    "files": [
+      "engines/studios/three-04/scene.js"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "Three.js",
+    "lines": 839,
+    "countedFiles": [
+      "engines/studios/three-04/scene.js"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "three-05": {
+    "folder": "engines/studios/three-05",
+    "source": "engines/studios/three-05/scene.js",
+    "files": [
+      "engines/studios/three-05/scene.js"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "Three.js",
+    "lines": 1275,
+    "countedFiles": [
+      "engines/studios/three-05/scene.js"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "three-06": {
+    "folder": "engines/studios/three-06",
+    "source": "engines/studios/three-06/scene.js",
+    "files": [
+      "engines/studios/three-06/scene.js"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "Three.js",
+    "lines": 1258,
+    "countedFiles": [
+      "engines/studios/three-06/scene.js"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "torch-01": {
+    "folder": "pair/studios/torch-01",
+    "source": "pair/studios/torch-01/scene.py",
+    "files": [
+      "pair/studios/torch-01/scene.py"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "PyTorch",
+    "lines": 910,
+    "countedFiles": [
+      "pair/studios/torch-01/scene.py"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "torch-02": {
+    "folder": "pair/studios/torch-02",
+    "source": "pair/studios/torch-02/scene.py",
+    "files": [
+      "pair/studios/torch-02/scene.py"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "PyTorch",
+    "lines": 1776,
+    "countedFiles": [
+      "pair/studios/torch-02/scene.py"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "torch-03": {
+    "folder": "pair/studios/torch-03",
+    "source": "pair/studios/torch-03/scene.py",
+    "files": [
+      "pair/studios/torch-03/scene.py"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "PyTorch",
+    "lines": 447,
+    "countedFiles": [
+      "pair/studios/torch-03/scene.py"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "torch-04": {
+    "folder": "pair/studios/torch-04",
+    "source": "pair/studios/torch-04/scene.py",
+    "files": [
+      "pair/studios/torch-04/scene.py"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "PyTorch",
+    "lines": 727,
+    "countedFiles": [
+      "pair/studios/torch-04/scene.py"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "torch-05": {
+    "folder": "pair/studios/torch-05",
+    "source": "pair/studios/torch-05/scene.py",
+    "files": [
+      "pair/studios/torch-05/scene.py"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "PyTorch",
+    "lines": 1020,
+    "countedFiles": [
+      "pair/studios/torch-05/scene.py"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "torch-06": {
+    "folder": "pair/studios/torch-06",
+    "source": "pair/studios/torch-06/scene.py",
+    "files": [
+      "pair/studios/torch-06/scene.py"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "PyTorch",
+    "lines": 1199,
+    "countedFiles": [
+      "pair/studios/torch-06/scene.py"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  },
+  "typescript-01": {
+    "folder": "five/typescript",
+    "source": "five/typescript/courser.ts",
+    "files": [
+      "five/typescript/courser.ts"
+    ],
+    "title": "Courser",
+    "scene": 1,
+    "language": "TypeScript",
+    "lines": 329,
+    "countedFiles": [
+      "five/typescript/courser.ts"
+    ],
+    "prompt": "prompts/01-courser.txt"
+  },
+  "typescript-02": {
+    "folder": "five/typescript",
+    "source": "five/typescript/monsoon.ts",
+    "files": [
+      "five/typescript/monsoon.ts"
+    ],
+    "title": "Monsoon Matinee",
+    "scene": 2,
+    "language": "TypeScript",
+    "lines": 648,
+    "countedFiles": [
+      "five/typescript/monsoon.ts"
+    ],
+    "prompt": "prompts/02-monsoon-matinee.txt"
+  },
+  "typescript-03": {
+    "folder": "five/typescript",
+    "source": "five/typescript/butterfly.ts",
+    "files": [
+      "five/typescript/butterfly.ts"
+    ],
+    "title": "Rain on a Butterfly",
+    "scene": 3,
+    "language": "TypeScript",
+    "lines": 227,
+    "countedFiles": [
+      "five/typescript/butterfly.ts"
+    ],
+    "prompt": "prompts/03-rain-on-a-butterfly.txt"
+  },
+  "typescript-04": {
+    "folder": "five/typescript",
+    "source": "five/typescript/offshore.ts",
+    "files": [
+      "five/typescript/offshore.ts"
+    ],
+    "title": "Offshore Wind",
+    "scene": 4,
+    "language": "TypeScript",
+    "lines": 311,
+    "countedFiles": [
+      "five/typescript/offshore.ts"
+    ],
+    "prompt": "prompts/04-offshore-wind.txt"
+  },
+  "typescript-05": {
+    "folder": "five/typescript",
+    "source": "five/typescript/court.ts",
+    "files": [
+      "five/typescript/court.ts",
+      "five/typescript/atelier.ts",
+      "five/typescript/garden.ts"
+    ],
+    "title": "The Rose Court",
+    "scene": 5,
+    "language": "TypeScript",
+    "lines": 735,
+    "countedFiles": [
+      "five/typescript/court.ts",
+      "five/typescript/atelier.ts",
+      "five/typescript/garden.ts"
+    ],
+    "prompt": "prompts/05-the-rose-court.txt"
+  },
+  "typescript-06": {
+    "folder": "pelican/typescript",
+    "source": "pelican/typescript/rider.mts",
+    "files": [
+      "pelican/typescript/rider.mts",
+      "pelican/typescript/build",
+      "pelican/typescript/raster.cpp",
+      "pelican/typescript/render"
+    ],
+    "title": "Pelican Express",
+    "scene": 6,
+    "language": "TypeScript",
+    "lines": 1250,
+    "countedFiles": [
+      "pelican/typescript/rider.mts",
+      "pelican/typescript/build",
+      "pelican/typescript/raster.cpp",
+      "pelican/typescript/render"
+    ],
+    "prompt": "prompts/06-pelican-express.txt"
+  }
+}

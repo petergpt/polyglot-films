@@ -1,0 +1,86 @@
+%!PS
+%%Title: The Cloud Line | pinhole camera and inkwork
+% Hermite knots (frame, value, screen velocity). The velocity on either
+% side of a knot is shared so that the pullback never has to stop.
+/through {11 dict begin /pts k /ix 0 d
+  { ix 6 add pts length ge {exit}if
+    fr pts ix 3 add get le {exit}if /ix ix 3 add d }loop
+  /dF pts ix 3 add get pts ix get sub d
+  /t0 fr pts ix get sub dF div sat d
+  /m0 1 t0 sub d
+  pts ix 1 add get pts ix 4 add get t0 ease mix
+  pts ix 2 add get m0 mul pts ix 5 add get t0 mul sub t0 mul m0 mul dF mul add
+  end} b
+/camera {
+  /t fr 143 div d /pace fr .397 mul d
+  /windowScale [0 1 -.009 8 .806 -.043 16 .492 -.033 24 .292 -.018
+       32 .183 -.010 40 .124 -.0056 48 .099 -.0011
+       63 .091 -.0002 95 .087 -.00014 143 .081 -.00009] through d
+  /lens 1090 d /dist lens 800 windowScale mul div d
+  /X [0 0 0 11 .04 .009 20 .66 .165 26 2.15 .346 32 4.99 .55
+      38 8.72 .55 44 11.18 .263 55 12.2 -.03 80 11.1 -.039
+      105 10.81 -.012 143 10.33 -.009] through d
+  /Y [0 2.77 0 34 2.77 0 63 2.21 0 95 2.39 .002 143 2.30 -.002] through d
+  /Z 1.55 0 43 75 fr tween mix d
+  /yaw [0 0 0 41 0 0 51 7 1.2 73 31 .87 95 46 .615 115 56 .36 143 62 .11] through d
+  /pitch [0 0 0 43 0 0 63 5 .17 90 8 .077 143 12 .06] through d
+  /co yaw cos d /si yaw sin d /cp pitch cos d /sp pitch sin d
+  /O 800 X windowScale mul 800 mul sub d
+  /V 450 Y 2.77 sub windowScale mul 800 mul add d
+  /open fr 39 lt d
+} b
+% The interpreter's usual numeric printer drops to six significant
+% figures. Retain the fractional digits of the camera for the compositor.
+/decimal {
+  dup 0 lt {(-) print neg}if dup cvi =only (.) print dup floor sub
+  10 {10 mul dup cvi =only dup floor sub} repeat pop
+} b
+/placement {
+  fr 0 eq {(0.5 0.5 1 0\n) print}
+    { O 1600 div decimal ( ) print V 900 div decimal ( ) print
+      windowScale 1.031 mul .004 add 1 min decimal ( 0\n) print }ifelse
+} b
+% A point is specified by distance along the locomotive, height above the
+% rail head, and distance out from the centreline toward the carriage door.
+/view 14 dict d
+/proj { view begin
+  /dz exch Z sub d /dy exch Y sub d /dx exch X sub d
+  /lat dx co mul dz si mul sub d /q0 dx si mul dz co mul add d
+  /up dy cp mul q0 sp mul sub d
+  /rho lens dist q0 cp mul sub dy sp mul sub 1.4 max div d
+  800 lat rho mul add 450 up rho mul sub
+  end} b
+/scaleAt {view /rho get} b
+% The local derivative of the perspective map, for fine details such
+% as the wheel spokes and the bevelled frames of the carriage windows.
+/plane {14 dict begin /front k proj /v0 k /u0 k
+  /rho scaleAt d /inv rho lens div d
+  /ux u0 800 sub lens div d /vy v0 450 sub lens div d
+  /a0 front {si}{co}ifelse d /a1 front {co neg}{si}ifelse d
+  [a0 ux a1 mul cp mul add rho mul
+   sp vy cp mul add a1 mul rho mul
+   ux sp mul neg rho mul cp vy sp mul sub rho mul u0 v0] concat end} b
+/side {false plane} b /fore {true plane} b
+/screen {proj tr scaleAt sz} b
+/M {proj m} b /L {proj l} b
+/panel {6 dict begin /z0 k /hi k /xb k /lo k /xa k
+  n xa lo z0 M xb lo z0 L xb hi z0 L xa hi z0 L z f end} b
+/endwall {6 dict begin /x0 k /hi k /zb k /lo k /za k
+  n x0 lo za M x0 lo zb L x0 hi zb L x0 hi za L z f end} b
+/deck {6 dict begin /h0 k /zb k /xb k /za k /xa k
+  n xa h0 za M xb h0 za L xb h0 zb L xa h0 zb L z f end} b
+/pipe {2 dict begin /rad k n M L scaleAt rad mul w s end} b
+% Rounded frames use a temporary CTM. Restore it without discarding the path.
+/rounded {9 dict begin /radius k /rh k /rw k /oy k /ox k
+   matrix currentmatrix ox oy tr radius 0 m
+   rw 0 rw rh radius arcto 4 {pop}repeat
+   rw rh 0 rh radius arcto 4 {pop}repeat
+   0 rh 0 0 radius arcto 4 {pop}repeat
+   0 0 rw 0 radius arcto 4 {pop}repeat z setmatrix end} b
+/rr {n rounded f} b
+/aperture {matrix currentmatrix O V tr windowScale 800 mul sz
+   -.98 -.55125 1.96 1.1025 .075 rounded setmatrix} b
+/navy <081b31> d /oil <0c1422> d /enamel <173952> d /blue <2c637f> d
+/ruby <a52d28> d /paint <cc3121> d /shadow <581d2c> d /amber <e88b35> d
+/brass <c78138> d /gold <ffca63> d /cream <fff1ba> d /glint <ffffe2> d
+/bolt {g 3 1 roll tr sz navy ink 0 0 1 disk brass ink 0 -.1 .77 disk cream ink -.21 -.35 .38 disk u} b

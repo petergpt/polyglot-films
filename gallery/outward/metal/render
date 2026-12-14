@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ ! -x .work/camera ] || [ driver.m -nt .work/camera ]; then ./build; fi
+exec .work/camera "$@"

@@ -1,0 +1,816 @@
+#include "vector.inc"
+
+// Sweeping down a canal of elevated track. All moving stock, the pylons and
+// the gate centres sample the same planar bends and vertical easement.
+plate 14
+  .float 7.4,9.37,-5.2,3.62,1.237,.181,.773,-.194
+  .float -10.5,4.58,4.8,3.63,1.206,.705,.543,-8.761
+  .float .71,0,.993,.417,.643,1.295,3.6,3.23
+  pass rooftops,2,0,0
+  sheet blocks,windows,9,9,3519,0,0,0,0,0,0,0,0,1,1394
+  sheet streets,sodium,254,98,904,0,0,0,0,0,0,0,0,0
+  sheet traffic,tarmac,9,410,233,0,0,0,0,0,0,0,0,0,19
+  sheet crosstown,expressway,9,86,213,0,0,0,0,0,0,0,0,0,19
+  sheet viaduct,platform,45,716,357,0,0,0,0,0,0,0,0,0
+  sheet pylon,girder,3,9,5,0,0,0,0,0,0,0,0,0,51
+  sheet gate,conduit,16,421,1,0,0,0,0,0,0,0,0,0,12
+  sheet station,atrium,98,147,351,0,0,0,0,0,0,0,0,0
+  sheet tie,hinge,4,13,211,0,0,0,0,0,0,0,0,0,66
+  sheet stanchion,signal,9,9,912,0,0,0,0,0,0,0,0,0,108
+  sheet rail,chrome,6,428,132,0,0,0,0,0,0,0,0,0,8
+  sheet express,coach,57,73,199,1.62,-10.14,1,0,0,0,0,0,0,8
+  sheet express,coach,57,73,201,-5.753,10.65,-1,0,0,0,0,0,0,8
+  sheet express,coach,57,73,187,-14.69,10.65,-1,0,0,0,0,0,0,8
+  pass shower,0,4087,3,754
+finish
+
+kernel rooftops
+  affine 10,1,1.54,-.73
+  mad 10,0,.42
+  mad 10,2,-.147
+  sin1 11,10,1.461
+  sin1 12,10,3.43
+  mad 11,12,.332
+  sin1 12,10,11.33
+  mad 11,12,.131
+  affine 11,11,.074,.931
+  plus 12,2,-.281
+  gauss 12,12,13
+  prod 12,12,11
+  tint 12,.075,.087,.171
+  plus 16,16,.007
+  plus 17,17,.018
+  plus 18,18,.039
+  plus 12,10,-.24
+  gauss 12,12,9
+  spark 12,.041,.123,.136
+  zero 19
+next rooftops,1
+
+.macro roofline
+  instance 3,4,5
+  scale 6,3,.5
+  frintm.4s v7,v6
+  diff 6,6,7
+  affine 6,6,4,-1
+  affine 8,7,.024390244,.000031
+  frintm.4s v8,v8
+  mad 7,8,-41
+  affine 16,8,.973,1.926
+  mad 16,5,.231
+  prod 16,16,6
+  affine 18,7,-1.107,4.32
+  hash2 9,3,6
+  mad 18,9,-.181
+  plus 10,3,713
+  hash2 10,10,7
+  sq 11,10
+  affine 17,11,2.931,-.293
+  quart 12,5
+  mad 17,12,1.34
+  plus 11,18,11
+  gauss 11,11,.042
+  mad 17,11,.412
+  affine 11,8,.061,0
+  mad 17,11,.572
+.endm
+
+kernel blocks
+  roofline
+  // Square rings around a penthouse. Each facade has its own panel coordinates.
+  sin1 11,1,1,.125
+  cos1 12,1,1,.125
+  ab 13,11
+  ab 14,12
+  fmax.4s v13,v13,v14
+  div4 11,11,13
+  div4 12,12,13
+  affine 13,2,8,-1
+  sat 13,13
+  affine 14,2,8,-3
+  sat 14,14
+  affine 15,2,8,-4
+  sat 15,15
+  affine 13,13,-.221,1
+  mad 13,14,-.601
+  mad 13,15,-.083
+  affine 15,2,8,-5
+  sat 15,15
+  mad 13,15,-.083
+  affine 15,2,8,-7
+  sat 15,15
+  mad 13,15,-.012
+  affine 14,5,.225,.172
+  affine 15,9,.202,.231
+  prod 11,11,14
+  prod 12,12,15
+  fma4 16,11,13
+  fma4 18,12,13
+  scale 13,2,8
+  sat 14,13
+  plus 15,17,1.16
+  prod 17,14,15
+  plus 17,17,-1.16
+  plus 14,13,-2
+  sat 14,14
+  affine 15,9,.171,.031
+  fma4 17,14,15
+  plus 14,13,-4
+  sat 14,14
+  mad 17,14,.039
+  plus 14,13,-6
+  sat 14,14
+  quart 15,10
+  prod 14,14,15
+  mad 17,14,.611
+  plus 14,13,-7
+  sat 14,14
+  mad 17,14,.017
+  copy 19,13
+  scale 20,1,4
+  copy 21,5
+  copy 22,9
+  copy 23,3
+next blocks
+
+material windows
+  // A floor grid, panels of blue glass, scattered offices and vertical spines.
+  affine 13,0,-8.561,3.34
+  diff 13,13,3
+  pos 13,13
+  storev 0,13
+  frintm.4s v14,v9
+  diff 9,9,14
+  scale 15,9,2
+  plus 15,15,-1
+  ab 15,15
+  storev 1,15
+  storev 3,9
+  affine 15,10,12.03,7
+  frintm.4s v15,v15
+  prod 9,9,15
+  affine 15,11,10,27.867
+  prod 15,15,2
+  scale 7,12,129.01
+  mad 7,14,23.64
+  storev 2,7
+  sum 7,7,9
+  hash2 8,7,15
+  scale 5,15,.189
+  hash2 6,5,12
+  // Louvres and lit panels. Distant floors converge towards their mean colour.
+  fract 5,9
+  fract 7,15
+  plus 5,5,-.5
+  plus 7,7,-.5
+  ab 5,5
+  ab 7,7
+  affine 5,5,-13,5.278
+  affine 7,7,-13,4.082
+  sat 5,5
+  sat 7,7
+  prod 5,5,7
+  affine 7,13,-.073,1.28
+  sat 7,7
+  plus 5,5,-.49
+  prod 5,5,7
+  plus 5,5,.49
+  affine 7,4,-5,5.2
+  sat 7,7
+  prod 5,5,7
+  affine 7,10,.012,.004
+  mad 7,5,.005
+  tint 7,.316,1.041,1.986
+  affine 7,6,1.37,-.19
+  pos 7,7
+  prod 7,7,5
+  quart 8,8
+  sq 8,8
+  prod 7,7,8
+  affine 8,11,2.381,-.96
+  sat 8,8
+  prod 8,8,7
+  spark 7,.071,.531,.925
+  spark 8,1.583,.181,-.738
+  // Narrow LED margins and continuous floors.
+  loadv 7,1
+  plus 8,7,-.950
+  gauss 8,8,4872
+  affine 5,10,7.29,-4.124
+  sat 5,5
+  prod 8,8,5
+  spark 8,.005,.052,.101
+  affine 5,11,2.61,-1.37
+  sat 5,5
+  prod 5,5,8
+  spark 5,.79,.039,-.045
+  plus 8,4,-1
+  gauss 8,8,37811
+  quart 5,10
+  prod 8,8,5
+  spark 8,.771,.104,.086
+  // Rooftop warning lights and a travelling band on selected buildings.
+  plus 8,4,-7
+  gauss 8,8,84
+  sin1 5,0,3.46
+  affine 5,5,.34,.62
+  prod 8,8,5
+  spark 8,.761,.048,.026
+  affine 5,2,.311,.764
+  sum 5,5,10
+  mad 5,0,-.469
+  fract 5,5
+  plus 5,5,-.574
+  gauss 5,5,1260
+  quart 8,11
+  sq 8,8
+  prod 8,8,5
+  spark 8,.091,.671,.663
+  // Facade screens carry expanding rings and alternating neon louvres.
+  loadv 5,3
+  plus 5,5,-.512
+  affine 6,2,1.631,-1.24
+  mad 6,10,.923
+  ab 7,5
+  ab 8,6
+  affine 7,7,-78,16.53
+  affine 8,8,-89,55.3
+  sat 7,7
+  sat 8,8
+  prod 7,7,8
+  affine 8,11,16,-10.49
+  sat 8,8
+  prod 7,7,8
+  affine 8,4,-15,14.41
+  sat 8,8
+  prod 7,7,8
+  scale 8,6,12.96
+  mad 8,0,1.254
+  si 8,8
+  affine 8,8,.36,.613
+  prod 8,8,7
+  affine 13,10,5.72,-2.37
+  sat 13,13
+  prod 14,8,13
+  spark 8,.363,.014,.084
+  spark 14,-.341,.164,.256
+  sin1 8,0,.883,-.251
+  mad 6,8,.296
+  sq 5,5
+  fma4 5,6,6
+  root 5,5
+  sin1 6,5,8.34,.121
+  pos 6,6
+  quart 6,6
+  prod 6,6,7
+  prod 14,6,13
+  spark 6,.784,.099,.161
+  spark 14,-.63,.396,.411
+  // Low fog and a blue cast at the horizon.
+  loadv 13,0
+  affine 5,2,-1.27,.178
+  sat 5,5
+  prod 6,5,5
+  mad 13,6,3.45
+  scale 13,13,.084
+  fall 13,13
+  opp 13,13
+  mix3 13,.058,.093,.193
+  spark 6,.026,.005,.023
+coat windows
+
+.macro alignment
+  sin1 16,18,.09884,.04934
+  cos1 10,18,.034059,.11459
+  scale 16,16,.735
+  mad 16,10,.329
+  cos1 17,18,.100429,-.00955
+  affine 17,17,.133,.238
+.endm
+
+kernel streets
+  affine 16,1,8,-4
+  affine 18,2,33,-28
+  li 17,-1.132
+  copy 19,1
+  copy 20,2
+  zero 21
+  zero 22
+next streets
+
+material sodium
+  scale 11,1,6.03
+  scale 12,3,3.44
+  hash2 10,11,12
+  sq 10,10
+  tint 10,.041,.026,.074
+  plus 16,16,.008
+  plus 17,17,.017
+  plus 18,18,.029
+  sin1 11,1,1.62
+  pos 11,11
+  prod 10,10,11
+  spark 10,.135,.021,.055
+coat sodium
+
+kernel traffic
+  instance 3,4,5
+  affine 18,1,33,-28
+  affine 16,4,3.42,-1.71
+  sin1 11,18,.0813,.211
+  mad 16,11,.178
+  affine 11,2,.151,-.073
+  sum 16,16,11
+  affine 17,5,.201,-.974
+  copy 19,2
+  copy 20,3
+  copy 21,4
+  copy 22,5
+next traffic
+
+material tarmac
+  scale 10,9,.5
+  plus 9,4,-.5
+  ab 9,9
+  gauss 9,9,71
+  tint 9,.007,.012,.029
+  plus 16,16,.009
+  plus 17,17,.018
+  plus 18,18,.027
+  fract 10,10
+  scale 10,10,2
+  affine 12,10,2,-1
+  affine 13,11,2.04,5.37
+  prod 13,13,12
+  prod 13,13,0
+  fma4 13,3,11
+  mad 13,3,.317
+  si 14,13
+  affine 14,14,1.843,-.446
+  sat 14,14
+  prod 14,14,9
+  prod 13,10,14
+  spark 14,.839,.079,.014
+  spark 13,-.64,.427,.682
+  plus 14,4,-.51
+  gauss 14,14,34
+  spark 14,.023,.024,.034
+coat tarmac
+
+kernel crosstown
+  instance 3,4,5
+  affine 16,1,11.5,-5.75
+  affine 18,4,32,-27.1
+  mad 18,2,.347
+  affine 17,5,.137,-.511
+  plus 11,2,-.5
+  ab 11,11
+  affine 11,11,8,-3
+  sat 11,11
+  mad 17,11,-.082
+  copy 19,2
+  copy 20,5
+  copy 21,4
+  zero 22
+next crosstown
+
+material expressway
+  sin1 11,4,2,.75
+  pos 11,11
+  tint 11,.031,.027,.046
+  plus 16,16,.011
+  plus 17,17,.015
+  plus 18,18,.034
+  affine 12,4,40,-20
+  sat 12,12
+  affine 13,12,8,-4
+  prod 13,13,0
+  mad 13,1,1.433
+  mad 13,9,3.1
+  si 13,13
+  pos 13,13
+  prod 13,13,11
+  prod 12,13,12
+  spark 13,.036,.164,.201
+  spark 12,.536,-.098,-.171
+  sin1 10,1,4.1
+  pos 10,10
+  quart 10,10
+  spark 10,.013,.021,.028
+coat expressway
+
+kernel viaduct
+  affine 18,1,33,-28
+  alignment
+  affine 10,2,.76,-.38
+  sum 16,16,10
+  ab 11,10
+  affine 11,11,26.31579,-9
+  sat 11,11
+  mad 17,11,-.12
+  copy 19,2
+  copy 20,1
+  copy 21,10
+  zero 22
+next viaduct
+
+material platform
+  affine 10,4,4,.25
+  si 11,10
+  affine 11,11,.5,.501
+  tint 11,.037,.061,.083
+  plus 16,16,.007
+  plus 17,17,.013
+  plus 18,18,.036
+  sin1 12,3,1.407
+  affine 12,12,.34,.687
+  prod 16,16,12
+  prod 17,17,12
+  prod 18,18,12
+  affine 12,4,5,-2.5
+  ab 12,12
+  plus 12,12,-1
+  gauss 12,12,8
+  spark 12,.086,.034,.016
+  plus 10,4,-.5
+  ab 10,10
+  plus 11,10,-.456
+  gauss 11,11,3084
+  sin1 12,3,1.771,.361
+  affine 12,12,.56,.712
+  prod 11,11,12
+  spark 11,.043,.286,.417
+  plus 11,10,-.232
+  gauss 11,11,46
+  affine 12,3,.31,-.214
+  mad 12,0,2.22
+  si 12,12
+  pos 12,12
+  quart 12,12
+  prod 12,12,11
+  spark 12,.202,.044,.061
+  affine 13,3,-.167,-2.384
+  smooth 13,13
+  mix3 13,.343,.381,.427
+coat platform
+
+kernel pylon
+  instance 3,4,5
+  affine 18,4,33,-28
+  alignment
+  cos1 10,1,1,.125
+  sin1 11,1,1,.125
+  sq 12,2
+  affine 12,12,.237,.078
+  fma4 16,10,12
+  mad 18,11,.073
+  plus 11,17,1.16
+  prod 17,11,2
+  plus 17,17,-1.188
+  copy 19,2
+  copy 20,1
+  zero 21
+  zero 22
+next pylon
+
+material girder
+  affine 12,6,.26,.33
+  tint 12,.033,.062,.078
+  plus 11,4,-.47
+  gauss 11,11,14
+  spark 11,.021,.033,.056
+  affine 13,3,-.167,-2.384
+  smooth 13,13
+  mix3 13,.316,.367,.433
+coat girder
+
+kernel gate
+  instance 3,4,5
+  scale 6,3,.25
+  frintm.4s v7,v6
+  diff 6,6,7
+  affine 18,7,-7.1,-3.02
+  mad 18,6,-1.093
+  alignment
+  sin1 10,1,1,.25
+  cos1 11,1,1,.25
+  co 12,2
+  si 13,2
+  affine 14,6,.081,1.293
+  mad 14,12,.073
+  fma4 16,14,11
+  mad 17,14,.203
+  fma4 17,14,10
+  mad 18,13,.076
+  copy 19,1
+  copy 20,2
+  copy 21,6
+  copy 22,7
+next gate
+
+material conduit
+  reflection
+  si 10,9
+  pos 10,10
+  tint 10,.026,.046,.092
+  plus 16,16,.003
+  plus 17,17,.006
+  plus 18,18,.018
+  plus 11,21,-.261
+  gauss 11,11,29
+  spark 11,.061,.094,.137
+  plus 11,9,-.271
+  gauss 11,11,1723
+  affine 12,4,38,.12
+  mad 12,10,.1
+  mad 12,0,-.42
+  si 13,12
+  affine 13,13,6,2.71
+  sat 13,13
+  prod 11,11,13
+  spark 11,.119,.671,.969
+  plus 11,9,-.402
+  gauss 11,11,2684
+  affine 12,4,4,.34
+  mad 12,0,-1.327
+  mad 12,10,-.162
+  si 13,12
+  pos 13,13
+  quart 13,13
+  prod 11,11,13
+  spark 11,5.67,.64,.09
+  plus 11,9,-.541
+  gauss 11,11,1127
+  spark 11,.041,.237,.296
+  sin1 11,4,57
+  pos 11,11
+  quart 11,11
+  spark 11,.036,.031,.029
+coat conduit
+
+kernel rail
+  instance 3,4,5
+  affine 18,1,33,-28
+  alignment
+  scale 6,3,.5
+  frintm.4s v7,v6
+  diff 6,6,7
+  affine 6,6,4,-1
+  affine 7,7,.089,.065
+  fma4 16,6,7
+  si 10,2
+  co 11,2
+  mad 16,10,.009
+  mad 17,11,.009
+  plus 17,17,.009
+  copy 19,1
+  copy 20,2
+  copy 21,7
+  copy 22,6
+next rail
+
+material chrome
+  affine 10,6,.39,.443
+  tint 10,.041,.123,.21
+  plus 11,10,-.337
+  gauss 11,11,1297
+  affine 12,3,.162,.357
+  mad 12,0,1.671
+  si 12,12
+  affine 12,12,.74,.986
+  prod 11,11,12
+  spark 11,.089,.862,1.132
+  plus 11,10,-.064
+  gauss 11,11,1822
+  spark 11,.837,.106,.034
+  affine 13,3,-.167,-2.384
+  smooth 13,13
+  mix3 13,.441,.386,.401
+coat chrome
+
+kernel express
+  instance 3,4,5
+  param 18,0
+  param 7,1
+  param 8,2
+  fma4 18,7,0
+  affine 6,3,.427,0
+  mad 6,1,.421
+  fmls.4s v18,v6,v8
+  alignment
+  mad 16,8,.176
+  // Rounded box section over a smooth nose and tail.
+  si 11,2
+  co 12,2
+  ab 13,11
+  ab 14,12
+  fmax.4s v13,v13,v14
+  affine 13,13,.776,.224
+  div4 11,11,13
+  div4 12,12,13
+  sin1 13,1,.5
+  pos 13,13
+  scale 14,13,4.43
+  sat 14,14
+  root 14,14
+  root 14,14
+  prod 11,11,14
+  prod 12,12,14
+  mad 16,11,.109
+  mad 17,12,.072
+  plus 17,17,.094
+  copy 19,1
+  copy 20,11
+  copy 21,12
+  copy 22,8
+  copy 23,3
+next express
+
+material coach
+  // A black canopy, a thin running light, air intakes and a shoulder stripe.
+  affine 13,6,.277,.363
+  tint 13,.046,.076,.127
+  ab 14,9
+  plus 15,14,-.739
+  gauss 15,15,143
+  spark 15,.029,.113,.214
+  plus 15,10,-.179
+  gauss 15,15,11
+  mix3 15,.004,.011,.029
+  sin1 14,4,8,.241
+  affine 14,14,5,1.27
+  sat 14,14
+  prod 14,14,15
+  spark 14,.444,.566,.619
+  plus 13,10,.531
+  gauss 13,13,153
+  spark 13,3.46,.094,.015
+  plus 13,10,-.954
+  gauss 13,13,521
+  ab 14,9
+  plus 15,14,-.554
+  gauss 15,15,119
+  prod 13,13,15
+  spark 13,.079,.427,.773
+  plus 15,10,-1
+  gauss 15,15,521
+  gauss 13,9,4
+  prod 15,15,13
+  sin1 13,4,19,.71
+  affine 13,13,.337,.584
+  prod 15,15,13
+  mix3 15,.002,.003,.019
+  plus 13,4,-.5
+  ab 13,13
+  affine 13,13,44,-18.744
+  sat 13,13
+  mix3 13,.004,.009,.033
+  plus 14,10,.214
+  gauss 14,14,179
+  ab 15,9
+  plus 15,15,-.531
+  gauss 15,15,21
+  prod 14,14,15
+  prod 14,14,13
+  affine 15,11,-.5,.5
+  prod 15,15,14
+  spark 14,9.731,.293,.032
+  spark 15,-4.11,6,7
+  plus 14,10,.532
+  gauss 14,14,348
+  prod 14,14,13
+  spark 14,1.081,.087,.031
+coat coach
+
+// The route disappears through the last arch into glass and vapour.
+kernel station
+  sin1 10,1,.5,-.25
+  cos1 11,1,.5,-.25
+  affine 16,10,3.19,-.237
+  affine 17,11,2.933,1.68
+  prod 17,17,2
+  plus 17,17,-1.172
+  sin1 18,1,3,.611
+  affine 18,18,.183,-20.62
+  copy 19,1
+  copy 20,2
+  zero 21
+  zero 22
+next station
+
+material atrium
+  sin1 10,4,31
+  pos 10,10
+  affine 10,10,.033,.097
+  tint 10,.443,.591,.984
+  plus 10,9,-.948
+  gauss 10,10,4769
+  spark 10,.337,.089,.085
+  plus 11,1,.241
+  plus 12,2,-.318
+  sq 12,12
+  fma4 12,11,11
+  root 12,12
+  gauss 13,12,.667
+  spark 13,.247,.214,.253
+  plus 13,12,-1.177
+  gauss 13,13,138
+  spark 13,.067,.346,.428
+  plus 13,12,-.846
+  gauss 13,13,126
+  spark 13,1.473,.673,.311
+  gauss 13,12,6.134
+  spark 13,.606,.456,.411
+coat atrium
+
+kernel tie
+  instance 3,4,5
+  affine 6,3,.045454545,.0001
+  frintm.4s v7,v6
+  diff 6,6,7
+  affine 18,7,-7.1,-3.02
+  mad 18,2,-.821
+  alignment
+  sin1 11,6,1,.25
+  cos1 12,6,1,.25
+  co 13,1
+  si 14,1
+  affine 10,2,.061,1.296
+  mad 10,13,.071
+  fma4 16,10,12
+  mad 17,10,.203
+  fma4 17,10,11
+  prod 14,14,11
+  mad 16,14,.032
+  si 14,1
+  prod 14,14,12
+  mad 17,14,-.032
+  copy 19,1
+  copy 20,2
+  zero 21
+  zero 22
+next tie
+
+material hinge
+  affine 12,6,.47,.58
+  tint 12,.059,.074,.114
+  si 12,9
+  pos 12,12
+  spark 12,.006,.041,.067
+coat hinge
+
+kernel stanchion
+  instance 3,4,5
+  scale 6,3,.5
+  frintm.4s v7,v6
+  diff 6,6,7
+  affine 6,6,4,-1
+  affine 18,7,.611,-27.81
+  alignment
+  mad 16,6,.338
+  co 11,1
+  si 12,1
+  affine 13,2,1.41,-.453
+  sat 13,13
+  prod 13,13,6
+  mad 16,13,-.043
+  mad 16,11,.0061
+  mad 18,12,.011
+  mad 17,2,.182
+  plus 17,17,-.082
+  copy 19,2
+  copy 20,6
+  zero 21
+  zero 22
+next stanchion
+
+material signal
+  affine 10,6,.047,.056
+  tint 10,.231,.341,.461
+  affine 10,4,12.3,-9.38
+  sat 10,10
+  prod 11,10,9
+  spark 10,1.81,1.37,1.36
+  spark 11,1.13,-.371,-1.27
+coat signal
+
+kernel shower
+  affine 16,3,2.91,-1.219
+  affine 17,4,1,-.65
+  mad 17,0,-3.327
+  fract 17,17
+  affine 17,17,2.27,-.134
+  affine 18,0,-8.561,3.34
+  mad 18,5,-2.83
+  plus 18,18,-.697
+  affine 10,6,.061,.021
+  prod 10,10,1
+  mad 17,10,-1
+  mad 16,10,.128
+  quart 19,7
+  affine 19,19,1.727,.471
+  quart 12,8
+  sin1 10,1,.5
+  prod 12,12,10
+  rgb 12,.063,.091,.118
+next shower

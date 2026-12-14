@@ -1,0 +1,436 @@
+% Offshore Wind — light through a breaking wave, viewed from water level
+/seaClock {
+  /rise -.28 1.82 t step def
+  /drop t 1.91 sub 1.84 div sat 1.42 exp def
+  /breakTime t 3.75 sub def
+  /after 0 2.34 breakTime step def
+  /boom breakTime 0 gt {breakTime 870 mul sin 22 mul 2.718 breakTime -4 mul exp mul}{0}ifelse def
+  /heave t 172 mul cos 15 mul t 92 mul sin 9 mul add boom add def
+  /horizon 516 heave add def
+  /sun 1595 t 69 mul sin 11 mul add def
+  /peakX t 94 mul 346 add after 526 mul add def
+  /peakY 316 rise 212 mul sub after 180 mul add heave add def
+  /rx 289 102 rise mul add 102 after mul sub def
+  /ry 142 rise 171 mul add after 130 mul sub def
+  /cx peakX rx .61 mul add def
+  /cy peakY ry add 69 add def
+  /fracture 3.73 4.78 t step def
+  /opening .28 2.11 t step def
+  /arcEnd .018 1.192 opening mul add drop .41 mul add def
+  /strength .64 2.2 t step def
+  /wallEnd 1963 def
+  /hitX 1325 def
+  /breakX breakTime .22 add 752 mul def
+  /foamY 795 heave add def
+} bd
+/electron {2.7182818 exch exp} bd
+% Silhouette, including smaller waves travelling along the lip.
+/crest {
+  8 dict begin /x d /u x peakX sub def
+  /z u 0 lt {u 1320 div}{u 643 div}ifelse def
+  /rough x .91 mul t 94 mul add cos 5 mul x 1.9 mul t 159 mul sub sin 3.5 mul add
+     x .32 mul t 119 mul sub sin 10 mul add x 6.1 mul t 180 mul add sin 1.4 mul add def
+  /orig horizon horizon peakY sub z sq neg electron mul sub rough add def
+  /roof peakY u 1044 div sq 240 mul add rough .6 mul add def
+  /join 1 u 682 sub 520 div ss sub u 78 add 120 div ss mul def
+  u -103 lt {orig}{
+    orig orig roof lo opening join mul mix
+  }ifelse end
+} bd
+/foamStart {
+  6 dict begin /x d
+  /h breakX x sub 335 div sat ss def
+  /base x crest 9 add breakX x sub 571 sub 950 div ss 76 mul add def
+  /churn x .49 mul t 117 mul sub sin 50 mul x 1.6 mul t 241 mul add sin 31 mul add
+    x 2.7 mul t 265 mul sub cos 16 mul add def
+  /rise2 .01 .63 breakTime step def
+  /span 214 breakTime .15 add 192 mul add 110 hi def
+  /spanGain 1 x hitX sub breakTime 12 mul sub span div sq sub sat sq def
+  /frontY foamY 94 add base churn add h mix def
+  /runout foamY 108 add spanGain 350 churn .7 mul add mul rise2 mul sub def
+  frontY runout lo end
+} bd
+% Interpolating functions for gradients through the wave.
+/spectrumFill {
+  10 dict begin /cols d /stoplist d /args d /kind d
+  /last cols length 2 sub def
+  << /ShadingType kind /ColorSpace /DeviceRGB /Coords args /Extend [true true]
+    /Function << /FunctionType 3 /Domain [0 1] /Bounds stoplist
+    /Functions [0 1 last {/k d
+      << /FunctionType 2 /Domain [0 1] /C0 [cols k get {255 div}forall]
+        /C1 [cols k 1 add get {255 div}forall] /N 1 >>
+    }for]
+    /Encode [0 1 last {pop 0 1}for] >> >> shfill end
+} bd
+/skyLight {
+  3 [sun 347 heave add 38 sun 347 heave add 1620] [.08 .20 .40 .64]
+    [[255 241 174][250 171 79][237 142 85][117 136 151][48 86 115][19 49 76]] spectrumFill
+  7384 srand
+  % Low wind-stretched cloud banks.
+  0 1 112 {
+    /i d /xx rng 2384 mul 242 sub t 13 mul sub def /yy rng 425 mul 96 add heave add def
+    /u 1 xx sun sub abs 805 div sub sat def
+    /ww 53 rng sq 347 mul add def /hh 2 rng sq 12 mul add def
+    [99 129 144] [255 207 129] u blend .65 rng .46 mul add ink
+    n xx ww sub yy m xx ww .8 mul sub yy hh sub xx yy hh 1.2 mul sub xx ww add yy c
+    xx ww .5 mul add yy hh .72 mul add xx ww .6 mul sub yy hh .19 mul add xx ww sub yy c f
+    [170 167 155] [255 225 141] u blend .69 rng .42 mul add ink
+    1.8 lw xx ww .7 mul sub yy hh .37 mul add xx ww .6 mul add yy hh .2 mul add line
+  }for
+  255 252 198 rgb sun 349 heave add 61 disk
+  255 255 232 rgb sun 350 heave add 57 disk
+  231 155 89 rgb 3 lw sun 132 sub 383 heave add sun 44 sub 383 heave add line
+  253 187 102 rgb 2 lw sun 20 add 378 heave add sun 204 add 378 heave add line
+} bd
+/golden {[251 182 100]} bd
+/swellY {
+  /xx d
+  xx .44 mul wind 1.11 mul add phase add cos .47 mul
+  xx .84 mul wind .78 mul sub phase add sin .27 mul add
+  xx 2.05 mul phase add t 206 mul add sin .09 mul add
+  xx .115 mul wind .84 mul sub phase add sin .63 mul add
+  height mul yy add
+  near {xx peakX sub 375 sub 1140 div ss 197 mul 1 u sub mul sub}if
+} bd
+/chop {
+  28 dict begin /near d
+  near {14144}{2428}ifelse srand
+  /wind t 173 mul def
+  0 1 near {14}{42}ifelse {
+    /j d /u j near {14}{42}ifelse div def
+    /z near {u .48 mul .52 add}{u sq}ifelse def
+    /height 5 z sq 60 mul add def
+    /yy near {foamY 39 add u 364 mul add}{horizon z 608 mul add}ifelse def
+    /phase rng 360 mul def
+    /band z .54 mul .31 add def
+    n -34 dup swellY m
+    -30 10 1950 {dup swellY l}for
+    1950 -34 -34 {dup swellY 142 add l}for cp
+    inpath
+      2 [621 yy 12 sub 706 yy height add 59 add] [.12 .57]
+        [[26 85 104][21 64 75][8 39 53][3 20 35]] spectrumFill
+      107 {
+        /xp 2054 rng mul 62 sub phase 28 mul t 103 mul sub sin 14 z mul mul add def
+        /yp xp swellY height rng sq mul .91 mul add def
+        /hot 1 xp sun sub abs 175 z 355 mul add div sub sat sq def
+        /am .35 rng .76 mul add def
+        /h1 height .13 mul rng mul 1 add def /w1 15 z 141 mul rng mul add def
+        [45 110 128] [241 154 81] hot blend am ink
+        n xp w1 sub yp m xp w1 .54 mul sub yp h1 sub
+          xp w1 .41 mul add yp h1 sub xp w1 add yp h1 .31 mul sub c
+          xp yp h1 .61 mul add l cp f
+      }repeat
+    outpath
+    0 1 41 {
+      /i d /xp rng 2050 mul 62 sub def /yp xp swellY def
+      /hot 1 xp sun sub abs 142 z 513 mul add div sub sat def
+      /fade xp 1.81 mul wind 1.42 mul add phase add sin .57 mul .59 add sat def
+      /ww 2 rng sq z 86 mul 11 add mul add def
+      [64 151 163] [255 221 142] hot blend fade .84 mul .57 add ink
+      1 rng 4 mul z mul add lw n xp yp m
+        xp ww .38 mul add dup swellY l xp ww add dup swellY l s
+    }for
+  }for end
+} bd
+% For the heavy sheet we follow a rolling ellipse with an accelerating
+% ballistic nose. A second parameter runs through its thickness.
+/lipPoint {
+  12 dict begin /layer d /a d /a a fracture 1.86 mul add def
+  /theta a 87.5 mul 116 sub def
+  /depth 107 layer mul 1 a .59 mul add mul opening .9 mul .10 add mul a .28 div ss mul def
+  /amount a 1.12 sub 0 hi def
+  /ripple a 616 mul t 154 mul sub layer 43 mul add sin 4.4 mul
+    a 1214 mul t 252 mul add sin 3.7 mul add def
+  cx rx depth .63 mul add theta cos mul add ripple add
+  cy ry depth .66 mul add theta sin mul add amount sq 507 mul add
+    a 177 mul cos 15 mul add ripple add end
+} bd
+/edgeOfWall {
+  n -35 994 m -35 7 wallEnd {dup crest l}for
+  wallEnd 1100 l -35 1100 l cp
+} bd
+/wall {
+  edgeOfWall inpath
+  % Light transmitted through the back of the wall.
+  2 [435 peakY 825 foamY 126 add] [.12 .33 .57 .84]
+    [[129 209 143][48 174 140][5 125 117][2 81 92][0 41 60][4 22 38]] spectrumFill
+  % Recess of the barrel.
+  g cx 38 add cy 49 add tr rx ry sc
+   3 [.13 .11 .17 .1 .04 2.31] [.13 .28 .38 .49 .62 .77]
+   [[8 85 84] [1 126 110] strength blend
+    [3 65 75] [1 62 65] strength blend
+    [7 83 86] [1 23 36] strength blend
+    [2 98 90] [1 44 59] strength blend
+    [7 125 109] [1 91 94] strength blend
+    [25 154 126][33 151 131][5 101 114]]
+   spectrumFill
+  r
+  % Moving flutes on the wave face.
+  6392 srand
+  0 1 231 {
+    /i d /u rng def
+    /x peakX 1480 sub u 2900 mul add def
+    /base x crest def
+    /curve 1.25 x peakX sub abs 822 div sub .09 hi def
+    /lock 1 x cx sub abs 522 div sub sat def
+    /y base -80 add 31 jitter add def
+    /w .95 rng sq 7.4 mul add def
+    /brightness .48 rng .61 mul add def
+    /x1 x 162 curve mul sub 26 jitter add def
+    /y1 y 213 add 55 jitter add def
+    /x2 x 382 curve mul sub 67 jitter add def
+    /y2 foamY 34 jitter add def
+    [18 140 126] [2 58 73] lock blend brightness ink
+    w lw n x y m x1 y1 x2 y2 x 251 curve mul add foamY 47 add c s
+  }for
+  % A scalloped fan of illuminated channels high on the wall.
+  91302 srand
+  0 1 891 {
+    /i d /xx peakX 1490 sub 2735 rng mul add def
+    /yy xx crest def
+    /u rng def
+    /v xx 1.17 mul t 147 mul sub sin 17 mul def
+    /glint xx .63 mul t 51 mul sub sin .31 mul rng .71 mul add .38 add def
+    /lean 1.02 xx peakX sub abs 1071 div sub .02 hi def
+    /len 12 101 u sq mul add def
+    [59 186 138] [180 231 146] rng sq blend glint .55 mul .38 add ink
+    .45 rng sq 4.65 mul add lw
+    n xx yy 54 sub m xx v add yy xx 48 lean mul sub yy len .38 mul add
+      xx 142 lean mul u mul sub yy len add c s
+  }for
+  % Long curved streaks travel into the shadow.
+  21830 srand
+  0 1 341 {
+    /i d /rad .79 rng .92 mul add def /a rng t 1.05 mul sub frac 154 mul 89 add def
+    /len rng 35 mul 2 add def
+    [15 117 118] [101 190 150] rng sq blend rng .69 mul .21 add ink
+    .5 rng sq 3.2 mul add lw n
+    a 2 a len add {
+      /theta d
+      cx rx rad mul theta cos mul add cy ry rad mul theta sin mul add
+      theta a eq {m}{l}ifelse
+    }for s
+  }for
+  outpath
+} bd
+/rollLip {
+  84213 srand
+  % Opaque dark underside.
+  n 0 .03 arcEnd {
+    /a d a 0 lipPoint a 0 eq {m}{l}ifelse
+  }for arcEnd 0 lipPoint l
+  arcEnd -.03 0 {1 lipPoint l}for cp
+  inpath
+  2 [cx peakY 18 sub cx 155 add cy 73 add] [.17 .35 .60 .82]
+    [[239 230 155][116 208 137][50 185 143][3 122 122][9 97 110][6 61 77]] spectrumFill
+  outpath
+  0 1 131 {
+    /i d /layer rng def
+    /bright rng .36 mul .72 add def
+    /hue [2 74 84] [120 225 177] layer blend def
+    hue bright ink .59 rng 2.9 mul add lw
+    /endAt arcEnd .055 jitter add def
+    /startAt .18 rng mul def
+    n startAt layer lipPoint m startAt .035 endAt {layer lipPoint l}for
+    endAt layer lipPoint l s
+  }for
+  0 1 489 {
+    /j d /layer rng def /u rng t .28 mul add frac def
+    /a u arcEnd mul def /len rng .18 mul .04 add def
+    /bright .27 layer .54 mul add rng .26 mul add def
+    [101 191 144] [255 251 208] layer sq blend bright ink
+    1 rng sq 3.2 mul add lw n a layer lipPoint m a .018 a len add arcEnd lo {layer lipPoint l}for s
+  }for
+} bd
+% Stochastic but persistent threads of spindrift.
+/spindrift {
+  24 dict begin
+  965720 srand
+  0 1 3878 {
+    /i d /speed rng .6 mul .5 add def
+    /dt rng t speed mul add frac def
+    /sx peakX 938 sub rng 1955 mul add def
+    /sy sx crest def
+    /speedX 108 rng 291 mul add def /lift 65 rng sq 211 mul add def
+    /xx sx dt speedX mul sub def /yy sy lift dt mul sub dt sq 152 mul add 8 jitter add def
+    /life dt 15 mul sat 1 dt sub mul def
+    /rad .51 rng sq 4.2 mul add def
+    /lum .24 rng .74 mul add def
+    [161 218 203] [255 233 181] rng blend life lum mul ink
+    rad lw xx yy xx 3 rng sq 19 mul add sub yy dt 2 mul 1 sub 9 mul add line
+  }for
+  % Aerated streaks torn from the lower edge of the lip.
+  44918 srand
+  0 1 1331 {
+    /j d /dt rng t 1.42 mul add frac def /z rng def
+    arcEnd dt .025 mul sub z lipPoint /yy d /xx d
+    /xp xx 10 jitter add 71 jitter dt mul add def
+    /yp yy 25 jitter add dt sq 82 mul add def
+    [159 217 191] [253 245 206] rng blend 1 dt sub rng mul opening mul 1 fracture sub mul ink
+    .6 rng sq 2.88 mul add lw xp yp xp 3 jitter add yp 2 rng sq 13 mul add add line
+  }for
+  39375 srand
+  0 1 2410 {
+    /j d /u rng t .2 mul add frac def
+    /a u arcEnd mul def /h rng def
+    a 1 lipPoint /yy d /xx d
+    /dx 84 jitter h mul def /dy rng sq 52 mul h mul def
+    [187 221 202] [255 243 207] rng blend rng 1 h sub mul .16 add opening mul 1 fracture sub mul ink
+    xx dx add yy dy sub .52 rng sq 4.31 mul add disk
+  }for
+  end
+} bd
+% Irregular sheets folded into the whitewater. Each seeded parcel travels
+% around an eddy while the breaker progresses along the crest.
+/curlCloud {
+  17 dict begin /rr d /y d /x d /seed rng 360 mul def
+  /aspect .47 rng .56 mul add def
+  n 0 15 360 {
+    /a d
+    /rad rr a 4 mul seed add t 197 mul sub cos .14 mul 1 add a 7 mul t 276 mul add cos .088 mul add mul def
+    x rad a cos mul add y rad aspect mul a sin mul add
+    a 0 eq {m}{l}ifelse
+  }for cp f end
+} bd
+/tumble {
+  48 dict begin
+  /front breakX 0 gt {1964}{-10}ifelse def
+  /riseFoam breakTime .02 add .67 div ss def
+  % Rolling impact plume at the first contact.
+  breakTime 0 gt {
+    137699 srand
+    0 1 3717 {
+      /j d /v rng def /age breakTime rng .52 mul sub def
+      /x hitX 51 jitter add 1040 jitter age mul add def
+      /y foamY 39 jitter add age 1202 v mul 591 add mul sub 2084 age sq mul add def
+      /rad .6 7 rng sq mul add def
+      [23 116 130] [254 251 220] v .76 mul .23 add blend .67 rng .46 mul add ink
+      age 0 gt y foamY 53 add lt and {
+        x y rad disk
+      }if
+    }for
+  }if
+  front 0 gt {
+    % Filled curling body of the spent wave.
+    n -32 1075 m -32 8 front {dup foamStart l}for front foamY l front 1066 l cp
+    inpath
+    2 [1270 peakY 890 915] [.26 .61 .82]
+     [[243 233 183][181 223 210][96 169 177][48 113 134][21 81 99]] spectrumFill
+    7815381 srand
+    0 1 1029 {
+      /i d /x rng 2040 mul 75 sub def /top x foamStart def /q rng def
+      /spin t 218 mul rng 360 mul add def /r0 16 rng sq 94 mul add def
+      /xp x spin cos r0 mul .61 mul add def
+      /yp top q 1040 top sub mul add spin sin 29 mul add def
+      /bright rng .59 mul .63 add def
+      [210 232 224] [21 89 117] q blend bright ink
+      xp yp r0 curlCloud
+    }for
+    % Cavities, curlicues and round pockets of dimmer water.
+    841467 srand
+    0 1 2397 {
+      /i d /x rng 2096 mul 76 sub def /top x foamStart def /depth rng def
+      /phase rng 360 mul t 304 mul add def /rad 7 rng sq 86 mul add def
+      /xx x rad phase sin mul add def
+      /yy top 996 top sub depth mul add phase cos 34 mul add def
+      [255 251 224] [84 166 174] depth blend .58 rng .74 mul add ink
+      rng sq 11 mul .64 add lw
+      n xx yy rad phase phase rng 210 mul 35 add add arc s
+    }for
+    % Frayed filigree of smaller bubbles left behind on the main rolls.
+    677292 srand
+    0 1 4132 {
+      /j d /x rng 2099 mul 90 sub def /y x foamStart def
+      /phase rng 882 mul t 326 mul add def
+      /yy y rng 1004 y sub mul add phase cos 27 mul add def
+      /xx x phase sin 50 mul add def
+      /r1 .76 rng sq 4.4 mul add def
+      [221 229 210] [255 253 238] rng blend .62 rng .48 mul add ink
+      xx yy r1 disk
+    }for
+    outpath
+    36397 srand
+    0 1 3789 {
+      /i d /x rng 2060 mul 65 sub def /top x foamStart def
+      /phase rng 360 mul t 288 mul add def /rad 1 rng sq 19 mul add def
+      /xx x rad phase sin mul add def /yy top rad phase cos mul add 17 jitter add def
+      /am .48 rng .59 mul add def
+      [146 202 207] [255 252 223] rng blend am ink
+      top foamY 61 add lt {
+        xx yy rad disk
+      }if
+    }for
+  }if end
+} bd
+/flyingFoam {
+  26 dict begin
+  breakTime 0 gt {
+    3843 srand
+    0 1 4617 {
+      /j d /lag rng .51 mul def /dt breakTime lag sub def
+      /vx 980 jitter def /vy 581 rng 1476 mul add def
+      /x hitX 67 jitter add vx dt mul add def
+      /y foamY 54 jitter add vy dt mul sub 1981 dt sq mul add def
+      /rad rng sq 4.4 mul .57 add def
+      [156 223 235] [255 242 185] rng blend rng .71 mul .32 add ink
+      dt 0 gt y 847 lt and {
+        rad lw x y x vx .008 mul sub y vy dt 3962 mul sub .009 mul add line
+      }if
+    }for
+  }if
+  breakX 0 gt {
+    47692 srand
+    0 1 6755 {
+      /j d /sx rng 2100 mul 69 sub def /dt rng t .92 mul add frac def
+      /x sx 176 jitter dt mul add def
+      /y sx foamStart rng 299 mul dt mul sub 187 dt sq mul add 62 jitter add def
+      /rad .61 rng sq 4.55 mul add def
+      /lum 1 dt sub .48 mul rng .17 mul add def
+      [207 231 227] [255 249 207] rng blend lum ink
+      sx foamStart foamY 24 add lt {x y rad disk}if
+    }for
+  }if end
+} bd
+
+/waterGrain {
+  /y d /x d
+  /q1 x .69 mul y .46 mul sub t 143 mul add def
+  /q2 x 2.09 mul y 1.12 mul add t 215 mul sub def
+  /q3 x 2.43 mul y 3.62 mul sub t 233 mul sub def
+  /q4 x .89 mul y 5.60 mul add t 313 mul add def
+  /gain 1 q1 cos .117 mul add q3 cos .048 mul add q4 sin .065 mul add q2 cos .13 mul add def
+  /dx q1 sin 13 mul q2 cos 5 mul add q3 sin 3.6 mul add def
+  /dy q1 cos 7 mul q3 cos 6 mul add q4 cos 4 mul add def
+  /base x crest def
+  /amp -59 18 y base sub step def
+  /foamy x foamStart def
+  /turb foamY 39 add foamy sub 166 div ss y foamy sub 90 add 148 div ss mul def
+  /dx dx turb q4 cos 4 mul q2 sin 8 mul add y 1.32 mul x .44 mul add t 273 mul add cos 13 mul add mul add def
+  /dy dy turb q1 sin 12 mul q2 sin 6 mul add mul add def
+  /rad x cx 39 add sub rx div sq y cy 51 add sub ry div sq add root def
+  /hollow 1.06 .47 rad step strength mul 1 fracture sub mul def
+  /aquaRing 1 rad 1.12 sub 3.75 mul sq sub sat sq strength mul def
+  /rim y base sub 287 div 1 exch sub sat sq amp mul def
+  /back 1 x sun sub 498 div sq sub sat amp mul y horizon 271 add sub abs 377 div sat mul def
+  /gain gain 1 hollow .76 mul sub mul 1 turb .18 mul sub mul def
+  /back back 1 turb sub mul def /rim rim 1 turb sub mul def
+  x dx amp mul add y dy amp mul 1080 1047 y step mul add 1 gain amp mix
+    rim 49 mul back 114 mul add
+    hollow 9 mul aquaRing 17 mul add rim 35 mul add back 84 mul add
+    hollow 19 mul aquaRing 9 mul add back 16 mul add 1
+} bd
+/film {
+  seaClock skyLight false chop wall opening .001 gt {
+    g rollLip r
+  }if tumble true chop
+  pass
+  % Begin every full-frame warp with a black destination. Even an alpha
+  % of one can retain a last-bit dependency in floating-point interpolation.
+  0 1 0 0 addlayer
+  0 1 0 0 1920 1080 181 106 /waterGrain load mesh
+  stage 0 setgray bg spindrift flyingFoam pass
+  0 1 .63 1 addlayer
+  0 2 17 2 blur 2 1 .61 1 addlayer
+  1 2 184 threshold 2 3 21 2 blur 3 1 .36 1 addlayer
+  1 finish
+} bd

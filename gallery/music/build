@@ -1,0 +1,29 @@
+#!/bin/sh
+# Invoke from the music directory or its parent. All takes are printed by C++.
+set -eu
+here=$(dirname "$0")
+if [ -n "${1:-}" ]; then
+    path=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+else
+    path=$(cd "$here" && pwd)/cut.json
+fi
+mode=${2:-mix}
+name=${3:-Glasshouse}
+case "$name" in *[!A-Za-z0-9_-]*|'') echo "Invalid audio name" >&2; exit 1;; esac
+case "$mode" in score|effects|mix) ;; *) echo "Choose score, effects or mix" >&2; exit 1;; esac
+if [ "$mode" != score ] && [ ! -f "$path" ]; then echo "No edit list at $path" >&2; exit 2; fi
+cd "$here"
+mkdir -p ../build
+work="../build/.$name-$$"
+trap 'rm -f "$work.f32" "$work.wav" "$work.events" "$work.bin"' EXIT
+if [ "$mode" = score ]; then
+    : > "$work.events"
+else
+    python3 -B events.py "$path" > "$work.events"
+fi
+${CXX:-clang++} -O3 -ffast-math -std=c++17 Glasshouse.cpp -o "$work.bin"
+"$work.bin" "$mode" < "$work.events" > "$work.f32"
+ffmpeg -nostdin -hide_banner -v error -y -f f32le -ar 48000 -ac 2 -i "$work.f32" -c:a pcm_s24le "$work.wav"
+ffmpeg -nostdin -hide_banner -i "$work.wav" -filter:a ebur128=peak=true -f null - 2>"../build/$name-meter.log"
+tail -16 "../build/$name-meter.log"
+mv "$work.wav" "../build/$name.wav"

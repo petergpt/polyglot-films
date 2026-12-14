@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+clang -Wall -Wextra -O2 -fobjc-arc -framework Foundation -framework Metal driver.m -o ".work/negative.$$"
+mv ".work/negative.$$" .work/negative

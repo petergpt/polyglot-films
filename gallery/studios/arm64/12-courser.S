@@ -1,0 +1,740 @@
+#include "vector.inc"
+
+// The body carries an array of loosely spun light filaments.
+// Four mechanical chains solve independently from each footfall.
+plate 12
+  .float -7,1.6,-1.1,4.61,1.972,-.137,.036,0
+  .float 8,1.5,.72,4.49,1.976,-.023,.017,0
+  .float 0,8,1,.387,.691,1.42,3,3.12
+  pass cindersky,2,0,0
+  pass racecourse,0,2412,8,912
+  pass ashes,1,3486,4,8321
+  pass hoofglow,0,117,11,7,0,-1,-.512
+  pass hoofglow,0,117,11,8,.119,1,-.512
+  pass hoofglow,0,117,11,33,.423,-1,.426
+  pass hoofglow,0,117,11,25,.539,1,.426
+  pass fetlock,0,97,96,7,0,-1,-.512,-1
+  pass fetlock,0,109,96,8,.119,1,-.512,-1
+  pass fetlock,0,97,96,33,.423,-1,.426,1
+  pass fetlock,0,109,96,25,.539,1,.426,1
+  pass trunk,0,313,160,23
+  pass neck,0,124,115,597
+  pass muzzle,0,142,92,381
+  pass ear,0,33,51,120,-1
+  pass ear,0,38,51,25,1
+  pass eye,0,24,57,357
+  pass mane,0,362,141,716
+  pass train,0,367,182,91
+  pass embers,1,6475,4,257
+  pass hooffire,1,1281,4,147,0,-1,-.512
+  pass hooffire,1,1062,4,24,.119,1,-.512
+  pass hooffire,1,1331,4,81,.423,-1,.426
+  pass hooffire,1,1151,4,101,.539,1,.426
+finish
+
+kernel cindersky
+  plus 10,2,-.714
+  mad 10,1,-.075
+  gauss 11,10,8
+  tint 11,.005,.009,.038
+  plus 16,16,.002
+  plus 17,17,.003
+  plus 18,18,.011
+  gauss 11,10,354
+  spark 11,.013,.004,.027
+  plus 11,1,-.168
+  gauss 11,11,5.67
+  plus 12,2,-.31
+  gauss 12,12,7.23
+  prod 11,11,12
+  spark 11,.025,.004,.023
+  // Glimmer of a long twilight over three receding escarpments.
+  affine 10,1,1,-.417
+  mad 10,0,.52
+  sin1 11,10,.731
+  sin1 12,10,3.4
+  mad 11,12,.25
+  sin1 12,10,10.33
+  mad 11,12,.166
+  sin1 12,10,27.64
+  mad 11,12,.042
+  affine 12,11,.021,.653
+  diff 12,2,12
+  gauss 13,12,103
+  affine 12,12,-40,.13
+  smooth 12,12
+  prod 12,12,13
+  spark 12,.013,.016,.037
+  affine 10,1,1,-.16
+  mad 10,0,.77
+  sin1 11,10,1.34
+  sin1 12,10,4.4
+  mad 11,12,.24
+  sin1 12,10,13.11
+  mad 11,12,.143
+  affine 12,11,.024,.708
+  diff 12,2,12
+  gauss 13,12,327
+  affine 12,12,-90,.12
+  smooth 12,12
+  prod 12,12,13
+  spark 12,.021,.022,.048
+  plus 10,2,-.836
+  gauss 10,10,167
+  spark 10,.011,.007,.021
+  zero 19
+next cindersky,1
+
+kernel racecourse
+  affine 10,3,1,-.5
+  mad 10,0,-.90721875
+  fract 10,10
+  affine 16,10,10,-5
+  quart 10,9
+  affine 10,10,.407,.005
+  fma4 16,10,1
+  affine 17,4,.025,-.757
+  affine 18,5,5.21,-3.05
+  sin1 10,1,.5
+  affine 19,6,2.7,.534
+  prod 19,19,10
+  quart 10,7
+  quart 10,10
+  rgb 10,.257,.097,.053
+  quart 11,8
+  light 11,.019,.034,.109
+next racecourse
+
+kernel ashes
+  affine 10,3,1,-.5
+  mad 10,0,-.90721875
+  fract 10,10
+  affine 16,10,10,-5
+  sq 10,4
+  affine 17,10,3,-.76
+  affine 18,5,5.1,-3.24
+  quart 19,6
+  affine 19,19,1.97,.511
+  quart 10,7
+  sq 10,10
+  rgb 10,.963,.241,.061
+next ashes
+
+.macro stride
+  affine 10,0,3.315,.783
+  cos1 11,10,1,-.801
+  affine 11,11,.056,.147
+.endm
+// Light travels through the muscle groups, becoming briefly incandescent.
+.macro fire
+  affine 12,16,.82,-.262
+  mad 12,17,-.21
+  mad 12,0,-1.51
+  mad 12,5,.238
+  mad 12,2,.116
+  si 12,12
+  pos 12,12
+  quart 12,12
+  affine 13,4,.48,.167
+  mad 13,12,.758
+  quart 14,3
+  affine 14,14,2.03,.232
+  prod 13,13,14
+  rgb 13,1.007,.137,.022
+  prod 12,12,13
+  light 12,.014,.291,.124
+  quart 12,6
+  prod 12,12,13
+  light 12,.064,.386,.103
+  affine 19,7,.914,.601
+.endm
+.macro twist k
+  affine 12,1,\k,.05
+  mad 12,0,-1.65
+  mad 12,3,.281
+  si 12,12
+  affine 13,2,1,-.103
+  mad 13,12,.029
+  mad 13,1,-.093
+  mad 13,6,.026
+  si 14,13
+  co 15,13
+.endm
+
+kernel trunk
+  stride
+  twist .714
+  sin1 10,1,.5
+  pos 10,10
+  root 10,10
+  root 12,10
+  scale 10,10,.19
+  mad 10,12,.81
+  affine 16,1,1.484,-.811
+  plus 12,1,-.171
+  gauss 12,12,39
+  affine 19,12,.076,.246
+  plus 12,1,-.806
+  gauss 12,12,38
+  mad 19,12,.071
+  affine 12,9,.103,.905
+  prod 19,19,12
+  prod 19,19,10
+  sin1 12,1,.694,-.103
+  mad 13,12,.12
+  co 15,13
+  si 14,13
+  prod 18,14,19
+  scale 18,18,.753
+  prod 17,15,19
+  sum 17,17,11
+  plus 12,1,-.26
+  gauss 12,12,26
+  mad 17,12,.045
+  plus 12,1,-.49
+  gauss 12,12,14
+  mad 17,12,-.017
+  plus 12,1,-.815
+  gauss 12,12,32
+  mad 17,12,.029
+  plus 12,1,-.307
+  gauss 12,12,46
+  opp 11,15
+  prod 12,12,11
+  mad 17,12,.022
+  plus 12,1,-.21
+  gauss 12,12,44
+  prod 12,12,15
+  mad 16,12,.032
+  plus 12,1,-.833
+  gauss 12,12,33
+  prod 12,12,15
+  mad 16,12,.014
+  fire
+  prod 19,19,10
+  scale 19,19,.721
+next trunk
+
+.macro carriage a
+  stride
+  affine 16,\a,.408,.419
+  sq 12,\a
+  mad 16,12,.099
+  scale 17,\a,.423
+  plus 17,17,.053
+  sin1 12,\a,.5
+  mad 17,12,.092
+  sum 17,17,11
+  sin1 12,10,1,.066
+  prod 12,12,\a
+  mad 17,12,.059
+  mad 16,12,-.042
+.endm
+
+kernel neck
+  carriage 1
+  twist .71
+  affine 10,1,-.098,.226
+  sin1 11,1,.5
+  mad 10,11,.017
+  affine 12,4,.103,.913
+  prod 10,10,12
+  prod 18,10,14
+  scale 18,18,.691
+  prod 10,10,15
+  mad 16,10,-.787
+  mad 17,10,.724
+  fire
+  affine 10,1,-4.23,4.29
+  smooth 10,10
+  affine 11,1,3.21,.027
+  smooth 11,11
+  prod 19,19,10
+  prod 19,19,11
+next neck
+
+.macro face
+  one 9
+  carriage 9
+  sin1 10,10,1,-.074
+  scale 10,10,.022
+.endm
+
+kernel muzzle
+  face
+  storev 0,16
+  storev 1,17
+  storev 2,10
+  twist .41
+  affine 10,1,-.051,.132
+  plus 11,1,-.281
+  gauss 11,11,62
+  mad 10,11,.031
+  plus 11,1,-.709
+  gauss 11,11,21
+  mad 10,11,-.021
+  plus 11,1,-.906
+  gauss 11,11,108
+  mad 10,11,.021
+  sin1 11,1,.5
+  pos 11,11
+  root 11,11
+  root 11,11
+  prod 10,10,11
+  prod 18,10,14
+  scale 18,18,.757
+  prod 10,10,15
+  affine 16,1,.48,-.081
+  mad 16,10,.648
+  affine 17,1,-.285,.034
+  mad 17,10,.843
+  sin1 12,1,.5
+  mad 17,12,-.036
+  // A dark socket and a slanted nostril interrupt the cheek.
+  plus 12,16,-.137
+  plus 13,17,.042
+  sq 12,12
+  fma4 12,13,13
+  scale 12,12,712
+  fall 12,12
+  opp 12,12
+  sq 12,12
+  plus 13,16,-.361
+  plus 14,17,.203
+  mad 13,14,.41
+  scale 14,14,1.49
+  sq 13,13
+  fma4 13,14,14
+  scale 13,13,1204
+  fall 13,13
+  opp 13,13
+  prod 12,12,13
+  prod 12,12,11
+  storev 3,12
+  loadv 10,2
+  spin 16,17,10
+  loadv 10,0
+  loadv 11,1
+  sum 16,16,10
+  sum 17,17,11
+  fire
+  loadv 10,3
+  prod 19,19,10
+  scale 19,19,.67
+next muzzle
+
+kernel ear
+  face
+  copy 12,16
+  copy 13,17
+  param 14,0
+  affine 16,1,-.062,.003
+  sin1 15,1,.5
+  pos 15,15
+  root 15,15
+  co 11,2
+  prod 11,11,15
+  mad 16,11,.042
+  affine 17,1,.175,.031
+  sin1 11,0,2.684,.221
+  prod 11,11,1
+  mad 16,11,.016
+  prod 11,14,1
+  mad 16,11,.041
+  si 18,2
+  prod 18,18,15
+  scale 18,18,.024
+  mad 18,14,.066
+  spin 16,17,10
+  sum 16,16,12
+  sum 17,17,13
+  fire
+  prod 19,19,15
+  scale 19,19,.581
+next ear
+
+kernel eye
+  face
+  copy 12,16
+  copy 13,17
+  si 14,1
+  co 15,1
+  affine 11,2,.016,.003
+  prod 16,15,11
+  plus 16,16,.137
+  prod 17,14,11
+  affine 17,17,.559,-.041
+  mad 17,15,.0034
+  li 18,.112
+  spin 16,17,10
+  sum 16,16,12
+  sum 17,17,13
+  affine 19,2,.684,.072
+  rgb 19,4.12,1.869,.417
+next eye
+
+kernel mane
+  affine 9,2,.834,.15
+  carriage 9
+  affine 10,9,-.091,.213
+  mad 16,10,-.555
+  mad 17,10,.563
+  // Wind advects curls from the crest, with a lag towards the ends.
+  affine 10,3,-.42,-.437
+  fma4 16,1,10
+  affine 10,4,.23,-.156
+  fma4 17,1,10
+  affine 10,6,.5,-.25
+  prod 18,10,1
+  mad 18,7,.054
+  affine 10,1,1.17,.067
+  mad 10,3,.23
+  mad 10,2,.308
+  mad 10,0,-4.139
+  si 11,10
+  prod 11,11,1
+  mad 17,11,.061
+  sin1 11,10,1.53
+  prod 11,11,1
+  mad 18,11,.129
+  fire
+  opp 10,1
+  root 10,10
+  prod 19,19,10
+  scale 19,19,.426
+next mane
+
+kernel train
+  stride
+  affine 16,3,-.656,-.721
+  prod 16,16,1
+  plus 16,16,-.637
+  affine 17,4,.41,-.358
+  prod 17,17,1
+  plus 17,17,.161
+  sum 17,17,11
+  affine 18,5,.337,-.175
+  prod 18,18,1
+  affine 10,1,1.08,.157
+  mad 10,3,.24
+  mad 10,2,.203
+  mad 10,0,-3.31
+  si 11,10
+  prod 11,11,1
+  mad 17,11,.189
+  sin1 11,10,1.78
+  prod 11,11,1
+  mad 18,11,.139
+  sin1 11,10,2.6
+  prod 11,11,1
+  mad 17,11,.041
+  affine 11,1,4.1,.077
+  smooth 11,11
+  affine 12,1,-1.33,1.346
+  prod 11,11,12
+  fire
+  prod 19,19,11
+  scale 19,19,.458
+next train
+
+// One stride = 2.736 units. Ordered samples of horizontal toe displacement,
+// height above the track, pastern angle and elbow or stifle displacement.
+// Repeat three samples at the boundary for the cubic interpolator.
+.section __TEXT,__const
+.p2align 4
+Lfront:
+  .float .593,.112,.159,.082
+  .float .334,0,.066,.022
+  .float .163,0,.061,-.019
+  .float -.008,0,.059,-.063
+  .float -.179,0,.061,-.101
+  .float -.35,0,.044,-.141
+  .float -.47,.04,-.038,-.159
+  .float -.55,.143,-.121,-.166
+  .float -.56,.233,-.186,-.143
+  .float -.49,.27,-.234,-.096
+  .float -.4,.31,-.261,-.046
+  .float -.25,.364,-.257,.021
+  .float -.045,.412,-.206,.064
+  .float .274,.383,-.091,.114
+  .float .562,.309,.051,.134
+  .float .716,.216,.144,.138
+  .float .593,.112,.159,.082
+  .float .334,0,.066,.022
+  .float .163,0,.061,-.019
+Lrear:
+  .float .484,.087,.146,.227
+  .float .343,0,.081,.214
+  .float .173,0,.071,.168
+  .float .004,0,.058,.09
+  .float -.17,0,.051,.031
+  .float -.344,0,.029,-.044
+  .float -.521,.038,-.015,-.106
+  .float -.663,.137,-.063,-.132
+  .float -.739,.224,-.119,-.153
+  .float -.642,.218,-.168,-.106
+  .float -.404,.181,-.18,-.032
+  .float -.146,.219,-.157,.06
+  .float .13,.261,-.108,.146
+  .float .382,.278,-.036,.207
+  .float .562,.253,.076,.249
+  .float .612,.172,.151,.247
+  .float .484,.087,.146,.227
+  .float .343,0,.081,.214
+  .float .173,0,.071,.168
+
+.macro sinew a,b,c,d,k,r
+  loadv 7,\a
+  loadv 8,\b
+  loadv 10,\c
+  loadv 11,\d
+  diff 10,10,7
+  diff 11,11,8
+  plus 7,6,\k
+  sq 8,7
+  plus 8,8,.038
+  root 8,8
+  sum 8,8,7
+  scale 8,8,.5
+  plus 7,7,-1
+  .if \d == 9
+    pos 9,7
+  .else
+    sq 9,7
+    plus 9,9,.038
+    root 9,9
+    sum 9,9,7
+    scale 9,9,.5
+  .endif
+  diff 8,8,9
+  fma4 16,10,8
+  fma4 17,11,8
+  mad 14,8,\r
+  plus 7,7,.5
+  gauss 7,7,3.13
+  fma4 20,10,7
+  fma4 21,11,7
+.endm
+
+kernel fetlock
+  stride
+  param 6,0
+  diff 10,10,6
+  fract 10,10
+  scale 10,10,16
+  fcvtzu w10,s10
+  fract 10,10
+  param 7,3
+  adrp x14,Lfront@PAGE
+  add x14,x14,Lfront@PAGEOFF
+  adrp x15,Lrear@PAGE
+  add x15,x15,Lrear@PAGEOFF
+  fcmp s7,#0.0
+  csel x14,x14,x15,gt
+  add x14,x14,x10,lsl #4
+  ldp q12,q13,[x14]
+  ldp q14,q15,[x14,#32]
+  diff 16,14,12
+  scale 17,12,2
+  mad 17,13,-5
+  mad 17,14,4
+  diff 17,17,15
+  diff 18,15,12
+  mad 18,13,3
+  mad 18,14,-3
+  fma4 17,18,10
+  fma4 16,17,10
+  scale 10,10,.5
+  fma4 13,16,10
+  dup v14.4s,v13.s[0]
+  dup v15.4s,v13.s[1]
+  dup v16.4s,v13.s[2]
+  dup v17.4s,v13.s[3]
+  param 12,2
+  storev 0,12
+  storev 1,11
+  sum 14,14,12
+  pos 15,15
+  plus 15,15,-.706
+  storev 8,14
+  storev 9,15
+  si 18,16
+  co 19,16
+  mad 14,18,-.117
+  mad 15,19,.117
+  storev 6,14
+  storev 7,15
+  affine 13,7,-.022,.072
+  fmls.4s v13,v17,v17
+  pos 13,13
+  root 13,13
+  diff 11,11,13
+  sum 12,12,17
+  storev 2,12
+  storev 3,11
+  // Elbow to fetlock. Use the forward circle intersection for the carpus,
+  // and the backward one for the hock.
+  diff 14,14,12
+  diff 15,15,11
+  sq 13,14
+  fma4 13,15,15
+  plus 13,13,.0001
+  affine 16,7,.005,.087
+  div4 16,16,13
+  plus 16,16,-.25
+  // A soft extension limit avoids a snap at a straightened joint.
+  sq 17,16
+  plus 17,17,.00043
+  root 17,17
+  sum 16,16,17
+  scale 16,16,.5
+  root 16,16
+  prod 16,16,7
+  mad 12,14,.5
+  mad 11,15,.5
+  fmls.4s v12,v15,v16
+  fma4 11,14,16
+  storev 4,12
+  storev 5,11
+  loadv 16,0
+  loadv 17,1
+  zero 20
+  zero 21
+  scale 6,1,4
+  li 14,.213
+  sinew 0,1,2,3,0,-.101
+  sinew 2,3,4,5,-1,-.066
+  sinew 4,5,6,7,-2,-.025
+  sinew 6,7,8,9,-3,.028
+  plus 10,6,-1.9
+  gauss 10,10,9
+  mad 14,10,.013
+  plus 10,6,-2.47
+  gauss 10,10,11
+  mad 14,10,-.009
+  plus 10,6,-3
+  gauss 10,10,21
+  mad 14,10,.015
+  plus 10,6,-3.795
+  gauss 10,10,23
+  mad 14,10,.019
+  zero 18
+  unit3 20,21,18
+  affine 10,1,.193,-.121
+  mad 10,4,.092
+  sum 10,10,2
+  si 11,10
+  co 12,10
+  prod 12,12,14
+  fmls.4s v16,v21,v12
+  fma4 17,20,12
+  prod 18,11,14
+  param 15,1
+  scale 18,18,.666
+  mad 18,15,.127
+  ldp q6,q7,[x0,#96]
+  ldp q8,q9,[x0,#128]
+  fire
+  affine 10,15,.222,.478
+  affine 11,1,4.31,.052
+  sat 11,11
+  prod 10,10,11
+  plus 11,1,-.947
+  gauss 11,11,497
+  mad 10,11,.372
+  prod 19,19,10
+  affine 10,1,66,-64.5
+  smooth 10,10
+  light 10,2.037,.628,.112
+next fetlock
+
+kernel hooffire
+  stride
+  param 11,0
+  diff 10,10,11
+  mad 10,3,-.024
+  fract 10,10
+  param 16,2
+  plus 16,16,.34
+  mad 16,10,-2.736
+  affine 11,4,-1.64,.313
+  fma4 16,11,10
+  mad 16,9,-.116
+  affine 17,5,2.04,.06
+  prod 17,17,10
+  sq 11,10
+  mad 17,11,-4.51
+  param 18,1
+  scale 18,18,.127
+  affine 11,6,.930,-.465
+  fma4 18,11,10
+  scale 11,17,96
+  sat 11,11
+  plus 17,17,-.731
+  quart 19,8
+  affine 19,19,2.7,.43
+  prod 19,19,11
+  scale 10,10,4.71
+  fall 10,10
+  prod 10,10,7
+  rgb 10,4.067,.871,.069
+next hooffire
+
+kernel hoofglow
+  stride
+  param 11,0
+  diff 10,10,11
+  plus 10,10,.136
+  fract 10,10
+  plus 10,10,-.136
+  param 16,2
+  plus 16,16,.34
+  mad 16,10,-2.736
+  affine 11,1,.43,-.215
+  fma4 16,11,3
+  affine 11,8,.121,-.066
+  sum 16,16,11
+  li 17,-.744
+  param 18,1
+  scale 18,18,.127
+  affine 11,4,1.35,-.209
+  sum 18,18,11
+  sin1 19,1,.5
+  affine 11,6,10,1.2
+  prod 19,19,11
+  plus 10,10,-.096
+  gauss 10,10,39
+  opp 11,4
+  sq 11,11
+  prod 10,10,11
+  prod 10,10,7
+  rgb 10,.249,.053,.011
+next hoofglow
+
+// Tiny sparks shed by the mane and tail in the horse's slipstream.
+kernel embers
+  stride
+  mad 10,2,-2.3
+  mad 10,0,.217
+  mad 10,3,.117
+  mad 10,4,.563
+  fract 10,10
+  affine 16,5,1.51,-.672
+  mad 16,10,-2.73
+  sin1 12,5,.396,-.183
+  mad 11,12,.131
+  affine 12,6,.98,-.427
+  prod 12,12,10
+  sum 17,11,12
+  plus 17,17,.29
+  sq 12,10
+  mad 17,12,-.323
+  affine 18,7,.43,-.196
+  mad 18,10,.173
+  quart 19,9
+  affine 19,19,1.847,.438
+  sin1 12,10,.5
+  prod 19,19,12
+  quart 11,8
+  rgb 11,1.707,.348,.067
+next embers

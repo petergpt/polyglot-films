@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work" CLANG_MODULE_CACHE_PATH="$PWD/.work/clang"
+clang++ -std=c++17 -O3 -ffast-math -fno-math-errno -mcpu=native -bundle -undefined dynamic_lookup $(pkg-config --cflags lua) raster.cpp -o .work/raster.so

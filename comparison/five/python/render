@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+export TMPDIR="$PWD/.work" PYTHONDONTWRITEBYTECODE=1
+py="${PYTHON:-python3}"
+command -v "$py" >/dev/null
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+exec "$py" -B reel.py "$@"

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Veil of Salt",
+    "description": "A jellyfish draws its pink train through blue shafts of light as two smaller bells emerge behind it.",
+    "technique": "Four-lane assembly bends thousands of luminous threads, with a common pulse keeping each fringe attached to the bell.",
+    "poster": 54,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "Induction",
+    "description": "Two fields of blue and amber spikes merge into a single crown and pull apart again.",
+    "technique": "Three crossing waves shape the oil, and the assembly shader reflects strip lights from the moving surface normals.",
+    "poster": 76,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "Diamond Hour",
+    "description": "A dark disc crosses the Sun, cutting the last bright bead of light from a wreath of copper filaments.",
+    "technique": "A foreground mesh occults animated plasma curves while two six-bladed flares track the rim.",
+    "poster": 78,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "Six Petals Deep",
+    "description": "Six ranks of ivory, jade and vermilion petals open around a green jewel.",
+    "technique": "The same travelling wave turns and lifts 144 separate curved leaves, each with two narrow bands of gilding.",
+    "poster": 92,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "Flood Choir",
+    "description": "Blue beams comb the water under a revolving coil of light in a vaulted passage.",
+    "technique": "Every arch has an inverted twin, and a four-pixel assembly pass bends the reflected light inside the projected waterline.",
+    "poster": 86,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "Blue Hourglass",
+    "description": "A blue swallowtail banks among golden motes, briefly turning one pair of wings edge on.",
+    "technique": "The four wing meshes flex at different phases while an integer hash fixes blue scales to the curving veins.",
+    "poster": 67,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "After the Neck Breaks",
+    "description": "A single iridescent drop stretches in two and flings a spray of smaller beads from its waist.",
+    "technique": "The shader solves a Cassini surface directly, then uses a moving thickness field and the transmitted angle for three interference bands.",
+    "poster": 92,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "A Live Wire",
+    "description": "A scarlet braid loosens just far enough to expose a line of white heat inside the knot.",
+    "technique": "An orthonormal frame carries eight wound plies and a glowing core around a moving trefoil.",
+    "poster": 61,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "Suspended Tide",
+    "description": "A rolling crest passes across 1,144 suspended mirrors in a sunlit concrete hall.",
+    "technique": "The lift and tilt of each disc follow two intersecting waves, with depth-tested cable shadows drawn at subpixel width.",
+    "poster": 125,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "Sky Below",
+    "description": "A whale carrying a sky of lights breaks the sea under the aurora and sheds a curtain of water.",
+    "technique": "A shared arc moves the spine, fins and flukes, while droplets fall away from the jaw at their own release times.",
+    "poster": 56,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "The Green Room",
+    "description": "A shaft of light crosses a hovering green stone as fourteen narrow fans of colour open behind it.",
+    "technique": "A four-ray assembly loop clips 58 planes and follows up to five internal reflections with separate absorption for red, green and blue.",
+    "poster": 58,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "Courser",
+    "description": "A horse spun from copper light gallops across a wet track, striking sparks with every footfall.",
+    "technique": "Cubic foot paths and four independent joint solvers guide the leg fibres while drifting sparks keep pace with the ground.",
+    "poster": 71,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "The Folded Sea",
+    "description": "Five paper cranes cross a rising vermilion sun while a sea of blue paper heaves below them.",
+    "technique": "Forty-nine independently bevelled sheets carry crossing waves beneath birds assembled from thirty-six moving triangles each.",
+    "poster": 72,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "The Night Express",
+    "description": "A train threads illuminated arches as two other trains rush past it over a rain-streaked city.",
+    "technique": "Three eight-car trains, the piers and the gates follow one curved path through 1,394 towers with individually shaded windows.",
+    "poster": 82,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "A Turn in Scarlet",
+    "description": "A masked bronze dancer spins between scarlet veils and opens into an arabesque as the last sparks fall.",
+    "technique": "Each strip of silk follows a succession of earlier wrist positions while a mirrored figure moves beneath the polished stage.",
+    "poster": 142,
+    "loop": false
+  }
+]

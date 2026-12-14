@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+compiler="${GO:-go}"
+export GOMAXPROCS=1 GOENV=off GOTELEMETRY=off GOTOOLCHAIN=local CGO_ENABLED=0 GOPROXY=off
+export GOCACHE="$PWD/.work/cache"
+"$compiler" build -p 1 -trimpath -buildvcs=false -o .work/river .

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+case "$(uname -s)" in
+  Darwin) library="-dynamiclib -undefined dynamic_lookup" ;;
+  *)      library="-shared" ;;
+esac
+${CXX:-clang++} -std=c++17 -O3 -ffast-math -fPIC $(R CMD config --cppflags) $library raster.cpp -o .work/raster.so

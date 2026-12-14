@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+kotlinc -J-XX:ActiveProcessorCount=1 -J-Xmx680m \
+    -J-Djava.io.tmpdir="$TMPDIR" -jvm-target 17 \
+    -include-runtime -d .work/Pelican.jar ./*.kt

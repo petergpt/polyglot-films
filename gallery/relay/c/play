@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1-}" in
+    music|world|note) ;;
+    *) echo "usage: ./play music|world|note" >&2; exit 2 ;;
+esac
+[ "$#" -eq 1 ] || exit 2
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+if [ ! -x .work/skin ] || [ .work/skin -ot skin.c ] || [ .work/skin -ot play ]; then
+    tmp=".work/skin.$$"
+    trap 'rm -f "$tmp"' EXIT
+    clang -std=c17 -O3 -Wall -Wextra -Wpedantic skin.c -lm -o "$tmp"
+    mv -f "$tmp" .work/skin
+    trap - EXIT
+fi
+if [ "$(uname -s)" = Darwin ]; then
+    exec .work/skin "$1"
+fi
+exec nice -n 10 .work/skin "$1"

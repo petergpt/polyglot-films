@@ -1,0 +1,19 @@
+0.03 Blender skips SVG.
+2.71 Our code set up 3D shapes,
+5.10 lights and a camera.
+7.22 Blender’s own renderer
+8.42 turned that scene into pixels.
+10.56 The PyTorch version calculated
+12.07 the colours directly.
+13.98 Here’s where they meet.
+15.39 Each frame is a grid of pixels,
+17.15 with red, green and blue values.
+19.57 We send those grids to FFmpeg,
+21.80 the video encoder.
+23.36 Twenty-four for each second of film.
+25.56 Watch.
+26.25 C++.
+27.33 Java.
+27.924 Assembly.
+28.97 Three programs drew the pictures.
+30.80 One encoder ran the whole time.

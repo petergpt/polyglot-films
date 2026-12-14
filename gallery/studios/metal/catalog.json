@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "The Shepherd",
+    "description": "A cratered moon cuts across the rings and the bright face of a gas giant.",
+    "technique": "The oblate planet, moon and icy rings cast shadows on each other, with denser shutter sampling as the moon sweeps past the camera.",
+    "poster": 95,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "Crown Fire",
+    "description": "An outburst runs the length of a solar arch and kicks a spray of plasma into space.",
+    "technique": "The camera integrates four twisted volumes of light above a rotating cellular photosphere, with cool filaments cutting into the hot gas.",
+    "poster": 86,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "Second Image",
+    "description": "A hot knot sweeps across a black hole while a second image of the same gas bends underneath it.",
+    "technique": "The shader integrates Schwarzschild light paths with a fourth-order solver, then samples up to three crossings of the luminous disk.",
+    "poster": 78,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "First Light",
+    "description": "A blue star burns a hollow in the tip of a rust-coloured dust pillar.",
+    "technique": "Each ray passes through turbulent columns of gas with coloured extinction, shadows from two light sources and an expanding cavity.",
+    "poster": 93,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "The Sea Below",
+    "description": "A fissure in a frozen moon throws glittering ice high above three gas vents.",
+    "technique": "The shader traces a fractured height field, integrates three turbulent plumes and projects more than three thousand ballistic crystals into screen tiles.",
+    "poster": 70,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "Conductors",
+    "description": "Green curtains fold over coastal cities as storms flash under the clouds and dawn reaches the horizon.",
+    "technique": "The shader integrates three folded sheets of emissive gas within a spherical shell and varies their colour by altitude.",
+    "poster": 61,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "Flyby",
+    "description": "Two spiral galaxies graze one another and trail long bridges of stars behind them.",
+    "technique": "Metal evolves 8,388,608 test particles under two moving gravitational fields and collects their light in an integer histogram.",
+    "poster": 58,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "Terminal Light",
+    "description": "A tumbling meteor cracks apart in a shower of sparks above a blue world.",
+    "technique": "Six rigid fragments share a warped fracture field before they separate and shed incandescent particles into a turbulent wake.",
+    "poster": 81,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "Night Tide",
+    "description": "As the smaller sun slips behind its companion, the sea begins to glow beneath the waves.",
+    "technique": "A spectrum of twenty-two deep-water modes bends the reflections of both stars across the moving surface.",
+    "poster": 28,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "The Lighthouse",
+    "description": "A neutron star swings one of its polar beams straight at the observer.",
+    "technique": "Bundles of light follow three-dimensional dipole curves while the outer jet carries a delayed record of the rotating pole.",
+    "poster": 30,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "The Eyewall",
+    "description": "Blue lightning crosses the hollow centre of a giant storm as the camera dives between its cloud bands.",
+    "technique": "A rotating weather map steers a volumetric cloud field around branching discharge paths with depth tested against the clouds.",
+    "poster": 89,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "Rust Wind",
+    "description": "A dust devil twists across a canyon floor and carries a plume of red sand through the sun.",
+    "technique": "A ray-marched column casts its shadow over sculpted mesas while 131,072 grains follow widening spirals and low ballistic hops.",
+    "poster": 48,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "Aftershock",
+    "description": "A supernova lights a broken necklace of old gas as its shock front sweeps across the ring.",
+    "technique": "The ray marcher samples a corrugated shell and delays the far side of the collision according to its depth.",
+    "poster": 114,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "The Narrows",
+    "description": "A tumbling asteroid hides the sun as the camera threads a gap between fragments.",
+    "technique": "Sixteen spinning rocks cross a layered debris field, with relief and self-shadowing on the largest body derived from a spherical crater map.",
+    "poster": 53,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "Daybreak Array",
+    "description": "Rows of gold mirrors turn towards the light as a collector unfolds above a blue planet.",
+    "technique": "Angular ray traversal resolves 272 hinged panels with individual foil cells, moving shadows and reflected light.",
+    "poster": 126,
+    "loop": false
+  }
+]

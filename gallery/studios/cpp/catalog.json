@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "A Wish Takes Flight",
+    "description": "On a blossom-covered bridge, a woman releases a paper lantern into a valley of rising lights.",
+    "technique": "A moving light inside the lantern illuminates the fingers and embroidered silk as the hands part.",
+    "poster": 73,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "The Last Ledge",
+    "description": "A mountaineer leans on his ice axe, takes one last step and raises the pick above a sea of peaks.",
+    "technique": "A two-bone leg rig transfers the climber’s weight between snow shelves while two fabric strips stream downwind.",
+    "poster": 131,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "Hold the Last Note",
+    "description": "A conductor gathers a hall of strings and brass into one last chord, then holds the musicians still.",
+    "technique": "A shared accelerating beat moves the baton, the shoulders and the bow positions with a separate delay for each player.",
+    "poster": 115,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "Two Blows",
+    "description": "A smith strikes glowing steel twice and showers the workshop with sparks.",
+    "technique": "The hammer and hot billet meet at two exact frame times that launch the sparks and brighten the goggles.",
+    "poster": 111,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "The Rose Court",
+    "description": "A dancer spins on a flooded courtyard floor and sends rose petals spiralling through the arches.",
+    "technique": "Six rings of ruffles trail the dancer’s rotation while mirrored geometry ripples under her supporting foot.",
+    "poster": 72,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "Night Trial",
+    "description": "A speed skater cuts past lakeside cabins as the northern lights flicker in the ice.",
+    "technique": "Alternating blade contacts throw airborne ice while a second projection beneath the lake carries the skater’s reflection.",
+    "poster": 85,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "The High Board",
+    "description": "A diver springs above a seaside lido, opens both arms and folds into a headfirst entry.",
+    "technique": "A ballistic flight path times the rotation and drives the travelling splash crown and expanding ripples.",
+    "poster": 59,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "A Carp on the Line",
+    "description": "A rooftop kite flyer braces as a giant fabric carp dives toward him and climbs above the domes.",
+    "technique": "A travelling bend deforms the hollow windsock, its fins and scalloped scales while a three-point bridle links it to the line.",
+    "poster": 76,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "Rain on the Turnpike",
+    "description": "A rider banks through alternating red and blue lights on a rain-slick elevated road.",
+    "technique": "Two tyre radii determine the lean correction while displaced reflections break up the passing signs on the road.",
+    "poster": 17,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "The Returning Wave",
+    "description": "A traveller on a snowy platform raises her hand as a steam engine arrives, and the driver waves back.",
+    "technique": "The engine advances on turning wheels while its lamp rakes the platform and the two waves meet at the open cab window.",
+    "poster": 81,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "The Long Crossing",
+    "description": "A rider leads a caravan over the sand as the low sun slips behind the trailing camels.",
+    "technique": "The stride phases hold each planted foot against the moving dune, with a second joint above each hind hock and a delay in the flying headcloth.",
+    "poster": 67,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "A Pulse in the Deep",
+    "description": "A diver touches the edge of a luminous jellyfish and a blue pulse travels down its streaming tentacles.",
+    "technique": "A second depth buffer bends the view through the rippling bell and resolves its radial canals over the moving reef.",
+    "poster": 82,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "First Sunlight",
+    "description": "A tethered astronaut presses a switch and drifts back as a satellite unfolds its solar arrays over a blue planet.",
+    "technique": "The visor and the rotating view sample the same spherical planet while three timed hinges open each stack of solar cells.",
+    "poster": 108,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "A Swath of Gold",
+    "description": "A reaper swings his scythe through a field of wheat and a flock of birds breaks from the stalks.",
+    "technique": "Inverting the curved blade’s sweep gives each stalk a cut time for its fall and a separate trajectory for the chaff.",
+    "poster": 107,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "The Potter’s Hands",
+    "description": "Clay rises between a potter’s hands, narrows into a neck and opens into a flared rim on the spinning wheel.",
+    "technique": "A volume integral sets the wall thickness as the vessel grows, and each finger follows its own arc across the wet surface.",
+    "poster": 99,
+    "loop": false
+  }
+]

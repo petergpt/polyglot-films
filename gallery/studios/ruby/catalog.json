@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "The Peacock Window",
+    "description": "Sunlight crosses a cathedral window as a blue peacock opens its train.",
+    "technique": "Four ranks of curved panes spread in sequence, with rippled glass and bevels along the lead seams.",
+    "poster": 96,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "The Silk Pond",
+    "description": "Two koi embroidered in silk and gold circle beneath lotus flowers and a drift of pink petals.",
+    "technique": "A wave travels along each spine while the scales, thread highlights and forked fins follow the body.",
+    "poster": 93,
+    "loop": true
+  },
+  {
+    "id": 3,
+    "title": "Gold in the Mountains",
+    "description": "Two painted junks sail across a porcelain dish while gold fills a web of cracks.",
+    "technique": "Recursive faults divide a cobalt landscape into shards as a moving band of light glances off the glaze.",
+    "poster": 103,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "Margin of Honey",
+    "description": "A bee crosses a gilt halo, drinks from a scarlet flower and shakes loose a cloud of gold.",
+    "technique": "Arcing silk wings change pitch while an inverse transform keeps the bee’s tongue on the swaying bloom.",
+    "poster": 97,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "The Gilded Sea",
+    "description": "Three dolphins leap in succession across a mosaic of lapis waves and gilded sky.",
+    "technique": "Twisted rows of individual stones sample a moving image, with separate shading on each bevel.",
+    "poster": 56,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "Over the Moon Bridge",
+    "description": "Folded cranes drift through lanterns rising above a paper gorge.",
+    "technique": "Six planes of cut paper cast separate shadows, with perspective projection for the larger bird’s folded wings.",
+    "poster": 62,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "The Cabinet Eclipse",
+    "description": "The sun on a walnut clock opens its eyes as a steel moon swings into place.",
+    "technique": "A pivot carries a cratered disc over a brass sun, with interleaved pinions and a clipped halo at totality.",
+    "poster": 90,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "Under the Maple",
+    "description": "A lacquer fox mask turns in the lantern light and opens two amber eyes.",
+    "technique": "The renderer solves for the painted surface behind each pixel, then derives the reflection from the relief of the cheeks and muzzle.",
+    "poster": 104,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "High Line Express",
+    "description": "A scarlet streamliner rounds an elevated curve above the city.",
+    "technique": "Projected sections turn the locomotive towards the camera as the skyline, trusses and sleepers pass at different speeds.",
+    "poster": 85,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "A Breath of Amber",
+    "description": "An amber moth lands on a woman’s nose and she closes her eye as it settles.",
+    "technique": "The moth follows a point on the turning profile while curved locks of copper hair ripple independently.",
+    "poster": 98,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "The Orchard Chase",
+    "description": "A white unicorn gallops through the flowered field of a crimson tapestry.",
+    "technique": "Four inverse kinematics chains place the hooves against the moving ground while spun gold follows the mane.",
+    "poster": 89,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "The Pearl Thief",
+    "description": "A green enamel dragon coils around a floating pearl and breathes a stream of sparks.",
+    "technique": "Rows of gilt scales follow an arc-length spline, with enamel highlights picked out by the slope of the wire.",
+    "poster": 83,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "Six Leaves of Spring",
+    "description": "A pair of swallows cross a vermilion sun as plum blossoms open on a folding screen.",
+    "technique": "Inverse perspective maps the complete painting to six hinged panels, each with a different angle to the light.",
+    "poster": 82,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "The Water Gate",
+    "description": "Turquoise doors swing open above a reflecting pool and a flock rises from a sunlit courtyard.",
+    "technique": "Separate perspective transforms swing the two leaves inward while an animated displacement field breaks up their reflections.",
+    "poster": 96,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "A Whale Among Stars",
+    "description": "A comet brushes past a silver humpback and turns its engraved skin into a constellation.",
+    "technique": "A moving spine carries the engraving and the gold star pattern together as a sweep of light reveals the new skin.",
+    "poster": 99,
+    "loop": false
+  }
+]

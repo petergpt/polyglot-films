@@ -1,0 +1,13 @@
+#!/bin/sh
+# Ghostscript emits one headerless, top-down, 24-bit RGB page per film frame.
+set -eu
+cd "$(dirname "$0")"
+[ "$#" = 6 ] || { echo "usage: ./render ID WIDTH HEIGHT FIRST COUNT TOTAL" >&2; exit 2; }
+for arg in "$@"; do case "$arg" in ''|*[!0-9]*) echo "Expected decimal integers" >&2; exit 2;; esac; done
+[ "$1" -ge 1 ] && [ "$1" -le 15 ] && [ "$2" -gt 0 ] && [ "$3" -gt 0 ] && [ "$6" -gt 0 ] && [ "$(($4+$5))" -le "$6" ] || exit 2
+[ "$5" -gt 0 ] || exit 0
+exec gs -q -dSAFER -dNOPAUSE -dBATCH -dALLOWPSTRANSPARENCY -sstdout=%stderr \
+    -sDEVICE=bitrgb -dGrayValues=256 -dGraphicsAlphaBits=4 -dNumRenderingThreads=1 \
+    -dMaxBitmap=90000000 -g"$2"x"$3" -r72 -sOutputFile=- \
+    -dW="$2" -dH="$3" -dStart="$4" -dN="$5" -dTotal="$6" \
+    -f press.ps "$1.ps" expose.ps

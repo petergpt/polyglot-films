@@ -1,0 +1,22 @@
+{
+  "metal-01": "Bowed glass",
+  "postscript-09": "Limestone flute",
+  "c-01": "Plucked skin",
+  "swift-01": "Enamel keys",
+  "kotlin-06": "Celesta",
+  "python-02": "Water globes",
+  "opencl-01": "Glass marimba",
+  "lua-06": "Underwater reed",
+  "ruby-05": "Paired lute",
+  "fortran-06": "Bowed strings",
+  "javascript-03": "Electric piano",
+  "perl-06": "Ocarina",
+  "go-06": "Temple bowl",
+  "objc-07": "Silk zither",
+  "java-14": "Pipes",
+  "arm64-12": "Wooden bars",
+  "typescript-15": "Festival fiddle",
+  "cpp-05": "Guitar",
+  "r-15": "Harp",
+  "glsl-01": "Organ"
+}

@@ -1,0 +1,720 @@
+% The Rose Court — a dance for a vaulted courtyard
+% Angles are degrees. Positive local Z is toward the viewer.
+/crimson [168 12 35] def /garnet [74 5 28] def /ruby [224 26 33] def
+/sunGold [252 191 74] def /cream [255 235 149] def
+/skin [219 135 89] def /lightSkin [255 194 124] def /umber [123 55 44] def
+/inkHair [32 15 26] def
+/clockwork {
+  /plantX 960 def /plantY 871 def
+  /lift .08 1.52 t step def /closing 4.43 5.82 t step def
+  /hands 4.78 5.86 t step def
+  /p t 1.5 sub 0 hi 3 lo def
+  % Integrate a constant-speed turn with .36 s acceleration and release.
+  /theta p .36 lt {p sq .72 div}{
+    p 2.64 gt {2.64 3 p sub sq .72 div sub}{p .18 sub}ifelse
+  }ifelse 720 mul 2.64 div def
+  /drive p .36 div sat 3 p sub .36 div sat mul def
+  /tension 1.42 2.43 t step 5.52 4.40 t step mul def
+  /release t 4.47 sub 0 hi def
+  /ring 2.718 release -2.83 mul exp release 528 mul sin mul def
+  /spin tension t 195 mul sin .028 mul 1 add mul ring .057 mul add 0 hi def
+  /raised 1.16 1.86 t step 4.99 4.26 t step mul def
+  /waistY 404 lift 17 mul sub closing 14 mul add theta 2 mul sin drive mul 5 mul add
+    t 137 mul sin 3.5 mul add def
+  /sway .5 1.44 t step 5.33 4.57 t step mul def
+  /centerX plantX 27 theta cos mul add theta sin 10 mul sub
+    t 145 mul sin 13 mul 1 sway sub mul add def
+  /upper theta theta sin 8 mul sub 1.5 1.02 t step 11 mul add def
+  /torsoX centerX 12 upper cos mul sub t 178 mul cos 7 mul add def
+  /shoulderY waistY 155 sub def
+  /neckX torsoX 2 theta cos mul sub def
+  /yaw theta theta sin 45 mul sub 1.4 .35 t step 26 mul sub def
+  /rollHead theta 31 add sin 4 mul t 116 mul sin 3 mul add def
+  /headY shoulderY 85 sub t 126 mul cos 3 mul add def
+  /flareWidth 184 spin 313 mul add def
+} bd
+/ornament {
+  8 dict begin g tr /sz d sz dup sc
+  8 {n 0 0 m -4 -12 -8 -13 0 -22 c 8 -13 4 -12 0 0 c f 45 rot}repeat r end
+} bd
+/leaf {
+  n 0 0 m -10 -12 -5 -22 3 -31 c 13 -15 8 -8 0 0 c f
+} bd
+/garden {
+  [0 61 0 640] [100 186 208] [255 234 175] linear
+  41838 srand
+  0 1 28 {
+    /i d /xx i 74 mul def /yy 422 rng 100 mul add def
+    [225 196 158] 1 rng .12 mul sub ink
+    xx yy 88 657 yy sub box
+    xx 40 add yy 33 disk
+    [139 158 150] clr xx 13 add yy 89 6 box
+    0 1 2 {/j d xx 21 j mul add 10 add yy 14 add 12 22 box}for
+  }for
+  0 1 41 {
+    /i d /xx rng 1920 mul def /size rng 91 mul 107 add def
+    [82 127 98] .62 rng .68 mul add ink xx 624 size .41 mul sub size .15 mul size .5 mul oval
+  }for
+  0 1 487 {
+    /i d /xx rng 1988 mul def /yy 531 rng 111 mul add def
+    [41 95 74] [184 169 76] rng blend clr xx yy 6 rng 26 mul add disk
+    [241 137 48] .69 rng .41 mul add ink xx yy 2 rng 7 mul add disk
+  }for
+  234 180 126 rgb 0 602 1920 48 box
+  255 239 169 rgb 0 600 1920 6 box
+  155 97 76 rgb 0 621 1920 6 box
+} bd
+/arch {
+  32 dict begin /base d /yy d /rad d /xx d /sunny d
+  /ht base yy sub def
+  g xx yy tr
+  % Alternating wedge stones and concentric carved ribs.
+  /outside rad 1.25 mul def
+  174 110 87 rgb n 0 0 rad 1.32 mul 180 360 arc rad 0 l 0 0 rad 360 180 arcn cp f
+  0 1 24 {
+    /j d /a j 7.2 mul 180 add def /b a 7.2 add def
+    j 2 mod 0 eq {[161 62 45]}{[250 217 157]}ifelse
+    sunny a sin -.12 mul .89 add mul ink
+    n 0 0 outside a b arc 0 0 rad b a arcn cp f
+    [255 223 169] sunny .78 mul ink rad .01 mul lw
+    a cos outside mul a sin outside mul a cos rad mul a sin rad mul line
+  }for
+  [252 210 149] sunny ink rad .035 mul lw n 0 0 rad 1.262 mul 180 360 arc s
+  [242 189 127] sunny ink rad .028 mul lw n 0 0 rad .982 mul 180 360 arc s
+  [134 75 57] sunny ink rad .044 mul lw n 0 0 rad .947 mul 180 360 arc s
+  [254 223 161] sunny ink rad .012 mul lw n 0 0 rad .917 mul 180 360 arc s
+  0 1 20 {
+    /i d /alpha 183 8.69 i mul add def
+    [254 205 123] sunny ink rad .00218 mul rad 1.3 mul alpha cos mul rad 1.3 mul alpha sin mul ornament
+  }for
+  % Twin shafts with gold abaci and carved capitals.
+  [-1 1] {
+    /side d g side rad mul 0 tr rad 176 div dup sc
+    /len ht 176 mul rad div def
+    n -18 29 m 18 29 l 24 len 13 sub l -23 len 13 sub l cp
+    inpath [-20 0 19 0] sunny .87 lt {[74 59 59][206 162 128]}{[160 91 64][255 232 172]}ifelse linear outpath
+    [243 214 160] sunny ink -7 38 6 len 47 sub box
+    [144 79 57] sunny ink -19 34 2 len 43 sub box
+    0 1 3 {
+      /i d i 2 mod 0 eq {[96 54 50]}{[243 188 113]}ifelse sunny ink
+      i 2 mul 37 sub i 6 mul 2 sub 74 i 4 mul sub 6 box
+    }for
+    [229 172 101] sunny ink n -32 21 m 32 21 l 18 45 l -18 45 l cp f
+    [120 69 56] sunny ink 2.5 lw -24 42 24 42 line
+    -21 7 22 {/x d n x 24 m x .67 mul 38 l s}for
+    [122 74 59] sunny ink -30 len 31 sub 60 29 box
+    [250 214 148] sunny ink -26 len 27 sub 52 12 box -35 len 10 sub 70 6 box
+    [95 57 49] sunny ink -38 len 4 sub 76 5 box
+    r
+  }forall r end
+} bd
+/bay {
+  17 dict begin /light d /base d /yy d /r1 d /xx d
+  g xx yy tr
+  n r1 neg 0 m 0 0 r1 180 360 arc r1 base yy sub l r1 neg base yy sub l cp
+  inpath
+  [0 r1 neg 0 base yy sub] [23 45 50] [142 102 71] linear
+  /u r1 .48 mul def
+  [65 54 56] light ink n u neg 205 m u neg 97 l 0 97 u 180 360 arc u 421 l u neg 421 l cp f
+  21 51 54 rgb u neg 105 u 2 mul 355 box
+  g 0 103 tr
+    [156 104 66] light ink 3 lw
+    -6 1 6 { /i d g i 13 mul rot 0 0 0 u neg line r}for
+  r
+  [166 111 68] light ink 3 lw
+  u neg 13 u { /post d post 102 post 446 line }for
+  [230 161 83] light ink u neg 103 u 2 mul 4 box u neg 290 u 2 mul 4 box
+  % A lamp on a slender chain.
+  /top r1 -.24 mul def
+  [240 186 81] light ink 2 lw 0 r1 neg 0 top line
+  g 0 top tr r1 .006 mul dup sc
+    109 66 53 rgb n 0 -10 m 21 15 l 15 51 l 0 67 l -15 51 l -21 15 l cp f
+    245 171 68 rgb n 0 2 m 14 17 l 7 46 l 0 54 l -7 46 l -14 17 l cp f
+    254 224 115 rgb 0 30 6 15 oval 0 68 3 disk
+  r outpath r
+  light xx r1 yy base arch end
+} bd
+/court {
+  garden
+  n 0 0 m 1920 0 l 1920 634 l 0 634 l cp
+  708 299 m 960 299 252 180 360 arc 1212 654 l 708 654 l cp
+  g eoclip n
+  [0 196 1873 70] [191 119 85] [253 215 158] linear
+  6802 srand
+  0 1 228 {pop
+    [204 128 72] .84 rng .4 mul add ink
+    rng 1920 mul rng 623 mul 17 rng 69 mul add 1.2 box
+  }for r n
+  1 960 250 305 643 arch
+  [-1 1] {
+    /wallSide d g 960 0 tr wallSide 1 sc -960 0 tr
+    653 95 307 667 .94 bay
+    435 130 231 720 .86 bay
+    117 187 141 791 1.06 bay
+    16 62 65 rgb n 0 631 m 155 629 l 303 739 l 0 794 l cp f
+    48 1 208 {
+      /i d i 11 mod 0 eq {
+        [222 171 100] .53 ink 2 lw
+        0 i 604 add i 103 add i .44 mul 623 add line
+      }if
+    }for
+    199 132 80 rgb 6 lw 3 789 338 726 line 341 723 753 650 line
+    245 204 132 rgb 2.2 lw 3 779 338 716 line 341 718 753 645 line
+    r
+  }forall
+  % Bougainvillea and terracotta jars at the corner of the water.
+  4124 srand
+  [-1 1] {
+    /dir d g 960 0 tr dir 1 sc -960 0 tr
+    0 1 3 {
+      /i d g 161 i 167 mul add 761 i 35 mul sub tr 1 i .155 mul sub dup sc
+      0 1 42 {pop
+        /x rng 110 mul 55 sub def /y rng 118 mul neg 88 sub def
+        [25 72 61] [151 150 57] rng blend clr x y 7 rng 11 mul add disk
+        [222 58 79] [255 172 105] rng blend clr x y 3 rng 5 mul add disk
+      }for
+      n -46 -97 m -30 -77 l -71 -65 -43 -9 -24 -5 c 26 -5 l 55 -31 48 -60 31 -76 c 42 -97 l cp
+      inpath [-42 -37 43 -37] [100 43 38] [222 128 64] linear outpath
+      250 171 87 rgb 5 lw -43 -93 43 -93 line -38 -77 36 -77 line
+      116 74 57 rgb 3 lw -23 -5 23 -5 line
+      r
+    }for r
+  }forall
+} bd
+/floorPt {
+  4 dict begin /x d /y d x 960 sub y 378 sub mul 365 div 960 add y end
+} bd
+/tiles {
+  g
+  n 0 788 m 353 719 l 711 642 l 1209 642 l 1567 719 l 1920 788 l
+  1920 1080 l 0 1080 l cp clip n
+  [0 634 0 1085] [217 184 139] [133 166 158] linear
+  102817 srand
+  /grid [639 659 682 710 745 787 840 909 993 1105] def
+  0 1 8 {
+    /i d /y0 grid i get def /y1 grid i 1 add get def
+    -10 1 10 {
+      /j d /x0 960 j 144 mul add def /x1 x0 144 add def
+      /tone i j add 2 mod 0 eq {[209 184 145]}{[238 218 171]}ifelse def
+      tone .92 rng .12 mul add ink
+      n y0 x0 floorPt m y0 x1 floorPt l y1 x1 floorPt l y1 x0 floorPt l cp
+      g f r [87 116 115] clr 1.7 lw s
+      g y0 x0 floorPt tr y0 378 sub 286 div y1 y0 sub .006 mul sc
+        i j add 2 mod 0 eq {
+          [162 149 116] clr 2.1 lw n 11 83 m 56 16 l 101 83 l 56 151 l cp s
+          [188 157 106] clr 1 56 83 ornament
+          [107 128 117] clr 56 83 5 disk
+        }if
+        53 100 103 rgb n 0 -19 m 16 0 l 0 19 l -16 0 l cp f
+        246 199 122 rgb 0 0 5.7 disk
+      r
+    }for
+  }for
+  [101 126 121] clr 4.5 lw 0 783 1920 783 line 0 790 1920 790 line
+  218 181 98 rgb 2 lw 0 788 1920 788 line
+  138 151 136 rgb n 0 624 m 706 624 l 196 1080 l 0 1080 l cp f
+  [97 130 123] clr 3 lw
+  0 1 4 {
+    /k d 500 k 113 mul sub 686 15 k mul add 146 k 124 mul sub 1080 line
+    0 847 k 76 mul add 449 k 92 mul sub 821 k 78 mul add line
+  }for
+  [80 108 103] clr n 1920 737 m 1920 1080 l 1533 1080 l cp f
+  % Low shadow under the floating folds.
+  [144 129 102] clr 924 857 flareWidth .81 mul 33 oval
+  [88 78 69] clr 940 872 95 11 oval r
+} bd
+% Articulation. Each pair of coordinates below shares its joint with the
+% neighbouring segment. Turn the horizontal components around the spine.
+/bodyX {4 dict begin /z d /x d x upper cos mul z upper sin mul add end} bd
+/bodyZ {4 dict begin /z d /x d z upper cos mul x upper sin mul sub end} bd
+/limb {
+  19 dict begin /bump d /w1 d /w0 d /y1 d /x1 d /y0 d /x0 d
+  /len x1 x0 sub sq y1 y0 sub sq add root 1 hi def
+  g x0 y0 tr y1 y0 sub x1 x0 sub atan rot
+  n 0 0 w0 90 270 arc
+  len .27 mul w0 bump mul neg len .62 mul w1 -1.23 mul len w1 neg c
+  len 0 w1 270 450 arc
+  len .63 mul w1 1.19 mul len .34 mul w0 bump mul 0 w0 c cp
+  inpath
+  /shine y1 y0 sub len div .47 mul x1 x0 sub len div .14 mul add .52 add sat def
+  [0 w0 neg len .07 mul w0]
+   [154 69 50] lightSkin shine blend lightSkin [144 70 53] shine blend linear
+  lightSkin clr 2.25 lw n 0 w0 -.83 mul m len .28 mul w0 -.91 mul len .7 mul w1 neg len w1 -.93 mul c s
+  outpath r end
+} bd
+/shoe {
+  18 dict begin /dir d /ty d /tx d /ay d /ax d
+  % Heel block overlaps the quarter in either profile. Its top sits
+  % inside the shoe and its lower edge rises with the planted foot.
+  /heel ax dir 11 mul sub def
+  /hy ay 15 add def
+  /bottom ty raised 13 mul sub 3 sub def
+  39 16 27 rgb n heel 5 sub hy m heel 5 add hy l
+    heel 2.7 add bottom l heel 2.7 sub bottom l cp f
+  92 5 27 rgb n ax 14 sub ay 3 sub m ax 14 add ay 3 sub l
+    heel 6 add ay 23 add l heel 6 sub ay 23 add l cp f
+  n ax 16 sub ay 5 sub m ax ay 5 add ax 13 add ay 9 sub ax 14 add ay 5 sub c
+    ax 14 add ay 14 add tx 7 add ty 12 sub tx 14 add ty 10 sub c
+    tx 19 add ty 3 sub tx 9 add ty tx ty c tx 12 sub ty l
+    ax 17 sub ay 29 add l cp
+  inpath [ax ay tx ty] [79 6 26] [164 19 35] linear outpath
+  inkHair clr 4 lw tx 10 sub ty tx 11 add ty line
+  sunGold clr 2 lw ax 14 sub ay 4 sub ax 13 add ay 7 sub line
+  ax ay 4 add tx ty 12 sub line
+  cream clr ax ay 4 add 2.7 disk end
+} bd
+/legs {
+  /jointMap 2 array def
+  upper sin 0 gt {[1 -1]}{[-1 1]}ifelse {
+    31 dict begin /side d
+    /hip centerX side 43 mul theta cos mul add def /hy waistY 58 add def
+    side -1 eq {
+      /tx plantX def /ty plantY def
+      /ax tx theta 16 sub sin 26 mul sub def /ay ty 43 sub raised 13 mul sub def
+      /kx hip ax .46 mix theta 24 add sin 13 mul add def
+      /ky hy ay .47 mix 2.1 t 177 mul cos mul add def
+    }{
+      /turnFoot 1.22 1.92 t step 5.16 4.24 t step mul def
+      /tx 1086 plantX 53 theta cos mul add 113 theta sin mul sub turnFoot mix def
+      /ty plantY 6 sub 97 turnFoot mul sub 34 theta sin mul turnFoot mul add def
+      /ax tx 26 theta 43 add sin mul sub def /ay ty 46 sub def
+      /kx hip 9 add ax .42 mix theta 84 add sin 41 mul add
+        theta sin 51 mul turnFoot mul add def
+      /ky hy ay .48 mix turnFoot 45 mul add def
+    }ifelse
+    jointMap side -1 eq {0}{1}ifelse [kx ky ax ay tx ty] put
+    hip hy kx ky 39 24 1.1 limb
+    kx ky ax ay 23 12.7 1.65 limb
+    ax ay tx ty theta 13 side mul add sin shoe
+    end
+  }forall
+} bd
+/palm {
+  22 dict begin /side d /orient d /yy d /xx d g xx yy tr orient rot
+  % Fingers uncurl one after another.
+  1 side sc
+  /fan .32 t 262 mul sin .13 mul add hands .52 mul add def
+  skin clr n -5 -8 m 18 -15 25 -11 31 -6 c 36 -1 36 8 23 11 c 11 12 -4 8 -5 8 c cp f
+  0 1 3 {
+    /i d /py i 4.8 mul 7.3 sub def
+    /len [21 26 23 17] i get def
+    /off i 1.5 sub fan mul 8.2 mul def
+    /bend 6.7 1 hands sub mul def
+    skin clr 4.6 lw n 23 py m 32 py 1.23 mul
+      24 len .75 mul add py off .53 mul add bend sub
+      24 len add py off add c s
+    lightSkin clr 1.2 lw 27 py 1 sub 36 py off .36 mul add 1 sub line
+    garnet clr 24 len add py off add 1.29 disk
+  }for
+  skin clr 6.7 lw n 11 -5 m 18 -20 22 -16 27 -23 hands 5 mul sub c s
+  lightSkin clr 2 lw n 6 -7 m 17 -9 19 -5 25 -7 c s
+  [108 43 28] clr -2 -11 8 22 box
+  sunGold clr -1 -11 6 22 box cream clr 0 -9 2 17 box
+  r end
+} bd
+/armJoints {
+  /side d
+  /a0 side -1 eq {54 -11 lift mix 5 closing mul add}{62 -7 lift mix 16 closing mul add}ifelse
+    side 8 mul theta 19 add sin mul drive mul add def
+  /a1 side -1 eq {22 -93 lift mix 56 closing mul add}{27 -71 lift mix 54 closing mul add}ifelse
+    side 26 mul theta 51 add sin mul drive mul add def
+  /a2 a1 13 lift mul sub side 26 mul t 213 mul sin mul add def
+  /s0 79 side mul def /z0 0 def
+  /s1 s0 131 a0 cos mul 17 cos mul side mul add def
+  /z1 131 a0 cos mul 17 sin mul def
+  /s2 s1 116 a1 cos mul 24 cos mul side mul add def
+  /z2 z1 116 a1 cos mul 24 sin mul add 37 add def
+  /sx torsoX s0 z0 bodyX add def
+  /sy shoulderY 3 add s0 z0 bodyZ .056 mul add def
+  /ex torsoX s1 z1 bodyX add def
+  /ey shoulderY 131 a0 sin mul add s1 z1 bodyZ .066 mul add def
+  /wx torsoX s2 z2 bodyX add def
+  /wy shoulderY 131 a0 sin mul add 116 a1 sin mul add s2 z2 bodyZ .066 mul add def
+  /reach s2 z2 bodyZ def
+  /dx a2 cos side mul 8 cos mul 8 sin bodyX def
+  /dy a2 sin def
+  /handAngle dy dx atan def
+} bd
+/drawArms {
+  /near d
+  [-1 1] {
+    40 dict begin armJoints
+    reach 0 ge near eq {
+      sx sy ex ey 20 13 1.15 limb
+      ex ey wx wy 13 8.2 1.36 limb
+      wx wy handAngle side palm
+      % Short off-shoulder gathers.
+      g sx sy tr ey sy sub ex sx sub atan rot
+      [125 6 31] clr n -11 -15 m 9 -29 25 -24 35 -16 c
+        29 -10 39 1 30 6 c 33 20 24 27 6 25 c -8 19 -17 -4 -11 -15 c cp f
+      ruby clr n -6 -14 m 1 -23 18 -22 31 -18 c 13 -15 6 2 -4 13 c cp f
+      sunGold clr 2 lw n 33 -16 m 29 -10 39 1 30 6 c 33 20 24 27 6 25 c s
+      r
+    }if end
+  }forall
+} bd
+/bodice {
+  28 dict begin
+  /sw 79 upper cos mul sq 43 upper sin mul sq add root def
+  /bw 68 upper cos mul sq 49 upper sin mul sq add root def
+  /ww 53 theta cos mul sq 39 theta sin mul sq add root def
+  /front upper cos def
+  /x torsoX def /y shoulderY def
+  % Neck, clavicles and upper chest.
+  n neckX 20 sub headY 29 add m
+  neckX 20 sub y 4 sub neckX 23 sub y 9 sub x sw sub y 3 sub c
+  x sw sub 11 sub y 12 add x bw sub y 52 add centerX ww sub waistY c
+  centerX ww add waistY l x bw add y 67 add x sw add 9 add y 9 add x sw add y 3 sub c
+  x 46 add y 11 sub neckX 15 add y 9 sub neckX 20 add headY 29 add c cp
+  inpath [x 49 sub y x 60 add y] [138 60 48] [252 181 111] linear outpath
+  [145 67 53] clr 2 lw n x 42 sub y 5 add m x 22 sub y 5 add x 8 sub y 13 add x y 14 add c s
+  % Necklace and pendant move across the collarbone.
+  sunGold clr 3 lw n x 27 sub y 12 sub m x 17 sub y 11 add x 16 add y 11 add x 26 add y 11 sub c s
+  front 0 gt {
+    /gx x upper sin 32 mul add def
+    189 93 32 rgb gx y 11 add 6 9 oval cream clr gx y 10 add 3.1 6 oval
+  }if
+  /cz x upper sin bw mul add def
+  /v front 0 hi def
+  /neckline {
+    x sw sub y m
+    x bw sub y 17 add x bw .7 mul sub y 10 v 17 mul add add
+      x y 19 add v 24 mul add c
+    x bw .72 mul add y 13 add v 12 mul add x bw add y 8 add x sw add y c
+  }def
+  /silhouette {
+    n neckline
+    x sw add 3 add y 27 add x bw add y 46 add x bw add y 59 add c
+    x bw add y 96 add centerX ww add y 107 add centerX ww add waistY 12 add c
+    centerX ww sub waistY 12 add l
+    centerX ww sub y 102 add x bw sub y 77 add x bw sub y 53 add c
+    x bw sub y 39 add x sw sub 7 sub y 22 add x sw sub y c cp
+  }def
+  silhouette inpath
+    [x sw sub y x sw add y] [77 5 27] [213 20 38] linear
+    [111 7 28] clr 2 lw
+    -4 1 4 {
+      /i d n x bw i mul .23 mul add y 21 add m
+      x bw i mul .26 mul add y 85 add centerX ww i mul .235 mul add waistY 85 sub
+      centerX ww i mul .18 mul add waistY c s
+    }for
+    % Gold passementerie on both sides with a different closure on the back.
+    front 0 gt {
+      g cz y 46 add tr v 1 sc
+        sunGold clr 2.4 lw
+        [-1 1] {
+          g 1 sc n 6 5 m 51 15 47 47 9 98 c s
+          cream clr .36 24 42 ornament .31 12 14 ornament .20 21 71 ornament r
+        }forall
+        1 1 6 { /i d 0 i 14 mul 3 disk }for
+      r
+    }{
+      g x upper sin bw mul sub y 32 add tr front neg 1 sc
+      sunGold clr 2.4 lw
+      0 1 6 {
+        /i d -13 i 16 mul 13 i 16 mul 15 add line 13 i 16 mul -13 i 16 mul 15 add line
+      }for r
+    }ifelse
+  outpath
+  sunGold clr 4.4 lw n neckline s
+  end
+} bd
+/rosette {
+  15 dict begin g tr /size d size dup sc
+  [102 5 28] clr 0 0 21 disk
+  0 1 10 {
+    /i d i 91 mul rot
+    [178 6 27] [247 77 46] i 12 div blend clr
+    0 i .84 mul 13 sub 11 i .46 mul sub 8 i .36 mul sub oval
+    [253 126 71] clr 1 lw n 0 i .84 mul 13 sub 9 i .46 mul sub 196 279 arc s
+  }for
+  [111 6 25] clr 0 0 5 disk r end
+} bd
+/bun {
+  g /bX a sin 54 mul neg def bX -32 tr
+  inkHair clr 0 0 32 29 oval 0 -8 29 25 oval
+  [84 39 38] clr 2 lw n 0 0 26 147 301 arc s n 3 -3 25 176 312 arc s
+  sunGold clr 3.1 lw -25 -9 19 -30 line
+  [254 206 107] clr 19 -30 4 disk r
+} bd
+/portrait {
+  48 dict begin
+  g neckX headY tr rollHead rot
+  /dir yaw 180 add 360 div frac 360 mul 180 sub def
+  /a dir abs def /mirror dir 0 lt {-1}{1}ifelse def
+  mirror 1 sc
+  a 90 le {bun}if
+  inkHair clr a sin -5 mul -7 45 54 oval
+  [72 35 34] clr n -39 -19 m -44 -44 -3 -72 25 -48 c -12 -56 -31 -48 -39 -19 c f
+  a 166 lt {
+    /left a 74 sub 89 lo sin def /right a 78 add 90 lo sin def
+    /rx 40 right mul def /lx 40 left mul def
+    n lx .61 mul -33 m
+      lx 1.16 mul -8 lx 1.03 mul 22 lx .55 mul 38 c
+      lx .22 mul 49 rx .32 mul 54 rx .68 mul 36 c
+      rx 1.07 mul 21 rx 1.10 mul -23 rx .62 mul -36 c
+      rx .27 mul -47 lx .22 mul -43 lx .61 mul -33 c cp
+    inpath
+    [lx -21 rx 9 add 5] mirror 0 gt {[157 72 54] [255 183 118]}{[255 183 118] [157 72 54]}ifelse linear
+    [198 100 72] clr lx .77 mul 15 8 3 oval
+    [171 81 61] clr n lx 1.15 mul 23 m 1 49 14 49 22 41 c 18 59 -34 62 lx 1.15 mul 23 c f
+    % Brows, lashes and irises follow their own meridians.
+    [-1 1] {
+      /k d /phi a 25 k mul add def
+      phi abs 85 lt {
+        g phi sin 39 mul -4 tr phi cos .06 hi 1 sc
+        [70 31 34] clr 2.4 lw n -11 -5 m -6 -10 4 -10 10 -6 c s
+        253 209 153 rgb n -9 1 m -5 -3 6 -3 9 1 c 4 5 -3 5 -9 1 c f
+        inkHair clr 1 1 3.5 disk 2.3 lw n -11 0 m -4 -5 3 -4 11 0 c s
+        cream clr 2 0 1 disk r
+      }if
+    }forall
+    outpath
+    a 104 lt {
+      /nose a sin 40 mul def
+      skin clr n nose 1 sub -3 m nose 3 a sin 8 mul add add 13 l nose 3 sub 15 l cp f
+      [121 53 47] clr 1.8 lw n nose 3 sub 14 m nose 6 add 14 l s
+      lightSkin clr 1.5 lw nose 3 sub -1 nose 3 add 10 line
+      g a sin 32 mul 25 tr a cos .14 hi 1 sc
+        [142 6 32] clr n -11 -1 m -5 0 -2 -5 0 -2 c 4 -5 8 0 11 -1 c 3 7 -5 6 -11 -1 c f
+        [247 99 74] clr 1.3 lw -5 2 3 2 line
+      r
+    }if
+  }if
+  /earX a cos -38 mul def
+  a 123 lt {
+    [202 119 79] clr earX 8 5.6 10 oval
+    g earX 16 tr t 386 mul sin 9 mul theta sin 14 mul add rot
+      sunGold clr 0 0 4 disk 2.7 lw 0 0 1 13 line 1 17 4.9 8 oval
+      cream clr 2 14 2.3 4 oval
+    r
+  }if
+  a 90 gt {bun}if
+  /flowerX yaw 66 sub sin 47 mul mirror mul def
+  a 18 lt {
+    g a 20 div 1 exch sub .04 hi dup sc
+    sunGold clr 38 15 3.8 disk 2.2 lw 38 15 39 25 line 39 30 3.6 6 oval
+    r
+  }if
+  /petalSize -.42 .18 yaw 66 sub cos step def
+  petalSize .02 gt {.94 petalSize mul flowerX -26 rosette .48 petalSize mul flowerX 14 mirror mul sub -7 rosette}if
+  r end
+} bd
+% Five bias-cut tiers. Each hem trails the waist further than the one above
+% it. The rippling skirt is a surface parameterised by azimuth and bias.
+/skirtPoint {
+  21 dict begin /v d /az d
+  /h indexTier v add .2 mul def
+  /extent h .017 sub 0 hi def
+  /lag theta drive h mul 67 mul sub ring h mul 49 mul sub def
+  /phi az lag sub def
+  /u phi 5 mul h 91 mul add def /v1 phi 16 mul indexTier 59 mul add def
+  /r1 phi 3 mul t 97 mul sub sin 14 mul def
+  /sag u sin spin 38 mul 8 add mul v1 cos 8 mul add h mul def
+  /width 47 flareWidth 47 sub extent .92 exp mul add def
+  /ruffle v1 sin u sin .54 mul add 11 mul h .41 add mul def
+  /radius width v sq 18 mul add r1 h mul add
+    ruffle v .5 add mul add h 21 mul 1 spin sub mul add def
+  /z radius az cos mul def
+  /y waistY 5 sub h 367 spin 225 mul sub mul add z .194 mul add
+    sag add v sq v1 2 mul cos mul 6.2 mul h .45 add mul add
+    v sq 8 mul add h 11 mul ring mul add def
+  centerX az sin radius mul add y end
+} bd
+/silkPanel {
+  43 dict begin /az d
+  /next az 1.5 add def
+  /phi az theta sub indexTier drive mul 13.4 mul add indexTier ring mul 9.8 mul add def
+  /phase phi 16 mul indexTier 59 mul add def
+  /wave phi 5 mul indexTier 17 mul add def
+  /light az 21 sub cos .19 mul .79 add
+     phase 16 add cos .29 mul add phase 2 mul cos .095 mul add
+     wave cos .13 mul add az sin .17 mul add def
+  /light light .27 hi 1.28 lo frontSide {1}{.69}ifelse mul def
+  /col [164 9 31] [232 28 39] phase cos 1 add .5 mul blend def
+  az 0 skirtPoint /y0 d /x0 d
+  az .6 skirtPoint /y1 d /x1 d
+  az 1 skirtPoint /y2 d /x2 d
+  next 0 skirtPoint /yb d /xb d
+  next .6 skirtPoint /yc d /xc d
+  next 1 skirtPoint /yd d /xd d
+  n x0 y0 m x1 y1 l xc yc l xb yb l cp
+  col light .79 mul ink g .99 lw s r f
+  n x1 y1 m x2 y2 l xd yd l xc yc l cp
+  col light ink g 1.2 lw s r f
+  % Reflected scarlet in deep folds.
+  phase cos .79 gt {
+    [251 61 46] light .91 mul ink 1.38 lw n x0 y0 m x1 y1 l x2 y2 l s
+  }if
+  % Narrow gold braid with a silk lining and a bright pick stitch.
+  [90 7 26] light ink 8.1 lw x2 y2 xd yd line
+  sunGold light .4 add .87 mul ink 5.2 lw x2 y2 xd yd line
+  cream light .85 mul ink 1.47 lw x2 y2 1.27 sub xd yd 1.27 sub line
+  az 3 mul round cvi 18 mod 0 eq {
+    [254 205 92] light .21 add ink
+    x1 x2 .69 mix y1 y2 .69 mix 1.95 disk
+  }if
+  end
+} bd
+/skirt {
+  17 dict begin /frontSide d
+  /phi0 frontSide {-90}{90}ifelse def
+  % Continuous underskirt closes the folds at silhouette reversals.
+  n centerX waistY m
+  0 1 4 {/indexTier d phi0 180 add 1 skirtPoint l}for
+  /indexTier 4 def phi0 180 add -1.5 phi0 {1 skirtPoint l}for
+  4 -1 0 {/indexTier d phi0 0 skirtPoint l}for
+  cp garnet clr f
+  4 -1 0 {
+    /indexTier d
+    phi0 1.5 phi0 178.5 add {silkPanel}for
+  }for end
+} bd
+/belt {
+  g centerX waistY tr
+  garnet clr n -55 -10 m -11 -4 19 -5 51 -10 c 59 17 l 3 27 -19 24 -60 15 c cp f
+  sunGold clr 2.7 lw n -55 -9 m -11 -5 18 -2 53 -9 c s
+  n -59 12 m -28 21 21 21 58 12 c s
+  0 1 13 { /i d
+    g -50 i 7.6 mul add 6 tr 45 rot sunGold clr -2.3 -2.3 4.6 4.6 box r
+  }for
+  upper cos 0 gt {
+    g 53 upper sin mul 7 tr upper cos .1 hi 1 sc
+    cream clr 0 0 11 14 oval ruby clr 0 0 7 9 oval cream clr 2 -2 2 disk r
+  }if r
+} bd
+/petals {
+  42 dict begin /fore d
+  4190 srand
+  0 1 126 {
+    /i d /seed rng 360 mul def /r0 rng 536 mul 97 add def
+    /beginAt 1.2 rng 1.16 mul add def /fallAt 4.81 rng 1.45 mul add def
+    /atTop beginAt 1.33 add rng .84 mul add def
+    /rise beginAt atTop t step def /fall atTop fallAt t step def
+    /progress beginAt fallAt t step def
+    /flight rise 1 fall sub mul def /fly 289 rng 516 mul add def
+    /p1 t 378 mul seed add def
+    /a seed progress 463 rng 188 mul add mul add def
+    /rad r0 145 flight mul add fall 105 mul add def
+    /depth a cos rad mul def
+    /x plantX a sin rad mul add def
+    /y plantY depth .194 mul add fly flight mul sub flight p1 sin mul 18 mul add def
+    /size rng .87 mul .43 add def /shade rng .59 mul .59 add def
+    /col [138 3 23] [244 44 57] rng blend def
+    depth 0 ge fore eq {
+      g x y tr
+      1 .33 1 flight mix sc a 3 mul p1 cos 54 mul flight mul add rot
+      size 1 depth .00048 mul add mul dup sc
+      1 .64 p1 sin abs .87 mul .11 add flight mix sc
+      col shade ink
+      n -11 -2 m -14 -8 -4 -12 2 -8 c 10 -11 17 -4 11 0 c
+        8 6 0 11 -2 11 c -8 5 -11 1 -11 -2 c f
+      [255 118 85] shade ink 1.5 lw n -8 -7 m -2 -11 7 -4 9 0 c s
+      r
+    }if
+  }for end
+} bd
+/dance {
+  false petals false drawArms false skirt legs
+  bodice portrait true drawArms true skirt belt true petals
+} bd
+% Shallow water and the separate virtual image of the dancer.
+/ripples [-.48 1.42 2.26 2.99 3.82 4.52 5.01] def
+/shimmer {
+  /y d /x d /dX x plantX sub def /dist dX abs def
+  /dY y plantY sub def
+  /radius dX sq dY 4.6 mul sq add root def
+  /wave 0 def
+  ripples {
+    t exch sub /age d
+    age 0 gt age 2.98 lt and {
+      /front radius age 318 mul sub def
+      /wave wave front 5.95 mul sin 1 front 102 div sq sub sat sq mul
+        1 age 3 div sub mul add def
+    }if
+  }forall
+  /phase1 x 1.03 mul y 11.2 mul add t 113 mul add def
+  /phase2 x .56 mul y 6.2 mul sub t 189 mul sub def
+  /phase3 x 1.91 mul y 24 mul add t 163 mul sub def
+  /dx wave 18 mul phase1 sin 3.8 mul add phase2 cos 4.2 mul add phase3 cos 3.1 mul add def
+  /dy wave 37 mul phase1 cos 6.9 mul add phase2 sin 3.4 mul add phase3 cos 4 mul add def
+  /v wave .18 mul phase3 sin .09 mul add phase2 cos .073 mul add def
+} bd
+/arcadeReflection {
+  shimmer
+  /edge 643 dist 252 sub .212 mul 0 hi add def
+  /mask 1 def
+  dist 275 lt {
+    jointMap {
+      aload pop /toeY d /toeX d /ay d /ax d /ky d /kx d
+      /legX kx ax y ky sub ay ky sub div sat mix def
+      /legX legX toeX y ay sub toeY ay sub div sat mix def
+      /mask mask 28 81 x legX sub abs step toeY toeY 19 add y step hi lo def
+    }forall
+  }if
+  /safe y edge sub 14 div ss mask mul def
+  /alpha safe .56 mul def
+  /hemLimit waistY 367 spin 225 mul sub add 75 add
+    1 dist flareWidth div sq sub root flareWidth mul .18 mul add def
+  /cut flareWidth 17 add flareWidth 77 add dist step hemLimit hemLimit 42 add y step hi def
+  /cut cut 846 878 y step hi def
+  x dx add edge y edge sub 1.08 mul sub dy add .86 v add
+  3 19 29 alpha cut mul
+} bd
+/dressReflection {
+  shimmer
+  /depth dY 2.69 mul def
+  /span 139 flareWidth 64 add 12 223 depth step mix def
+  /strength span 168 add span dist step dY 10 div ss mul def
+  /bloom wave 0 hi 76 mul def
+  x dx 1.2 mul add plantY depth sub dy 1.4 mul add
+  .82 v add 9 bloom add 26 bloom add 32 bloom add
+  strength .78 dY .0009 mul sub mul
+} bd
+/glitter {
+  30 dict begin 856432 srand
+  % Intermittent sun glitter in ellipses from the planted toe.
+  ripples {
+    t exch sub /age d
+    age 0 gt age 2.9 lt and {
+      /am 1 age 2.9 div sub def /radius age 318 mul def
+      g plantX plantY tr 1 .219 sc
+      0 1 3 {
+        /j d /rr radius j 22 mul sub def
+        rr 4 gt {
+          [245 240 190] am .68 mul j 1 add .47 exp div ink
+          5.4 lw n 0 0 rr 4 177 arc s
+          3.8 lw n 0 0 rr 181 223 arc s n 0 0 rr 326 356 arc s
+          [233 249 212] am .94 mul j 1 add .5 exp div ink
+          2.6 lw n 0 0 rr 23 116 arc s
+        }if
+      }for r
+    }if
+  }forall
+  2198 srand
+  0 1 903 {
+    /i d /xx rng 1937 mul def /yy rng 327 mul 751 add def
+    /bright rng sq .38 mul xx .1 mul yy .73 mul add t 161 mul add sin .79 mul .31 add sat mul def
+    /rad rng sq 27 mul 2 add def
+    yy plantY gt xx plantX sub abs flareWidth gt or {
+      [237 245 211] bright ink xx yy rad .4 rad .04 mul add oval
+    }if
+  }for
+  9381 srand
+  0 1 207 {
+    /i d /x rng 1919 mul def /y rng 543 mul 13 add def
+    /wave t 69 mul y 2 mul add def
+    /size .5 rng 1.6 mul add def
+    [255 223 129] wave cos .41 mul .27 add 0 hi ink
+    x wave sin 6 mul add y t 118 mul x add sin 14 mul add size disk
+  }for end
+} bd
+/film {
+  clockwork court tiles pass 0 4 copylayer stage court tiles
+  dance pass 0 1 copylayer
+  4 1 0 632 1920 449 147 99 /arcadeReflection load mesh
+  0 1 63 plantY 1794 210 137 65 /dressReflection load mesh
+  stage 0 setgray bg glitter pass 0 1 .79 1 addlayer
+  1 2 181 threshold 2 3 15 2 blur 3 1 .31 1 addlayer
+  1 finish
+} bd

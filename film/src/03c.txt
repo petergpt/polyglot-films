@@ -1,0 +1,7 @@
+0.01 Even speed depends on which clock you look at.
+3.33 The AI spent three and a half minutes less
+5.91 writing and testing the SQL version.
+8.59 Then we ran the code.
+10.21 Metal used the graphics chip,
+11.82 and finished in 35 seconds.
+13.89 SQL took nearly eleven minutes.

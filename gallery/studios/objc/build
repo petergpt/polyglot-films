@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+out=.work/herbarium.$$
+tmp=.work/drying.$$ 
+trap 'rm -f "$out" "$tmp"' EXIT
+set --
+for unit in Herbarium.m Pond.m Meadow.m Rain.m Grove.m Harvest.m Fern.m Orchard.m Monsoon.m Lanterns.m Helios.m Thaw.m Canopy.m Trap.m Cactus.m Stream.m; do
+    obj=".work/${unit%.m}.o"
+    if [ ! -f "$obj" ] || [ "$unit" -nt "$obj" ] || [ Studio.h -nt "$obj" ] || [ Optics.h -nt "$obj" ] || { grep -q "Botany.h" "$unit" && [ Botany.h -nt "$obj" ]; }; then
+        clang -O3 -ffast-math -std=gnu11 -fobjc-arc -fno-objc-arc-exceptions -c "$unit" -o "$tmp"
+        mv -f "$tmp" "$obj"
+    fi
+    set -- "$@" "$obj"
+done
+clang -framework Foundation -fobjc-arc "$@" -o "$out"
+mv -f "$out" .work/herbarium

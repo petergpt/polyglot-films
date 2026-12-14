@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+# Node 24 runs the source with TypeScript syntax stripped. Check using its API.
+node --no-warnings --input-type=module -e '
+  import { readFileSync } from "node:fs"
+  import { stripTypeScriptTypes } from "node:module"
+  import { spawnSync } from "node:child_process"
+  for(const file of process.argv.slice(1)){
+    const source=stripTypeScriptTypes(readFileSync(file,"utf8"))
+    const result=spawnSync(process.execPath,["--check","--input-type=module"],{input:source})
+    if(result.status){console.error(file,result.stderr.toString());process.exit(1)}
+  }
+' *.ts

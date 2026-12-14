@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+if [ ! -x .work/raster ] || [ raster.cpp -nt .work/raster ]; then sh ./build; fi
+exec node --disable-warning=ExperimentalWarning rider.mts "$@"

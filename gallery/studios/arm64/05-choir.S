@@ -1,0 +1,340 @@
+#include "vector.inc"
+
+// A procession through a flooded light installation. The negative half of
+// the world is the room's virtual image. A last shader breaks its reflection.
+plate 5
+  .float 0,0,0,4,.857,-.41,.94,.3
+  .float 0,0,0,4,.872,.41,.94,-4.28
+  .float 0,0,.95,.49,.61,1.43,2.8,2.35
+  pass sanctuary,2,0,0
+  sheet ribs,stone,14,130,3,0,0,0,0,0,0,0,0,1,54
+  pass aisle,0,112,132,842,1
+  pass aisle,0,112,132,842,-1
+  pass contact,0,1920,7,553,1
+  pass contact,0,1920,7,553,-1
+  pass strings,0,64,61,846,1
+  pass strings,0,64,61,846,-1
+  pass dynamo,0,96,260,451,1
+  pass dynamo,0,96,260,451,-1
+  pass choir,0,2016,22,75,1
+  pass choir,0,2016,22,75,-1
+  pass spores,1,2024,4,91
+  pass wavelet,5,0,0
+finish
+
+kernel sanctuary
+  plus 10,1,-.5
+  plus 11,2,-.5
+  sq 10,10
+  fma4 10,11,11
+  scale 10,10,22
+  fall 10,10
+  tint 10,.012,.046,.056
+  plus 16,16,.002
+  plus 17,17,.004
+  plus 18,18,.009
+  zero 19
+next sanctuary,1
+
+kernel ribs
+  instance 3,4,5
+  scale 6,3,.5
+  frintm.4s v7,v6
+  diff 8,6,7
+  affine 8,8,4,-1
+  // Outer faces are faceted to split the strip-light.
+  sin1 10,1,.5,-.25
+  cos1 11,1,.5,-.25
+  co 12,2
+  si 13,2
+  affine 14,12,.214,2.88
+  prod 16,14,10
+  affine 15,12,.214,4.32
+  prod 17,15,11
+  prod 17,17,8
+  affine 18,7,-1.56,1.34
+  mad 18,13,.39
+  copy 19,8
+  copy 20,12
+  copy 21,13
+  copy 22,7
+  copy 23,1
+next ribs
+
+material stone
+  reflection
+  affine 10,9,-.48,.54
+  scale 11,10,.018
+  plus 11,11,.004
+  tint 11,.184,.55,.673
+  affine 14,3,.029,.92
+  sat 14,14
+  opp 15,14
+  spark 15,.011,.058,.072
+  // Light falling through the recesses
+  scale 10,3,.126
+  mad 10,0,.78
+  si 10,10
+  pos 10,10
+  sq 10,10
+  prod 10,10,14
+  affine 12,9,-.253,.25
+  prod 10,10,12
+  spark 10,.025,.113,.118
+  plus 10,21,-.36
+  gauss 10,10,81
+  prod 10,10,14
+  spark 10,.021,.047,.044
+  // Narrow joinery and incandescent seams in the arch segments
+  scale 10,12,42
+  fract 10,10
+  plus 10,10,-.5
+  gauss 11,10,307
+  affine 11,11,.82,.18
+  prod 16,16,11
+  prod 17,17,11
+  prod 18,18,11
+  plus 10,9,.742
+  gauss 10,10,921
+  prod 10,10,14
+  spark 10,.024,.19,.236
+  scale 10,12,6
+  mad 10,3,.071
+  mad 10,0,1.28
+  sin1 10,10,1
+  pos 10,10
+  quart 10,10
+  prod 10,10,14
+  affine 11,9,-.27,.351
+  prod 10,10,11
+  spark 10,.037,.119,.183
+  affine 10,4,.27,.73
+  prod 16,16,10
+  prod 17,17,10
+  prod 18,18,10
+coat stone
+
+kernel aisle
+  // Four luminous cables clipped to each arch
+  scale 6,2,28
+  frintm.4s v7,v6
+  diff 8,6,7
+  param 9,0
+  sin1 10,1,.5,-.25
+  cos1 11,1,.5,-.25
+  affine 14,8,.145,2.586
+  prod 16,14,10
+  plus 15,14,1.44
+  prod 17,15,11
+  prod 17,17,9
+  affine 18,7,-1.56,1.34
+  mad 18,8,.17
+  affine 19,8,3.45,1.68
+  scale 10,7,.065
+  mad 10,0,-1.22
+  mad 10,1,.75
+  si 10,10
+  pos 10,10
+  quart 10,10
+  affine 10,10,.85,.185
+  affine 11,7,-.026,.91
+  prod 10,10,11
+  rgb 10,.072,1.03,1.24
+  quart 11,8
+  prod 11,11,10
+  light 11,.86,.72,.43
+next aisle
+
+kernel contact
+  // Segmented brass guide lights at the archivolts
+  param 9,0
+  scale 10,2,24
+  frintm.4s v11,v10
+  diff 12,10,11
+  mad 12,1,.0069
+  sin1 16,12,.5,-.25
+  cos1 17,12,.5,-.25
+  scale 16,16,2.747
+  scale 17,17,4.187
+  prod 17,17,9
+  affine 18,11,-1.56,1.611
+  affine 19,4,6,1.2
+  scale 10,11,.045
+  mad 10,0,-1.29
+  mad 10,12,2.25
+  si 10,10
+  pos 10,10
+  quart 10,10
+  prod 10,10,7
+  plus 10,10,.021
+  rgb 10,.87,.68,.367
+next contact
+
+kernel strings
+  param 9,0
+  // Near-parallel rails link the arches longitudinally.
+  scale 10,2,2
+  frintm.4s v11,v10
+  diff 12,10,11
+  affine 11,11,2,-1
+  quart 12,12
+  affine 16,12,-.41,2.616
+  prod 16,16,11
+  affine 17,12,.6,.068
+  prod 17,17,9
+  affine 18,1,-30,1.45
+  affine 19,8,2,.7
+  scale 10,1,2.06
+  mad 10,0,.93
+  mad 10,4,.14
+  si 10,10
+  affine 10,10,.32,.47
+  rgb 10,.064,.43,.72
+next strings
+
+kernel dynamo
+  param 9,0
+  // The hovering light coil turns halfway through itself.
+  scale 10,2,8
+  frintm.4s v11,v10
+  diff 12,10,11
+  affine 13,12,.072,1.311
+  mad 13,11,.022
+  si 16,1
+  co 17,1
+  prod 16,16,13
+  prod 17,17,13
+  zero 18
+  scale 10,11,.061
+  mad 10,0,.53
+  si 10,10
+  scale 10,10,.218
+  spin 16,18,10
+  affine 10,0,.28,.11
+  spin 16,17,10
+  plus 17,17,1.92
+  prod 17,17,9
+  plus 18,18,-7.41
+  affine 19,5,4.17,2.12
+  scale 10,1,4
+  mad 10,0,-1.37
+  mad 10,11,.132
+  co 10,10
+  affine 10,10,.47,.58
+  rgb 10,1.47,.66,.225
+next dynamo
+
+kernel choir
+  param 9,0
+  scale 10,2,14
+  frintm.4s v11,v10
+  diff 12,10,11
+  // Emitter at an arch's shoulder
+  scale 10,11,.5
+  fract 10,10
+  affine 10,10,4,-1
+  scale 16,10,2.186
+  li 17,2.246
+  affine 18,11,-.78,-1.631
+  // Slats spread and close as a wave moves through the room
+  affine 13,11,.085,.12
+  mad 13,0,-1.24
+  si 14,13
+  mad 13,12,.131
+  si 15,13
+  affine 13,12,2,-1
+  affine 14,14,.9,1.22
+  prod 13,13,14
+  mad 13,15,.52
+  prod 13,13,10
+  diff 13,13,16
+  fma4 16,13,1
+  opp 14,1
+  prod 17,17,14
+  prod 17,17,9
+  affine 14,12,1.14,-.57
+  fma4 18,14,1
+  // Streaks in the fog and a hot pool at every strike
+  affine 19,7,2,.92
+  sin1 10,12,5
+  pos 10,10
+  quart 10,10
+  quart 10,10
+  quart 10,10
+  quart 13,7
+  mad 13,10,4.12
+  plus 13,13,.14
+  quart 14,1
+  quart 14,14
+  affine 14,14,1.15,.25
+  prod 13,13,14
+  affine 10,11,.121,.03
+  mad 10,0,-1.05
+  co 10,10
+  affine 10,10,.175,.203
+  prod 13,13,10
+  rgb 13,.079,.857,1.075
+next choir
+
+kernel spores
+  affine 16,3,5.6,-2.8
+  scale 17,4,4.32
+  affine 18,5,-14,2.27
+  mad 17,0,-.21
+  sin1 10,0,.28
+  mad 16,10,.23
+  quart 11,7
+  affine 19,11,3.36,.495
+  affine 12,6,.42,.037
+  rgb 12,.82,1.18,1.147
+next spores
+
+kernel wavelet
+  plus 10,2,-.5
+  pos 10,10
+  plus 11,10,.016
+  li 12,.78
+  div4 11,12,11
+  // Perspective changes the wavelength of reflected strips.
+  plus 12,1,-.5
+  prod 12,12,11
+  scale 13,11,2.73
+  mad 13,0,-1.9
+  mad 13,12,.26
+  si 13,13
+  scale 14,11,1.7
+  mad 14,0,1.61
+  mad 14,12,-.81
+  mad 14,13,.18
+  si 14,14
+  scale 15,11,4.78
+  mad 15,0,2.12
+  mad 15,12,.77
+  mad 15,14,.39
+  si 15,15
+  mad 13,14,1.31
+  mad 13,15,.81
+  affine 24,10,13,-.815
+  smooth 24,24
+  // Clip the mirror at the waterline instead of rippling the stone above it.
+  plus 20,1,-.5
+  scale 20,20,1.6711
+  plus 21,10,.0001
+  div4 20,20,21
+  affine 21,0,.82,-.41
+  sum 20,20,21
+  ab 20,20
+  affine 20,20,-3.4,9.5
+  smooth 20,20
+  prod 24,24,20
+  prod 13,13,24
+  affine 25,10,.016,.002
+  prod 13,13,25
+  copy 16,1
+  mad 16,13,.129
+  sum 17,2,13
+  affine 18,24,-.36,1
+  sq 15,15
+  prod 15,15,24
+  scale 19,15,.0012
+next wavelet,1

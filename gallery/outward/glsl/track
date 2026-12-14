@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ ! -x .work/plate ]; then ./build; fi
+exec .work/plate track

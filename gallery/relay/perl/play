@@ -1,0 +1,422 @@
+#!/usr/bin/perl
+use v5.32;
+use strict;
+use warnings;
+use constant SR => 48000;
+use constant N => 8*SR;
+use constant FR => 2000;
+use constant PRE => 36000;
+use constant TAU => 6.283185307179586;
+use constant PI => 3.141592653589793;
+use POSIX qw(floor);
+use List::Util qw(min max);
+my $mode=shift//"";
+die "usage: ./play music | world | note\n" if @ARGV || $mode!~/\A(?:music|note|world)\z/;
+binmode STDOUT,':raw';
+my @L=(0)x N;
+my @R=(0)x N;
+srand(23573);
+
+sub clamp { $_[0]<0 ? 0 : $_[0]>1 ? 1 : $_[0] }
+sub ease {
+ my $u=clamp(($_[2]-$_[0])/($_[1]-$_[0]));
+ return $u*$u*(3-2*$u);
+}
+sub gains {my $x=$_[0]; return (sqrt(1-$x),sqrt(1+$x))}
+sub roll {my $q=sin($_[0]*68.323+4.324)*43872.35;return $q-floor($q)}
+
+# The jet meets the edge after a brief hiss. Turbulence in the
+# air column modulates both the lip pressure and the singing mode.
+sub ocarina {
+ my ($start,$hz,$dur,$am,$initial,$breath,$pan,$shape,$release,$single)=@_;
+ my $n1=int($start*SR+.5);
+ my $count=int(($dur+4*$release+.102)*SR);
+ my $phi=.0001;
+ my $rate=TAU*$hz/SR;
+ my $attack=.017+.027*$breath;
+ my $vr=TAU*(4.85+rand(.56));
+ my $vp=rand(TAU);
+ my $whistle=2*sin(PI*(932+3.37*$hz)/SR);
+ my $mouth=2*sin(PI*644/SR);
+ my $ceramic=2*sin(PI*(3030+.92*$hz)/SR);
+ my ($wide,$wh,$wb,$lo,$lob,$clay,$clayb,$jitter,$smooth,$right)=(0)x10;
+ my ($gL,$gR)=gains($pan);
+ my $rise=.034+.22*$breath;
+ my $rel=int($dur*SR+.5);
+ my $end=$count-530;
+ for(my $k=0; $k<$count; $k++){
+  my $n=$n1+$k;
+  last if $n>=N;
+  my $t=$k/SR;
+  my $u=$t/$dur;
+  my $after=$k<=$rel?0:($k-$rel)/SR;
+  my $d=exp(-$after/$release);
+  my $open=1-exp(-$t/$attack);
+  my $dynamic=$am*($initial+(1-$initial)*(1-exp(-$t/$rise)));
+  $dynamic*=max(.05,1+.156*sin(4.92*$u-.48)-$shape*$u*$u);
+  $dynamic*=.5+.5*cos(PI*($k-$end)/530) if $k>$end;
+  my $vibrato=sin($vr*$t+$vp+.49*sin(6.6*$t+.1));
+  my $vibDepth=(1-exp(-$t/.36))**2;
+  my $en=$d*$open*$dynamic;
+  $en*=1+.054*$vibrato*$vibDepth+.026*sin(16.7*$t+.3)+.019*cos(13*$t+$vp);
+  my $jet=rand(2)-1;
+  $wide+=.47*($jet-$wide);
+  $wh+=$whistle*$wb;
+  $wb+=$whistle*($wide-$wh-.71*$wb);
+  $lo+=$mouth*$lob;
+  $lob+=$mouth*($wide-$lo-.54*$lob);
+  $clay+=$ceramic*$clayb;
+  $clayb+=$ceramic*($wide-$clay-.24*$clayb);
+  $jitter+=.005*($jet-$jitter);
+  $smooth+=.00077*($jitter-$smooth);
+  my $entrance=exp(-$t/.031);
+  my $bend=$single?0:(-.012-.009*$breath)*$entrance-.007*(1-$d);
+  $bend+=($single?.00034:.00396)*$vibrato*$vibDepth+($single?.007:.063)*$smooth;
+  $phi+=$rate*(1+$bend);
+  $phi-=TAU if $phi>TAU;
+  my $p=$phi+.013*$wh+.007*$lob;
+  my $s=sin($p);
+  my $c=cos($p);
+  my $two=2*$s*$c;
+  my $three=$s*(3-4*$s*$s);
+  my $pressure=.62*$en+.23*$am+.14*$open;
+  my $f0=$s*(1+.071*$jitter+.011*$wh);
+  my $h2=(.012+.078*$pressure+.016*$entrance)*($two+.21*(1-2*$s*$s));
+  my $h3=(.004+.021*$pressure**2)*$three;
+  my $body=($f0+$h2+$h3)*$en;
+  my $blow=(1-exp(-$t/.004))*(.114+.43*$breath*$entrance+.055*(1-$open)+.076*(1-$d)+.041*$vibDepth);
+  $blow*=$dynamic*($after>0?exp(-$after/(1.54*$release)) : 1);
+  my $air=($wb+.47*$lob+.125*$clayb+.053*($jet-$wide))*$blow;
+  $air*=.89+.15*$s;
+  my $chiff=.051*$dynamic*$clayb*(1-exp(-$t/.0023))*exp(-$t/.021);
+  # A few short acoustic paths at the player's hands, all in phase.
+  my $x=$body+$air+$chiff;
+  $right+=.35*(rand(2)-1-$right);
+  $L[$n]+=$gL*($x+.038*$right*$blow);
+  $R[$n]+=$gR*($x-.027*$right*$blow);
+  if($n+722<N){
+   $L[$n+367]+=.068*$x;
+   $R[$n+429]+=.058*$x;
+   $L[$n+722]+=.027*$x;
+   $R[$n+691]+=.034*$x;
+  }
+ }
+}
+sub tune {
+ # Beat, frequency, held beats, peak, initial pressure, aspirate, pan,
+ # downward dynamic slope, release time constant in seconds.
+ my @gesture=(
+ [0,   220,          1.394,.292,.22,1.00,-.064,.026,.059],
+ [1.5, 261.625565,    .468,.465,.68,.48,-.051,.091,.019],
+ [2,   391.995436,   1.406,.658,.53,.53,-.013,.084,.039],
+ [3.5, 440,           .453,.776,.87,.27, .034,.109,.023],
+ [4,   329.627557,   1.709,.811,.69,.48, .026,.112,.073],
+ [6,   261.625565,   1.743,.616,.62,.88,-.043,.442,.096],
+ );
+ for my $g(@gesture){
+  my ($b,$f,$d,@other)=@$g;
+  ocarina(.75+$b*.75,$f,$d*.75,@other,0);
+ }
+}
+
+
+# The world is cued in picture time, with the exact start of each film
+# frame 2000 samples apart. The fixed seed gives every foam bubble a place.
+sub at_pic {return PRE+int(SR*$_[0]+.5)}
+my $impact=81*FR/SR;
+my $tear=41*FR/SR;
+my $eye=15*FR/SR;
+
+# Parallel bands made by differencing nested low-pass sections. Rain is
+# bright, the falling column gradually takes on weight, and the plunge
+# sends a brief much deeper pulse out across the pool.
+sub spray {
+ my ($side,$gain,$delay,$seed)=@_;
+ my ($gl,$gr)=gains($side);
+ my ($sub,$low,$lo,$mid,$hi,$top,$wind,$body,$splash,$foam)=(0)x10;
+ my ($w0,$b0,$s0,$f0)=(0)x4;
+ for(my $i=0;$i<N;$i++){
+  if(($i&63)==0){
+   my $t=($i-PRE)/SR-$delay;
+   my $age=$t-$impact;
+   my $u=clamp(($t-$tear)/($impact-$tear));
+   my $v=ease(1.73,3.93,$t);
+   my $breath=1+.083*sin(8.7*$t+$seed)+.041*cos(23.1*$t+$seed*.3)+.065*sin(3.9*$t-$seed);
+   my $gate=ease(-.71,.27,$t)*(1-.94*ease(5.78,7.19,$t));
+   my $h=$gain*$gate*$breath;
+   $w0=$h*((.143-.111*$v)+($side<0?.051:.018)+.019*sin(4.41*$t+.36));
+   $b0=$h*(.027+.189*$u*$u+.258*ease(2.954,3.78,$t));
+   $s0=$age<0?0:$h*(.61*exp(-11*$age)+.35*exp(-4.1*$age));
+   $f0=$h*(.082*$v+.15*ease($impact-.05,$impact+.08,$t))*(1+.23*sin(17*$t+$seed));
+   $f0+=.38*$h*exp(-($age-.135)**2/.065);
+  }
+  $wind+=.0048*($w0-$wind);
+  $body+=.0028*($b0-$body);
+  $splash+=.0026*($s0-$splash);
+  $foam+=.0048*($f0-$foam);
+  my $raw=rand(2)-1;
+  $top+=.713*($raw-$top);
+  $hi+=.466*($top-$hi);
+  $mid+=.256*($hi-$mid);
+  $lo+=.081*($mid-$lo);
+  $low+=.018*($lo-$low);
+  $sub+=.0042*($low-$sub);
+  my $air=.43*($hi-$lo)+.29*($top-$hi)+.057*($raw-$top);
+  my $roll=1.54*($low-$sub)+.67*($lo-$low)+.34*($mid-$lo);
+  my $fizz=.52*($mid-$lo)+.23*($hi-$mid)+.086*($top-$hi);
+  my $x=$wind*$air+$body*$roll+$splash*(1.52*$roll+.45*$fizz)+$foam*$fizz;
+  $L[$i]+=$gl*$x;
+  $R[$i]+=$gr*$x;
+ }
+}
+
+# A rasp of moving stone. Three modes shift with the eyelid speed. Fine
+# pebbles ratchet free at separate instants, with a last catch at the stop.
+sub granite {
+ my ($x,$xx,$y,$yy,$z,$zz,$grit,$smooth,$tilt,$jitter,$g)=(0)x11;
+ my $start=PRE+15*FR;
+ my $dur=(59-15)*FR;
+ my ($c1,$c2,$c3,$want)=(0)x4;
+ for(my $k=0;$k<$dur+8700;$k++){
+  my $n=$k+$start;
+  if(($k&31)==0){
+   my $u=$k/$dur;
+   my $s=sin(PI*clamp($u));
+   my $v=.73+.17*cos(21*$u)+.11*sin(39*$u)+.081*cos(67*$u);
+   $want=($s**.68)*$v;
+   $c1=TAU*(43+15*$s+4*sin(8*$u))/SR;
+   $c2=TAU*(112+41*$v+9*cos(19*$u))/SR;
+   $c3=TAU*(511+146*$s+64*sin(15*$u))/SR;
+  }
+  $g+=.003*($want-$g);
+  my $r=rand(2)-1;
+  $jitter+=.002*($r-$jitter);
+  $tilt+=.008*($r-$tilt);
+  $grit+=.34*($r-$grit);
+  $smooth+=.15*($grit-$smooth);
+  my $drive=$smooth*(1+4.4*$tilt+11*$jitter);
+  $x+=$c1*$xx;
+  $xx+=$c1*($drive-$x-.216*$xx);
+  $y+=$c2*$yy;
+  $yy+=$c2*($drive-$y-.203*$yy);
+  $z+=$c3*$zz;
+  $zz+=$c3*($drive-$z-.25*$zz);
+  my $rock=$g*(1.07*$x+.47*$y+.098*$z+.109*($grit-$smooth));
+  $L[$n]+=.92*$rock;
+  $R[$n]+=$rock;
+  $R[$n+849]+=.128*$rock;
+  $L[$n+1168]+=.193*$rock;
+ }
+}
+
+# Short, damped resonances. The upper components are deliberately
+# inharmonic. They describe a chipped edge and its hard first contact.
+sub stone {
+ my ($at,$f,$a,$tau,$pan)=@_;
+ my $i=at_pic($at);
+ my ($gl,$gr)=gains($pan);
+ my $step=TAU*$f/SR;
+ my $fall=exp(-1/($tau*SR));
+ my ($phase,$noise,$e)=(0,0,1);
+ my $count=int(6*$tau*SR);
+ for(my $k=0;$k<$count;$k++){
+  my $n=$i+$k;
+  my $t=$k/SR;
+  my $u=.79+.49*$e*$e;
+  $phase+=$step*$u;
+  $noise+=.32*(rand(2)-1-$noise);
+  my $r=(.66*sin($phase)+.34*$e*sin(1.86*$phase)+.18*$e*sin(3.22*$phase));
+  my $x=$a*$e*(1-exp(-1450*$t))*($r+1.02*$e*$noise);
+  $e*=$fall;
+  $L[$n]+=$gl*$x;$R[$n]+=$gr*$x;
+  $R[$n+1090]+=.228*$x;$L[$n+1575]+=.191*$x;
+ }
+}
+
+# A trapped air pocket oscillates faster as it shrinks. The initial
+# surface noise and delayed bubble are part of the same splash.
+sub drop {
+ my ($at,$f,$amp,$pan,$decay,$bend)=@_;
+ my ($gl,$gr)=gains($pan);
+ my $i=at_pic($at);
+ my $step=TAU*$f/SR;
+ my $fall=exp(-1/($decay*SR));
+ my ($phase,$water,$e)=(0,0,1);
+ my $count=int(6.2*$decay*SR);
+ my $wait=SR*min(.004,$decay*.14);
+ for(my $k=0;$k<$count;$k++){
+  my $n=$i+$k;
+  last if $n+931>=N;
+  my $t=$k/SR;
+  $water+=.46*(rand(2)-1-$water);
+  my $x=$water*.74*$e**5*(1-exp(-5200*$t));
+  if($k>=$wait){
+   $phase+=$step*(1+$bend*(1-$e*$e));
+   $x+=(1-exp(-2300*($k-$wait)/SR))*(sin($phase)+.082*$e*sin(2.13*$phase));
+  }
+  $x*=$amp*$e;
+  $e*=$fall;
+  $L[$n]+=$gl*$x;$R[$n]+=$gr*$x;
+  $R[$n+818]+=.125*$gl*$x;
+  $L[$n+931]+=.126*$gr*$x;
+ }
+}
+
+# Rain on the broad leaves, later the papery opening of the lotus cups.
+sub leaf {
+ my ($at,$freq,$amp,$pan,$tau)=@_;
+ my $i=at_pic($at);
+ my ($gl,$gr)=gains($pan);
+ my $c=2*sin(PI*$freq/SR);
+ my $d=exp(-1/($tau*SR));
+ my ($x,$v,$high,$f,$e)=(0,0,0,0,1);
+ my $count=int(5.62*$tau*SR);
+ for(my $k=0;$k<$count;$k++){
+  my $n=$i+$k;
+  $high+=.59*(rand(2)-1-$high);
+  $f+=.12*($high-$f);
+  $x+=$c*$v;
+  $v+=$c*($high-$x-.31*$v);
+  my $sound=$amp*$e*(.73*$v+.53*($high-$f))*(1-exp(-.041*$k));
+  $e*=$d;
+  $L[$n]+=$sound*$gl;
+  $R[$n]+=$sound*$gr;
+ }
+}
+
+sub wingcall {
+ my ($at,$dur,$f,$rise,$fall,$pan,$a)=@_;
+ my ($gl,$gr)=gains($pan);
+ my $i=at_pic($at);
+ my $count=int($dur*SR);
+ my ($phase,$flutter)=(0,0);
+ for(my $k=0;$k<$count;$k++){
+  my $u=$k/$count;
+  my $n=$i+$k;
+  $flutter+=.071*(rand(2)-1-$flutter);
+  my $freq=$f+$rise*sin($u*2.62)-$fall*$u+66*sin(PI*4*$u);
+  $phase+=TAU*$freq/SR;
+  my $s=$a*sin($u*PI)**1.6*(.83+.15*sin($u*12)+$flutter*.53);
+  my $x=$s*(sin($phase)+.21*sin($phase*2)+.063*sin(3*$phase));
+  $L[$n]+=$gl*$x;$R[$n]+=$gr*$x;
+  $R[$n+2544]+=.24*$x;$L[$n+4080]+=.17*$x;
+ }
+}
+# Three high modes of the mineral surface are excited by the rasp of
+# the lid. A quiet glint follows the eye as its light breaks through.
+sub mineral {
+ my ($s,$f,$amp,$dur,$pan)=@_;
+ my $n=at_pic($s);
+ my $ct=int($dur*SR);
+ my ($l,$r)=gains($pan);
+ my ($phase,$trem,$x)=(0,0,0);
+ for(my $i=0;$i<$ct;$i++){
+  my $u=$i/$ct;
+  $trem+=.0011*(rand(2)-1-$trem);
+  my $v=sin(PI*$u);
+  $phase+=TAU*$f*(1+.029*$v+.12*$trem)/SR;
+  $x=$amp*$v*$v*(1+9*$trem)*(.71*sin($phase)+.25*sin(1.011*$phase)+.14*sin(1.628*$phase+.5));
+  $L[$n+$i]+=$l*$x;
+  $R[$n+$i]+=$r*$x;
+ }
+}
+sub river {
+ spray(-.85,.58,.018,3);
+ spray(.88,.56,.023,8);
+ spray(-.02,.83,0,17);
+ # A falling monsoon and the distant flock at left.
+ for(0..213){
+  my $t=rand(4.79)-.26;
+  my $a=(.013+.187*rand()**4)*(1-.94*ease(1.75,4.36,$t))*ease(-.31,.29,$t);
+  leaf($t,611+2983*rand(),$a,rand(1.89)-.94,.0029+.016*rand());
+ }
+ wingcall(.184,.179,1724,711,692,-.78,.033);
+ wingcall(.416,.102,2376,680,471,-.72,.023);
+ wingcall(1.167,.198,1615,366,487,-.54,.018);
+ wingcall(5.112,.211,1838,552,718,-.27,.022);
+ wingcall(5.387,.137,2140,613,552,-.25,.018);
+ granite();
+ mineral(.716,1188,.017,.996,-.07);
+ mineral(1.141,1928,.011,.827,.17);
+ mineral(1.397,2808,.007,.691,-.19);
+ for my $c ([$eye,99,.148,.089],[.86,133,.079,.047],[1.014,68,.105,.124],
+ [1.298,181,.107,.074],[1.507,89,.095,.122],[1.87,124,.078,.108],[2.25,137,.064,.063],[2.415,87,.088,.091]){
+  stone(@$c,.118+rand(.15));
+ }
+ for(0..54){
+  my $t=$eye+rand(1.81);
+  stone($t,146+rand(562),.016+.07*rand()**3,.004+.017*rand(),-.13+rand(.45));
+ }
+ # A tiny liquid click at frame 41 stretches into a falling stream.
+ drop($tear,873,.139,-.024,.044,.64);
+ drop($tear+.021,1641,.063,.038,.027,.31);
+ for(0..97){
+  my $u=sqrt(rand());
+  my $t=$tear+($impact-$tear)*$u;
+  my $f=350+1661*rand()*(1.1-.53*$u);
+  drop($t,$f,.014+.034*rand()**2,rand(.22)-.13,.004+.013*rand(),.15+rand(.39));
+ }
+ # The splash spreads out from the centre and the individual returning
+ # drops fan across the width of the pool. Keep its low attack short.
+ drop($impact,96,.226,-.016,.118,-.35);
+ drop($impact+.031,352,.132,.043,.041,.48);
+ drop($impact+.082,591,.094,-.087,.032,.49);
+ for(0..247){
+  my $q=rand();
+  my $t=$impact+.008+1.23*$q*$q;
+  drop($t,206+2280*rand()**1.83,.012+.065*rand()**2,(rand(2)-1)*(.04+.8*$q),.004+.014*rand(),.15+.59*rand());
+ }
+ for(0..157){
+  my $u=rand();
+  my $t=$impact+.42+2.24*$u;
+  drop($t,309+1979*rand()**1.48,(.018+.087*rand()**2)*(1-.82*ease(5.71,6.14,$t)),rand(1.36)-.68,.005+.017*rand(),.09+.48*rand());
+ }
+ # Same twelve positions and stagger as the painted flowers. The loudest
+ # point of a petal is its fastest change of angle, halfway through.
+ for my $j(0..11){
+  my $x=245+roll($j+155)*1102;
+  my $z=.51+.29*abs($x-789)/621+.063*roll($j);
+  my $t=($z+.071)*143/24;
+  my $size=.43+.073*$j;
+  my $pan=($x-789)/631;
+  my $freq=2130/(.51+$size*.64);
+  mineral($t-.117,1.037*$freq,.013*$size,.44,$pan);
+  drop($t,$freq*.73,.091*$size,$pan,.018,.29);
+  drop($t+.026,$freq*1.47,.049*$size,$pan,.035,.09);
+  for(0..11){
+   leaf($t+rand(.24)-.115,1611+rand(2394),.047*$size,$pan,.017+rand(.024));
+  }
+ }
+}
+
+# A slow DC blocker followed by headroom adjustment. A final cosine taper
+# near the file boundary preserves the full decay of the instrument.
+sub send_pcm {
+ my ($prevL,$prevR,$hpL,$hpR,$peak)=(0)x5;
+ my $fade=$mode eq "world"?.72:.085;
+ for my $n (0..N-1){
+  my $l=$L[$n];my $r=$R[$n];
+  $hpL=$l-$prevL+.99882*$hpL;
+  $hpR=$r-$prevR+.99882*$hpR;
+  $prevL=$l;$prevR=$r;
+  my $k=$n>=N-SR*$fade?.5-.5*cos(PI*(N-1-$n)/(SR*$fade)):1;
+  $k*=.5-.5*cos(PI*$n/481) if $n<481;
+  $L[$n]=$hpL*$k;
+  $R[$n]=$hpR*$k;
+  $peak=abs($L[$n]) if abs($L[$n])>$peak;
+  $peak=abs($R[$n]) if abs($R[$n])>$peak;
+ }
+ die "Silent take\n" if $peak<.000001;
+ my $gain=32767*($mode eq "world"?.764:.718)/$peak;
+ my @out;
+ for my $n(0..N-1){
+  my $l=$L[$n]*$gain;my $r=$R[$n]*$gain;
+  push @out,int($l+($l<0?-.5:.5)),int($r+($r<0?-.5:.5));
+  if(@out>=8192){print STDOUT pack('s<*',@out) or die "$!";@out=()}
+ }
+ print STDOUT pack('s<*',@out) if @out;
+}
+if($mode eq "music"){tune()}
+elsif($mode eq "note"){ocarina(.020,293.664768,1.5,.718,.59,.74,-.031,.079,.064,1)}
+else{river()}
+send_pcm();

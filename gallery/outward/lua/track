@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+exec lua -e '
+local path = require("dive")
+for k=0,47 do
+  print(("%.17g %.17g %.17g %.17g"):format(path(k)))
+end'

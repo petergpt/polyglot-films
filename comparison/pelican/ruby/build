@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export CLANG_MODULE_CACHE_PATH="$PWD/.work/clang"
+clang++ -std=c++17 -O3 -ffast-math -fno-exceptions -fno-rtti -fPIC -dynamiclib raster.cc -o .work/raster.dylib

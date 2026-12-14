@@ -1,0 +1,22 @@
+{
+  "source": "f20e0e2789ab5fca32b6151a833b14a4c349830f785e291b5fda32d7da5c7cdf",
+  "runner": "5930454e6896ef2af3774bb304a5303e2abf651a13ec5af1afd83404b0425c8b",
+  "tool": "rustc 1.88.0 (6b00bc388 2025-06-23)",
+  "tests": {
+    "original": {
+      "patch": "",
+      "compiled": true,
+      "diagnostics": ""
+    },
+    "overlap": {
+      "patch": "--- runner.rs\n+++ test.rs\n@@ -12,7 +12,10 @@\n     let n:u32=f.parse().unwrap();\n     let start=std::time::Instant::now();\n     pixels.fill(0);\n-    scene::render(w,h,n as f64/24.,final_pass,&mut pixels);\n+    let picture=&mut pixels;\n+    let preview=&mut pixels;\n+    scene::render(w,h,n as f64/24.,final_pass,picture);\n+    preview.reverse();\n     out.write_all(&pixels).unwrap();\n     out.flush().unwrap();\n     eprintln!(\"EXPOSE {} {:.4}\",n,start.elapsed().as_secs_f64());\n",
+      "compiled": false,
+      "diagnostics": "error[E0499]: cannot borrow `pixels` as mutable more than once at a time\n  --> main.rs:16:17\n   |\n15 |     let picture=&mut pixels;\n   |                 ----------- first mutable borrow occurs here\n16 |     let preview=&mut pixels;\n   |                 ^^^^^^^^^^^ second mutable borrow occurs here\n17 |     scene::render(w,h,n as f64/24.,final_pass,picture);\n   |                                               ------- first borrow later used here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0499`.\n"
+    },
+    "successive": {
+      "patch": "--- runner.rs\n+++ test.rs\n@@ -12,7 +12,10 @@\n     let n:u32=f.parse().unwrap();\n     let start=std::time::Instant::now();\n     pixels.fill(0);\n-    scene::render(w,h,n as f64/24.,final_pass,&mut pixels);\n+    let picture=&mut pixels;\n+    scene::render(w,h,n as f64/24.,final_pass,picture);\n+    let preview=&mut pixels;\n+    preview.reverse();\n     out.write_all(&pixels).unwrap();\n     out.flush().unwrap();\n     eprintln!(\"EXPOSE {} {:.4}\",n,start.elapsed().as_secs_f64());\n",
+      "compiled": true,
+      "diagnostics": ""
+    }
+  }
+}

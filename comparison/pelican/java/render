@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+J=$(command -v java)
+J=$(dirname "$J")
+[ -f .work/Pelican.class ] || sh ./build
+exec "$J/java" -Djava.awt.headless=true -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -Xmx520m -cp .work Pelican "$@"

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+mkdir -p .work/cache .work/tmp
+export GOMAXPROCS=1 GOCACHE="$PWD/.work/cache" GOTMPDIR="$PWD/.work/tmp" TMPDIR="$PWD/.work/tmp" GOENV=off GOTOOLCHAIN=local GOTELEMETRY=off
+compiler="${GO:-go}"
+command -v "$compiler" >/dev/null
+"$compiler" build -trimpath -o .work/go-film.next.$$.out ./*.go
+mv -f .work/go-film.next.$$.out .work/go-film

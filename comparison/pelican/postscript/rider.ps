@@ -1,0 +1,50 @@
+%!PS
+% "Chin to the wind" — an original Pelican Express production
+/timing {
+ /s frame AllFrames div 6 mul def
+ /approach 0 3.45 s step3 def
+ /danger 2.78 3.21 s step3 4.07 5.05 s step3 sub def
+ /heave s 3.49 .86 bump def /recover s 4.52 .61 bump def
+ /pride 4.24 5.28 s step3 def
+ /spread 3.04 3.72 s step3 4.04 4.96 s step3 sub def
+ /distance s 4.75 mul s 360 mul sin .026 mul add def
+ /wheelPhase distance .66 div 180 mul PI div neg def
+ /crankPhase wheelPhase .44444444 mul 122 add def
+ /cadence crankPhase 2 mul 31 add sin def
+ /lean crankPhase sin .031 mul danger .049 mul add heave .089 mul sub def
+ /bob cadence .025 mul heave .068 mul sub recover .051 mul add def
+}bind def
+/photography {
+ /yaw 26.5 2.8 approach blend s 65 mul sin .63 mul add def
+ /radius 10.75 11.6 approach blend def
+ /aim [ .42 .265 approach blend spread .22 mul sub 1.9 1.91 approach blend spread .115 mul add pride .019 mul add 0 ] def
+ /cam [ aim vx radius yaw sin mul add 1.66 .09 approach mul add radius yaw cos mul ] def
+ /openH 4.49 4.31 approach blend heave .17 mul add spread .36 mul add pride .046 mul add def
+ /worldUp X heave -.012 mul recover .009 mul add v* Y v+ def
+ [(F) cam aim worldUp openH]emit
+ % Low warm three-quarter key, cool skylight, warm ground and broad bounce card.
+ [(L) [-.59 .56 -.77] [.98 .642 .37] [.67 .46 .75] [.45 .372 .301]
+  [.655 .721 .807] [.387 .441 .563] [1.379 .821 .382]
+  [0 1.78 0] 8.9 2048 .89]emit
+ [(P) 16#F9BE94 15 65 .825 .142 .121 .008 .57]emit
+ [(G) -1 16#EE9B7C (G) -.006 16#FFC183 (G) .032 16#FFCCA3
+  (G) .085 16#F1A586 (G) .135 16#BB95A4 (G) .19 16#6488A6 (G) .279 16#294A77]emit
+ /sun [-.344 .073 -1] def
+ [(A) sun [.218 .137 .038] 0 .57 1.5
+  (A) sun [.43 .36 .073] 0 .325 2.3
+  (A) sun [.96 1.1 .73] .022 .023 1
+  (A) sun [.5 .42 .21] .021 .09 2.6]emit
+}bind def
+StartFrame 1 StartFrame NFrames add 1 sub {
+ /frame exch def
+ /checkpoint save def
+ timing photography
+ panorama
+ cycle
+ rider
+ breaker
+ count 0 ne { (Stack imbalance\n) print pstack quit } if
+ (E\n)print flush
+ checkpoint restore
+}for
+

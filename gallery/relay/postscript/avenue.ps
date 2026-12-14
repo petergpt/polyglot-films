@@ -1,0 +1,157 @@
+%!PS
+%%Title: The Stone Breath | Alignment at Giza
+% All time marks below are zero-based film frames, including fractions.
+/stamp {2000 mul 36000 add round cvi} b
+/whereBird {143 div 668 mul add 807 sub 680 div -.76 max .76 min} b
+/locate { /distPan k /level k level 1 distPan sub mul level 1 distPan add mul addStereo} b
+/sky {143 div .5 sub abs .377 .027 3 -1 roll ramp} b
+% A turbulent pressure difference across two fluted columns. Their apparent
+% width in the picture is proportional to 1 / (.86 - .511*frame/143).
+/corridor {67 dict begin
+  54773 srand
+  /a0 0 d /a1 0 d /s0 0 d /s1 0 d /l0 0 d /l1 0 d /r0 0 d /r1 0 d
+  /lo0 0 d /lo1 0 d /hi0 0 d /hi1 0 d /drv 0 d /wind 0 d
+  /tide 0 d /windL 0 d /windR 0 d /hiss 0 d /cavity 0 d /grain 0 d
+  0 1 372000 { /i k
+    i 48 mod 0 eq {
+      /sec i rate div d /frame i 36000 sub 2000 div d
+      /dx frame 71.5 sub abs d /dim frame sky d
+      /gain 0 1.18 sec ramp 7.65 6.54 sec ramp mul d
+      /edgeGate .8 10.3 dx ramp d
+      /gap .86 .511 frame 143 div mul sub d
+      /width .86 gap div d
+      /fins .77 .45 gap ramp 2.71 1.68 width ramp mul d
+      /sweep sec 196 mul cos .23 mul .74 add sec 479 mul sin .091 mul add d
+      /air gain sweep mul 1 dim .74 mul sub mul edgeGate mul d
+      /blow gain 1.4 29 dx ramp mul edgeGate mul
+          .22 .91 fins mul add mul d
+      /draw gain .39 4.1 dx ramp mul 34 4.5 dx ramp mul d
+      /lFreq sec 229 mul sin .015 mul .032 add d
+      /rFreq sec 164 mul sin .019 mul .039 add d
+      /aFreq .012 sec 127 mul sin .003 mul add d
+      /sFreq sec 238 mul sin .036 mul .113 add d
+      /pFreq .0061 dx 34 div unit sq .008 mul add d
+      /hFreq .019 dx 24 div unit .084 mul add d
+      /windStep air .88 mul wind sub 48 div d
+      /windLstep blow sec 69 mul sin .34 mul .7 add mul windL sub 48 div d
+      /windRstep blow sec 147 mul cos .26 mul .83 add mul windR sub 48 div d
+      /hissStep air .18 mul hiss sub 48 div d
+      /cavityStep draw 2.6 mul cavity sub 48 div d
+      /grainStep draw .53 mul grain sub 48 div d
+    }if
+    /wind wind windStep add d /windL windL windLstep add d /windR windR windRstep add d
+    /hiss hiss hissStep add d /cavity cavity cavityStep add d /grain grain grainStep add d
+    /w noise d /v noise d
+    /a0 a0 a1 aFreq mul add d /a1 a1 w a0 sub a1 .53 mul sub aFreq mul add d
+    /s0 s0 s1 sFreq mul add d /s1 s1 v s0 sub s1 .75 mul sub sFreq mul add d
+    /l0 l0 l1 lFreq mul add d /l1 l1 w l0 sub l1 .38 mul sub lFreq mul add d
+    /r0 r0 r1 rFreq mul add d /r1 r1 v r0 sub r1 .44 mul sub rFreq mul add d
+    /lo0 lo0 lo1 pFreq mul add d /lo1 lo1 w lo0 sub lo1 .33 mul sub pFreq mul add d
+    /hi0 hi0 hi1 hFreq mul add d /hi1 hi1 v hi0 sub hi1 .38 mul sub hFreq mul add d
+    /common a1 wind mul s1 hiss mul add lo1 cavity mul add hi1 grain mul add d
+    /leftWall l1 windL mul d /rightWall r1 windR mul d
+    i common leftWall add rightWall .12 mul add common rightWall add leftWall .12 mul add addStereo
+  }for end} b
+% Airborne grains strike the joints of the paving, then skip to the right.
+/grit {20 dict begin 6028 srand
+  715 {
+    /frame rnd 159 mul 6 sub d /i frame stamp d
+    /az noise .79 mul d
+    /v .019 rnd dup mul dup mul .145 mul add 1 frame sky .924 mul sub mul
+      -7 15 frame ramp mul 153 135 frame ramp mul d
+    /inc rnd 5290 mul 1300 add hzStep d
+    /len rnd 417 mul 90 add cvi d /phi 0 d
+    0 1 len 1 sub { /j k
+      /t j len div d /phi phi inc add d
+      /val phi sin .57 mul noise .43 mul add v mul
+        1 t sub dup mul mul 0 .074 t ramp mul d
+      i j add val az locate
+      i j add 652 add val .267 mul az .086 add locate
+    }for
+  }repeat end} b
+% Downstrokes follow the illustrated flock's 2700-degree phase advance.
+% The closest four birds pass from left of the apex to the right arcade.
+/wings {28 dict begin /size k /startX k /bird k
+  0 1 8 { /cycle k
+    /frame cycle 360 mul bird 49 mul sub 143 mul 2700 div d
+    frame -3 gt frame 142 lt and {
+      /i0 frame stamp 2150 sub d
+      /az startX frame whereBird d
+      /v size .31 mul frame 71.5 sub abs 23 exch sub 23 div unit .69 mul size mul add
+        3 17 frame 71.5 sub abs ramp mul
+        -4 9 frame ramp mul 142 131 frame ramp mul d
+      /b0 0 d /b1 0 d /f0 0 d /f1 0 d
+      0 1 5914 { /j k
+        /p j 5915 div d /env p 180 mul sin dup mul d
+        /w noise d /freq1 .09 1 p sub .09 mul add d
+        /b0 b0 b1 .036 mul add d /b1 b1 w b0 sub b1 .69 mul sub .036 mul add d
+        /f0 f0 f1 freq1 mul add d /f1 f1 w f0 sub f1 .24 mul sub freq1 mul add d
+        /val b1 f1 .17 mul add v mul env mul p 1380 mul sin .17 mul .83 add mul d
+        i0 j add val az locate
+      }for
+    }if
+  }for end} b
+% Short pitched calls, each with a rapid upward catch and a rough split
+% at the top of the arc. The path is determined by the flock's travel.
+/call {33 dict begin /amp k /bend k /fund k /lengthSec k /startFrame k /startX k
+  /i0 startFrame stamp d /len lengthSec tick d /phi 0 d /breath 0 d
+  /b0 0 d /b1 0 d /trillPhase rnd 330 mul d
+  /lift rnd .44 mul .58 add d /fall rnd 390 mul 92 add d
+  /family startX 600 gt {1}{startX 537 lt {2}{0}ifelse}ifelse d
+  0 1 len 1 sub { /j k
+    /t j len div d /frame startFrame j 2000 div add d
+    /az startX frame whereBird d
+    /curve family 0 eq {t lift exp 225 mul sin}
+      {family 1 eq {t .81 exp 151 mul sin 1.36 mul}
+        {t .74 exp 298 mul sin .64 mul t 1.43 mul add}ifelse}ifelse d
+    /w noise d /breath breath .987 mul w .013 mul add d
+    /freq fund curve bend mul add breath 94 mul add
+       t 1960 mul trillPhase add sin t 48 mul mul add t fall mul sub d
+    /phi phi freq hzStep add d phi 360 ge {/phi phi 360 sub d}if
+    /b0 b0 b1 .283 mul add d /b1 b1 w b0 sub b1 .17 mul sub .283 mul add d
+    /env 0 .161 t ramp 1 .39 t ramp mul amp mul .659 mul
+          t 745 mul trillPhase add sin family 2 eq {.22}{.091}ifelse mul .92 add mul d
+    /val phi sin phi 2 mul 44 add sin .181 mul add
+       phi 3 mul 97 sub sin .105 mul add
+       b1 .245 mul add t 3260 mul cos .073 mul 1 add mul env mul d
+    i0 j add val az locate
+    i0 j add 1931 add val .116 mul az -.51 mul locate
+  }for end} b
+% The bright bead is seen on the left of the ring at 69, on the right
+% at 74. Reverse one cluster of glancing stone partials into the dark.
+/bead {24 dict begin /az k /dir k /frameCue k
+  /i0 frameCue stamp d
+  [1689 2226 3091 3643 4703 5562 6329] { /frequency k
+    /phase rnd 360 mul d /len .19 rnd .222 mul add tick d
+    /offset rnd 540 mul cvi d /rough 0 d
+    /v .040 1570 frequency div sqrt mul d
+    0 1 len 1 sub { /j k
+      /age j len div d
+      /env 0 .015 age ramp 1 .03 age ramp mul age 4.03 mul decay mul d
+      /phase phase frequency hzStep 1 age dup mul .98 mul add mul add d
+      /rough rough .951 mul noise .049 mul add d
+      phase 360 gt {/phase phase 360 sub d}if
+      i0 j offset add dir mul add phase sin rough 1.64 mul 1 add mul env mul v mul az locate
+    }for
+  }forall end} b
+/sq {dup mul} b
+corridor
+grit
+6514 srand
+5 642.685 1.29 wings
+7 666.213 .74 wings
+9 546.861 1.18 wings
+12 530.001 1.16 wings
+9937 srand
+546.861 11 .205 1377 341 .068 call
+546.861 17 .145 1500 276 .058 call
+642.685 31 .219 1051 225 .084 call
+530.001 44 .33 1024 309 .084 call
+666.213 54 .105 1752 177 .054 call
+546.861 88 .16 1266 201 .073 call
+546.861 95 .106 1838 274 .052 call
+530.001 104 .238 1089 197 .046 call
+448.466 122 .13 1511 214 .059 call
+7515 srand
+69 -1 -.235 bead
+74 1 .245 bead

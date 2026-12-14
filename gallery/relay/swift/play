@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "$#" in
+  1) case "$1" in music|world|note) ;; *) exit 2 ;; esac ;;
+  *) exit 2 ;;
+esac
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+export CLANG_MODULE_CACHE_PATH="$PWD/.work/module-cache"
+if [ ! -x .work/enamel ] || [ Enamel.swift -nt .work/enamel ] || [ play -nt .work/enamel ]; then
+  swiftc -swift-version 5 -O -whole-module-optimization -num-threads 1 -module-cache-path "$CLANG_MODULE_CACHE_PATH" Enamel.swift -o ".work/enamel-$$"
+  mv -f ".work/enamel-$$" .work/enamel
+fi
+exec .work/enamel "$1"

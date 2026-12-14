@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+clang -std=c11 -O3 -ffast-math -ffp-contract=fast -fno-math-errno -Wall -Wextra -Wno-unused-function -fno-modules rider.c -lm -o .work/film

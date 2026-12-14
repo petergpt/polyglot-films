@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+clang -std=c11 -O2 -Wall -Wextra -framework OpenGL host.c -o .work/host.$$
+mv .work/host.$$ .work/host

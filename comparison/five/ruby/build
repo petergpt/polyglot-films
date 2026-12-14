@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+export CLANG_MODULE_CACHE_PATH="$PWD/.work/modules"
+out=".work/ink.$$.dylib"
+trap 'rm -f "$out"' EXIT
+clang -Wall -O3 -dynamiclib -o "$out" ink.c $(pkg-config --cflags --libs cairo)
+mv -f "$out" .work/ink.dylib

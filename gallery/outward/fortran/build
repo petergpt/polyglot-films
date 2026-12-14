@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+gfortran -O3 -ffast-math -ffree-line-length-none -march=native -J .work -I .work brush.f90 clouds.f90 optics.f90 air.f90 shoal.f90 tower.f90 tide.f90 -o .work/lens-new
+mv .work/lens-new .work/lens

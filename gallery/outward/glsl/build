@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+clang -O3 -std=c11 -Wall -Wextra -Wno-deprecated-declarations host.c -framework OpenGL -o ".work/plate-$$"
+mv ".work/plate-$$" .work/plate

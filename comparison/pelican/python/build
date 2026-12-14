@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+clang++ -std=c++17 -fno-math-errno -ffast-math -O3 -fPIC -shared -fvisibility=hidden -fno-exceptions -fno-rtti -fmodules-cache-path=.work/modules raster.cpp -o .work/raster.so

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+objects=""
+defs=""
+for src in 1-*.s 2-*.s 3-*.s 4-*.s 5-*.s; do
+    [ -f "$src" ] || continue
+    obj=".work/${src%.s}.o"
+    clang -arch arm64 -c "$src" -o "$obj"
+    objects="$objects $obj"
+    defs="$defs -DSCENE_${src%%-*}"
+done
+clang -std=c11 -O3 -ffast-math -arch arm64 -mcpu=native main.c $defs $objects $(pkg-config --cflags --libs cairo) -o .work/render.$$
+mv -f .work/render.$$ .work/film

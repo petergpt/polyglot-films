@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "The Bernina Whistle",
+    "description": "A locomotive sends a plume of steam across a high Alpine crossing as birds pass the summit.",
+    "technique": "The drive rods follow the distance rolled along the viaduct while separate clouds of steam expand and cool above the carriages.",
+    "poster": 73,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "The Tide Gate",
+    "description": "A breaker rises into a red sun and bursts against the reef beneath a vermilion gate.",
+    "technique": "Nested Bézier strokes bend around the crest as separate arcs of spray fall back under gravity.",
+    "poster": 85,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "Fire over Göreme",
+    "description": "The burner lights a silk balloon from within as a flotilla climbs over the cave houses of Göreme.",
+    "technique": "Curved panels follow the changing radius of each envelope, and timed bursts of light travel through the silk from its narrow neck.",
+    "poster": 111,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "Redentore",
+    "description": "Two gondolas cross the lagoon beneath a sequence of fireworks in Venice.",
+    "technique": "Each shell has a timed fuse and a falling canopy of sparks, with its colour broken into moving ripples on the water.",
+    "poster": 115,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "Through the Needles",
+    "description": "A finned turquoise coupé meets a coach on a bend between red sandstone towers.",
+    "technique": "The camera follows the slope of a winding road, projecting lane markings and passing cacti by their distance from the viewer.",
+    "poster": 79,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "A Lantern in Lofoten",
+    "description": "A fishing boat noses towards the pier as the northern lights twist above the snow.",
+    "technique": "Thousands of coloured strokes follow folds that move along three light curtains, with a separate trail of ripples behind the boat.",
+    "poster": 61,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "April on the Polder",
+    "description": "A sloop glides past windmills as a gust shakes tulip petals across the canal.",
+    "technique": "Successive rows of tulips sway in a travelling gust while foreshortened lattice sails turn at different speeds.",
+    "poster": 122,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "Night Pour at the Ruhr",
+    "description": "A suspended ladle tips a stream of molten steel into a trough as sparks leap between the girders.",
+    "technique": "The stream follows the rotating lip of the ladle, and the flow controls both the spray and the light on the mill.",
+    "poster": 70,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "Alignment at Giza",
+    "description": "The sky darkens over the pyramids as a crescent of light closes into a ring.",
+    "technique": "A moving disc reveals engraved rays, and the narrowing gap changes the colour of the stone along an imagined processional avenue.",
+    "poster": 72,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "Window Seat, Montmartre",
+    "description": "Rain runs down a café window as a red umbrella crosses the path of a yellow car.",
+    "technique": "Changing droplet speeds separate the pane of glass from the street, and fine curling strokes rise from the coffee.",
+    "poster": 113,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "The Bell at Higashiyama",
+    "description": "A gust sets a glass fish bell swinging and scatters cherry petals across the rooftops of Kyoto.",
+    "technique": "Three linked rotations let the glass, clapper and paper strip swing at different rates behind a moving veil of blossoms.",
+    "poster": 86,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "Iguazú in Scarlet",
+    "description": "Two scarlet macaws cross a curtain of falling water as a rainbow appears in the spray.",
+    "technique": "The wings project individual flight feathers with a delayed stroke at the tips, while the falls use accelerating bands of white ink.",
+    "poster": 99,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "Out of the Gate",
+    "description": "A two-funnel liner steams across the bay as the near tower of the Golden Gate Bridge rises overhead.",
+    "technique": "The camera moves through bridge coordinates, projecting each cable, girder and passing car against the receding headlands.",
+    "poster": 80,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "Six in the Morning",
+    "description": "The minute hand reaches twelve and a flock rises over the Thames at daybreak.",
+    "technique": "Six brass wheels turn at speeds set by their tooth counts while a clock hand crosses the open dial.",
+    "poster": 86,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "The Meridian Above the Clouds",
+    "description": "A copper airship climbs past a floating observatory as a star sweeps over the dome.",
+    "technique": "Concentric astronomical rings turn behind the city, and the islands drift at different rates above curling banks of cloud.",
+    "poster": 60,
+    "loop": false
+  }
+]

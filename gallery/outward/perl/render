@@ -1,0 +1,27 @@
+#!/usr/bin/perl
+use v5.32;
+use strict;
+use warnings;
+use FindBin;
+use DynaLoader;
+chdir $FindBin::Bin or die "$!";
+my $lib=DynaLoader::dl_load_file("$FindBin::Bin/.work/Pigment.bundle",0) or die "Run ./build first. ".DynaLoader::dl_error();
+my $boot=DynaLoader::dl_find_symbol($lib,"boot_Pigment") or die DynaLoader::dl_error();
+DynaLoader::dl_install_xsub("Pigment::bootstrap",$boot)->();
+my ($w,$h,$first,$count)=@ARGV;
+die "usage: ./render WIDTH HEIGHT FIRST COUNT\n" unless @ARGV==4 && !grep(!/^\d+$/,@ARGV) && $w>=2 && $h>=2 && $first+$count<=144 && $count>0;
+binmode STDOUT, ':raw';
+require './Atelier.pl';
+require './Motion.pl';
+require './Bay.pl';
+require './Bird.pl';
+_init($w,$h,1600,900);
+for my $f ($first..$first+$count-1){
+ if($f==0){print STDOUT "\0" x ($w*$h*4);next}
+ srand(1113);
+ _save();
+ bay($f);
+ crane($f);
+ _restore();
+ print STDOUT _finish(.34,.92,.52,.43,.37) or die "$!";
+}

@@ -1,0 +1,4 @@
+#!/usr/bin/env node
+'use strict'
+const {model}=require('./clock.cjs')
+for(let f=0;f<48;f++)console.log(model(f).track.join(' '))

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+cc -std=c11 -O3 -ffast-math -Wall -Wextra -fPIC -dynamiclib $(pkg-config --cflags cairo) bridge.c -o .work/primitives.new $(pkg-config --libs cairo) -lm
+mv .work/primitives.new .work/primitives.dylib

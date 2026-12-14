@@ -1,0 +1,25 @@
+{
+  "title": "Air Mail",
+  "worlds": [
+    ["fortran", "air.f90", 89],
+    ["c", "puffin.c", 72],
+    ["ruby", "islands.rb", 91],
+    ["java", "Carrier.java", 95],
+    ["javascript", "tram.cjs", 68],
+    ["postscript", "locomotive.ps", 78],
+    ["go", "gorge.go", 56],
+    ["objc", "Dispatch.m", 74],
+    ["kotlin", "Paper.kt", 89],
+    ["swift", "Vessel.swift", 58],
+    ["lua", "seal.lua", 75],
+    ["opencl", "crystal.cl", 69],
+    ["python", "exposure.py", 94],
+    ["r", "flight.R", 85],
+    ["arm64", "airmail.S", 83],
+    ["glsl", "orrery.glsl", 77],
+    ["metal", "suit.metal", 71],
+    ["typescript", "clerk.ts", 84],
+    ["perl", "Bird.pl", 72],
+    ["cpp", "home.cpp", 93]
+  ]
+}

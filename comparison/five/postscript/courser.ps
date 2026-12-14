@@ -1,0 +1,380 @@
+% Courser — night race in drawn copper wire.
+% The whole action has a common ground clock, including the travelling hills,
+% planted shoes, thrown sparks and their reflections.
+/ground 827 def
+/gait {
+  /cycle t 1.185 mul .37 add def /ang cycle 360 mul def
+  /stretch 2.5 3.5 t step def
+  /lunge 1 stretch .17 mul add def
+  /bob ang 116 sub cos 24 mul def
+  /tilt ang 19 sub cos -4.6 mul def
+  /necktilt ang 145 sub cos 3.7 mul stretch 3.9 mul add def
+  /toss ang 35 sub sin 6 mul def
+  /speed cycle groundAt def
+  /flash 1 t 3.03 sub 2.7 mul sq sub sat sq def
+} bd
+/groundAt {4 dict begin /z d /v z .37 sub 1.185 div 2.5 sub def
+  /u v sat def z 1470 mul 320 1.185 mul u 3 exp 1 u .5 mul sub mul v 1 sub 0 hi add mul add end} bd
+/follow {939 423 bob add tr tilt rot -939 -423 tr} bd
+/globalPoint {transform SY div exch SX div exch} bd
+% Continuous streamlines between cubic boundaries.
+/wire {
+  5 dict begin /lum d
+  278 lum mul 150 lum 1.3 exp mul 59 lum 1.9 exp mul rgb end
+} bd
+/twist {
+  18 dict begin /power d /steps d /b2 d /b1 d
+  0 1 steps {
+    /i d /u i steps div def
+    /u u 180 mul cos neg 1 add .5 mul def
+    /k rng def
+    /energy power u 360 mul cos .30 mul .82 add mul k sq .99 mul .39 add mul shine mul def
+    i 0 eq i steps eq or {/energy power 1.28 mul shine mul def}if
+    energy wire .5 k sq 1.5 mul add lw
+    /coord { /idx d b1 idx get b2 idx get u mix } def
+    n 0 coord 1 coord m 2 coord 3 coord 4 coord 5 coord 6 coord 7 coord c s
+  }for end
+} bd
+/outline {
+  /intens d g 48 intens mul 12 intens mul 4 intens mul rgb f r
+  intens shine mul wire 2.7 lw s
+} bd
+/sky {
+  [0 -75 0 661] [3 7 17] [33 51 71] linear
+  9557 srand
+  250 {
+    /sx rng 2100 mul speed .004 mul sub 2100 add 2100 div frac 2100 mul def
+    /sy rng 448 mul def
+    [148 179 212] .13 rng .5 mul add ink sx sy .35 rng .86 mul add disk
+  }repeat
+  % A cold thin haze over three depths of rock.
+  0 1 2 {
+    /ridge d /scroll speed [.018 .052 .092] ridge get mul def
+    [[24 37 56][15 26 42][7 17 29]] ridge get clr
+    n -10 690 m
+    -30 6 1950 {
+      /sx d /q sx scroll add ridge 913 mul add def
+      sx 377 ridge 108 mul add
+      q .28 mul sin 53 mul q .135 mul cos 57 mul add
+      q .89 mul sin 21 mul add q 1.76 mul sin 9 mul add q 6.35 mul cos 3.1 mul add
+      1 ridge .31 mul sub mul add l
+    }for 1950 700 l cp f
+  }for
+  370 {
+    /sx rng 2100 mul speed .115 mul sub 2100 div frac 2100 mul def
+    /sy 635 sx speed .115 mul add .8 mul cos 14 mul add 14 jitter add def
+    [255 192 118] rng sq .9 mul .08 add ink sx sy rng 4.7 mul 1.1 add rng 1.55 mul oval
+  }repeat
+  n 0 658 1920 422 rectclip
+  [0 660 0 995] [22 35 54] [2 7 13] linear
+  1504 {
+    /hgt rng def
+    /sx rng 2350 mul speed hgt 1.84 mul .16 add mul sub 2350 div frac 2350 mul 215 sub def
+    /sy 657 hgt 339 mul add def
+    [73 101 137] .1 rng sq .45 mul add ink
+    sx sy 2 hgt 129 mul rng mul add 1 hgt 1.2 mul add box
+  }repeat
+} bd
+/barrel {
+  187929 srand
+  n 589 371 m
+  610 283 701 268 773 288 c 870 317 926 317 1047 280 c
+  1132 255 1221 279 1271 343 c 1335 436 1252 545 1168 550 c
+  1070 556 1022 577 913 543 c 858 526 828 502 762 511 c
+  680 532 562 485 589 371 c cp .94 outline
+  % Ribs, abdominal planes and the cords of the back.
+  [659 351 797 253 839 362 1116 270]
+  [707 470 878 444 967 574 1187 475] 68 .79 twist
+  [740 304 913 341 954 298 1099 266]
+  [744 319 908 374 1056 292 1142 318] 22 .93 twist
+  [798 457 940 421 935 605 1212 459]
+  [756 495 863 480 965 639 1188 532] 33 .83 twist
+  [785 330 823 324 813 435 705 474]
+  [944 361 996 367 949 472 871 495] 38 .36 twist
+  [1009 320 1170 266 1216 351 1227 444]
+  [922 317 1075 338 1064 516 1156 539] 47 .61 twist
+  % Round of the haunch and long fibres to the flank.
+  [609 372 637 282 685 270 787 303]
+  [613 432 680 365 763 393 859 391] 30 .83 twist
+  [605 349 547 488 681 516 740 502]
+  [765 291 865 351 812 432 726 475] 53 .64 twist
+  [699 312 605 363 604 440 690 476]
+  [797 318 717 354 691 421 665 446] 25 .92 twist
+  [716 486 853 387 799 294 733 288]
+  [818 448 877 309 784 292 742 285] 18 .54 twist
+} bd
+/neckPose {1160 372 tr necktilt rot -1160 -372 tr} bd
+/headPose {1433 207 tr toss rot -1433 -207 tr} bd
+/neck {
+  36131 srand g neckPose
+  n 1043 297 m 1170 263 1286 106 1430 153 c
+  1469 170 1484 207 1476 254 c
+  1396 228 1336 285 1300 364 c 1262 445 1235 507 1170 515 c
+  1165 391 1091 353 1043 297 c cp .72 outline
+  [1028 288 1150 282 1290 104 1444 156]
+  [1189 479 1259 375 1306 188 1471 222] 70 .97 twist
+  [1176 519 1273 455 1261 286 1430 245]
+  [1222 477 1301 427 1318 245 1470 242] 27 .79 twist
+  [1081 312 1195 282 1307 148 1403 160]
+  [1114 355 1243 370 1257 144 1420 157] 25 .56 twist
+  [1181 498 1179 344 1199 316 1351 230]
+  [1244 444 1242 368 1326 255 1398 202] 20 .47 twist
+  % Back ear and cheek.
+  g headPose
+  n 1433 181 m 1414 166 1413 136 1425 98 c
+  1443 123 1456 159 1447 194 c cp .54 outline
+  [1428 182 1416 158 1417 130 1425 99] [1447 177 1455 155 1437 120 1425 99] 13 .8 twist
+  n 1373 186 m 1391 128 1478 140 1508 175 c
+  1530 191 1534 214 1557 239 c 1591 277 1624 287 1631 306 c
+  1641 329 1618 349 1607 354 c 1585 362 1583 349 1552 342 c
+  1511 330 1504 309 1478 301 c 1457 298 1443 308 1404 281 c
+  1373 264 1354 234 1373 186 c cp .87 outline
+  [1381 188 1407 107 1518 153 1539 222]
+  [1382 209 1424 169 1489 198 1553 266] 26 .85 twist
+  [1426 165 1370 154 1330 267 1441 295]
+  [1460 195 1404 197 1505 292 1441 295] 32 .73 twist
+  [1409 210 1497 212 1441 278 1490 300]
+  [1449 184 1482 191 1485 230 1536 247] 21 .69 twist
+  [1513 184 1546 250 1590 277 1622 295]
+  [1449 265 1510 269 1581 369 1614 335] 30 .86 twist
+  [1471 299 1526 305 1534 344 1602 348]
+  [1451 294 1542 297 1575 330 1627 328] 13 .61 twist
+  [1560 282 1634 263 1662 336 1590 356]
+  [1561 321 1590 284 1628 330 1604 346] 18 .76 twist
+  [1406 199 1448 169 1488 177 1516 201]
+  [1416 193 1444 160 1483 152 1510 179] 13 .52 twist
+  [1433 209 1427 232 1442 266 1479 275]
+  [1398 190 1390 265 1442 289 1465 297] 16 .45 twist
+  [1434 290 1489 275 1529 324 1589 330]
+  [1443 283 1503 289 1538 310 1607 338] 10 .58 twist
+  % Detailed near ear, eye, nasal cavity, upper lip and whiskers.
+  n 1451 175 m 1436 130 1457 102 1485 89 c
+  1469 117 1492 129 1461 177 c cp .97 outline
+  [1453 166 1437 138 1457 99 1484 91] [1458 165 1483 146 1470 115 1484 91] 15 .71 twist
+  35 6 1 rgb n 1459 146 m 1452 125 1469 115 1473 110 c 1468 124 1473 134 1459 146 c f
+  g 1506 218 tr .81 .78 sc -1506 -218 tr
+  n 1485 222 m 1499 206 1516 204 1526 212 c 1519 230 1491 230 1485 222 c cp
+  g 8 3 2 rgb f r 1.36 wire 2.3 lw s
+  .76 wire 1509 217 8 disk 15 4 3 rgb 1508 217 5.6 disk 255 244 194 rgb 1511 214 3 disk r
+  1.22 wire 2.5 lw n 1478 214 m 1499 193 1520 198 1526 206 c s
+  14 3 3 rgb n 1590 304 m 1596 284 1617 301 1615 316 c 1608 327 1606 296 1590 310 c f
+  1.4 wire 2.2 lw n 1584 310 m 1593 279 1626 300 1616 322 c s
+  27 5 3 rgb 4.4 lw n 1556 326 m 1570 339 1591 345 1619 337 c s
+  1 wire 1 lw 15 { /xw 1592 19 jitter add def xw 349 xw 17 jitter add 354 7 jitter add line }repeat
+  r r
+} bd
+% Blend a periodic Hermite curve between two measured poses. Tangents
+% are given per cycle, so a planted point can lift off at ground speed.
+/herm {
+  8 dict begin /d1 d /d0 d /v1 d /v0 d /z d
+  v0 v1 z ss mix z sq z 2 mul sub 1 add z mul d0 mul add
+  z 1 sub z sq mul d1 mul add end
+} bd
+/key {
+  15 dict begin /k d /q0 d /tab d
+  /j 0 def {tab j 1 add get 0 get q0 ge {exit}if /j j 1 add def}loop
+  /left tab j get def /right tab j 1 add get def
+  /dt right 0 get left 0 get sub def
+  q0 left 0 get sub dt div left k get right k get left k 3 add get dt mul right k 3 add get dt mul herm end
+} bd
+/stepFor {
+  /ahead d /front d
+  /offset front {ahead {.501}{.342}ifelse}{ahead {.137}{0}ifelse}ifelse def
+  /q cycle offset sub frac def
+  /axle front {1185}{707}ifelse def
+  /lane ahead {ground}{ground 12 sub}ifelse def
+  /landAt {1.185 div .37 1.185 div sub 2.5 3.5 3 -1 roll step /zland d axle
+    front {ahead {218}{88}ifelse}{ahead {204}{67}ifelse}ifelse add 50 zland mul add} def
+  /landing cycle q sub def /home landing landAt def
+  /exitAt .178 def
+  /stride 1470 320 stretch mul add def
+  /stance home landing groundAt add speed sub def
+  q exitAt lt {
+    /hx stance def /hy lane def /hoofAngle 0 def
+  }{
+    /drive home landing groundAt add landing exitAt add groundAt sub def
+    /last landing 1 add landAt def
+    /tab front {
+      [
+       [exitAt drive 0 0 stride neg 0 310]
+       [.335 axle 283 lunge mul sub 119 77 -390 760 241]
+       [.501 axle 228 sub 195 99 760 67 0]
+       [.659 axle 39 sub 169 89 1338 -15 -270]
+       [.827 axle ahead {321}{255}ifelse lunge mul add 166 -6 765 -245 -398]
+       [.89 axle ahead {335}{270}ifelse lunge mul add 98 -14 -493 -1610 0]
+       [1 last 0 0 stride neg 0 0]
+      ]
+    }{
+      [
+       [exitAt drive 0 0 stride neg 0 260]
+       [.335 axle ahead {320}{392}ifelse lunge mul sub 142 70 -615 1063 262]
+       [.444 axle ahead {337}{412}ifelse lunge mul sub 204 92 281 46 0]
+       [.61 axle 168 sub 163 86 1506 -527 0]
+       [.773 axle 100 add 126 71 1311 -118 -234]
+       [.898 last 64 add 76 -3 -70 -758 -71]
+       [1 last 0 0 stride neg 0 0]
+      ]
+    }ifelse def
+    /hx tab q 1 key def /hy lane tab q 2 key sub def
+    /hoofAngle tab q 3 key def
+  }ifelse
+} bd
+% Inverse kinematics with the direction of flexion reversed for the hock.
+/solve {
+  g follow axle front {397}{386}ifelse globalPoint /y0 d /x0 d r
+  /x3 hx 24 hoofAngle cos mul sub 49 hoofAngle sin mul add def
+  /y3 hy 24 hoofAngle sin mul sub 49 hoofAngle cos mul sub def
+  /arm x3 x0 sub sq y3 y0 sub sq add root def
+  /theta y3 y0 sub x3 x0 sub atan def
+  /limb front {135}{166}ifelse def
+  /lf front {161}{158}ifelse def /ls front {133}{138}ifelse def
+  /fold front {.35 .48 q step .83 .607 q step mul}{.36 .59 q step .92 .75 q step mul}ifelse def
+  /bend front {lf ls add 2 sub fold 134 mul sub}{lf ls add 18 sub fold 54 mul sub}ifelse def
+  /reach arm sq limb sq add bend sq sub 2 limb mul arm mul div .998 lo -.5 hi def
+  /phi 1 reach sq sub root reach atan front {76 lo}{65 lo neg}ifelse theta add def
+  /x1 x0 limb phi cos mul add def /y1 y0 limb phi sin mul add def
+  /vx x3 x1 sub def /vy y3 y1 sub def /ll vx sq vy sq add root 1 hi def
+  /a1 ll sq lf sq add ls sq sub 2 ll mul div def
+  /a2 lf sq a1 sq sub root front {1}{-1}ifelse mul def
+  /x2 x1 a1 vx mul a2 vy mul add ll div add def
+  /y2 y1 a1 vy mul a2 vx mul sub ll div add def
+} bd
+/fibre {
+  23 dict begin /pow d /w1 d /w0 d /yx d /xx d /ys d /xs d
+  /len xx xs sub sq yx ys sub sq add root def
+  g xs ys tr yx ys sub xx xs sub atan rot
+  /a0 len .29 mul def /a1 len .73 mul def
+  /up [0 w0 neg a0 w0 -1.16 mul a1 w1 -.64 mul len w1 neg] def
+  /dn [0 w0 a0 w0 1.26 mul a1 w1 .84 mul len w1] def
+  n up aload pop 8 -2 roll m c
+  len 0 w1 -90 90 arc
+  a1 w1 .84 mul a0 w0 1.26 mul 0 w0 c
+  w0 .42 mul neg 0 l 0 w0 neg l cp
+  [54 14 8] shine ink f
+  /nwire w0 .62 mul w1 .53 mul add 11 add cvi def
+  0 1 nwire {
+    /it d /p it nwire div 180 mul def
+    /v p cos neg def /z p sin def
+    /fire rng def
+    fire sq 1.12 mul .40 add pow mul shine mul v sq .56 mul .72 add mul wire
+    fire 1.47 mul .53 add lw
+    n w0 z mul -.75 mul v w0 mul m
+    len .3 mul v w0 mul 1.12 mul len .68 mul v w1 mul .76 mul
+    len w1 .73 mul z mul add v w1 mul c s
+  }for
+  r end
+} bd
+/leg {
+  80 dict begin stepFor solve
+  /shine ahead {1}{.66}ifelse def
+  ahead {front {82337}{43698}ifelse}{front {53691}{59795}ifelse}ifelse srand
+  x0 y0 x1 y1 front {75 35}{90 44}ifelse .86 fibre
+  x1 y1 x2 y2 front {30 16}{37 17}ifelse .81 fibre
+  x2 y2 x3 y3 13 11 .90 fibre
+  % Tendons uninterrupted across the fetlock and knee.
+  % Make the muscle fibres turn through the joints rather than stopping there.
+  front {
+    [x0 103 sub y0 72 sub x0 65 sub y0 13 add x1 51 sub y1 12 sub x1 24 sub y1 21 add]
+    [x0 38 add y0 62 sub x0 102 add y0 3 add x1 25 add y1 77 add x1 11 sub y1 34 add] 34 .75 twist
+    [x0 50 sub y0 73 sub x0 33 add y0 23 sub x0 66 add y0 16 add x0 24 add y0 81 add]
+    [x0 22 sub y0 96 sub x0 73 add y0 87 sub x0 112 add y0 9 add x0 26 add y0 72 add] 18 .67 twist
+  }{
+    [x0 58 sub y0 62 sub x0 149 sub y0 54 add x1 119 sub y1 40 add x1 9 sub y1 27 add]
+    [x0 34 add y0 89 sub x0 92 add y0 44 sub x1 68 add y1 22 sub x1 28 add y1 35 add] 43 .74 twist
+    [x0 25 sub y0 76 sub x0 138 sub y0 12 sub x0 118 sub y0 127 add x1 40 sub y1 37 add]
+    [x0 11 add y0 73 sub x0 73 sub y0 25 sub x0 5 sub y0 14 add x1 41 sub y1 11 add] 26 .75 twist
+  }ifelse
+  [x0 y0 x1 11 sub y1 29 sub x1 57 sub y1 17 sub x2 14 sub y2]
+  [x0 12 add y0 22 sub x1 63 add y1 x1 43 add y1 18 add x2 17 add y2] 14 .66 twist
+  [x1 22 sub y1 x2 20 sub y2 x2 14 sub y2 x3 11 sub y3]
+  [x1 22 add y1 x2 20 add y2 x2 12 add y2 x3 12 add y3] 12 .48 twist
+  1.5 lw .68 shine mul wire n x2 y2 15 196 491 arc s
+  g hx hy tr hoofAngle rot
+  -24 -49 -4 -22 12 13 .87 fibre
+  n -23 -22 m -4 -32 12 -24 17 -16 c 24 0 l -24 0 l cp .88 outline
+  [-17 -22 -15 -15 -22 -9 -23 0] [11 -21 17 -14 16 -9 23 0] 11 .65 twist
+  shine 1.36 mul wire 3 lw -24 0 23 0 line r
+  end
+} bd
+/tail {
+  88184 srand 24 dict begin
+  0 1 119 {
+    /i d /u rng 2 mul 1 sub def /seed rng 360 mul def
+    /haze rng .16 add def /reach 430 71 jitter add def /width .45 rng 1.75 mul add def
+    n
+    0 1 19 {
+      /j d /v j 19 div def /energy 1 t 3.15 sub v .78 mul sub 3.3 mul sq sub sat sq def
+      /sx 618 v reach mul sub 13 v mul seed v 530 mul add cos mul add def
+      /sy 361 v .62 exp 175 mul add v 187 mul stretch mul .26 mul sub
+       v 386 mul ang 1.02 mul sub 29 add sin 36 mul v .2 add mul add
+       u v .7 exp mul 92 mul add
+       seed v 699 mul add ang sub sin 11 mul v mul add def
+      j 0 eq {sx sy m}{
+        sx sy l
+        haze .69 mul .32 add v .33 mul 1 exch sub mul energy .93 mul add wire
+        width v .52 mul 1 exch sub mul lw s sx sy m
+      }ifelse
+    }for
+  }for end
+} bd
+/mane {
+  1492 srand 20 dict begin
+  0 1 166 {
+    /i d /u i 166 div def /a0 1418 u 325 mul sub def
+    /a1 171 u 180 mul sin 27 mul sub u 135 mul add def
+    /m1 rng def /w rng 43 mul def /h rng 65 mul def
+    /v0 u 275 mul 27 jitter add def
+    /energy 1 t 2.88 sub u .45 mul sub 3.6 mul sq sub sat sq def
+    /off ang 1.25 mul neg v0 add sin 23 mul def
+    m1 .74 mul .36 add energy 1.21 mul add wire
+    m1 1.53 mul .5 add lw
+    n a0 a1 m a0 66 sub a1 h sub 22 sub a0 75 sub a1 h sub off add
+    a0 119 sub a1 h sub off add w add c
+    a0 151 sub a1 w add h sub off 1.4 mul add
+    a0 187 sub a1 off 2 mul add 64 sub w add
+    a0 163 sub h sub a1 w add off 2 mul add 50 sub c s
+  }for end
+} bd
+
+/impacts {
+  24 dict begin stepFor
+  /xhit stance def /age q 1.185 div def
+  q .5 lt {
+    /xhit stance def
+    /decay 1 q 2 mul sub def
+    ahead {8932}{59151}ifelse landing floor cvi 731 mul add srand
+    0 1 82 {
+      pop /vx 260 jitter 90 sub def /vy 120 rng sq 695 mul add def
+      /px xhit vx age mul add def /py lane vy age mul sub 1650 age sq mul add def
+      py lane lt {
+        rng .75 add decay mul 1.53 mul wire
+        1 rng sq 3.8 mul add lw px py px vx .018 mul sub py vy 3300 age mul sub .018 mul add line
+      }if
+    }for
+    q .18 le {
+      1.5 wire xhit lane 45 3 oval [255 165 86] clr xhit lane 18 2 oval
+    }if
+  }if end
+} bd
+/film {
+  gait g sky r
+  /shine 1 flash .58 mul add def
+  g follow tail r
+  false false leg true false leg
+  g follow barrel g neckPose mane r neck r
+  false true leg true true leg
+  false false impacts true false impacts true true impacts false true impacts
+  pass 0 1 copylayer
+  0 1 0 ground 1920 254 182 149 {
+    /yy d /xx d /v yy ground sub 254 div def
+    /q xx speed add .91 mul yy 41 mul add def
+    /z q cos yy 16 mul t 195 mul sub sin .74 mul add def
+    /zig yy 31 mul t 82 mul add cos q .25 mul cos mul def
+    xx z 21 mul v mul add
+    ground yy ground sub 2.42 mul sub zig 39 mul v mul add z 31 mul v mul add
+    .83 .55 v mix 4 6 9 .82 z .34 mul add sat
+  }mesh
+  1 2 41 threshold 2 3 6 2 blur 3 1 .60 1 addlayer
+  2 4 36 3 blur 4 1 .57 1 addlayer
+  1 finish
+} bd

@@ -1,0 +1,11 @@
+0.04 Java was the cheapest.
+1.97 $3.83.
+3.46 Swift was the most expensive.
+5.24 $7.74.
+6.93 That’s the estimated cost of the AI work.
+9.34 Writing the code, testing it,
+11.11 and making changes.
+12.51 Swift took about a quarter more lines of code,
+15.15 but more than twice as many requests.
+17.68 Most of the extra cost
+19.08 came from the AI reading earlier work again.

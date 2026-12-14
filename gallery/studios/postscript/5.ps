@@ -1,0 +1,276 @@
+%!PS
+%%Title: Through the Needles
+/asphalt <653747> d /sage <256766> d /inkblue <191b34> d /butter <ffe391> d
+/roadred <d44822> d /iron <8a2725> d /peach <f68f44> d /flame <ef4e1e> d
+% Define the road as the graph x(z). Pitch and yaw follow the road, with a small lag.
+/lane {dup 1.94 mul sin 13 mul exch 4.05 mul sin 3.6 mul add} b
+/slope {dup 1.94 mul cos .4402 mul exch 4.05 mul cos .25447 mul add} b
+/point {6 dict begin /zcam k /u0 k /ratio 973 zcam div d
+  zcam od add lane camx sub zcam look mul sub u0 add ratio mul 800 add
+  2.1 ratio mul 402 add end} b
+/prop {8 dict begin /loc k /side k /offset loc od sub d
+  offset 1.8 gt offset 281 lt and {
+    /factor 973 offset div d side offset point tr factor sz
+    true
+  }{ false } ifelse end} b
+% Narrow faults and eroded strata.
+/mesa {12 dict begin /sh k /hi k /hgt k /wd k /sy k /sx k
+  g sx sy tr wd .01 mul hgt .01 mul sc
+   n -83 11 m -67 -8 l -48 -14 l -34 -31 l -32 -47 l -24 -50 l -21 -78 l -19 -77 l -18 -90 l
+     -10 -93 l -8 -99 l 3 -100 l 6 -96 l 15 -94 l 17 -83 l 22 -82 l 21 -69 l
+     24 -70 l 27 -55 l 31 -49 l 31 -42 l 37 -34 l 40 -22 l 61 -6 l 91 3 l 89 13 l z cut
+   hi ink -102 -126 208 164 box
+   sh ink [-100 -97 -27 -98 -13 -96 -14 -80 -8 -82 -10 -57 -1 -65 -6 -34 1 -36 -14 -12 13 4 33 13 -90 14] p
+   [8 -89 18 -80 15 -32 4 -27 10 -46 5 -45] p
+   [32 -39 57 -29 49 -19 21 -8] p
+   hi ink [-29 -56 -17 -85 -19 -60 -25 -58 -32 -24] p
+   g .43 op sh ink 1.12 w n 45 { -77 r 124 mul 108 sub m 145 rn 2 mul rl}repeat s u
+   g .58 op butter ink .37 w n 24 { r 78 mul 31 sub r 90 mul 104 sub m r 18 mul -1 rl}repeat s u
+   g .33 op sh ink .551 w n 48 { /xx r 80 mul 40 sub d xx r 113 mul 110 sub m xx .12 mul r 33 mul rl}repeat s u
+   g .83 op hi ink n -91 -3 m -28 -23 l 31 -16 l 75 1 l 104 31 l -84 19 l z f u
+  u end} b
+/cactus {7 dict begin g
+   inkblue ink n -.147 0 m -.138 -2.62 l -.13 -2.88 .11 -2.94 .146 -2.62 c .15 -1.19 l
+      .37 -1.21 .44 -1.36 .42 -1.59 c .4 -1.9 l .42 -2.1 .61 -2.11 .64 -1.94 c
+      .69 -1.36 .68 -1.01 .15 -.95 c .14 .02 l z f
+   n -.09 -.57 m -.52 -.57 -.77 -.82 -.76 -1.14 c -.74 -1.91 l
+     -.72 -2.13 -.55 -2.11 -.54 -1.91 c -.53 -1.17 l -.48 -.87 -.36 -.82 -.06 -.81 c z f
+   sage ink .061 w n .08 -2.65 m .04 -.08 l .51 -1.91 m .51 -1.33 l
+     -.621 -2.01 m -.61 -1.21 l s
+   butter ink .016 w n .126 -2.56 m 0 2.47 rl -.54 -1.9 m .014 .81 rl .622 -1.91 m 0 .45 rl s
+   <722a29> ink [-.2 0 .2 0 3.5 -.16 4.7 -.03 .16 .12] p
+   u end} b
+/brush {g 0 0 tr inkblue ink n -.35 .05 m -.72 -.18 l -.23 -.12 l -.46 -.63 l -.092 -.24 l
+    0 -.74 l .106 -.19 l .47 -.51 l .29 -.1 l .83 -.15 l .43 .03 l z f u} b
+% A ribbon is laid out in reciprocal-depth order to maintain detail near the camera.
+/stripe {7 dict begin /right k /left k n left 318 point m
+   1 1 122 { /i k left 391 i div point l }for
+   122 -1 1 { /i k right 391 i div point l}for
+   right 318 point l z f end} b
+% The coach spans 8.06 road units. Project its length independently of its
+% front so the trailing axle and cast shadow can still pass the camera.
+% Each side-panel point is (distance back from grille, height from roof).
+/panelPoint {5 dict begin /down k /along exch coachStretch mul d
+  /dist nose along add 1.35 max d
+  % Clip at the near plane while the end of the coach is still in view.
+  /along dist nose sub d /fac 973 dist div d
+  baseX heading along mul add fac mul 800 add
+  down .07 sub fac mul 402 add end} b
+/panelPath {3 dict begin /coords k n
+  coords 0 get coords 1 get panelPoint m
+  2 2 coords length 2 sub {/j k coords j get coords j 1 add get panelPoint l}for z end} b
+/panel {panelPath f} b
+/panelRect {4 dict begin /y2 k /x2 k /y1 k /x1 k [x1 y1 x2 y1 x2 y2 x1 y2] panel end} b
+/hubDisc {4 dict begin /rad k n 0 12 360 { /theta k
+  axle theta cos rad mul coachStretch div add 1.847 theta sin rad mul add panelPoint
+  theta 0 eq {m}{l}ifelse
+ }for z f end} b
+/coachWheel {6 dict begin /axle k
+  inkblue ink .365 hubDisc
+  axle .367 sub 1.803 axle .367 add 1.99 panelRect
+  .34 hubDisc <453146> ink .251 hubDisc
+  <c48962> ink .189 hubDisc <75413a> ink .16 hubDisc
+  goldrim ink .083 hubDisc
+  <f9c476> ink 0 60 300 { /spin k /spin t 33672 mul spin add d
+    axle spin cos .128 mul coachStretch div add 1.847 spin sin .128 mul add panelPoint
+    12 nose axle coachStretch mul add 1.35 max div disk
+  }for end} b
+/coach {18 dict begin
+  /nose 84 99 t mul sub od sub d /coachLength 8.06 d /coachStretch coachLength 7.4 div d
+  nose 7.61 coachStretch mul add 1.35 gt {
+    % The coach is rigid, oriented along the chord between its two ends.
+    /noseStation nose od add d
+    /heading noseStation coachLength add lane noseStation lane sub coachLength div look sub d
+    /baseX noseStation lane camx sub nose look mul sub .694 sub d
+    % Project its entire footprint, including the soft tip of the shadow.
+    g .72 op inkblue ink n
+      [-.22 1.35 -.04 2.37 6.96 2.37 7.49 1.96 7.61 .12
+       7.37 -.29 6.84 -.42 .48 -.42 -.15 -.23] /foot k
+      0 2 foot length 2 sub { /j k
+        /zproj foot j get coachStretch mul nose add 1.35 max d /along zproj nose sub d
+        baseX heading along mul add foot j 1 add get sub 973 mul zproj div 800 add
+        2.136 973 mul zproj div 402 add j 0 eq {m}{l}ifelse
+      }for z f
+    u
+    % Draw only the side facing the camera. The distant nose hides it
+    % around the bend. The near plane is always outside the left margin.
+    heading nose mul baseX sub 0 gt {
+      inkblue ink [0 .109 .35 .039 7.18 .039 7.4 .112 7.4 2.005 0 2.005] panel
+      peach ink [0 .128 .35 .05 7.18 .05 7.37 .119 7.37 1.83 0 1.83] panel
+      iron ink 0 .968 7.37 1.927 panelRect
+      <b53424> ink 0 1.088 7.37 1.489 panelRect
+      butter ink .15 .105 7.23 .145 panelRect
+      .02 1.057 7.36 1.087 panelRect .02 1.536 7.36 1.586 panelRect
+      0 1 7 { /wi k /a0 wi .889 mul .169 add d /a1 a0 .793 add d
+        inkblue ink a0 .218 a1 .934 panelRect
+        <2d4547> ink a0 .05 add .276 a1 .054 sub .826 panelRect
+        <326165> ink [a0 .05 add .276 a1 .054 sub .276 a1 .054 sub .316
+          a0 .05 add .568] panel
+        <5d8480> ink [a0 .05 add .628 a0 .632 add .276
+          a0 .714 add .276 a0 .05 add .685] panel
+        <182639> ink a0 .046 add .795 a0 .37 add .845 panelRect
+        inkblue ink a1 .035 add 1.131 a1 .045 add 1.483 panelRect
+        goldrim ink a1 .511 sub 1.18 a1 .41 sub 1.22 panelRect
+      }for
+      <682330> ink 0 1.719 7.374 1.908 panelRect
+      goldrim ink 0 1.78 7.37 1.819 panelRect
+      1.143 coachWheel 5.98 coachWheel
+      % A louvred engine door and an amber marker identify the trailing end.
+      inkblue ink 6.686 1.182 7.247 1.469 panelRect
+      <b45c3c> ink 1.205 .052 1.443 {/h0 k 6.718 h0 7.201 h0 .023 add panelRect}for
+      flame ink 7.178 1.595 7.334 1.752 panelRect
+      butter ink 7.182 1.607 7.303 1.659 panelRect
+      <bc916c> ink 7.077 1.861 7.47 1.997 panelRect
+    }if
+    % Only the grille and headlamps are culled with the front axle.
+    nose 1.35 gt {g -1.83 nose point tr 973 nose div sz bus u}if
+  }if
+  end} b
+/bus {
+  g -.83 -2.17 tr
+    % The rolled roof corner joins the curved windshield to the side panel.
+    butter ink n .824 .043 m 1.603 .04 1.954 .035 1.966 .113 c
+      1.966 .687 l 1.08 .687 l z f
+    inkblue ink -.24 .48 2.22 1.63 box -.17 1.91 .47 .29 box 1.42 1.91 .47 .29 box
+    butter ink n -.25 1.08 m -.27 .04 -.22 .1 .85 .03 c 2 .04 1.99 .04 1.98 .98 c z f
+    inkblue ink -.13 .22 .85 .72 box .83 .22 .988 .72 box
+    sage ink -.069 .28 .72 .61 box .931 .28 .801 .61 box
+    .04 w <9ec3b3> ink -.021 .75 .36 .34 line .98 .71 1.38 .33 line
+    flame ink -.23 1.09 2.17 .75 box
+    inkblue ink .19 1.22 1.32 .43 box
+    <bd8866> ink .034 w n 1.25 .08 1.61 {.23 exch m 1.2 0 rl}for s
+    butter ink -.24 1.76 2.18 .128 box 0 1.42 .126 disk 1.69 1.42 .126 disk
+    inkblue ink -.42 .64 .23 .32 box 1.91 .64 .23 .32 box
+    <ffb350> ink .01 .21 1.74 {.113 .111 .053 box}for
+    goldrim ink -.25 1.05 2.22 .03 box
+    .013 w inkblue ink 0 .87 .481 .633 line .96 .89 1.46 .61 line
+    <364053> ink .12 .786 .54 .099 box 1.05 .815 .67 .054 box
+    <674237> ink -.15 1.181 2.02 .049 box
+    butter ink .068 w .36 1.256 .888 1.391 line .888 1.391 1.32 1.26 line
+    .85 1.38 .096 disk
+    iron ink -.187 1.564 .25 .146 box 1.61 1.56 .222 .12 box
+    <967d6f> ink -.16 1.759 2.05 .124 box
+    <f6e4b5> ink -.13 1.751 1.983 .055 box -.216 1.13 2.09 .03 box
+    inkblue ink .64 1.719 .421 .188 box butter ink .67 1.747 .357 .124 box
+    g .54 op <ffac36> 0 1.406 .34 flare <ffac36> 1.687 1.408 .34 flare u
+    <fff5a9> ink 0 1.41 .081 disk 1.68 1.417 .08 disk u
+} b
+/goldrim <fac065> d
+/roadster {
+  g 0 t 2098 mul cos 1.66 mul tr
+    % Dark tyres and the bead of light along the polished roof.
+    inkblue ink -151 -65 38 63 box 113 -65 38 63 box -157 -58 313 41 box
+    n -134 -77 m -110 -170 -115 -187 -11 -190 c 95 -195 99 -186 134 -82 c z
+      butter ink f
+    n -118 -89 m -97 -170 -99 -178 -3 -180 c 88 -181 93 -171 114 -91 c z
+      inkblue ink f
+    g n -110 -94 m -98 -157 -91 -175 -6 -174 c 76 -176 84 -169 105 -103 c z cut
+      <2b5164> <13213a> -166 -103 vg
+      g t 1320 mul sin 55 mul 0 tr <5b9598> ink .58 op
+        [-149 -97 -70 -178 -41 -180 -117 -96] p [-95 -96 -5 -180 1 -180 -82 -96] p u
+      inkblue ink -74 -120 38 26 box 38 -120 38 26 box
+    u
+    g n -155 -98 m -116 -123 -73 -116 0 -117 c 77 -117 98 -120 163 -101 c
+      155 -36 l -149 -33 l z cut
+      <55e2bc> <0a635d> -115 -75 vg
+      <163d4b> ink -134 -61 289 27 box
+      g <97ebc2> ink .7 op n -126 -103 m -41 -109 53 -109 124 -102 c
+       12 -96 -24 -94 -126 -103 c f u
+      <133347> ink 2 w [-95 -104 -88 -69 87 -69 97 -109] wire
+    u
+    0 1 1 { pop g
+      n 99 -71 m 102 -107 136 -111 172 -153 c 170 -130 167 -98 163 -64 c 157 -57 131 -56 99 -71 c z
+      <21706d> ink f
+      n 96 -69 m 119 -100 143 -117 172 -152 c 167 -89 150 -57 98 -65 c z <58d6af> ink f
+      <d7ecc2> ink 4 w 101 -79 171 -151 line
+      inkblue ink 137 -88 23 19 ell <f7be78> ink 137 -87 19 16 ell
+      iron ink 137 -88 17 14 ell <fa2b22> ink 137 -90 12 9 ell
+      <ff9773> ink 135 -94 7 2 ell
+      g /Screen .setblendmode .4 op <e62d12> 135 -89 36 flare u
+      u -1 1 sc }for
+    <b6b99e> ink -173 -59 346 24 box <eff3c3> ink -171 -56 343 6 box
+    <515768> ink -175 -48 349 9 box
+    <152138> ink -89 -49 177 8 box -31 -62 62 26 box
+    goldrim ink -24 -58 47 18 box
+    inkblue ink -118 -31 31 11 ell 118 -31 31 11 ell
+    <c1c197> ink 3 w -118 -31 14 6 ring 118 -31 14 6 ring
+    <98d1a0> ink .55 w n 13 { -61 r 13 mul 108 sub m 127 0 rl }repeat s
+    butter ink 0 -84 6 disk 2 w -38 -88 0 -78 line 38 -88 0 -78 line
+    g 90 t mul sin .55 mul .17 add sat op <fff6b4> 89 -179 16 flare u
+  u
+} b
+/plate {
+  /od t 103 mul -35 add d /camx od lane 1.65 add d /look od 3 add slope .715 mul d
+  /persp look -382 mul d
+  <0c657d> <ffdc93> 0 353 vg
+  g persp .19 mul 0 tr
+    butter ink 944 216 114 disk
+    <fff0b3> ink 484 188 892 36 cloud 912 224 1130 19 cloud
+    1536 78 885 19 cloud 201 75 727 23 cloud u
+  g .27 op butter ink .8 w n 0 6 399 {-100 exch m 1820 0 rl}for s u
+  g persp .26 mul 0 tr 1122 srand
+     22 406 537 184 <db6a4b> <b34643> mesa
+     918 422 639 116 <bf5440> <9c3635> mesa
+     457 420 508 174 <c9522d> <982235> mesa
+  u
+  g persp .69 mul 0 tr 1843 srand
+     328 418 416 366 flame iron mesa 131 428 724 218 flame iron mesa
+     1319 432 541 281 roadred <712134> mesa
+     1598 455 666 459 flame <952633> mesa
+     1104 427 180 170 flame iron mesa
+   u
+  g 0 401 1600 556 crop <ffbf66> <b54422> 409 741 vg u
+  g 512 srand <d65a32> ink n -40 454 m -42 9 1660 { /xx k
+    xx 393 xx 1.56 mul sin 5 mul add r 8 mul add l }for 1660 432 l 920 407 l -41 428 l z f u
+  g 2893 srand
+    630 { /depth r 154 mul 46 add od sub 158 div frac 158 mul 2.9 add d
+      /side r 89 mul 39 sub d
+      g side depth point tr /fct 973 depth div d fct sz
+      <b5391e> <ffcc75> r tint
+      0 0 r 2.36 mul .18 add r .09 mul .022 add ell u}repeat
+  u
+  g peach ink -5.1 5.1 stripe butter ink -4.36 4.36 stripe
+    asphalt ink -4.14 4.14 stripe
+    <f8ab4b> ink -.113 -.067 stripe
+    <ffd573> ink .084 .132 stripe
+    inkblue ink 1.22 w
+    -4.1 1.28 4.2 { /xx k g .27 op n xx 187 point m 1 1 124 {356 exch div xx exch point l}for s u}for
+    butter ink -49 9 331 {/j k /zz j od sub d zz 2.16 gt { -4.16 zz point -4.06 zz point
+       -4.06 zz 3.3 add point -4.16 zz 3.3 add point quad} if }for
+  u
+  g 603 srand
+    0 1 62 { /ix k
+       /rel r 13 mul 5.5 add r .5 gt {1}{-1}ifelse mul d
+       /zz r 112 mul od .67 mul sub 112 div frac 106 mul 4.6 add d
+       g rel zz point tr 973 zz div sz <b34026> ink .28 op
+         -.45 .1 .731 .113 ell u
+    }for
+  u
+  g 9929 srand 290 -3 -42 {
+    /j k /sd r .5 gt {1}{-1} ifelse d
+    /size r 1.65 mul .53 add d /rel r 8 mul 5.31 add sd mul d
+    /ylo j rn 2 mul add d
+    g rel ylo prop {size sz sd 1 sc j 5 mod 0 eq {cactus}{brush} ifelse} if u
+  }for u
+  g 187 -12 -45 { /jj k
+    [-1 1] {/sd k g sd 4.65 mul jj prop
+      {inkblue ink -.054 -.93 .117 .94 box butter ink -.06 -.86 .12 .2 box
+        0 0 .56 .041 ell}if u}forall
+  }for u
+  coach
+  g 112 srand inkblue ink 1122 124 -528 7 263 15 flock u
+  % Hero in the right-hand lane, with suspension travel and rolling cast shadow.
+  /gap 6.24 t 229 mul sin 1.15 mul add d
+  g 1.92 gap point tr
+    /scaleCar 7.13 gap div d scaleCar sz
+    g .66 op inkblue ink -11 0 219 28 ell u
+    g 303 srand 64 {
+      /ff r t 4.8 mul add frac d
+      g .25 ff 180 mul sin mul op
+        rn 0 lt {-132}{132}ifelse ff .64 mul 1 add mul rn 53 mul ff mul add
+         ff 170 mul rn ff mul 33 mul add tr
+        goldrim ink .83 w n 0 0 m rn 7 mul ff 40 mul 3 add rl s u
+    }repeat u
+    od 8 add slope look sub -8 mul rot roadster
+  u
+} b

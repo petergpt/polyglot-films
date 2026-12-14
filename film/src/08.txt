@@ -1,0 +1,12 @@
+0.01 For this whole scene,
+1.21 the AI wrote instructions directly for the chip.
+4.13 Even with a C++ helper to draw the shapes,
+6.92 the program ran to over 3,000 lines.
+10.11 Rust gives you the same close control over memory,
+12.75 with a useful safeguard.
+14.67 We tried giving two parts of this program
+16.60 exclusive access to the same picture at once.
+19.60 Rust refused to compile it.
+21.65 We moved one line,
+22.96 so the second had to wait its turn.
+24.94 That passed.

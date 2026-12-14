@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "The Visitor",
+    "description": "A humpback passes the brass porthole as a shoal scatters beneath its fins.",
+    "technique": "A travelling wave bends a sculpted spine, with pleats along the jaw and separate surfaces for each flipper and fluke.",
+    "poster": 49,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "Blue Hour Express",
+    "description": "Steam curls above a porcelain cup as an oncoming train cuts across the snowy valley.",
+    "technique": "Three mountain ranges, branching firs and a second carriage move at different depths as the light in the compartment changes.",
+    "poster": 21,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "Aperture",
+    "description": "Twin roof panels part and a brass telescope turns to follow a blue comet.",
+    "technique": "Linked rotations of the cradle, geared dial and telescope track a trail of luminous particles across a spherical sky.",
+    "poster": 97,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "Blueberry Catch",
+    "description": "A pancake flips above the gas flame and catches a shower of berries, butter and powdered sugar.",
+    "technique": "The skillet lifts on a separate arc as the pancake spins, exposing a second surface with a procedural browning pattern.",
+    "poster": 141,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "The First Service",
+    "description": "Crimson drapes part above the organ and a wave of candlelight runs down the nave.",
+    "technique": "A radial mesh of coloured glass and metal tracery casts shafts of light past the fluted columns.",
+    "poster": 89,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "The Wing Atlas",
+    "description": "A blue swallowtail climbs out of a celestial atlas and leads a flock of golden moths through a circular library.",
+    "technique": "Curved page meshes carry their own ink while a travelling bend moves through each patterned wing.",
+    "poster": 89,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "After Hours",
+    "description": "A record settles onto the platter and the gramophone opens like a flower above a neon bar.",
+    "technique": "The needle swings on a moving pivot while fourteen scalloped sections unfold around the brass horn.",
+    "poster": 138,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "Twelve Bolts",
+    "description": "The steel door swings clear of a gold vault and a ruby crown rises between the bullion stacks.",
+    "technique": "An animated wheel, toothed plate and twelve telescoping bolts precede a hinged door and a rotating lift.",
+    "poster": 132,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "Under Glass",
+    "description": "Rain slips past the greenhouse ribs as a pink bud opens and lifts a cloud of pollen.",
+    "technique": "Each petal grows along an integrated curve with its own opening delay, transverse fold and fine veins.",
+    "poster": 117,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "The Clockmaker’s Solo",
+    "description": "The music box turns as a porcelain dancer sweeps into an arabesque and raises her arms.",
+    "technique": "Fixed lengths connect the jointed figurine to its turntable, with four rippling layers in the skirt.",
+    "poster": 92,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "White Heat",
+    "description": "The crane tips a crucible and a ribbon of molten metal hits the mould in a shower of sparks.",
+    "technique": "Each section of the pour follows the spout at its release time and the moving point of impact launches the sparks.",
+    "poster": 91,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "The Bamboo Clock",
+    "description": "Sliding screens reveal a maple garden where a bamboo tube tips into a koi pond.",
+    "technique": "An inverted camera renders the garden again and the splash distorts its reflection over swimming fish.",
+    "poster": 89,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "The Last Cherry",
+    "description": "A conveyor carries a three-layer cake under a stream of chocolate, twin icing nozzles and a shower of cherries.",
+    "technique": "The turntable spins once under the fixed nozzles as twisted ridges rise on twelve rosettes of cream.",
+    "poster": 142,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "Keeper of the Sun",
+    "description": "A jackal carved from black stone turns between two blazing bowls as shutters part behind its ears.",
+    "technique": "Cross sections define the long muzzle and folded ear surfaces as the gilded head rotates above a jewelled collar.",
+    "poster": 96,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "A Pinch of Dragon",
+    "description": "A hatchling clambers out of a turquoise potion, unfurls its wings and breathes its first plume of fire.",
+    "technique": "Six articulated fingers on each wing draw scalloped membranes through the air while the front claws hold the rim.",
+    "poster": 126,
+    "loop": false
+  }
+]

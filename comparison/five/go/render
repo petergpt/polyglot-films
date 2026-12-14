@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+export GOMAXPROCS=1
+exec .work/go-film "$@"

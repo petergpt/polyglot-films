@@ -1,0 +1,6 @@
+.work/
+.venv/
+node_modules/
+__pycache__/
+*.png
+*.mp4

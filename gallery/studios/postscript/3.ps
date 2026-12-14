@@ -1,0 +1,212 @@
+%!PS
+%%Title: Fire over Göreme
+/blackberry <231b3c> d /wine <522747> d /slate <594263> d
+/ochre <ec753d> d /saffron <ffb24e> d /snow <ffeac0> d /marine <134e70> d /aqua <237fa1> d
+% A projected spherical gores pattern, with a tapered neck at the base.
+/az {dup 0 ge {1 min}{-1 max} ifelse} b
+/ballpt {7 dict begin /pv k /ang k /cang ang cos d
+  /rd pv .36 le
+     {1 pv .36 sub .36 div sq sub 0 max sqrt 176 mul}
+     {pv .36 sub .64 div 90 mul sin 1.72 exp 152 mul 176 exch sub} ifelse d
+  rd ang sin mul 0.99 mul pv 444 mul -522 add cang rd mul .082 mul sub end} b
+/panel {8 dict begin /upper k /lower k /en k /st k
+  /slices upper lower sub 21 mul cvi 1 add d
+  n st lower ballpt m
+    1 1 slices {slices div lower upper 3 -1 roll mix st exch ballpt l}for
+    en upper ballpt l
+    slices 1 sub -1 0 {slices div lower upper 3 -1 roll mix en exch ballpt l}for z end} b
+/balloon {38 dict begin /deco k /flame k /kind k /mag k g tr mag sz
+  /primary [<df342d> <0b5d72> <8f2648> <bf5833> <378d98>] kind get d
+  /second [<fcab35> <ef824c> <ecb051> <fff1cb> <f8d68e>] kind get d
+  /rim [<151f4a> <392443> <511937> <1e4f65> <a83949>] kind get d
+  /spin t 14 mul kind 12 mul add 5 sub d
+  % Basket, suspension and burner.
+  blackberry ink 2.4 w n -25 -81 m -15 -21 l -6 -71 m -9 -18 l
+    25 -81 m 15 -21 l 6 -71 m 9 -18 l -24 -21 m 24 -21 l s
+  g .38 op saffron ink 1.2 w n -24 -79 m -14 -16 l 24 -76 m 14 -19 l s u
+  g 0 -23 tr t 740 mul sin 1.5 mul rot
+    [-23 0 23 0 19 29 -20 29] path z
+    g cut <d68345> <422433> -19 15 hg g .68 op wine ink 1.1 w -24 -4 47 36 17 5 hatch
+       saffron ink .5 op -25 -4 50 36 -17 4 hatch u u
+    blackberry ink 4 w n -22 0 m -18 27 l 18 27 l 22 0 l z s
+    -26 -3 52 6 box
+    -2 -14 4 12 box 1 -15 4 disk 8 -12 3 disk 6 -10 5 8 box
+    <e19c4f> ink -24 0 39 1.5 box -17 8 35 2 box -19 18 36 1 box
+  u
+  g flame .05 gt {
+    flame op n -3 -43 m -1 -61 -17 -66 0 -103 c 14 -69 1 -57 3 -43 c z
+    saffron ink f snow ink 0 -55 4 13 ell
+    <f7761a> 0 -62 54 flare
+  } if u
+  blackberry ink -6 -45 12 4 box
+  % Longitude rotates continuously. Hidden panels are culled at the limb.
+  -90 90 0 1 panel primary ink f
+  /lim deco {16}{26} ifelse d
+  -180 lim 175 { /pos k /lo pos spin add -90 max d /hi pos spin add lim add 90 min d
+    /altern pos 180 add lim div round cvi 2 mod 0 eq d
+    lo hi lt {
+      /stripe altern {primary}{second}ifelse d
+      /amt lo hi add .5 mul -29 add sin 1 add .5 mul d
+      stripe blackberry amt .78 mul .04 add tint
+      lo hi 0 1 panel f
+      g deco {
+        /mid hi lo add .5 mul d
+        /foil rim blackberry amt .52 mul cross d
+        foil ink lo hi .06 .139 panel f lo hi .64 .853 panel f
+        snow ink lo hi .151 .169 panel f lo hi .61 .623 panel f
+        lo hi .784 .796 panel f
+        second snow .4 tint lo hi .868 .88 panel f
+        /gem altern {snow}{primary}ifelse d
+        n lo .699 ballpt m mid .643 ballpt l hi .699 ballpt l mid .757 ballpt l z
+        gem blackberry amt .57 mul tint f
+        n lo .302 ballpt m mid .247 ballpt l hi .302 ballpt l mid .466 ballpt l z
+        foil ink f
+        n lo .326 ballpt m mid .469 ballpt l hi .326 ballpt l mid .584 ballpt l z
+        gem blackberry amt .27 mul tint f
+        n lo .173 ballpt m mid .253 ballpt l hi .173 ballpt l z
+        rim ink f
+        g .48 op snow ink 1.05 w lo lo 0 .93 panel s u
+        g .35 op blackberry ink 2 w hi hi 0 .965 panel s u
+        g .29 op snow ink 1 w n
+          .198 .032 .92 { /tv k lo tv ballpt m hi tv ballpt l }for s u
+      }{
+        .49 op rim ink lo hi .53 .66 panel f
+        .36 op snow ink lo hi .24 .29 panel f
+      }ifelse u
+    } if
+  }for
+  g -90 90 0 1 panel cut
+    g .55 op <ffb040> -137 -432 233 flare u
+    g /Multiply .setblendmode .71 op <ffffff> <47233f> [-34 -357 52 -34 -357 321] wash u
+    g flame .96 mul op <ff731e> 0 -184 264 flare
+     flame op <ffd542> 0 -116 140 flare u
+    deco {g .21 op blackberry ink 1.2 w -86 16 83 { dup 0 1 panel s }for u}if
+  u
+  deco {g flame .79 mul .19 add op <ff9700> 0 -76 77 flare u}if
+  [-24 -71 24 -71 22 -59 -22 -59] blackberry ink p
+  <be714a> ink -14 -68 19 2 box
+  u end} b
+/balltrace {8 dict begin /period k /phase k
+  /tt t period mul phase add frac d
+  0 .082 tt tween .44 .224 tt tween mul .89 t 7198 mul sin .095 mul add mul end} b
+% Split ash beds cut by water. Caves are arched holes cut in several irregular rows.
+/spire {12 dict begin /back k /rs k /vscale k /hscale k g tr hscale vscale sc
+  n -93 12 m -39 -26 -27 -121 -19 -153 c -19 -173 -11 -190 1 -211 c
+    17 -186 16 -155 22 -138 c 32 -109 31 -41 89 12 c z
+  g cut rs back .35 tint -102 -235 200 276 box
+    back ink [-6 -222 4 -133 2 -159 12 -108 16 -48 27 -13 8 -44 28 22 108 43 91 -179] p
+    rs ink [-6 -218 -8 -144 -14 -126 -16 -86 -24 -91 -41 -20 -18 -54 -31 17 -86 25 -65 -147] p
+    hscale .97 gt {
+    g rs ink .44 op 1.12 w n 34 { /sy r 200 mul -215 add d -47 sy m r 51 mul 56 add rn 6 mul rl} repeat s u
+    g back ink .38 op 1.4 w n 24 { /sx r 70 mul 35 sub d
+      sx r 143 mul 170 sub m sx .22 mul r 61 mul rl}repeat s u
+    } if
+    0 1 hscale .98 gt {3}{1}ifelse { /j k /yy j 24 mul -113 add d
+       -12 hscale .98 gt {15}{20}ifelse 21 { /xx k
+        g xx yy tr
+          n -4 8 m -4 -1 l -4 -7 4 -7 4 -1 c 4 8 l z blackberry ink f
+          r .38 lt {saffron ink -3 -1 4 6 box} if
+        u
+      }for
+    }for
+  u
+  g 0 -188 tr n -25 -2 m -13 -12 -3 -30 1 -26 c 14 -18 19 -9 24 -1 c
+    18 6 9 9 -4 6 c -14 3 -17 0 -25 -2 c z back ink f
+    rs ink [-23 -3 -5 -24 -1 -19 -7 -10 1 -13 -5 -4] p u
+  u end} b
+/house {8 dict begin /mag k /light k g tr mag sz
+  light blackberry .36 tint -27 -22 59 87 box
+  light blackberry .55 tint 6 -18 27 81 box
+  light ink -27 -38 33 38 box
+  light blackberry .45 tint 6 -38 26 38 box
+  wine ink -28 -41 61 4 box
+  snow ink -27 -42 34 2 box
+  -23 9 0 { /dx k blackberry ink dx -31 4 7 box
+   r .5 gt {saffron ink dx -30 3 6 box}if}for
+  blackberry ink 14 -32 9 10 box -12 -16 10 16 box
+  saffron ink 15 -29 3 7 box 20 -30 2 8 box
+  29 -48 3 11 box
+  u end} b
+/valley {14 dict begin /bk k /mn k /offset k /h k /pn k
+  g pn t mul neg 0 tr
+  /topo {dup .44 mul offset add sin 21 mul exch .12 mul offset add sin 73 mul add h add} d
+  n -69 1070 m -69 7 2310 { dup topo r 12 mul add l}for 2310 1089 l z
+  mn ink f
+  g .54 op bk ink 1.3 w n
+    360 { /hx r 2320 mul d hx hx topo r 190 mul add m r 14 mul 3 sub r 38 mul rl} repeat s u
+  -42 56 1925 { /xx k xx xx topo 17 add .46 r .53 mul add .2 r .46 mul add mn bk spire}for
+  g .29 op <ef9966> ink n -48 911 m -48 11 2310 { dup topo 40 add l }for
+    2321 1037 l z f u u end} b
+/plate {
+  <15275b> <d56761> 12 346 vg
+  g 0 346 1600 557 crop <d56761> <ffca82> 346 480 vg u
+  g .85 op <ff9a3b> 997 489 656 flare u
+  g .49 op snow ink
+    202 { /xx r 1600 mul d /yy r 201 mul d
+      xx yy r 1.69 mul .15 add t 390 mul xx add sin .25 mul add .2 max disk}repeat u
+  g .43 op <f99264> ink t 113 mul neg 0 tr
+    30 { r 1741 mul r 196 mul 204 add r 388 mul 160 add r 18 mul 3 add cloud} repeat u
+  g t -23 mul 0 tr <8f4e69> ink
+    [-55 631 -25 482 183 381 229 408 287 421 340 436 421 410 571 325 591 313
+    619 309 661 333 699 342 768 382 901 408 1088 432 1218 403 1474 343 1843 429 1763 681] p
+    <fbafa0> ink [462 385 571 324 591 313 618 308 652 331 582 320 541 342 556 327] p
+    <a55a70> ink [319 522 637 344 579 408 629 385 582 452 924 480 949 539] p u
+  1104 srand
+  0 1 14 { /ii k
+    28 ii 117 mul add rn 37 mul add t 24 mul add
+    r 347 mul 155 add t r 62 mul 29 add mul sub
+    .062 r .157 mul add ii 5 mod r 1.25 balltrace false balloon
+  }for
+  46 527 81 <bb6a68> <8b4f68> valley
+  g .56 op <ffb842> 1007 473 377 flare u
+  822 t 99 mul add 424 t 126 mul sub .353 1 .62 1.33 balltrace true balloon
+  1468 t 71 mul sub 357 t 115 mul sub .443 4 .32 1.69 balltrace true balloon
+  98 669 216 <91485b> <713958> valley
+  g 137 t mul neg 0 tr
+    g <542448> ink [-64 674 160 712 571 755 827 829 1021 623 1339 532
+      1450 561 1683 637 1820 610 1830 966 -60 966] p u
+    0 1 36 {/ii k /xx ii 54 mul 20 add d
+      xx 674 xx .47 mul sin 34 mul add r 53 mul add
+      <da7f58> <5b3758> r cross r .61 mul .5 add house}for
+    1269 694 3.7 1.39 <ec8050> <5a2b47> spire
+    1357 638 2.36 1.49 <e6915c> <713753> spire
+    1185 644 2.1 .93 <dd8049> <8f4754> spire
+    1404 680 2.3 .94 <d76240> <753553> spire
+    1366 701 1.42 .80 <cf6750> <652c4c> spire
+    g 1576 678 tr
+      <a34c54> ink [-130 -20 62 -20 60 139 -129 139] p
+      <4c284b> ink -130 -17 193 6 box -130 -25 193 4 box
+      n -105 -25 m -103 -89 -41 -82 -24 -122 c -11 -87 52 -89 53 -26 c z <402143> ink f
+      n -101 -26 m -101 -81 -62 -74 -26 -113 c -40 -81 -66 -86 -69 -26 c z <975763> ink f
+      <f8c175> ink -27 -139 3 28 box -26 -130 3 disk
+      <b14b43> ink 61 -155 31 205 box <522346> ink 72 -155 21 215 box
+      <451c3e> ink 57 -163 40 13 box 61 -176 33 17 box
+       [61 -176 77 -235 93 -176] p
+      saffron ink 64 -172 4 7 box 73 -172 4 7 box 77 -237 1 10 box
+      -113 22 32 { /xx k wine ink xx -6 13 27 box saffron ink xx 3 add -3 5 13 box }for
+   u
+   g 742 srand
+      0 1 86 { /ii k /xx 799 r 918 mul add d /jj xx 1266 sub 452 div sq 1 min d
+       xx 606 jj 185 mul add ii 1.75 mul add r 85 mul add
+       <fc9968> <693c59> r cross 1 r .62 mul add house }for u
+  u
+  3 srand
+  g 14 1 24 { /xx exch 48 mul d xx 861 rn 58 mul add .86 rn .21 mul add .52 rn .11 mul add
+    <d9795b> <482648> spire}for u
+  g 206 t mul neg 0 tr
+    <4b2140> ink -9 823 2153 623 box
+    320 23 832 { /sx k g sx 849 tr blackberry ink 0 -60 r 71 mul sub 10 r 9 mul add 102 ell u}for
+    -90 50 1958 { /xx k xx 845 xx .34 mul sin 61 mul add r 61 mul add
+      <ce7b4d> <452545> r cross r .95 mul 1.17 add house} for
+    12 878 2.3 1.78 <c76b58> <422844> spire
+    243 982 4 2.06 <8e444d> <3b213f> spire
+    434 948 1.31 1.21 <b96150> <3c2541> spire
+    1760 1022 3.18 1.84 <82424b> <321d3a> spire
+  u
+  986 t 287 mul add 559 t 345 mul sub .622 2 .013 1.07 balltrace true balloon
+  181 t 32 mul add 398 t 269 mul sub .61 3 .45 1.16 balltrace true balloon
+  /heat .86 1.73 balltrace d
+  g 469 t 173 mul add 966 394 t .13 mul .87 t ease mul add mul sub tr
+    t 370 mul cos 2.4 mul rot 0 0 1.45 t .411 mul sub 0 heat true balloon u
+  g 201 srand blackberry ink 121 720 694 9 162 12 flock u
+} b

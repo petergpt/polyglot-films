@@ -1,0 +1,282 @@
+%!PS
+%%Title: The Cloud Line | Western mountain locomotive
+/driver {6 dict begin /xc k
+  g xc 1.019 1.062 side
+    oil ink 0 0 1.019 disk <829e98> ink 0 0 .996 disk
+    navy ink 0 0 .956 disk amber ink 0 0 .909 disk
+    paint ink 0 0 .861 disk oil ink 0 0 .772 disk
+    g spin rot
+      n 10 {-.83 0 m .83 0 l 18 rot}repeat ruby ink .083 w s
+      n 10 {-.84 -.015 m .84 -.013 l 18 rot}repeat paint ink .041 w s
+      [ -.276 -.703 -.41 -.593 -.667 -.362 -.746 -.058 -.536 -.146 -.238 -.415] brass ink p
+      <b73829> ink n -.741 .071 m -.237 .046 -.237 -.053 -.741 -.086 c f
+      ruby ink 0 0 .279 disk brass ink 0 0 .218 disk
+      cream ink .015 -.04 .163 disk navy ink 0 0 .134 disk
+      gold ink .52 0 .199 disk
+    u
+    g 0 -.009 tr .033 w cream ink n 0 0 .989 183 302 arc s u
+  u end} b
+/running {
+  /spin pace 1.019 div 57.2957795 mul d
+  /xc spin cos .531 mul d /yc 1.019 spin sin .531 mul sub d
+  oil ink 7.292 .782 17.083 1.842 .917 panel
+  15.213 .954 .551 rotor 16.549 .954 .551 rotor
+  navy ink 14.448 .493 17.089 .701 1.038 panel
+  15.213 .54 1.089 .091 axisHub
+  16.549 .54 1.089 .091 axisHub
+  [8.911 11.129 13.347] {driver}forall
+  % Slide crosshead and coupling rods share the actual rotating crank pins.
+  oil ink 14.26 .556 16.033 1.427 1.409 panel
+  <345773> ink 14.31 .923 15.957 1.347 1.428 panel
+  <78928c> ink 14.31 1.28 15.957 1.32 1.434 panel
+  [14.36 14.56 15.71 15.9] { /x0 k
+    brass ink x0 .61 x0 .055 add 1.37 1.443 panel }forall
+  oil ink 14.79 xc add 1.023 1.26 11.129 xc add yc 1.23 .19 pipe
+  <96a49a> ink 11.129 xc add yc 1.273 14.79 xc add 1.023 1.273 .138 pipe
+  cream ink 11.129 xc add yc .043 add 1.275 14.79 xc add 1.066 1.275 .024 pipe
+  <baa884> ink 8.911 xc add yc 13.347 xc add yc .154 add 1.331 panel
+  <f4e1a5> ink 8.911 xc add yc .124 add 13.347 xc add yc .152 add 1.331 panel
+  [8.911 11.129 13.347] {xc add yc .071 add 1.36 .172 axisHub}forall
+  brass ink 10.023 xc add yc .06 add 1.391 13.603 xc add 1.39 1.428 .063 pipe
+  gold ink 14.79 xc add 1.023 1.265 15.764 1.023 1.265 .085 pipe
+  14.79 xc add 1.023 1.353 .139 axisHub
+} b
+/axisHub {g 4 1 roll side sz
+   navy ink 0 0 1 disk gold ink 0 0 .76 disk ironbright ink 0 0 .45 disk
+   cream ink .046 -.33 .27 disk u} b
+/ironbright <54949a> d
+/metalBands [
+  <eab662> <bfd3ba> <578391> <386579> <254963> <1b3752>
+  <17314f> <152a45> <162842> <162940> <13263c> <0e1b30>
+  <0d182b> <101c30> <0d1627> <0c1423> <0e1c2d> <051323>
+] d
+/barrel {10 dict begin /mid k /r0 k /x1 k /x0 k
+  0 1 17 {
+    /ii k /a0 ii 10 mul d /a1 a0 10.6 add d
+    /z0 a0 sin r0 mul d /z1 a1 sin r0 mul d
+    /h0 a0 cos r0 mul mid add d /h1 a1 cos r0 mul mid add d
+    metalBands ii get ink
+    n x0 h0 z0 M x1 h0 z0 L x1 h1 z1 L x0 h1 z1 L z f
+  }for
+  x0 .701 x1 { /xx0 k
+    navy ink n 0 15 180 { /a0 k xx0 a0 cos r0 mul mid add a0 sin r0 mul
+      a0 0 eq {M}{L}ifelse }for scaleAt .022 mul w s
+  }for end} b
+/hoop {6 dict begin /thick k /rad k /xc k
+  n 0 10 180 { /a0 k xc a0 cos rad mul 2.737 add a0 sin rad mul a0 0 eq {M}{L}ifelse }for
+  brass ink scaleAt thick mul w s
+  n 0 10 120 { /a0 k xc thick .281 mul add a0 cos rad mul 2.737 add a0 sin rad mul
+     a0 0 eq {M}{L}ifelse }for
+  cream ink scaleAt thick .28 mul mul w s end} b
+/cowcatcher {
+  % Open bars taper to a projecting steel prow, with a red buffer beam.
+  navy ink n 16.87 1.109 1.38 M 17.334 .244 1.475 L 18.232 .197 0 L
+    17.334 .244 -1.475 L 16.87 1.109 -1.38 L z f
+  -7 1 7 { /i0 k /z0 i0 .207 mul d
+    paint ink 16.88 1.111 z0 18.232 z0 abs .631 mul sub .237 z0 .091 pipe
+    gold ink 16.894 1.116 z0 18.239 z0 abs .631 mul sub .25 z0 .018 pipe
+  }for
+  ruby ink 17.338 .229 1.47 18.232 .201 0 .165 pipe
+  17.338 .229 -1.47 18.232 .201 0 .166 pipe
+  navy ink 16.744 .91 17.294 1.332 1.55 panel
+  shadow ink -1.59 .943 1.59 1.463 17.31 endwall
+  paint ink -1.59 1.068 1.59 1.449 17.328 endwall
+  gold ink 16.801 -1.615 17.36 1.62 1.462 deck
+  [-1.11 1.11] { /z0 k
+    oil ink 17.283 1.198 z0 17.658 1.198 z0 .216 pipe
+    g 17.67 1.204 z0 screen
+      navy ink 0 0 .168 .186 ell blue ink -.015 -.071 .124 .048 ell
+    u
+  }forall
+} b
+/smokebox {
+  % The face of the pressure vessel is visible only after we overtake it.
+  X dist si mul cp mul add 16.81 gt {
+    navy ink n 0 6 360 {
+      /ang0 k 16.804 ang0 cos 1.143 mul 2.737 add ang0 sin 1.143 mul
+      ang0 0 eq {M}{L}ifelse
+    }for z f
+    g 16.804 2.737 0 fore
+      navy ink 0 0 1.133 disk
+      brass ink 0 0 1.08 disk cream ink 0 0 1.034 disk
+      oil ink 0 0 1.006 disk
+      <1c4359> ink 0 -.059 .919 disk
+      <10233a> ink 0 .039 .894 disk
+      g 24 { 0 -.94 .036 bolt 15 rot }repeat u
+      <427181> ink n .061 w 0 -.03 .815 217 306 arc s
+      oil ink 0 0 .694 disk enamel ink 0 -.034 .654 disk
+      brass ink -.853 -.105 1.72 .198 .064 rr
+      gold ink -.833 -.105 1.683 .047 box
+      oil ink 0 0 .401 disk gold ink 0 0 .347 disk ruby ink 0 0 .277 disk
+      paint ink -.025 -.027 .238 disk cream ink -.052 -.148 .082 .028 ell
+      [-1 1] {g 1 sc
+        brass ink -.964 -.508 .427 .138 .037 rr
+        gold ink -.921 -.491 .315 .024 box
+        navy ink -.682 -.442 .043 disk u}forall
+    u
+  }if
+  % A low sun catches the cut glass of the headlamp.
+  g 16.81 3.571 0 screen
+    oil ink -.111 -.208 .227 .49 box
+    brass ink -.172 -.077 .421 .321 .061 rr
+    g .3 .96 yaw 40 div sat mix 1 sc
+      navy ink 0 0 .22 disk brass ink 0 0 .191 disk
+      gold ink 0 0 .174 disk cream ink 0 0 .146 disk glint ink 0 0 .109 disk
+      g .53 op glint ink 4 {
+        n -.03 0 m 0 -.622 l .03 0 l z f 90 rot
+      }repeat u
+    u
+    .37 yaw 53 div .46 mul add op <ff7a16> 0 0 .82 flare
+  u
+} b
+/dome {6 dict begin /cl k /s0 k
+  g 3.705 0 screen s0 sz
+    n -.379 .06 m -.351 -.161 -.416 -.493 -.282 -.619 c
+      -.199 -.713 .168 -.708 .281 -.625 c .386 -.526 .334 -.221 .391 .045 c z cut
+    <161d31> cl -.399 -.023 hg
+    <f8d080> ink .101 -.72 .067 .813 box amber ink .178 -.677 .054 .77 box
+    brass ink -.421 -.209 .877 .087 box gold ink -.422 -.209 .882 .024 box
+  u end} b
+/engine {
+  running
+  oil ink 7.39 1.237 10.183 3.771 1.443 panel
+  paint ink 7.41 1.965 10.169 4.008 1.472 panel
+  ruby ink 7.41 1.337 10.169 2.395 1.495 panel
+  gold ink 7.405 2.391 10.15 2.459 1.498 panel
+  navy ink -1.467 1.714 1.491 4.139 10.143 endwall
+  g 8.866 3.274 1.484 side
+    shadow ink -1.31 .88 2.55 .302 .034 rr gold ink .017 w n -1.264 .912 2.463 .24 .034 rounded s
+    [-1.263 -.011 1.163]{ /xx0 k
+      shadow ink xx0 -.661 .037 1.447 box
+      -.571 .217 .78 {xx0 exch .025 bolt}for
+    }forall
+    2 { g
+      brass ink .083 -.619 1.011 1.113 .166 rr
+      cream ink .124 -.58 .924 1.019 .106 rr
+      navy ink .141 -.545 .895 .978 .082 rr
+      <356780> ink .161 -.509 .856 .899 .06 rr
+      g <bcd7bd> ink .53 op [.214 .27 .579 -.491 .824 -.498 .469 .246] p u
+      oil ink .171 .087 .865 .307 box
+      .061 w gold ink .546 -.515 .546 .403 line
+    u -1 1 sc }repeat
+  u
+  Y dist sp mul add 4.18 gt {<37657b> ink 7.033 -1.81 10.56 1.784 4.184 deck}if
+  navy ink 7.033 3.949 10.56 4.184 1.795 panel
+  gold ink 7.033 4.138 10.56 4.19 1.809 panel
+  Y dist sp mul add 4.18 gt {<7a958f> ink 7.152 -.65 10.401 .609 4.285 deck
+  navy ink -.65 4.166 .61 4.288 10.401 endwall}if
+  10.17 16.803 1.142 2.737 barrel
+  10.337 .247 16.73 {/xp k
+    g xp 2.069 .957 side 0 0 .031 bolt u
+  }for
+  g .31 op cream ink 10.196 3.635 .72 16.629 3.635 .72 .013 pipe u
+  [10.44 11.636 13.03 14.417 15.383 16.542] {1.15 .128 hoop}forall
+  % Copper steam pipes, braced by small brass clips.
+  oil ink 10.115 2.599 1.209 16.403 2.599 1.209 .105 pipe
+  brass ink 10.115 2.626 1.221 16.403 2.626 1.221 .061 pipe
+  cream ink 10.115 2.641 1.225 16.403 2.641 1.225 .016 pipe
+  10.57 .46 16.42 {/xx0 k
+    gold ink xx0 2.592 1.228 xx0 2.704 1.127 .039 pipe
+  }for
+  gold ink 10.096 2.997 1.001 14.99 2.997 1.001 .045 pipe
+  navy ink 10.158 1.696 16.782 1.916 1.358 panel
+  amber ink 10.158 1.821 16.782 1.929 1.384 panel
+  gold ink 10.158 1.938 16.782 1.968 1.394 panel
+  11.357 1.13 paint dome 13.163 .842 brass dome
+  g 10.786 3.92 .58 screen
+    oil ink -.061 -.53 .122 .522 box
+    brass ink -.137 -.511 .274 .409 .058 rr
+    gold ink -.096 -.479 .069 .319 box
+    cream ink -.173 -.517 .341 .043 box
+  u
+  g 15.455 3.735 0 screen
+    navy ink [-.437 0 -.323 -.157 -.285 -.84 -.524 -1.03 .518 -1.03 .286 -.84 .328 -.15 .424 0] p
+    <275068> ink [-.309 -.027 -.258 -.931 -.069 -.959 -.097 0] p
+    brass ink .201 -.841 .048 .742 box
+    brass ink -.527 -1.132 1.055 .144 box
+    gold ink -.527 -1.139 1.055 .052 box
+    navy ink 0 -1.123 .528 .091 ell
+    <080e1a> ink 0 -1.121 .439 .056 ell
+    amber ink -.387 -.243 .775 .109 box cream ink -.385 -.237 .771 .023 box
+  u
+  cowcatcher smokebox
+} b
+% Exhaust is a sequence of expanding lobes. Each one retains its world
+% position and spin after release, lifted and dispersed by the slipstream.
+/steamShape {
+  n -1.43 .216 m -1.73 -.167 -1.21 -.395 -.881 -.43 c
+    -1.12 -.616 -.62 -.92 -.311 -.725 c
+    -.155 -1.008 .51 -1.012 .645 -.721 c
+    .924 -.749 1.123 -.57 1.084 -.324 c
+    1.62 -.221 1.374 .31 1.096 .393 c
+    1.174 .642 .533 .889 .327 .7 c
+    -.096 1.055 -.859 .728 -.901 .567 c
+    -1.28 .736 -1.576 .56 -1.43 .216 c z f
+} b
+/plume {19 dict begin g 624 srand
+  rrand
+  % A continuous hot jet bridges successive exhaust strokes at the lip.
+  g 15.455 4.85 0 screen
+    fr 36 mul sin 4.6 mul rot
+    <b6c4af> ink n -.199 .024 m -.278 -.468 -.669 -.41 -.622 -.767 c
+      -.238 -1.11 .43 -.49 .304 .053 c z f
+    <f6eac9> ink n -.096 .037 m -.061 -.411 -.519 -.272 -.473 -.675 c
+      -.226 -.897 .297 -.547 .234 .038 c z f
+    .71 op <fffdd8> ink .021 w n 8 {
+      r .238 mul .069 sub .016 m -.013 -.226 -.211 -.339 -.184 -.558 c
+    }repeat s
+  u
+  srand
+  -110 2 144 { /birth k /age0 fr birth sub d
+    /delta rn .27 mul d /rot0 rn 34 mul d /seed0 rn d
+    age0 0 ge age0 96 lt and {
+      /mag age0 7 div 1 add d
+      /stretch 1 1 mag div sub d
+      /pX 15.455 age0 .415 mul sub stretch 1.92 mul add d
+      /pH 4.914 stretch 2.031 mul add age0 .033 mul add
+        age0 9 mul fr 4 mul sub sin stretch mul .46 mul add
+        delta stretch mul add d
+      /diam .271 stretch .893 delta add mul add age0 .018 mul add d
+      g pX pH .102 screen
+        diam sz rot0 age0 seed0 mul 1.13 mul add rot
+        /alpha0 96 54 age0 tween d
+        alpha0 op <518588> ink steamShape
+        0 -.132 tr .94 sz
+        <95b4ab> ink steamShape
+        -.033 -.187 tr 1.02 .883 sc
+        <e1dabc> ink steamShape
+        .059 -.193 tr .936 .811 sc
+        <fff3c8> ink steamShape
+        g .32 alpha0 mul op <da8544> ink
+          n -.879 -.077 m -.497 -.427 .13 -.36 .239 -.269 c
+          -.357 -.38 -.691 -.202 -.879 -.077 c f
+        u
+        g -.22 -.17 tr fr .78 mul birth 1.91 mul sub rot
+          n -.44 .12 m -.37 .537 .271 .676 .585 .195 c
+           .308 .348 .006 .271 -.051 -.108 c -.132 .137 -.006 .364 .221 .415 c
+           -.041 .51 -.339 .414 -.44 .12 c
+          <e8ddb9> ink f
+        u
+      u
+    }if
+  }for
+  % A short pressure release from the brass whistle.
+  g 8810 srand 0 1 60 {
+    /idx k /age0 fr 54 sub idx .211 mul sub d
+    /dx rn d /spurt r .7 mul 1 add d
+    age0 0 gt age0 19 lt and {
+      g 10.786 age0 dup mul .0191 mul sub dx .111 mul add
+        4.42 age0 spurt mul .205 mul add .628 screen
+        19 6 age0 tween .9 mul op <fff7da> ink
+        .105 age0 .034 mul add sz steamShape
+      u
+    }if
+  }for u u end} b
+/valves {11 dict begin g 6723 srand
+  -17 3 145 { /birth k /age0 fr birth sub d /dx rn d /dy r d
+    age0 0 ge age0 16 lt and {
+      g 15.9 age0 .354 mul sub .79 age0 .053 mul sub dy .46 mul add 1.52 screen
+        .093 age0 .025 mul add sz 1.69 1 sc
+        16 2 age0 tween .7 mul op <d5e2cf> ink steamShape u
+    }if
+  }for u end} b

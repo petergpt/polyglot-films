@@ -1,0 +1,47 @@
+%!PS-Adobe-3.0
+%%Title: The Stone Breath | stereo PCM press
+%%LanguageLevel: 3
+%%EndComments
+/b {bind def} bind def
+/d {def} b /k {exch def} b
+/rate 48000 d /chunk 12000 d /frames 384000 d
+/tick {rate mul round cvi} b
+/hzStep {360 mul rate div} b % oscillator step in PostScript degrees
+/unit {0 max 1 min} b
+/slope {dup dup mul exch 2 mul 3 exch sub mul} b
+/ramp {/xRamp k /endRamp k /startRamp k
+    xRamp startRamp sub endRamp startRamp sub div unit slope} b
+/decay {neg 2.71828183 exch exp} b
+/rnd {rand 2147483647 div} b
+/noise {rand 1073741824 div 1 sub} b
+/zeros {dup array exch 1 sub 0 1 3 -1 roll {1 index exch 0.0 put}for} b
+/channel {[32 {chunk zeros} repeat]} b
+/left channel d /right channel d
+% Simultaneous sources accumulate in the same pair of floating-point buses.
+/addStereo { /vR k /vL k
+  /bk 1 index chunk idiv d /sx exch chunk mod d
+  left bk get dup sx get vL add sx exch put
+  right bk get dup sx get vR add sx exch put
+} b
+/issue {24 dict begin
+  count 0 ne {(unbalanced sample stack) print stack stop}if
+  % A gentle DC blocker, then one constant gain for both channels.
+  /meanL 0 d /meanR 0 d /peak .000001 d
+  0 1 31 { /block k /L left block get d /R right block get d
+    0 1 chunk 1 sub { /j k
+      /x L j get meanL sub d /meanL meanL x .0012 mul add d
+      /y R j get meanR sub d /meanR meanR y .0012 mul add d
+      /peak peak x abs max y abs max d
+      L j x put R j y put
+    }for
+  }for
+  /gain 24440 peak div d
+  /out (%stdout) (w) file d /bytes chunk 4 mul string d
+  0 1 31 { /block k /L left block get d /R right block get d
+    0 1 chunk 1 sub { /j k /off j 4 mul d
+      /x L j get gain mul round cvi d /y R j get gain mul round cvi d
+      bytes off x 255 and put bytes off 1 add x -8 bitshift 255 and put
+      bytes off 2 add y 255 and put bytes off 3 add y -8 bitshift 255 and put
+    }for out bytes writestring
+  }for
+  out flushfile end} b

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "The Snowline",
+    "description": "A brass-trimmed engine draws a string of warm carriages from a mountain tunnel across a snowy viaduct.",
+    "technique": "Wheel angle drives the connecting rods as each carriage follows the tangent of a curved track.",
+    "poster": 50,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "The Cherry Shift",
+    "description": "A copper nozzle pipes buttercream while a second arm sets a cherry on each passing cupcake.",
+    "technique": "The nozzle traces a narrowing helix that generates the fluted icing as a Geneva-style conveyor indexes the plates.",
+    "poster": 31,
+    "loop": true
+  },
+  {
+    "id": 3,
+    "title": "Pressure Lock",
+    "description": "A yellow submersible descends through a shoal to meet the jaws of a research pod.",
+    "technique": "Both couplers share an axis, and the closing clamps trigger green beacons and a burst of bubbles.",
+    "poster": 72,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "Six on the Dot",
+    "description": "A carved blue bird comes out to call the hour and sets two brass bells swinging.",
+    "technique": "A shared cam curve times the bill, wing strokes, crest and bells while the chassis slides through a working pair of doors.",
+    "poster": 65,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "The Tin Cavalry",
+    "description": "The drawbridge comes down for a procession of helmeted riders on wind-up horses.",
+    "technique": "Axle rotation rocks the horses and drives their hooves as a tracking camera moves from the battlements to wheel height.",
+    "poster": 122,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "Last Tile",
+    "description": "A striped marble rolls down a brass spiral and sets off a dozen dominoes and a confetti horn.",
+    "technique": "A backwards contact solve limits the angle of each domino against the next tile before the last one hits the plunger.",
+    "poster": 89,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "The Whale District",
+    "description": "A flying whale ferries a lighthouse and a tiny neighbourhood through a fleet of hot-air balloons.",
+    "technique": "A travelling wave bends the whale’s body and flukes while the houses ride a rigid deck above its back.",
+    "poster": 59,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "Last Ride",
+    "description": "A black swan rises among ivory birds as the carousel and distant fairground wheels turn.",
+    "technique": "The paired mounts and striped canopy repeat after half a turn, with each swan following its own pole cam.",
+    "poster": 71,
+    "loop": true
+  },
+  {
+    "id": 9,
+    "title": "Right of Way",
+    "description": "Traffic waits while a swing bridge folds against the quay to let a cargo tug through.",
+    "technique": "The deck turns around a single off-centre pier, with both barriers and vehicle queues timed to its clearance.",
+    "poster": 29,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "Totality",
+    "description": "A geared moon crosses a gilded sun, briefly dimming the whole orrery.",
+    "technique": "The boom height and camera angle align the projected disks, leaving a corona around the cratered moon.",
+    "poster": 77,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "The Blue Seam",
+    "description": "A mine crane grips a glowing crystal, swings it over the rails and drops it into a waiting skip.",
+    "technique": "The grab and its cargo share one lift curve until release, when a short fall and damped bounce take over.",
+    "poster": 74,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "One Drop",
+    "description": "A single drop wakes a greenhouse planter and a bee arrives as the flower opens.",
+    "technique": "Curved double-sided petals unfold in four staggered rings above an extending Bézier stem.",
+    "poster": 120,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "Red Rock Run",
+    "description": "A rally truck bursts out of the dust and clears a red sandstone gorge.",
+    "technique": "The take-off and landing slopes meet a parabola, with wheel heights solved at both axles and a damped suspension kick on touchdown.",
+    "poster": 73,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "The Brass Section",
+    "description": "Three tin musicians trade beats on a rainbow vibraphone, a miniature drum kit and a pleated accordion.",
+    "technique": "The mallets pivot about moving wrists to strike specific keys, while each bellows fold follows the distance between the hands.",
+    "poster": 69,
+    "loop": true
+  },
+  {
+    "id": 15,
+    "title": "The Wishing Pearl",
+    "description": "A jade dragon sends a pearl soaring over the lanterns, and the sky fills with fireworks.",
+    "technique": "The carved collars advance in equal lengths along a travelling wave, and a spark released from the moving jaw sets off four ballistic bursts.",
+    "poster": 130,
+    "loop": false
+  }
+]

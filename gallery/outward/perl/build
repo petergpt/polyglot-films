@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+cc -O3 -Wno-compound-token-split-by-macro -fno-strict-aliasing -ffast-math -bundle -undefined dynamic_lookup $(perl -MExtUtils::Embed -e ccopts) $(pkg-config --cflags cairo) Pigment.c -o ".work/Pigment.$$.bundle" $(pkg-config --libs cairo)
+mv ".work/Pigment.$$.bundle" .work/Pigment.bundle

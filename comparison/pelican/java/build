@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+J=$(command -v javac)
+J=$(dirname "$J")
+exec "$J/javac" -J-XX:ActiveProcessorCount=1 -J-XX:+UseSerialGC -g:none -encoding UTF-8 -d .work ./*.java

@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+export CLANG_MODULE_CACHE_PATH="$PWD/.work/modules"
+trap 'rm -f ".work/build-$$"' EXIT
+for stem in courser monsoon butterfly offshore rose; do
+  [ -f "$stem.cpp" ] || continue
+  if [ ! -x ".work/$stem" ] || [ "$stem.cpp" -nt ".work/$stem" ] || [ main.hpp -nt ".work/$stem" ] || [ build -nt ".work/$stem" ] || { [ -f "$stem.hpp" ] && [ "$stem.hpp" -nt ".work/$stem" ]; }; then
+    clang++ -std=c++20 -O3 -ffast-math -mcpu=native -ffp-contract=fast "$stem.cpp" -o ".work/build-$$"
+    mv -f ".work/build-$$" ".work/$stem"
+  fi
+done

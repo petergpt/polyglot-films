@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ "$#" -ne 1 ]; then echo 'Usage: ./play music|world|note' >&2; exit 2; fi
+case "$1" in music|world|note) ;; *) echo 'Usage: ./play music|world|note' >&2; exit 2;; esac
+mkdir -p .work
+if [ ! -x .work/performer ] || [ score.f90 -nt .work/performer ]; then
+    tmp=".work/performer.$$"
+    trap 'rm -f "$tmp"' EXIT HUP INT TERM
+    gfortran -O3 -ffree-line-length-none -ffp-contract=off -o "$tmp" score.f90
+    mv -f "$tmp" .work/performer
+    trap - EXIT HUP INT TERM
+fi
+exec .work/performer "$1"

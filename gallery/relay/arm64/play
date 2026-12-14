@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+[ "$#" -eq 1 ] || { echo 'play music|world|note' >&2; exit 2; }
+case "$1" in music|world|note) ;; *) echo 'play music|world|note' >&2; exit 2;; esac
+mkdir -p .work
+if [ ! -x .work/courser ] || [ concert.S -nt .work/courser ] || [ play -nt .work/courser ]; then
+  tmp=.work/voice.$$
+  trap 'rm -f "$tmp"' EXIT
+  TMPDIR="$PWD/.work" clang -arch arm64 concert.S -o "$tmp"
+  mv -f "$tmp" .work/courser
+fi
+exec .work/courser "$1"

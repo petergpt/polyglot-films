@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+export TMPDIR="$PWD/.work"
+test -x .work/projector || sh ./build
+exec .work/projector "$@"

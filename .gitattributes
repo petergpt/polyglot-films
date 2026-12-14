@@ -1,0 +1,6 @@
+# Preserve the exact study sources, hashes, subtitle cues and output media on checkout.
+* -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary

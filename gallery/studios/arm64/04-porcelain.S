@@ -1,0 +1,238 @@
+#include "vector.inc"
+
+// A mechanical bloom. Six nested carousels each carry twenty-four curved,
+// gold-hemmed porcelain petals. The rosette is a separate spindle.
+plate 4
+  .float -18,13,-12,4.3,2.1,-.105,.041,0
+  .float 13,-9,14,4.4,1.88,.097,-.02,0
+  .float .33,10,.94,.105,.24,.61,2.1,4.21
+  sheet porcelain,glaze,31,88,421,0,0,0,0,0,0,0,0,1,144
+  sheet spindle,gilt,92,284,11,0,0,0,0,0,0,0,0,0
+  sheet seed,pearl,12,52,11,0,0,0,0,0,0,0,0,0,24
+finish
+
+kernel porcelain
+  instance 3,4,5
+  scale 6,3,.04166667
+  frintm.4s v7,v6
+  diff 8,6,7
+  // v7 ring, v8 angular index, v9 offset across a petal.
+  affine 9,2,2,-1
+  scale 10,7,.114
+  mad 10,0,-1.08
+  sin1 13,8,1
+  mad 10,13,.079
+  si 10,10
+  affine 10,10,.481,.5
+  storev 0,10
+  // Aperture and curvature
+  affine 11,7,.324,.076
+  mad 11,10,.126
+  affine 12,7,.123,.41
+  mad 12,10,.165
+  fma4 11,12,1
+  sin1 12,1,.5
+  pos 12,12
+  root 12,12
+  affine 13,12,.039,.001
+  prod 13,13,9
+  copy 14,8
+  mad 14,0,-.18
+  mad 14,7,.067
+  mad 14,10,.079
+  sum 14,14,13
+  sq 15,1
+  affine 10,10,.086,.076
+  fma4 14,10,1
+  mad 14,15,-.049
+  co 16,14
+  si 17,14
+  prod 16,16,11
+  prod 17,17,11
+  // Underside rises farther from the spindle than the leading edge.
+  affine 18,7,-.131,.388
+  mad 18,1,-.144
+  mad 18,9,.066
+  sq 14,9
+  mad 18,14,-.032
+  mad 18,12,.093
+  loadv 10,0
+  prod 15,15,10
+  mad 18,15,.16
+  // Engraved central crease
+  ab 14,9
+  mad 18,14,-.024
+  copy 19,1
+  copy 20,9
+  copy 21,7
+  copy 22,5
+  copy 23,10
+next porcelain
+
+material glaze
+  reflection
+  // Ivory glaze with alternate cold-water and cinnabar circles.
+  li 16,.79
+  li 17,.63
+  li 18,.442
+  plus 24,10,-1
+  gauss 24,24,16
+  mix3 24,.031,.22,.212
+  plus 24,10,-2
+  gauss 24,24,16
+  mix3 24,.006,.045,.082
+  plus 24,10,-4
+  gauss 24,24,16
+  mix3 24,.43,.042,.016
+  // Striae in the slip and a brush shadow.
+  scale 13,5,-.41
+  mad 13,6,.38
+  mad 13,7,.81
+  pos 13,13
+  affine 13,13,.83,.205
+  affine 14,4,1.41,-.12
+  smooth 14,14
+  affine 14,14,.835,.124
+  prod 13,13,14
+  affine 14,9,.402,.71
+  prod 13,13,14
+  affine 14,11,.208,.881
+  prod 13,13,14
+  ab 14,9
+  scale 15,14,10
+  mad 15,4,12.72
+  si 15,15
+  affine 15,15,.053,.965
+  prod 13,13,15
+  prod 16,16,13
+  prod 17,17,13
+  prod 18,18,13
+  // Thin bands of gilding. The second one breaks before the centre.
+  plus 15,14,-.815
+  gauss 15,15,5800
+  affine 24,4,19,-6
+  smooth 24,24
+  prod 15,15,24
+  affine 24,14,54,-50.82
+  smooth 24,24
+  sum 15,15,24
+  gauss 24,14,5208
+  mad 15,24,.32
+  sat 15,15
+  mix3 15,.56,.252,.046
+  scale 24,20,.6
+  mad 24,21,.46
+  plus 24,24,-.08
+  gauss 24,24,31
+  prod 24,24,15
+  spark 24,1.412,.842,.29
+  affine 24,21,.87,.04
+  mad 24,20,-.33
+  gauss 24,24,36
+  affine 25,22,1.3,.115
+  sat 25,25
+  prod 24,24,25
+  prod 24,24,13
+  spark 24,.22,.218,.177
+coat glaze
+
+kernel spindle
+  co 16,1
+  si 17,1
+  sin1 10,0,1.08
+  affine 11,10,-.029,.166
+  prod 11,11,2
+  prod 16,16,11
+  prod 17,17,11
+  sq 12,2
+  affine 18,12,-.122,.658
+  plus 12,2,-.684
+  gauss 13,12,851
+  mad 18,13,.011
+  plus 12,2,-.937
+  gauss 13,12,835
+  mad 18,13,.017
+  copy 19,2
+  affine 20,1,24,0
+  mad 20,0,6
+  sin1 20,20,1
+  copy 21,2
+  zero 22
+next spindle
+
+material gilt
+  reflection
+  scale 12,20,.85
+  mad 12,21,-.49
+  mad 12,22,-.24
+  gauss 13,12,12
+  tint 13,1.43,.692,.146
+  plus 13,12,-.68
+  gauss 13,13,24
+  spark 13,.64,.28,.051
+  affine 14,9,.034,.083
+  spark 14,1,.392,.076
+  // A polished green cabochon, clear on the shadow side.
+  affine 14,4,88,-55.38
+  smooth 14,14
+  opp 14,14
+  mix3 14,.0018,.021,.034
+  scale 10,20,.73
+  mad 10,21,-.64
+  plus 10,10,-.62
+  gauss 10,10,4.3
+  prod 10,10,14
+  spark 10,.006,.23,.21
+  plus 11,20,.48
+  plus 12,21,-.57
+  sq 11,11
+  fma4 11,12,12
+  scale 11,11,87
+  fall 11,11
+  spark 11,2.1,2.24,2.17
+  plus 11,21,.71
+  mad 11,20,.173
+  gauss 11,11,261
+  prod 11,11,14
+  spark 11,.024,.071,.083
+coat gilt
+
+kernel seed
+  instance 3,4,5
+  mad 4,0,-.25
+  co 10,4
+  si 11,4
+  sin1 12,0,1.08
+  affine 12,12,-.0232,.1328
+  prod 16,10,12
+  prod 17,11,12
+  co 10,1
+  si 11,1
+  sin1 12,2,.25
+  cos1 13,2,.25
+  scale 12,12,.0105
+  fma4 16,10,12
+  fma4 17,11,12
+  affine 18,13,.012,.589
+  zero 19
+  zero 20
+  zero 21
+  zero 22
+next seed
+
+material pearl
+  reflection
+  scale 11,5,-.21
+  mad 11,6,.27
+  mad 11,7,.39
+  plus 11,11,.255
+  pos 11,11
+  tint 11,.81,.741,.62
+  scale 11,20,-.44
+  mad 11,21,.51
+  mad 11,22,.73
+  pos 11,11
+  quart 11,11
+  quart 11,11
+  spark 11,1.12,1.29,1.3
+coat pearl

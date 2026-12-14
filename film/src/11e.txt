@@ -1,0 +1,4 @@
+0.02 In this file,
+1.10 about 70% of the characters were SQL.
+4.79 Fifteen percent were SVG instructions.
+7.91 Most of the rest described colours and names.

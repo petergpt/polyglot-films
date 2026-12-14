@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work" CLANG_MODULE_CACHE_PATH="$PWD/.work/modules"
+i=0
+for source in Courser.m Matinee.m Wing.m Offshore.m Court.m
+do
+    i=$((i+1))
+    [ -f "$source" ] || continue
+    exe=".work/render-$i.tmp.$$"
+    trap 'rm -f "$exe"' EXIT
+    flags=''
+    case "$i" in
+        2|5) flags="$(pkg-config --cflags --libs cairo)";;
+    esac
+    clang -O3 -ffast-math -Wall -Wno-unused-function -fno-math-errno -Wno-deprecated-declarations -std=gnu11 "$source" -o "$exe" -lobjc $flags
+    mv "$exe" ".work/render-$i"
+    trap - EXIT
+done

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ "$#" != 1 ]; then
+    echo "usage: ./play music|world|note" >&2
+    exit 2
+fi
+mkdir -p .work
+if [ ! -x .work/relay ] || [ host.m -nt .work/relay ]; then
+    tmp=.work/relay.$$
+    trap 'rm -f "$tmp"' EXIT
+    clang -O2 -Wall -Wextra -fobjc-arc -framework Foundation -framework Metal host.m -o "$tmp"
+    mv "$tmp" .work/relay
+fi
+exec .work/relay "$1"

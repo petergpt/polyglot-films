@@ -1,0 +1,151 @@
+film,scene_code,pixels
+arm64-01,ARM64 assembly,C host and Cairo
+arm64-02,ARM64 assembly,C host and Cairo
+arm64-03,ARM64 assembly,Assembly and C
+arm64-04,ARM64 assembly,Assembly and C
+arm64-05,ARM64 assembly,C host and Cairo
+arm64-06,ARM64 assembly,Custom C++ renderer
+blender-01,Python with Blender,EEVEE
+blender-02,Python with Blender,Cycles
+blender-03,Python with Blender,Cycles
+blender-04,Python with Blender,EEVEE
+blender-05,Python with Blender,Cycles
+blender-06,Python with Blender,EEVEE
+c-01,C,Custom C renderer
+c-02,C,Custom C renderer
+c-03,C,Custom C renderer
+c-04,C,Custom C renderer
+c-05,C,Custom C renderer
+c-06,C,Custom C renderer
+cpp-01,C++,Custom C++ renderer
+cpp-02,C++,Custom C++ renderer
+cpp-03,C++,Custom C++ renderer
+cpp-04,C++,Custom C++ renderer
+cpp-05,C++,Custom C++ renderer
+cpp-06,C++,Custom C++ renderer
+fortran-01,Fortran,Custom Fortran renderer
+fortran-02,Fortran,Custom Fortran renderer
+fortran-03,Fortran,Custom Fortran renderer
+fortran-04,Fortran,Custom Fortran renderer
+fortran-05,Fortran,Custom Fortran renderer
+fortran-06,Fortran,Custom Fortran renderer
+glsl-01,GLSL and C,OpenGL shaders
+glsl-02,GLSL and C,OpenGL shaders
+glsl-03,GLSL and C,OpenGL shaders
+glsl-04,GLSL and C,OpenGL shaders
+glsl-05,GLSL and C,OpenGL shaders
+glsl-06,GLSL and C,OpenGL shaders
+go-01,Go,Custom Go renderer
+go-02,Go,Custom Go renderer
+go-03,Go,Custom Go renderer
+go-04,Go,Custom Go renderer
+go-05,Go,Custom Go renderer
+go-06,Go,Custom Go renderer
+java-01,Java,Java2D
+java-02,Java,Java2D
+java-03,Java,Java
+java-04,Java,Java and Java2D
+java-05,Java,Java and Java2D
+java-06,Java,Custom Java renderer
+javascript-01,JavaScript,Canvas 2D
+javascript-02,JavaScript,Canvas 2D
+javascript-03,JavaScript,Custom JavaScript renderer
+javascript-04,JavaScript,Canvas 2D
+javascript-05,JavaScript,Canvas 2D and JavaScript
+javascript-06,JavaScript,Custom JavaScript renderer
+kotlin-01,Kotlin,Java2D
+kotlin-02,Kotlin,Java2D
+kotlin-03,Kotlin,Kotlin
+kotlin-04,Kotlin,Kotlin
+kotlin-05,Kotlin,Kotlin and Java2D
+kotlin-06,Kotlin,Custom Kotlin renderer
+lua-01,Lua,C and Cairo
+lua-02,Lua,C and Cairo
+lua-03,Lua,C and Cairo
+lua-04,Lua,C and Cairo
+lua-05,Lua,C and Cairo
+lua-06,Lua,Custom C++ renderer
+metal-01,Metal and Objective-C,Metal shaders
+metal-02,Metal and Objective-C,Metal shaders
+metal-03,Metal and Objective-C,Metal shaders
+metal-04,Metal and Objective-C,Metal shaders
+metal-05,Metal and Objective-C,Metal shaders
+metal-06,Metal and Objective-C,Metal shaders
+objc-01,Objective-C and C,Custom C drawing
+objc-02,Objective-C and C,C and Cairo
+objc-03,Objective-C and C,Custom C drawing
+objc-04,Objective-C and C,Custom C drawing
+objc-05,Objective-C and C,C and Cairo
+objc-06,Objective-C and C,C and Objective-C
+opencl-01,OpenCL C and C,OpenCL kernels
+opencl-02,OpenCL C and C,OpenCL kernels
+opencl-03,OpenCL C and C,OpenCL kernels
+opencl-04,OpenCL C and C,OpenCL kernels
+opencl-05,OpenCL C and C,OpenCL kernels
+opencl-06,OpenCL C and C,OpenCL kernels
+perl-01,Perl,C and Cairo
+perl-02,Perl,C and Cairo
+perl-03,Perl,C and Cairo
+perl-04,Perl,C and Cairo
+perl-05,Perl,C and Cairo
+perl-06,Perl,Custom C++ renderer
+postscript-01,PostScript,Ghostscript and C
+postscript-02,PostScript,Ghostscript and C
+postscript-03,PostScript,Ghostscript and C
+postscript-04,PostScript,Ghostscript and C
+postscript-05,PostScript,Ghostscript and C
+postscript-06,PostScript,Custom C++ renderer
+python-01,Python,"Cairo, NumPy and Pillow"
+python-02,Python,"Cairo, NumPy and Pillow"
+python-03,Python,NumPy and Pillow
+python-04,Python,"Cairo, NumPy and Pillow"
+python-05,Python,"Cairo, NumPy and Pillow"
+python-06,Python,Custom C++ renderer
+r-01,R,C and Cairo
+r-02,R,C and Cairo
+r-03,R,C and Cairo
+r-04,R,C and Cairo
+r-05,R,C and Cairo
+r-06,R,Custom C++ renderer
+ruby-01,Ruby,C and Cairo
+ruby-02,Ruby,C and Cairo
+ruby-03,Ruby,C and Cairo
+ruby-04,Ruby,C and Cairo
+ruby-05,Ruby,C and Cairo
+ruby-06,Ruby,Custom C++ renderer
+rust-01,Rust,Custom Rust renderer
+rust-02,Rust,Custom Rust renderer
+rust-03,Rust,Custom Rust renderer
+rust-04,Rust,Custom Rust renderer
+rust-05,Rust,Custom Rust renderer
+rust-06,Rust,Custom Rust renderer
+sql-01,DuckDB SQL,SVG drawn by resvg
+sql-02,DuckDB SQL,SVG drawn by resvg
+sql-03,DuckDB SQL,SVG drawn by resvg
+sql-04,DuckDB SQL,SVG drawn by resvg
+sql-05,DuckDB SQL,SVG drawn by resvg
+sql-06,DuckDB SQL,SVG drawn by resvg
+swift-01,Swift,Core Graphics
+swift-02,Swift,Core Graphics
+swift-03,Swift,Swift
+swift-04,Swift,Swift and Core Graphics
+swift-05,Swift,Swift and Core Graphics
+swift-06,Swift,Custom Swift renderer
+three-01,JavaScript with Three.js,GLSL and WebGL
+three-02,JavaScript with Three.js,GLSL and WebGL
+three-03,JavaScript with Three.js,GLSL and WebGL
+three-04,JavaScript with Three.js,GLSL and WebGL
+three-05,JavaScript with Three.js,GLSL and WebGL
+three-06,JavaScript with Three.js,GLSL and WebGL
+torch-01,Python with PyTorch,PyTorch on CPU
+torch-02,Python with PyTorch,PyTorch on CPU
+torch-03,Python with PyTorch,PyTorch on CPU
+torch-04,Python with PyTorch,PyTorch on CPU
+torch-05,Python with PyTorch,PyTorch on CPU
+torch-06,Python with PyTorch,PyTorch on CPU
+typescript-01,TypeScript,Canvas 2D with path data
+typescript-02,TypeScript,Canvas 2D with path data
+typescript-03,TypeScript,Custom TypeScript renderer
+typescript-04,TypeScript,Canvas 2D
+typescript-05,TypeScript,Canvas 2D and TypeScript
+typescript-06,TypeScript,Custom C++ renderer

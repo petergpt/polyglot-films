@@ -1,0 +1,15 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+require_relative 'atelier'
+id,width,height,first,count,total=ARGV.map{|v|Integer(v)}
+abort 'Expected ID WIDTH HEIGHT FIRST COUNT TOTAL' unless ARGV.size==6 && (1..15).cover?(id) && width>=2 && height>=2 && first>=0 && count>=0 && first+count<=total && total>0
+require_relative format('film%02d',id)
+STDOUT.binmode
+atelier=Atelier.new(width,height)
+count.times do |j|
+  idx=j+first
+  start=Process.clock_gettime(Process::CLOCK_MONOTONIC)
+  out=atelier.scene(idx.to_f/[total-1,1].max,idx.to_f/total)
+  atelier.finish(out || 0)
+  warn format('f%d  %.3fs',idx,Process.clock_gettime(Process::CLOCK_MONOTONIC)-start) if ENV['PROFILE']
+end

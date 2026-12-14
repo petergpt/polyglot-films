@@ -1,0 +1,358 @@
+%!PS
+% This bird, all in section. Plumes are bent tapered shells. Each shell
+% has its own vane, rachis and oblique striations in surface coordinates.
+/vane { 25 dict begin /detail exch def /tipC exch def /baseC exch def
+ /thick exch def /width exch def /normal exch unit def /bow exch def
+ /to exch def /from exch def
+ /dir to from v- unit def /ax normal dir cross unit def /normal dir ax cross unit def
+ /axis {dup from to 3 -1 roll vmix exch dup 1 exch sub mul 4 mul bow exch va}bind def
+ baseC plume detail 0 gt {
+  289 to from v- len .527 mul 1.3 min 263 mul add .132
+  Xres 2300 div .021 mul .024 min brush
+ }if
+ [
+   [[0 .12][.17 .70][.38 .98][.61 1][.81 .77][.94 .42][1 .018]]
+   {aload pop /w exch def /u exch def
+    [u axis ax w width mul v* normal w thick mul v* baseC tipC u .73 mul .27 add fade]
+   }forall
+ ] detail 0 gt {16 4}{12 2}ifelse loft
+ detail 0 gt {
+  baseC tipC .39 fade 16#FFE6B8 detail .25 mul fade satin
+  [ [[.09 .51][.22 .84][.38 .984][.61 1][.81 .775][.93 .443]]
+  {aload pop /w exch def /u exch def u axis normal w thick mul va}forall
+  ] width .018 mul .0041 min ax 7 3 pipe
+ }if
+ end
+}bind def
+% Body and head are independently posed. The sloping breast and nape
+% are rebuilt every frame so that the neck flows into both masses.
+/plumage {
+ 24 dict begin
+ /bottom 1.718 def
+ /back [ -.52 2.239 bob add lean .55 mul ]def
+ % A single loft from the base of the tail through the chest to the nape.
+ % Staggered dorsal and ventral rails keep its lower outline seated even
+ % when the head darts back.
+ /nape [-.113 -.119 0] face def
+ /shape [
+  [[-1.893 2.354 bob add lean][-1.893 2.354 bob add lean] .002 shadow]
+  [[-1.55 2.535 bob add lean][-1.55 2.123 bob add lean] .236 skyGrey]
+  [[-1.247 2.683 bob add lean][-1.247 1.921 bob add lean] .458 skyGrey]
+  [[-.86 2.802 bob add lean][-.869 1.783 bob add lean] .57 pearl]
+  [[-.518 2.857 bob add lean][-.479 1.716 lean .33 mul] .642 pearl]
+  [[-.262 2.837 bob add lean][-.104 1.758 bob .54 mul add lean .52 mul] .637 white]
+  [[-.091 2.79 bob add lean][.278 1.891 bob add lean] .593 white]
+  [[.025 2.799 bob add lean][.568 2.092 bob add lean] .526 white]
+  [[.083 2.824 bob add lean][.699 2.332 bob add lean] .453 white]
+  [[.137 2.937 bob add lean] nape .106 vmix [.722 2.563 bob add lean] .377 pearl]
+  [[.146 2.957 bob add lean] nape .243 vmix [.684 2.746 bob add lean] nape .092 vmix .339 pearl]
+  [nape -.321 xoff .101 yoff nape .159 xoff -.14 yoff .343 white]
+  [nape -.216 xoff .173 yoff nape .183 xoff -.067 yoff .261 pearl]
+  [nape .121 yoff nape .121 yoff 0 pearl]
+ ]def
+ pearl silk
+ [shape {aload pop /tint exch def /d exch def /bottomP exch def /topP exch def
+ [topP bottomP .5 vmix topP bottomP v- .5 v* Z d v* tint]}forall] 56 5 loft
+ % Tail plumes kick just above the carrier line.
+ -4 1 4{
+ /j exch def /m j abs 4 div def
+ /base back [-.52 .064 j .047 mul] v+ def
+ /tip back [-1.69 m .209 mul add .079 m .068 mul sub j 29 mul s 579 mul add sin .026 mul add
+  danger .109 mul add j .079 mul] v+ def
+ base tip Y .029 v* [.04 .85 j .147 mul] .111 .049 shadow pearl 1 vane
+ }for
+ end
+}bind def
+% Flexible throat sac and two articulated mandibles.
+/bill {
+ 30 dict begin
+ /gular .037 crankPhase 2 mul sin mul s 3.734 .372 bump .126 mul add s 4.08 .302 bump .061 mul sub def
+ /gap s 3.551 .521 bump 9.77 mul s 4.391 .296 bump 2.71 mul add .52 add def
+ /lower {-.195 xoff gap neg rz .195 xoff face}bind def
+ /lipv {gap neg rz headv}bind def
+ /rubber 16#ED6224 def /peach 16#FFB34B def
+ /rows [
+  [.044 -.103 .131 .148 rubber]
+  [.205 -.122 .179 .227 orange]
+  [.39 -.193 .246 .292 billGold]
+  [.642 -.276 gular .331 mul sub .254 gular .331 mul add .334 peach]
+  [.898 -.305 gular .52 mul sub .249 gular .52 mul add .315 billGold]
+  [1.239 -.277 gular .34 mul sub .173 gular .34 mul add .239 16#FD8E26]
+  [1.553 -.241 .101 .164 16#F57922]
+  [1.799 -.204 .062 .095 16#E95320]
+  [1.92 -.191 .035 .052 16#C43722]
+  [1.97 -.181 .004 .003 berry]
+ ]def
+ billGold .125 28 0 .676 19 mat
+ [rows{aload pop /tint exch def /d exch def /h exch def /y exch def /x exch def
+ [[x y 0]lower Y h v* lipv Z d v* lipv tint]}forall]44 5 loft
+ % Soft marigold meridians on the pouch.
+ [-1 1]{
+ /sg exch def
+ 0 1 2 {
+ /j exch def /a j 15 mul 14 add def
+ /tint j 2 eq {16#FE8C25}{16#FFB145}ifelse def tint satin
+ [2 1 8{ /i exch def rows i get aload pop pop /d exch def /h exch def /y exch def /x exch def
+ [x y h a sin mul sub d a cos mul sg mul]lower}for] j .0014 mul .0024 add Y headv 6 4 pipe
+ }for
+ }forall
+ % A dark, curved mouth cavity, exposed during the little gasp.
+ /seam [
+  [.077 .017 .153][.196 .026 .225][.366 .027 .265][.569 -.007 .293]
+  [.937 -.065 .258][1.33 -.119 .182][1.681 -.157 .114][1.885 -.173 .064][1.965 -.181 .002]
+ ] def
+ berry satin
+ [seam{aload pop /d exch def /y exch def /x exch def [[x y 0]lower Y d .58 mul .025 min v* lipv Z d v* lipv 16#8C2932]}forall] 32 4 loft
+ % The bill is broad right down to its two cutting edges. A pair of
+ % flattened ridges rounds the lips into the pouch, then recedes at the nail.
+ orange satin
+ [seam{aload pop /d exch def /y exch def /x exch def
+  [[x y .051 add 0]face Y d .63 mul .061 min v* headv Z d 1.034 mul v* headv
+   16#F77822 16#FFA029 x .5 mul fade]}forall] 40 4 loft
+ [seam{aload pop /d exch def /y exch def /x exch def
+  [[x y d .527 mul .042 min sub 0]lower Y d .55 mul .044 min v* lipv Z d .987 mul v* lipv
+   16#FB6921 16#F58722 x .5 mul fade]}forall] 40 4 loft
+ % A single narrow curved seam.
+ 16#8C2932 matte
+ [seam{aload pop /d exch def /y exch def /x exch def
+ [ [x y .006 add 0]face Y d .58 mul .013 min v* headv Z d 1.017 mul v* headv -1]
+ }forall]32 4 loft
+ % Raised saddle of the upper mandible and hooked nail.
+ billGold satin
+ [
+  [[.095 .053 0]face Y .074 v* headv Z .163 v* headv coral]
+  [[.25 .081 0]face Y .119 v* headv Z .242 v* headv orange]
+  [[.433 .117 0]face Y .119 v* headv Z .282 v* headv billGold]
+  [[.606 .085 0]face Y .103 v* headv Z .298 v* headv yellow]
+  [[.889 .026 0]face Y .088 v* headv Z .273 v* headv billGold]
+  [[1.192 -.023 0]face Y .073 v* headv Z .221 v* headv billGold]
+  [[1.54 -.067 0]face Y .061 v* headv Z .144 v* headv 16#FA8223]
+  [[1.801 -.109 0]face Y .058 v* headv Z .101 v* headv 16#FC7A22]
+  [[1.907 -.122 0]face Y .057 v* headv Z .079 v* headv 16#F0541E]
+  [[1.978 -.15 0]face [.027 .049 0]headv Z .061 v* headv 16#EF421F]
+  [[2.013 -.199 0]face [.038 .013 0]headv Z .052 v* headv 16#DB3A20]
+  [[2.011 -.255 0]face [.027 -.005 0]headv Z .032 v* headv 16#BC2626]
+  [[1.985 -.296 0]face [.001 -.001 0]headv Z .002 v* headv berry]
+ ]60 5 loft
+ [-1 1]{
+ /sg exch def
+ % Malar patch. Taper to a dimple just aft of the smile line.
+ 16#F69228 satin
+ [ [[.089 -.016 .389 .009 .007 16#F9B83E]
+     [.152 -.011 .364 .046 .039 16#F6A631]
+     [.238 .016 .323 .088 .063 16#F8952D]
+     [.349 .049 .261 .104 .068 16#FA8923]
+     [.474 .083 .233 .087 .067 16#FDA729]
+     [.576 .079 .235 .056 .048 16#FFA828]
+     [.689 .056 .218 .009 .011 16#FF9C27]] {
+    aload pop /tint exch def /d exch def /h exch def /z exch def /y exch def /x exch def
+    [[x y z sg mul]face Y h v* headv Z d sg mul v* headv tint]
+ }forall] 24 4 loft
+ [ [[.116 -.037 .377 .003 .007]
+     [.216 -.069 .331 .049 .061]
+     [.322 -.062 .27 .065 .072]
+     [.457 -.058 .228 .065 .073]
+     [.613 -.047 .231 .032 .057]
+     [.704 -.061 .226 .014 .02]] {
+    aload pop /d exch def /h exch def /z exch def /y exch def /x exch def
+    [[x y z sg mul]lower Y h v* lipv Z d sg mul v* lipv 16#FF952E]
+ }forall]24 4 loft
+ 16#8C2932 satin
+ [ [[.119 -.027 .39 .001][.162 -.056 .407 .008]
+    [.236 -.055 .392 .009][.324 -.013 .346 .011]
+    [.437 .014 .301 .011][.544 .009 .292 .008]] {
+    aload pop /r exch def /z exch def /y exch def /x exch def
+    [[x y z sg mul]face Y r v* headv Z r sg mul v* headv -1]
+ }forall]12 4 loft
+ % Narrow nostrils and the polished ridge on top of the bill.
+ 16#AA4623 satin 18 [.593 .135 sg .257 mul]face [.079 -.011 0]headv [.002 .011 sg .006 mul]headv [0 -.006 sg .012 mul]headv ell
+ }forall
+ 16#FFCE63 satin
+ [[.413 .236 0]face [.558 .206 0]face [.788 .136 0]face [1.19 .052 0]face
+ [1.553 -.009 0]face [1.879 -.068 0]face] .009 Z headv 8 4 pipe
+ end
+}bind def
+% Eye shells and lids share the same surface parameterisation.
+/watch {
+ 32 dict begin /sg exch def
+ /p [.207 .146 sg .325 mul]face def
+ /n [.465 .113 sg .879 mul]unit headv def
+ /h Y headv n cross unit sg v* def /u n h cross unit sg v* def
+ /eyeform {4 dict begin /c exch def /d exch def /b exch def /a exch def
+ 56 p n c va h a v* u b v* n d v* ell end}bind def
+ 16#FF9931 satin .211 .167 .073 -.024 eyeform
+ 16#C75227 satin .176 .165 .064 -.009 eyeform
+ 16#482A3A satin .155 .157 .081 .007 eyeform
+ 16#FFFAEC .062 29 0 .23 3 mat .149 .153 .086 .022 eyeform
+ /g gazeX .066 mul def /e gazeY .056 mul def
+ /mid p h g va u e va n .091 g sq e sq add 2 mul sub va def
+ /dn n h g 4.43 mul va u e 4.43 mul va unit def
+ /dh u dn cross unit sg v* def /du dn dh cross unit sg v* def
+ /disc {4 dict begin /offset exch def /d exch def /r exch def
+ 52 mid dn offset va dh r v* du r 1.028 mul v* dn d v* ell end}bind def
+ ink enamel .108 .032 .002 disc
+ 16#197FA5 satin .098 .029 .009 disc
+ 16#56CFD2 satin .083 .025 .016 disc
+ 0 1 37 {
+  /a exch 9.47368 mul def /vect dh a cos v* du a sin va def
+  16#2A84AD 16#A8F4D6 a rnd fade satin
+  6 mid dn .0357 va vect .068 va mid dn .0271 va vect .089 va .0013 .0006 bar
+ }for
+ 16#0B1426 .098 68 0 .11 3 mat .069 .024 .022 disc
+ white farPaint mid dh -.029 va du .04 va dn .043 va .023 ball
+ 16#C3FDFF farPaint mid dh .033 va du -.023 va dn .047 va .009 ball
+ % Animated convex caps slide over the globe. The lash traces their meeting edge.
+ /open 1 blink sub def
+ /capPoint { 7 dict begin /tol exch def /f exch def /x exch def
+ /ryy 1 x sq sub 0 max sqrt def
+ /y ryy f mul def
+ p h x .166 mul va u y .174 mul va n .033 1 x sq sub y sq sub 0 max sqrt .124 mul add tol add va end}bind def
+ /upLimit -.139 .976 alert .023 mul add pride .118 mul sub open blend def
+ /loLimit -.135 -.989 open blend def
+ blink .001 gt {
+ [-1 1]{ /side exch def /limit side 0 lt {loLimit}{upLimit}ifelse def
+ 16#F4D7A2 silk
+ [0 1 9 { /j exch def /f limit side j 9 div blend def
+  [0 1 22 { /i exch def [i 11 div 1 sub f 0 capPoint -1]}for]
+ }for]grid
+ }forall
+ }if
+ ink satin
+ [0 1 36 { /i exch def i 18 div 1 sub upLimit .001 capPoint}for] .007 n 10 2 pipe
+ /surprise alert .041 mul heave .014 mul add def
+ /brow p u .156 surprise add va n -.017 va def
+ pearl silk
+ [[brow h -.196 va u -.056 va u .003 v* n .008 v* pearl]
+  [brow h -.104 va u .009 va u .033 v* n .035 v* white]
+  [brow h .012 va u .031 va u .043 v* n .044 v* white]
+  [brow h .119 va u .017 va u .023 v* n .028 v* cream]
+  [brow h .174 va u -.021 va u .002 v* n .001 v* pearl]] 16 4 loft
+ /back p h -.162 va u -.027 va n -.028 va def
+ back back h -.271 va u .055 va n -.012 va u .03 v* n .053 .025 16#F9DAA5 white 0 vane
+ end
+}bind def
+/crown {
+ 18 dict begin
+ pearl silk 64 O face X .503 v* headv Y .447 v* headv Z .419 v* headv ell
+ % Wind-whipped golden crest, and a second layer of shorter white plumes.
+ -4 1 4{
+ /j exch def /q j 4 div def /a q abs def
+ /root [-.079 .369 a .135 mul sub q .26 mul]face def
+ /flutterAmt j 57 mul s 518 mul add sin .014 danger .045 mul add mul def
+ /tip [-.773 a .252 mul add j 67 mul sin .061 mul add .422 a .28 mul sub flutterAmt add danger .075 mul add q .324 mul]face def
+ root tip [-.017 .073 q .019 mul]headv [-.255 .82 q]headv .083 .054
+ 16#F8D592 16#FFF4D5 1 vane
+ }for
+ [-1 1]{
+ /sg exch def
+ 0 1 4 {
+ /j exch def /d j 4 div def
+ /root [-.04 .231 d .276 mul sub .304 d .064 mul add sg mul]face def
+ /tip [-.615 d .125 mul add .237 d .481 mul sub .209 d .034 mul add sg mul]face def
+ root tip [-.019 .009 sg .05 mul]headv [-.25 .135 sg]headv .075 .053 skyGrey white 0 vane
+ }for
+ }forall
+ bill
+ -1 watch 1 watch
+ end
+}bind def
+
+% Transform the broad sole around its live, receding or advancing pedal.
+ /foot {
+  26 dict begin /sg exch def /post sg pedal def /pitch sg tilt def
+  /local {pitch rz post v+}bind def
+  /flipper {
+   9 dict begin /h exch def /u exch def /waveAcross exch def
+   /scallop waveAcross 180 mul sin sq .079 mul u 4 exp mul def
+   /fx -.164 .411 u mul add scallop sub waveAcross abs .025 mul u mul sub def
+   /fy .052 .032 u 146 mul sin mul add .038 u 6 exp mul sub waveAcross sg mul .077 mul u 2.13 exp mul sub h add def
+   /fz waveAcross .049 .161 u mul add mul sg mul def
+   [fx fy fz]local end
+  }bind def
+  /ankle [-.137 .124 0]local def
+  16#E46225 satin
+  24 [-.128 .086 0]local [.108 0 0]pitch rz [0 .073 0]pitch rz Z .083 v* ell
+  16#FB8D21 .22 37 0 .41 3 mat
+  [0 1 10 {
+    /j exch def
+    [0 1 16 { /i exch def [i 8 div 1 sub j 10 div .009 flipper 16#F06715 16#FFCE47 j .1 mul fade]}for]
+  }for]grid
+  -1 1 1{
+   /k exch def 16#FF731B satin
+   /rib [0 1 7 { /i exch def k i 7 div 0 flipper }for]def
+   rib .022 Y 12 2 pipe
+   /toe rib 7 get def
+   16#FFBC4A satin
+   20 toe [.027 -.008 0]pitch rz [.003 .021 0]pitch rz Z .021 v* ell
+   16#C7531B satin
+   12 toe .017 xoff -.006 yoff toe .035 xoff -.014 yoff .016 .003 bar
+  }for
+  16#E45019 satin 12 ankle [-.238 .088 0]local .04 .019 bar
+  ankle end
+ }bind def
+/leg {
+ 22 dict begin /sg exch def /ankle sg foot def
+ /top [-.252 1.88 bob .5 mul add .318 sg mul lean .15 mul add]def
+ /D ankle top v- len def
+ /along ankle top v- unit def
+ /frontDir Z along cross unit def
+ /R .798 def /r .763 def
+ /d D sq R sq add r sq sub 2 D mul div def
+ /knee top along d va frontDir R sq d sq sub .002 max sqrt va def
+ /tibia ankle knee v- unit def
+ 16#BC411C satin knee .09 ball
+ /side Z tibia cross unit def
+ /sweep knee ankle .5 vmix side -.021 va def
+ orange satin
+ [
+  [knee side .079 v* Z .074 v* 16#DD5021]
+  [knee sweep .27 vmix side .064 v* Z .056 v* 16#DB5120]
+  [sweep side .05 v* Z .053 v* 16#FB8A24]
+  [sweep ankle .641 vmix side .043 v* Z .046 v* 16#FC932C]
+  [ankle side .072 v* Z .068 v* 16#EA5B20]
+ ] 24 5 loft
+ 16#DB521A satin
+ 0 1 4{
+ /j exch def /u j .089 mul .33 add def
+ /m sweep ankle u vmix def
+ 16 6 m side .046 v* Z .047 v* .003 .003 ring
+ }for
+ % White pantaloons pivot from the saddle with the forward knee.
+ /side Z knee top v- cross unit def
+ 16#E1E4EC silk
+ [
+ [top .137 yoff side .181 v* Z .151 v* shadow]
+ [top side .261 v* Z .229 v* pearl]
+ [top knee .339 vmix side .231 v* Z .201 v* pearl]
+ [top knee .691 vmix side .164 v* Z .165 v* pearl]
+ [knee side .116 v* Z .117 v* pearl]
+ [knee tibia .062 va side .076 v* Z .068 v* skyGrey]
+ [knee tibia .075 va side .057 v* Z .055 v* shadow]
+ ]28 4 loft
+ -4 1 4{
+ /j exch def /q j 23 mul def /n side q sin v* Z sg q cos mul va unit def
+ /p top knee .253 vmix n .188 va def /k knee n .081 va tibia q 3 mul sin .025 mul .089 add va def
+ p k n .022 v* n .058 .028 16#E2E2E5 pearl 0 vane
+ }for
+ end
+}bind def
+/pose {
+ /blink s 1.04 .102 bump s 3.125 .115 bump max s 4.583 .11 bump max def
+ /alert 2.54 2.963 s step3 3.72 4.29 s step3 sub def
+ /gazeX .48 s .41 .32 bump .25 mul add alert 1.04 mul sub heave .71 mul add
+  s 4.011 .469 bump .376 mul sub s 5.438 .451 bump .33 mul add def
+ /gazeY -.05 s .627 .327 bump .322 mul sub alert .481 mul add s 3.72 .234 bump .51 mul sub pride .149 mul add def
+ /nod s 251 mul sin 1.61 mul cadence .832 mul add def
+ /pitchHead nod -2.4 add alert 2.839 mul add s 3.332 .338 bump 6.29 mul sub
+  s 3.908 .513 bump 6.008 mul add s 4.61 .309 bump 4.42 mul sub pride 14.817 mul add def
+ /yawHead -4.27 s 149 mul sin 2.262 mul add alert 10.89 mul sub heave 6.34 mul add def
+ /sideHead alert 6.59 mul heave 10.549 mul sub s 4.218 .413 bump 5.469 mul add pride 2.49 mul add def
+ /skull [.771 nod .008 mul add alert .091 mul sub s 3.45 .461 bump .11 mul add
+  3.269 bob add nod .008 mul add alert .042 mul add s 3.337 .41 bump .094 mul sub
+  pride .113 mul add lean 1.29 mul] def
+}bind def
+/headv { pitchHead rz yawHead ry sideHead rx }bind def
+/face { headv skull v+ }bind def
+/rider {
+ pose -1 leg 1 leg plumage crown wings
+}bind def

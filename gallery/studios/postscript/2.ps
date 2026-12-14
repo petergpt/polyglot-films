@@ -1,0 +1,222 @@
+%!PS
+%%Title: The Tide Gate
+/cold <10213a> d /indigo <1a3551> d /paperblue <d8e9d4> d
+/foam <fdf2d3> d /wet <2d6171> d /jade <488d91> d /lava <ea3927> d /bark <911f24> d
+/sea {6 dict begin /pk k /base k /cl k /shift k
+  n -30 933 m -30 6 1647 {
+    /cx k /ph cx shift add d cx base
+    ph .9 mul sin pk mul add ph 2.5 mul sin pk mul .5 mul add ph 7 mul cos pk mul .16 mul add l
+  }for 1640 933 l z cl ink f end} b
+/boulder {5 dict begin /by k /bx k g tr bx by sc
+  [0 -79 16 -74 26 -61 38 -62 61 -39 65 -12 82 3 77 35 -43 38 -59 8 -44 -30 -18 -54 -12 -72] path z cut
+  cold ink -85 -90 184 175 box
+  <35516a> ink [-6 -88 29 -72 -8 -47 -16 -46 -25 -6 -64 22 -75 -53] p
+  <617586> ink [33 -79 -16 -64 -9 -69 -29 -49 -52 -35 -13 -86] p
+  <50848b> ink .96 w n 32 {r 137 mul 63 sub r 100 mul 80 sub m -16 r 7 mul 6 add rl} repeat s
+  indigo ink [3 -33 46 -62 51 -46 38 -27 19 -19 18 10 -24 -1] p
+  <c4b59b> ink 2.3 w -23 -57 -64 -24 line -5 -79 -36 -56 line 3 -73 38 -58 line
+  u end} b
+/shide {5 dict begin /id k g tr
+  -19 t 610 mul id 231 mul add cos 12 mul add rot
+  0 1 3 { /j k
+    t 936 mul id 113 mul add j 56 mul add sin 12 mul rot
+    [0 0 18 14 4 16 -11 4] j 2 mod 1 eq {<fbc996>}{foam} ifelse ink p
+    4 14 tr -1 1 sc
+  }for u end} b
+/post {g tr
+  [6 0 23 -450 65 -450 72 0] path z
+  g cut bark ink -2 -550 106 565 box
+  lava ink [6 0 23 -450 49 -450 52 0] p
+  <ff8c52> ink [9 0 23 -450 27 -450 18 0] p
+  <441732> ink [63 0 57 -450 70 -450 78 0] p
+  <5a1524> ink .42 op 1.2 w n 47 {r 60 mul 11 add r -423 mul m rn .5 mul r -53 mul rl} repeat s
+  1 op cold ink 0 -79 79 79 box 0 -394 72 11 box 0 -344 74 22 box
+  wet ink 9 -74 12 73 box 26 -74 3 73 box
+  .48 op 1.2 w n 36 {r 70 mul r -76 mul m -9 5 rl} repeat s u
+  cold ink 13 -452 61 34 box -5 -11 89 17 box
+  <c09b64> ink -4 -13 86 3 box 7 -81 66 4 box
+u} b
+/gate {
+  g 1200 644 tr
+  -206 0 post g 206 0 tr -1 1 sc 0 0 post u
+  % Two lintels and a copper-covered curved cap.
+  <931d25> ink -259 -380 518 38 box lava ink -259 -380 518 29 box <ffaf52> ink -259 -378 518 5 box
+  cold ink -266 -381 9 43 box 257 -381 9 43 box
+  <662435> ink -24 -448 48 78 box lava ink -18 -432 36 62 box
+  n -333 -511 m -184 -455 194 -455 333 -511 c 297 -437 l 155 -398 -155 -398 -299 -437 c z
+  lava ink f
+  n -332 -512 m -181 -464 181 -464 332 -512 c 326 -486 l 169 -442 -169 -442 -326 -486 c z
+  cold ink f
+  n -328 -511 m -181 -462 181 -462 328 -511 c 3 w <558690> ink s
+  n -312 -461 m -180 -419 185 -418 312 -461 c 2.8 w <ffa359> ink s
+  n -298 -441 m -187 -408 183 -408 298 -441 c 8 w <841a24> ink s
+  % Wet braided straw shimenawa with small zig-zag folded paper offerings.
+  n -171 -338 m -105 -238 105 -238 171 -338 c <5d2732> ink 15 w s
+  n -171 -338 m -105 -238 105 -238 171 -338 c <d88c45> ink 11 w s
+  2 w <ffcb76> ink n -160 6 160 { /ix k ix -269 ix 163 div sq 59 mul sub m -6 10 rl}for s
+  -111 -290 1 shide -44 -263 2 shide 43 -265 3 shide 114 -291 4 shide
+  u
+} b
+% Nested sweep of lines in the moving face of a breaker.
+/surge {20 dict begin /mag k /wd k /back k g tr wd mag sc
+  % The tip of the main breaker falls under gravity and meets the reef.
+  /drop back {0}{229 773 t reefY sub mag div sub 0 max .595 contact t range sq mul}ifelse d
+  n -1400 90 m -740 47 -470 47 -277 -226 c -149 -434 -17 -500 120 -400 c
+  171 -366 206 -276 drop .73 mul add 174 -229 drop add c
+    171 drop .6 mul 292 sub 85 -325 29 -221 c -33 -91 136 -31 339 3 c
+  684 89 l 733 955 l -1334 933 l z
+  g cut
+    back {<73afaa> <2e687b> -412 124 vg}{<72c4b4> <173855> -421 65 vg} ifelse
+    g .34 op <154061> ink 3.1 w -773 -433 1600 617 -511 13 hatch u
+    0 1 44 {
+      /ii k /dpt ii 44 div d
+      /xx dpt 262 mul -120 add d /yy dpt 200 mul -441 add d
+      n -1126 102 dpt 225 mul add m
+        -417 68 dpt 107 mul add
+        -275 -292 dpt 387 mul add
+        xx yy c
+        100 yy -65 add 169 yy -8 add 175 -275 c
+      dpt .48 gt {<12294b> <255574>} {paperblue <5ca8ae>} ifelse r tint
+      r 2.83 mul .62 add w s
+    }for
+    g .83 op 0 1 31 { /ii k /delta ii 5.92 mul d
+       n 222 -353 delta sub m
+        -70 delta .72 mul sub -358 delta sub -164 delta sub -45 577 42 delta add c
+        ii 4 mod 0 eq {<7cb9bd>} {cold}ifelse ink 1 r 4.6 mul add w s
+     }for u
+  u
+  n -353 -128 m -241 -261 -239 -299 -144 -354 c
+    -62 -385 -88 -332 22 -380 c 132 -401 129 drop .55 mul 298 sub 179 -236 drop add c
+    210 drop .72 mul 282 sub 180 -385 85 -426 c -77 -508 -245 -350 -353 -128 c z
+    paperblue ink f
+  n -328 -161 m -196 -359 -128 -345 -77 -385 c
+    5 -404 80 -464 165 -344 c 183 drop .37 mul 302 sub 182 drop .92 mul 264 sub 193 -249 drop add c
+    202 drop .58 mul 372 sub 123 -449 24 -451 c -139 -451 -249 -313 -328 -161 c
+    foam ink f
+  drop 0 gt {
+    % Split the turning lip into foamy fingers, then wind off a few beads.
+    g rrand 3015 srand
+    .595 .635 t tween op
+    0 1 6 { /ii k
+      /off ii 4 sub 8 mul d /drift t 1055 mul ii 221 mul add sin 7 mul d
+      /strand drop 24 sub r 29 mul add d
+      ii 3 mod 0 eq {paperblue}{foam}ifelse ink
+      n 158 off .34 mul add -344 m
+        165 off .61 mul add -288 drop .28 mul add
+        174 off add drift add -244 strand .83 mul add
+        176 off add -230 strand add c
+        175 off add -268 strand add
+        178 off .61 mul add -305 drop .41 mul add
+        158 off .34 mul add -344 c f
+      176 off add -232 strand add r 3 mul 1.2 add disk
+    }for
+    srand u
+  }if
+  % Curled hooks on the falling lip.
+  0 1 14 { /ii k
+    g 17 -267 tr ii 10 mul -92 add rot
+    /reach t 558 mul ii 119 mul add sin 18 mul 42 add d 0 -163 tr
+    foam ink n -16 4 m -12 -13 19 -19 23 -1 c
+    31 reach .32 mul 33 reach 4 sub 50 reach c 20 reach 10 add 26 0 6 10 c
+    -1 11 -13 17 -16 4 c f 47 reach 4 r 4 mul add disk u
+  }for
+  g paperblue ink 183 {
+    /ang r 164 mul 107 sub d /dist 158 r 96 mul add d
+    /swell r t 2.5 mul add frac d swell 180 mul sin .93 mul op
+    17 ang sin dist mul add swell 145 mul add -267 ang cos dist mul sub
+     swell 180 mul sin 56 mul sub r 4 mul 1 add disk
+  }repeat u
+  % Froth flowing along the slope in curling cords.
+  g foam ink 1.9 w 14 { /ii r 327 mul 203 add d
+    g ii neg ii 193 sub .7 mul -230 add tr -32 rot
+    n -43 3 m -28 4 -14 -19 0 -4 c 14 11 31 -5 26 -14 c 21 -27 6 -15 18 -9 c s
+    u} repeat u
+  u end} b
+/runoff {9 dict begin /rise k /yy k /shade k /speed k
+  /coast {dup speed t mul add 1.35 mul sin rise mul exch speed t mul add .52 mul sin rise mul 1.23 mul add yy add} d
+  shade ink n -70 1000 m -70 5 1710 {dup coast l}for 1710 980 l z f
+  g paperblue ink n -70 7 1710 { /xx k xx xx coast r 9 mul add m 15 r 7 mul rl }for .25 op 1 w s
+   .35 op n 0 1 6 { /ix k -53 -53 coast ix 8 mul add m
+     -53 4 1690 { /xx k xx xx coast ix 7 mul add
+       xx speed t mul add 3 mul ix 10 mul add sin ix 1.45 mul mul add l }for }for s
+  u
+  g n -70 -70 coast m -70 5 1710 {dup coast l}for 3 w paperblue ink s
+    n -90 8 1710 { /xx k xx xx coast m r 12 mul rn 6 mul rl}for .25 op 7 w s u end} b
+/plate {
+  <0f203c> <f1aa82> 0 562 vg
+  <e04a38> ink 492 301 182 disk
+  g <fd9753> ink .3 op 1 w n 0 6 600 {0 exch m 1600 0 rl}for s u
+  g <1c324c> ink .58 op -400 t 880 mul add 0 tr
+   -980 56 2130 { /xx k xx r 241 mul r 470 mul 147 add r 97 mul cloud }for u
+  g <333e55> ink .78 op n -41 746 m -40 4 1661 { /xx k xx 499 xx 1.31 mul sin 13 mul add
+    xx .63 mul cos 42 mul add r 12 mul add l}for 1661 716 l z f u
+  g .6 op <142d44> ink 691 275 -410 14 188 14 flock u
+  t -304 mul wet 517 11 sea t -451 mul jade 558 16 sea
+  -623 879 t mul add 722 true 1.35 .36 .25 t mul add surge
+  g 451 srand -413 t 256 mul add 699 true 1.36 .31 surge u
+  gate
+  g 221 srand 0 1 11 {/i k i 79 mul 838 add 724 rn 35 mul add 1.68 1.37 boulder}for u
+  1179 726 1.9 1.25 boulder 1066 706 1.1 1 boulder
+  1430 712 1.7 1.17 boulder 1603 694 2.6 2 boulder
+  g 391 srand .74 op foam ink 3 w n
+   105 { /xx r 742 mul 841 add d xx t 720 mul xx add cos 30 mul 675 add m 11 r -22 mul rl } repeat s u
+  -640 <31647b> 712 18 runoff
+  % A long swell steepens in the shallows and collapses at the reef.
+  /lift 1.12 .49 t sub sq 1.33 mul sub .47 .7 t tween .11 mul add .72 1 t tween .59 mul sub d
+  /contact .715 d
+  /faceX {1079 mul 45 add} d
+  /faceW {-.58 mul 1.4 add} d
+  /reefY {contact sub 0 max 505 mul 592 add} d
+  /reefX {dup faceX exch faceW 174 mul add} d
+  g 268 srand t faceX 773 false t faceW lift surge u
+  % The strike advances with the lip. Every parcel leaves its actual
+  % contact point, then moves independently of the crest in flight.
+  % Water runs back over the angled ledge behind the strike.
+  t contact gt {
+    g rrand 2638 srand
+      147 {
+        /born contact r .286 mul add d /age t born sub d
+        /vx rn 400 mul d /vy r 365 mul 133 sub d
+        /size r 7 mul 2 add d
+        /dye r .24 lt {foam}{paperblue}ifelse d
+        age 0 gt {
+          0 .013 age tween .134 .058 age tween mul op
+          dye ink born reefX vx age mul add born reefY vy age mul add 6680 age sq mul add
+          size 1.61 mul size ell
+        }if
+      }repeat
+    srand u
+  }if
+  g 4512 srand
+  0 1 28 { /ii k /born contact r .11 mul add d /age t born sub d
+    /dy r 2614 mul 850 add d /dx r 2708 mul 1122 sub d
+    age 0 gt {
+     g 0 .028 age tween .18 .091 age tween mul op
+      /ox born reefX d /oy born reefY d
+      /xcur ox dx age mul add d /ycur oy dy age mul sub 10938 age sq mul add d
+      n ox oy m xcur dx age mul .38 mul sub ycur dy age mul .25 mul add
+        xcur ycur -32 add xcur ycur c
+      xcur 7 add ycur l xcur ycur 8 sub ox 12 add oy 32 sub ox 18 add oy 10 add c
+      z paperblue ink f foam ink xcur ycur 4 disk u
+    } if
+  }for u
+  g 9321 srand
+    0 1 277 { /i k /born contact r .108 mul add d /age t born sub d
+      /vel 1240 r 3692 mul add d /dx r 2324 mul 890 sub d /rad r 7.1 mul .94 add d
+      age 0 gt {
+        g /depth 15393 age sq mul vel age mul sub d
+        .289 .175 age tween 54 -9 depth tween mul op foam ink
+        born reefX dx age mul add born reefY depth add tr
+          dx 127 div rot 0 0 rad rad 1.62 mul ell u
+      } if
+    }for
+  u
+  -930 <29546e> 786 26 runoff -1240 <16334e> 839 19 runoff
+  g 1.8 w <71a5ac> ink .65 op n 170 {
+    r t .55 mul add frac 1861 mul 167 sub r 68 mul 841 add m r 110 mul 9 rl} repeat s u
+  g <f6d7ae> ink .21 op 1.1 w n 808 {
+    /yy r t 3.71 mul add frac 1051 mul 134 sub d r 2398 mul yy .64 mul add 649 sub yy m
+      19 34 rl } repeat s u
+  g <153650> ink 1531 902 1.77 1.82 boulder
+     1398 945 2.21 1.43 boulder 1737 898 3.22 2.74 boulder u
+} b

@@ -1,0 +1,248 @@
+%!PS
+%%Title: The Bernina Whistle
+% The ridge casts a long blue shadow on the hanging glacier.
+/ice <fff3d4> d /buff <ffd99d> d /emerald <1c5366> d /night <102033> d
+/brick <b33524> d /copper <e66235> d /soot <0b1926> d
+% Add fine, angular fracturing between each surveyed point without changing the crest.
+/chisel {13 dict begin /depth k /pts k /xa pts 0 get d /ya pts 1 get d
+  n xa ya m 2 2 pts length 2 sub {
+    /i k /xb pts i get d /yb pts i 1 add get d
+    /pieces xa xb sub abs ya yb sub abs add 5 div floor cvi 1 max d
+    1 1 pieces { /fr exch pieces div d xa xb fr mix ya yb fr mix rn depth mul fr 180 mul sin mul add l } for
+    /xa xb d /ya yb d
+  } for end} b
+/distant {10 dict begin /clr2 k /clr k /amp k /base k /phase k
+  n -90 860 m -90 5 1730 { /xx k xx base
+    xx .77 mul phase add sin xx 1.44 mul phase 1.8 mul add cos .44 mul add
+    xx 3.9 mul sin .23 mul add rn .12 mul add amp mul add l}for
+  1730 860 l z g cut clr clr2 base amp sub base 186 add vg u end} b
+/highpeak {
+  g 36 t mul neg 0 tr 39 srand
+  [41 602 112 462 208 447 329 366 433 355 539 248 597 290 661 232 758 287
+   813 251 849 253 907 205 943 130 1023 99 1062 43 1071 36 1087 61 1102 65 1133 134
+   1175 168 1234 282 1288 306 1361 237 1435 277 1502 193 1710 345 1740 784 50 750] 7 chisel z cut
+  <416380> <a1d6d1> 80 604 vg
+  % Dawn on the right hand faces and reflected sky in the rock.
+  [1133 134 1336 288 1369 244 1528 147 1661 336 1584 355 1419 311 1411 347
+   1378 332 1303 403 1310 358 1205 375] 6 chisel ice ink f
+  [1130 136 1243 320 1233 313 1239 368 1211 344 1196 398 1173 308
+   1161 311 1125 247 1118 267 1097 253 1068 38] 5 chisel <263f62> ink f
+  [1082 59 1096 59 1194 246 1160 214 1169 243 1120 180 1128 210] 4 chisel <6796a7> ink f
+  [1158 193 1230 286 1270 324 1235 313 1248 362 1228 343 1227 451 1199 316] 4 chisel
+    <254c6c> ink f
+  [1114 251 1149 288 1182 409 1289 482 1155 420] 7 chisel <5e91a4> ink f
+  g .48 op <a4c7c7> ink .85 w 1057 30 567 492 169 7 hatch u
+  [0 320 666 99 1067 18 1087 92 1071 107 1104 160 1081 149 1115 212 1121 277
+   1151 335 1101 303 1094 361 1062 312 1054 375 1084 395 1034 381 997 397 967 377
+   829 445 842 412 621 498 453 463 49 660] 7 chisel
+  g cut <fff0cf> <d6e6d0> 163 392 vg
+    g .34 op <b4d5cf> ink .67 w 366 71 771 431 -710 9 hatch u
+    [794 311 1067 53 946 121 918 184 959 147 899 250 922 237 777 342] 5 chisel <fad195> ink f
+    0 1 11 { /j k /xx 1072 j 31 mul sub rn 12 mul add d /yy 52 j 21 mul add d
+      g xx yy tr -24 rot .7 r .6 mul add sz
+      [0 0 -64 48 8 27 -8 65 73 131 65 113 97 180 102 161 134 185 68 81 110 104
+        32 7 54 54] 4 chisel <5393a5> <416889> r tint f
+      [-8 4 -47 44 -7 22 30 31 6 34 54 65] 2 chisel <93bcbe> ink f
+      <274f79> ink .50 op 1 w n 14 {r 82 mul 22 sub r 61 mul m r 52 mul -14 rl} repeat s u
+    } for
+    [785 307 886 226 804 310 865 299 723 374 673 360 618 387 625 349 589 323] 5 chisel <7aa8b1> ink f
+    [503 261 545 262 672 368 613 348 617 378 571 331 536 306 544 334] 4 chisel
+    <3f7088> ink f
+    [653 228 736 289 660 294 685 318 631 319 659 263 616 301] 5 chisel <588596> ink f
+    1636 srand g .44 op <ecf1dc> ink 1 w n 300 {
+      r 790 mul 353 add r 310 mul 106 add m r -38 mul r 15 mul rl} repeat s u
+  u
+  % Thin scree banks contour the lower snow line.
+  [299 451 540 339 520 380 710 361 776 316 878 313 904 300 1014 267 978 307
+    1056 270 984 349 981 381 831 410 749 482 583 491] 6 chisel <6999a8> ink f
+  [966 160 984 151 903 255 959 232 884 301 748 372 886 267] 4 chisel ice ink f
+  [1490 362 1615 338 1710 350 1697 546 1291 495 1231 401 1432 436 1350 353] 4 chisel
+    <396381> ink f
+  g .45 op ice ink 1.1 w n
+    320 {r 810 mul 860 add r 331 mul 89 add m r 17 mul r 35 mul rl}repeat s u
+  g .24 a <6ca1ae> <fcebc2> 256 504 vg u u
+} b
+/pine {9 dict begin /szp k g tr szp .01 mul sz -1.3 -95 2.6 95 box
+  0 1 1 { pop -1 1 sc n 0 -106 m
+    0 1 17 {/i k /lvl i 5.2 mul -100 add d /bw i .92 mul 1.3 add r .40 mul .75 add mul d
+      bw .32 mul lvl 2 sub l bw .84 mul lvl bw .41 mul add l
+      bw .54 mul lvl 2 add l bw lvl bw .42 mul add 2 add l
+      bw .42 mul lvl 2.5 add l }for 0 0 l f } for u end} b
+/wood {7 dict begin /offset k /slope k /base k /shade k
+  shade ink n -260 1080 m -250 2 1920 {/xx k xx base slope xx mul add
+    xx .46 mul offset add sin 22 mul add xx .19 mul cos 14 mul add rn 8 mul add l}for
+   1920 1080 l z f
+  -200 11 1910 { /xx k xx base slope xx mul add xx .46 mul offset add sin 22 mul add
+   xx .19 mul cos 14 mul add 13 add r 36 mul 16 add pine} for end} b
+% A solid masonry deck cut into six spans. Right-hand returns catch the red evening light.
+/masons {7 dict begin /a0 k /by k /bx k g bx by tr
+  n 0 481 m 0 211 l 0 121 63 58 141 58 c 212 58 282 121 282 211 c 282 481 l
+    338 481 l 338 0 l 0 0 l z
+  g cut
+    <cb6e48> <9a3f38> 19 231 vg
+    <83303a> ink .44 op 1.2 w 3 12 400 { /jj k n 0 jj m 343 0 rl 0 0 rl
+      jj 24 mod 12 gt {12}{0} ifelse 26 345 { jj m 0 12 rl }for s}for
+    g .5 op <ffe6a8> ink .65 w n 100 {r 326 mul r 190 mul m r 22 mul 0 rl}repeat s u
+    g n 141 206 163 180 360 arc 304 450 l 288 450 l 282 206 l 141 206 141 360 180 arcn z
+      <ffa668> ink f u
+    1 op 1.2 w n <763f42> ink 180 6 360 {/an k an cos 141 mul 141 add an sin 141 mul 206 add m
+    an cos 22 mul an sin 22 mul rl} for s
+    n 141 206 163 180 360 arc 304 488 l <642d34> ink 2.3 w s
+    296 0 46 432 box <ef9a5a> ink 288 0 14 438 box
+    <753034> ink 0 14 338 11 box <f9c276> ink 0 8 338 6 box
+    <63293a> ink 0 0 338 8 box 0 20 338 2 box
+    g .55 op <6b2833> ink n 0 18 495 { /an k 288 an m 13 1 rl }for s u
+  u
+  % Inside of arch is in shadow.
+  g n 0 469 m 0 211 l 0 121 63 58 141 58 c 212 58 282 121 282 211 c 282 481 l 254 481 l
+    254 227 l 249 137 196 74 117 74 c 68 74 18 105 0 185 c z <582936> ink f
+    <7a3a40> ink 267 212 8 270 box
+  u
+  u end} b
+/wheel {8 dict begin /rr k g tr rr 30 div sz soot ink 0 0 31 disk
+  <dfbb83> ink 3 w 0 0 27 circ
+  <ba4930> ink 2 w 0 0 23 circ 26 w 0 0 7 disk crank rot 3 w
+  n 0 15 165 {pop 15 rot -22 0 m 22 0 l} for s <f7cc8e> ink 0 0 6 disk u end} b
+/carriage {7 dict begin g tr
+  night ink 3 -109 284 82 box -6 -23 296 8 box
+  <713337> ink 6 -106 278 78 box
+  <f1bb74> ink 6 -100 278 45 box
+  <b73129> ink 9 -54 274 22 box <e57b46> ink 9 -51 274 3 box
+  15 34 265 { /sx k
+     night ink sx -97 29 39 box
+     <8baaa4> ink sx 2 add -94 24 30 box
+     <fce2a1> ink sx 3 add -91 21 24 box
+     g sx -76 tr
+       r .77 lt { <492a32> ink 11 -3 4.7 disk n 6 11 m 6 0 10 -2 14 -1 c
+       20 0 19 7 19 12 c z f} if
+       <733d3b> ink 14 -22 1.6 39 box -1 -11 31 2 box
+       <ffeeae> ink .36 op 2.8 w 6 8 21 -17 line
+     u
+     <6c2f32> ink 1 w sx -49 28 15 frame
+   }for
+   <1a2b37> ink -2 -117 301 13 box
+   <7e6660> ink 5 -120 285 7 box
+   <e9ca94> ink 6 -121 285 3 box
+   28 41 273 { -124 19 4 box }for
+   <1f2430> ink -15 -32 320 10 box 90 -22 132 10 box
+   <d89552> ink 6 -31 278 2 box
+   [24 58 231 265] { -15 14 wheel }forall
+   <50313b> ink 15 -23 56 7 box 217 -23 55 7 box u end} b
+/engine {
+  g -325 0 tr
+    % Copper and blackened brass.
+    night ink 0 -131 105 101 box 0 -49 315 19 box
+    8 -117 90 60 box
+    brick ink 5 -126 94 84 box
+    <f5b344> ink 8 -121 88 64 frame 11 -117 80 46 box
+    <383340> ink 13 -114 76 40 box
+    <f5c875> ink 17 -111 25 34 box 50 -111 35 34 box
+    <292735> ink 72 -100 7 disk 67 -93 13 19 box 64 -103 15 3 box
+    <723342> ink 16 -66 61 10 box
+    night ink -12 -137 126 12 box
+    <e49447> ink -6 -140 116 4 box
+    96 -107 191 67 <162331> <445060> tube
+    <b2422c> ink 67 -56 227 17 box
+    <f3b650> ink 94 -56 200 2 box 92 -52 219 2 box
+    <111e2b> ink 110 -110 13 59 box 178 -110 9 58 box 220 -110 10 58 box 267 -106 21 61 box
+    <d69944> ink 112 -109 2 55 box 180 -108 2 50 box 222 -108 2 54 box 273 -105 3 55 box
+    <142331> ink [230 -104 224 -145 259 -145 251 -104] p 219 -155 45 13 box
+    <e57e3a> ink 220 -152 43 4 box 228 -122 25 3 box
+    <fbc764> ink 229 -107 25 4 box
+    129 -112 33 12 box 145 -114 14 12 ell 206 -110 9 10 ell
+    <ce7541> ink 132 -113 21 11 box 155 -114 3 10 box 201 -110 10 10 box
+    <f9c16c> ink 115 -130 5 22 box 111 -130 12 5 box
+    94 -87 185 2 box
+    <e97335> ink 1 -43 316 8 box 0 -40 312 2 box
+  
+    33 -18 17 wheel 96 -29 28 wheel 158 -29 28 wheel 220 -29 28 wheel
+    259 -16 15 wheel 290 -16 15 wheel
+    <28333d> ink 245 -45 46 19 box
+    <c38d5a> ink 245 -44 44 4 box
+    g crank cos 15 mul crank sin 15 mul tr
+      9 w <422b32> ink 93 -29 222 -29 line <cfb088> ink 5 w 93 -29 222 -29 line
+      <f9deab> ink 96 -29 5 disk 158 -29 5 disk 220 -29 5 disk
+    u
+    <dcc59d> ink 3 w crank cos 15 mul 158 add crank sin 15 mul 29 sub 260 -36 line
+    <452635> ink 268 -55 42 11 box 282 -95 11 45 box
+    293 -40 19 15 box [304 -35 329 -5 300 -5] p
+    <dc5636> ink [304 -34 337 -5 327 -5] p
+    <e8ab4b> ink 297 -33 3 29 box 288 -95 16 15 box
+    <fff4b0> ink 299 -92 7 9 box
+    g .6 op <ffcb71> 304 -87 39 flare
+    .29 op n 301 -86 m 586 -128 l 585 -50 l z cut <ffd580> 304 -87 284 flare u
+    <e09e54> ink 16 -134 10 3 box 83 -134 10 3 box
+    .7 op 74 4 288 { -36 1.3 disk } for
+  u
+} b
+/steam {18 dict begin
+  % Each puff has a lifetime. Draw oldest first, preserving stable order as new puffs arrive.
+  /clock t 162.5 mul d
+  clock floor cvi 73 sub 1 clock floor cvi {
+    /ix k /age clock ix sub 73 div d
+    /phase ix 46 mul d
+    /cx -84 age 766 mul sub age 330 mul phase add sin 27 mul age mul add d
+    /cy -151 age .63 exp 151 mul sub age 650 mul phase .6 mul add cos
+    age .7 exp 38 mul mul add phase .27 mul sin age 73 mul mul add d
+    /rad age .61 exp 58 mul 3.5 add 1 phase 1.16 mul sin .31 mul add mul d
+    /opacity .006 .039 age tween .95 .63 age tween mul .99 mul d
+    g opacity op cx cy tr rad sz
+      phase rot
+      <b8ccc4> <f5e7cb> phase cos .34 mul .55 add tint
+      0 0 1.12 .79 ell
+      <ffe4af> <fffde1> phase sin .21 mul .74 add tint
+      phase neg rot
+      0 -.32 1.17 .83 ell -.43 -.59 .57 .72 ell .52 -.42 .54 .54 ell
+      .6 opacity mul op <fffbe1> ink .18 -.71 .43 .46 ell
+    u
+  }for end} b
+/plate {
+  <125477> <fff0b9> 0 405 vg
+  g .77 op <ffc160> 332 201 519 flare u
+  ice ink 339 160 105 disk
+  g 340 160 tr 5 rot .27 op .69 w n 81 {4.444 rot 113 0 m r 164 mul 0 rl}repeat s u
+  g .75 a ice ink 24 t mul 10 tr -6 165 425 21 cloud 229 174 391 15 cloud
+    505 190 316 40 cloud 1417 140 580 33 cloud u
+  25 400 78 <ad7f73> <f2c985> distant
+  highpeak
+  g .41 op <fff1cd> ink t 97 mul neg 0 tr 388 391 584 38 cloud
+    729 369 732 18 cloud 1342 412 610 49 cloud 1579 359 758 40 cloud u
+  g -54 t mul 0 tr
+    <568286> 375 .177 201 wood <355e69> 789 -.24 11 wood
+    <1a4456> 416 .304 133 wood <183746> 1030 -.31 105 wood u
+  g 801 srand <243844> ink 1375 228 -668 13 230 11 flock u
+  g
+    /engineX 374 1242 t mul add d /crank t 1242 mul 108 t mul add 28 div 57.2958 mul d
+    0 622 tr [1 -.046 0 1 0 0] concat
+    g -108 t mul 0 tr
+      -338 338 1692 {0 0 masons}for
+      night ink -80 0 2044 7 box
+      -32 22 1890 { -4 14 4 box}for
+      <e8a662> ink -64 1 1960 3 box
+    u
+    g engineX 1 tr
+      -627 -302 -2150 { 0 carriage }for
+      engine
+      steam
+      % Whistle at the middle of the crossing.
+      0 1 19 { /idx k /age t .291 sub idx .005 mul sub d
+        age 0 gt age .28 lt and {
+          g 1 age .28 div sub .85 mul op
+           -210 age 1430 mul sub idx 133 mul cos age 140 mul mul add -128 age 1150 mul sub tr
+           ice ink 0 0 5 age 153 mul add 7 age 174 mul add ell u
+        } if
+      } for
+    u
+    g -108 t mul 0 tr <3d2a2e> ink
+    -31 34 1800 { -18 2.9 28 box }for
+    -49 -18 1940 2.5 box -49 -10 1940 1 box u
+  u
+  g 483 srand -290 t mul 0 tr
+    <112336> ink 0 900 311 pine 94 970 341 pine 147 995 216 pine
+    1790 969 452 pine 1712 965 406 pine 1659 982 281 pine
+    <0a1c2b> ink 223 1036 301 pine 71 1043 560 pine
+    1847 1003 546 pine 1550 1097 291 pine
+    1420 38 1860 { 996 r 158 mul 134 add pine } for
+    0 39 434 { 960 r 138 mul 116 add pine } for
+  u
+} b

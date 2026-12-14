@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+temp=".work/dispatch.$$"
+trap 'rm -f "$temp"' EXIT
+clang -O3 -ffast-math -std=gnu11 -fobjc-arc -framework Foundation Dispatch.m -o "$temp"
+mv -f "$temp" .work/dispatch

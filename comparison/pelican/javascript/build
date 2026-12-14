@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+node --check rider.js

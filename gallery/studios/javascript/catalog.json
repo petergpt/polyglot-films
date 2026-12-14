@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "The Local",
+    "description": "A commuter train catches the last sun over Tokyo and leaves a red signal behind.",
+    "technique": "A pinhole projection carries the carriage interiors, wheels and roof collectors along one line in space, with nine shutter samples for the closest pass.",
+    "poster": 60,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "Night of the Redentore",
+    "description": "Fireworks open over a Venetian dome while a lamp swings on a moored gondola.",
+    "technique": "A field of travelling ripples samples the painted skyline and each expanding shell of sparks to give the canal its moving reflections.",
+    "poster": 119,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "Monsoon Matinee",
+    "description": "A black and yellow auto rickshaw throws up a curtain of spray outside a Mumbai cinema.",
+    "technique": "The rain, wheel spray and free droplets move at separate depths while the marquee bulbs chase across the flooded road.",
+    "poster": 99,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "Zinc and Feathers",
+    "description": "A flock lifts from the mansards of Paris and banks across the Eiffel Tower in the morning sun.",
+    "technique": "Each wing bends along seventeen projected stations, with the outer feathers trailing the shoulder as the bird banks.",
+    "poster": 67,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "Beyond the Church",
+    "description": "A meteor slips through curtains of green light as cars wind down a snowy hill in Reykjavík.",
+    "technique": "Three changing fields of coloured light lean towards a shared point overhead while the cars follow the same tapered curves as the tyre tracks.",
+    "poster": 139,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "Between the Peaks",
+    "description": "Two cable cars pass above the white towers of Rio while a launch crosses the bay below Sugarloaf.",
+    "technique": "Directional noise carves the rock faces, then the cabins scale with distance and their running gear follows the slope of the cables.",
+    "poster": 117,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "Crosstown Call",
+    "description": "A fire engine cuts through yellow cabs and umbrella traffic at a Manhattan crossroads.",
+    "technique": "An overhead camera rolls between projected skyscrapers as moving headlights and strobes wash across the tarmac.",
+    "poster": 67,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "One Glass of Tea",
+    "description": "Focus slips past a tulip glass to a ferry crossing the Bosphorus, then settles back on the rim.",
+    "technique": "A separate focal plane holds the decorated saucer, tea and curling steam above the moving water and boat.",
+    "poster": 45,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "The Red Carpet",
+    "description": "A patterned rug unrolls above the blue steps of Chefchaouen as bougainvillea petals drift down the lane.",
+    "technique": "Narrow strips of a procedurally woven textile bend with the wind, carrying their own shadows and moving fringe.",
+    "poster": 115,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "Midnight on the Thames",
+    "description": "The hands meet just as a lightning bolt cuts through the London skyline.",
+    "technique": "A shaded second face gives the clock tower depth as the camera pulls back and one branched discharge illuminates the river.",
+    "poster": 98,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "The Approach",
+    "description": "A jet banks above the old checkerboard approach in Kowloon, then passes directly overhead.",
+    "technique": "The camera pitches from the street to the sky, projecting the apartment fronts, curved fuselage, swept wings and landing gear from metre coordinates.",
+    "poster": 107,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "The Brass Censer",
+    "description": "A gilded censer swings through coloured shafts of sunlight in an imagined cathedral in Barcelona.",
+    "technique": "The bowl and chain share a pendulum pivot, and drifting particles follow the trail of the swinging vessel through the nave.",
+    "poster": 72,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "Night Bloom",
+    "description": "A wave of colour climbs the steel trees of Singapore and opens across their canopies.",
+    "technique": "The lights follow the same curved ribs that hold up each crown, with staggered timing across the garden.",
+    "poster": 70,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "Paper Moon",
+    "description": "Paper lanterns painted with plum blossoms rise past the eaves of a hillside town in Taiwan.",
+    "technique": "Close sheets of paper carry generated fibres, folds and blossom motifs, while each flame pulses beneath the open rim.",
+    "poster": 67,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "The Dust Wall",
+    "description": "A sandstorm swallows the pyramids as birds scatter and pennants whip above the roofs of Cairo.",
+    "technique": "An evolving field of turbulence bends the illuminated billows of the storm, and a second wave of dust crosses the foreground.",
+    "poster": 35,
+    "loop": false
+  }
+]

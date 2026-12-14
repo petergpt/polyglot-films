@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+for s in build lens.c vector.inc airmail.S; do
+  if [ ! -x .work/heliotrope ] || [ "$s" -nt .work/heliotrope ]; then ./build; break; fi
+done
+exec .work/heliotrope "$@"

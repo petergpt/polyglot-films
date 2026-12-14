@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ ! -x .work/plate ]; then ./build; fi
+if [ -z "${LENS_SCALE:-}" ] && [ "$#" = 4 ] && [ "$1" -le 2048 ]; then export LENS_SCALE=2; fi
+exec .work/plate "$@"

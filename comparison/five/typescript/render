@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+# Resolve installed dependencies through Node module lookup.
+export RAYON_NUM_THREADS=1 UV_THREADPOOL_SIZE=1
+exec node --no-warnings main.ts "$@"

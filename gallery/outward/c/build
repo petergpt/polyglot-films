@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+target=.work/thrift
+for file in *.h *.c build; do
+    if [ ! -x "$target" ] || [ "$target" -ot "$file" ]; then
+        tmp="$target.$$"
+        trap 'rm -f "$tmp"' EXIT
+        clang -std=c17 -O3 -ffast-math -march=native -Wall -Wextra -Wno-unused-function puffin.c -lm -o "$tmp"
+        mv -f "$tmp" "$target"
+        trap - EXIT
+        break
+    fi
+done

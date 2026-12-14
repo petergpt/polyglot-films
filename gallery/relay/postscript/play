@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1:-}" in
+  music|note) program=flute.ps ;;
+  world) program=avenue.ps ;;
+  *) echo 'usage: ./play music|world|note' >&2; exit 2 ;;
+esac
+[ "$#" -eq 1 ] || exit 2
+# A quiet, displayless interpreter. The PostScript program writes the PCM.
+set -- gs -q -dSAFER -dBATCH -dNODISPLAY -sPart="$1" -f press.ps "$program" -c issue
+if [ -x /usr/sbin/taskpolicy ]; then exec /usr/sbin/taskpolicy -c utility "$@"; fi
+exec "$@"

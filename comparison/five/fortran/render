@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+case "$1" in
+1) name=courser ;;
+2) name=monsoon ;;
+3) name=scales ;;
+4) name=wind ;;
+5) name=court ;;
+*) exit 2 ;;
+esac
+shift
+exec ".work/$name" "$@"

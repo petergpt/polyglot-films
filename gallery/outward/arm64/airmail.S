@@ -1,0 +1,1452 @@
+#include "vector.inc"
+
+// Angles in the camera are degrees, all other phases are in turns.
+// Assembly time is in local picture frames from 0 through 143.
+.macro cue out,start,rate
+  plus \out,0,\start
+  scale \out,\out,\rate
+  smooth \out,\out
+.endm
+
+.text
+.p2align 4
+.globl _navigation
+_navigation:
+  dup v0.4s,v0.s[0]
+  cue 1,-2,.016666667
+  affine 16,1,3.89,.116
+  cue 1,-50,.04347826
+  mad 16,1,.387
+  cue 1,-32,.05263
+  mad 16,1,.183
+  // The retreat steepens after the envelope takes the light.
+  plus 1,0,-69
+  pos 1,1
+  sq 2,1
+  prod 3,1,2
+  cue 4,-69,.111111
+  prod 1,1,4
+  mad 16,1,.018
+  mad 16,2,.00051
+  mad 16,3,.0000101
+  li 17,2
+  cue 1,-36,.038461538
+  affine 18,1,-.024,.5
+  cue 2,-65,.032258065
+  mad 18,2,.035
+  cue 3,-96,.05
+  mad 18,3,.027
+  cue 4,-116,.035714286
+  mad 18,4,.105
+  cue 1,-41,.04166667
+  affine 19,1,-.018,.5
+  mad 19,2,.016
+  mad 19,3,-.031
+  mad 19,4,-.132
+  cue 1,-43,.05263158
+  scale 20,1,-38
+  scale 21,1,15
+  cue 2,-61,.05
+  mad 20,2,72
+  mad 21,2,-34
+  cue 3,-81,.03030303
+  mad 20,3,-59
+  mad 21,3,31
+  mad 20,4,45
+  mad 21,4,-22
+  cue 1,-7,.025
+  scale 22,1,-8
+  cue 1,-44,.05
+  mad 22,1,21
+  cue 2,-64,.047619048
+  mad 22,2,-26
+  cue 3,-84,.026315789
+  mad 22,3,21
+  mad 22,4,-17
+  // The aperture is concentric with the real gem. Sixteen closing blades
+  // cannot extend beyond the projected radius. Leave room for the edge.
+  cue 1,-29,.0625
+  opp 1,1
+  scale 1,1,.124
+  div4 23,1,16
+  affine 24,23,2.39,.025
+  affine 1,24,-1,1.25
+  pos 1,1
+  sq 1,1
+  affine 1,1,-1,1
+  li 2,.75
+  fcmgt.4s v2,v24,v2
+  bsl.16b v2,v1,v24
+  copy 24,2
+  affine 1,23,-3.61,1.62
+  smooth 1,1
+  prod 25,22,1
+  stp s20,s21,[x0]
+  stp s22,s16,[x0,#8]
+  stp s17,s18,[x0,#16]
+  stp s19,s23,[x0,#24]
+  stp s24,s25,[x0,#32]
+  ret
+
+kernel aperture
+  param 3,0
+  param 4,1
+  param 5,2
+  param 6,3
+  param 7,4
+  diff 10,1,3
+  prod 10,10,6
+  diff 11,2,4
+  sq 12,10
+  fma4 12,11,11
+  root 12,12
+  li 13,.000001
+  fmax.4s v13,v12,v13
+  div4 10,10,13
+  div4 11,11,13
+  // Successive complex squares give the angular position of each blade.
+  .rept 4
+    sq 13,10
+    fmls.4s v13,v11,v11
+    prod 11,10,11
+    sum 11,11,11
+    copy 10,13
+  .endr
+  sin1 13,0,.028
+  cos1 14,0,.028
+  prod 10,10,13
+  fma4 10,11,14
+  cue 13,-6,.04166667
+  affine 13,13,.039,.004
+  plus 10,10,-1
+  one 14
+  fma4 14,10,13
+  prod 14,14,5
+  diff 15,12,14
+  prod 15,15,7
+  affine 15,15,.578,.5
+  smooth 19,15
+  zero 16
+  zero 17
+  zero 18
+next aperture,1
+
+plate 15
+  .float 0,2.11,.963,.221,.37,1.08,2.33,4.35
+  pass cosmos,2,0,0
+  pass wind,0,260,8,125
+  pass wake,0,228,82,591
+  pass wakeDust,0,344,7,348
+  sheet wing,iridescence,87,67,937,0,0,0,0,0,0,0,0,1,12
+  sheet radial,brass,96,11,937,0,0,0,0,0,0,0,0,0,12
+  sheet radial,brass,96,11,937,1,0,0,0,0,0,0,0,0,12
+  sheet perimeter,brass,72,11,937,0,0,0,0,0,0,0,0,0,12
+  sheet stay,brass,97,8,937,0,0,0,0,0,0,0,0,0,4
+  sheet bridge,bronze,7,6,937,0,0,0,0,0,0,0,0,0,24
+  sheet mount,bronze,145,16,371,0,0,0,0,0,0,0,0,0,4
+  sheet sling,bronze,51,8,937,0,0,0,0,0,0,0,0,0,12
+  sheet letter,vellum,84,144,31
+  sheet medallion,vermillion,76,280,81
+  pass nodes,1,3,4,178
+  pass glint,0,8,53,487
+finish
+
+// A square-cut piece of rag paper. The little weight of the seal holds the
+// centre down while the unsupported corners curl in the wind.
+kernel letter
+  affine 16,1,.868,-.434
+  affine 17,2,.492,-.246
+  sq 10,16
+  sq 11,17
+  scale 12,10,5.3091
+  scale 13,11,16.526
+  prod 14,12,13
+  quart 15,14
+  affine 15,15,-.012,1
+  prod 16,16,15
+  prod 17,17,15
+  affine 18,12,.018,-.055
+  mad 18,13,-.011
+  mad 18,14,.007
+  scale 14,0,.017
+  mad 14,16,1.53
+  mad 14,17,.807
+  si 14,14
+  prod 14,14,12
+  mad 18,14,.0093
+  zero 19
+  copy 20,16
+  copy 21,17
+  copy 22,12
+  copy 23,13
+next letter
+
+material vellum
+  ab 3,9
+  ab 4,10
+  affine 5,3,-1,.434
+  affine 6,4,-1,.246
+  fmin.4s v7,v5,v6
+  // A dark print in the fibres, and the shadow of the folded flap.
+  scale 8,9,739
+  scale 11,10,422
+  hash2 8,8,11
+  affine 8,8,.079,.984
+  sum 11,9,10
+  scale 11,11,2211
+  scale 12,9,7811
+  mad 12,10,-913
+  hash2 13,11,12
+  mad 8,13,.056
+  mad 8,9,-.686
+  mad 8,10,.463
+  plus 12,10,.038
+  mad 12,3,-.625
+  affine 11,12,-520,.33
+  smooth 11,11
+  mad 8,11,-.154
+  plus 13,12,.012
+  gauss 13,13,1291
+  prod 13,13,11
+  mad 8,13,-.42
+  gauss 13,12,134852
+  mad 8,13,-.378
+  plus 13,12,-.005
+  gauss 13,13,39292
+  mad 8,13,.318
+  plus 12,10,.024
+  mad 12,3,.563
+  gauss 13,12,11328
+  prod 13,13,11
+  mad 8,13,-.297
+  gauss 13,12,266783
+  prod 13,13,11
+  mad 8,13,-.255
+  pos 8,8
+  tint 8,1.368,.858,.462
+  // Stripes follow all four edges in their own local tangential frames.
+  scale 12,9,9.255
+  mad 12,10,-6.837
+  scale 13,10,9.255
+  mad 13,9,6.837
+  fcmgt.4s v15,v6,v5
+  bsl.16b v15,v13,v12
+  si 14,15
+  affine 11,7,-557,21.05
+  smooth 11,11
+  affine 12,7,680,-4.87
+  smooth 12,12
+  prod 11,11,12
+  affine 12,14,35,-19
+  smooth 12,12
+  prod 12,12,11
+  mix3 12,.972,.031,.014
+  affine 12,14,-35,-19
+  smooth 12,12
+  prod 12,12,11
+  mix3 12,.011,.103,.31
+  plus 11,7,-.045
+  gauss 11,11,166140
+  mix3 11,.23,.096,.038
+  gauss 11,7,79700
+  mix3 11,.274,.106,.034
+  // Soft contact from the central wax, tipped to the solar side.
+  plus 11,9,-.012
+  plus 12,10,.008
+  sq 11,11
+  fma4 11,12,12
+  affine 12,11,-156,2.48
+  smooth 12,12
+  affine 12,12,-.87,1
+  prod 16,16,12
+  prod 17,17,12
+  prod 18,18,12
+  // Flash across the letter as the pressure front arrives.
+  affine 12,0,-.106,7.091
+  sum 12,12,9
+  mad 12,10,.38
+  gauss 12,12,7.1
+  spark 12,.438,.213,.061
+coat vellum
+
+// A stamped wax medallion, the metallic aperture sealed inside.
+kernel medallion
+  sin1 10,1,13
+  cos1 11,1,7
+  affine 12,10,.016,1
+  mad 12,11,-.023
+  quart 13,2
+  prod 12,12,2
+  scale 12,12,.0965
+  co 14,1
+  si 15,1
+  prod 16,12,14
+  prod 17,12,15
+  plus 10,2,-.86
+  gauss 10,10,93
+  plus 11,2,-.698
+  gauss 11,11,1065
+  affine 18,10,.008,-.002
+  mad 18,11,.0029
+  quart 13,13
+  mad 18,13,-.06
+  cos1 13,1,22
+  prod 13,13,10
+  mad 18,13,.00176
+  cos1 13,2,2
+  mad 18,13,.0013
+  zero 19
+  copy 20,1
+  copy 21,2
+  copy 22,12
+  copy 23,11
+next medallion
+
+material vermillion
+  reflection
+  // Softbox and a low key giving a deep garnet, almost black in shadow.
+  affine 8,5,-.56,.294
+  mad 8,6,.22
+  mad 8,1,-2.88
+  mad 8,2,1.87
+  pos 8,8
+  tint 8,1.36,.0097,.0088
+  one 8
+  spark 8,.094,.0012,.0039
+  affine 14,20,1,.62
+  mad 14,21,.54
+  gauss 15,14,38
+  spark 15,.437,.033,.014
+  gauss 14,14,515
+  spark 14,.935,.392,.23
+  plus 14,21,.72
+  gauss 14,14,98
+  spark 14,.255,.104,.212
+  // Small spherical beads in dark drilled seats around the rolled lip.
+  affine 6,9,61,.5
+  fract 6,6
+  affine 6,6,.081,-.0405
+  plus 7,10,-.764
+  sq 8,6
+  fma4 8,7,7
+  scale 12,8,733
+  fall 12,12
+  mix3 12,.067,.0027,.0013
+  affine 13,8,-3986,2.69
+  smooth 13,13
+  mix3 13,.732,.245,.013
+  plus 7,7,.009
+  plus 6,6,.011
+  sq 8,6
+  fma4 8,7,7
+  scale 12,8,8322
+  fall 12,12
+  spark 12,2.413,1.316,.278
+  plus 6,10,-.685
+  gauss 6,6,6614
+  spark 6,1.24,.567,.089
+  plus 6,10,-.706
+  gauss 6,6,12620
+  mix3 6,.044,.007,.002
+  // Sixteen curved, interleaved copper leaves. They spin and close.
+  cue 3,-29,.0625
+  opp 4,3
+  scale 4,4,.062
+  diff 5,11,4
+  scale 6,9,16
+  mad 6,0,-.028
+  mad 6,5,11
+  fract 7,6
+  plus 8,7,-.5
+  ab 8,8
+  affine 8,8,-24.3,11.68
+  smooth 8,8
+  cos1 12,6,1,.125
+  affine 12,12,.42,.61
+  prod 12,12,8
+  sin1 13,9,3
+  mad 12,13,.14
+  affine 13,11,-977,61.28
+  smooth 13,13
+  affine 14,3,-4,3.87
+  smooth 14,14
+  prod 13,13,14
+  mix3 13,.074,.009,.011
+  prod 12,12,13
+  spark 12,1.17,.161,.035
+  plus 12,7,-.948
+  gauss 12,12,369
+  prod 12,12,13
+  spark 12,1.54,.84,.233
+  // Gilt lip around the moving view. Two offset glints turn with it.
+  scale 8,9,3
+  mad 8,0,-.022
+  si 8,8
+  affine 8,8,.5,.5
+  quart 12,8
+  affine 8,8,.441,.432
+  mad 8,12,1.728
+  affine 7,3,-8,7.93
+  smooth 7,7
+  prod 8,8,7
+  plus 6,5,-.00194
+  gauss 6,6,628400
+  prod 6,6,7
+  mix3 6,.042,.007,.008
+  plus 6,5,-.00322
+  gauss 6,6,1656031
+  prod 6,6,8
+  spark 6,1.862,.599,.151
+  gauss 6,5,267302
+  prod 6,6,8
+  spark 6,1.671,.574,.137
+  gauss 6,5,909264
+  prod 6,6,8
+  spark 6,1.47,1.016,.688
+  plus 6,0,-42
+  gauss 6,6,.092
+  gauss 7,11,842
+  prod 6,6,7
+  spark 6,6.3,3.74,.977
+coat vermillion
+
+// Shared rig for the fabric, the two edge flanges on each strip and the rim.
+// v3 = one of twelve sail gores, v6,v7 local width/length, v9 dye lot.
+.macro deploy
+  affine 8,3,.33333334,.0001
+  frintm.4s v8,v8
+  scale 10,8,.5
+  fract 11,10
+  affine 11,11,-4,1
+  frintm.4s v10,v10
+  affine 10,10,-2,1
+  copy 12,3
+  mad 12,8,-3
+  mad 12,6,.988
+  affine 12,12,.3333333,.002
+  affine 13,7,.893,.107
+  // The outer edge is cut on three catenaries per quadrant.
+  sin1 14,6,.5
+  sin1 15,12,.5
+  affine 4,14,-.045,1
+  mad 4,15,-.092
+  prod 13,13,4
+  opp 16,12
+  prod 16,16,11
+  prod 16,16,13
+  scale 16,16,1.551
+  prod 17,12,10
+  prod 17,17,13
+  affine 4,10,-.061,.934
+  prod 17,17,4
+  // A pulse of tension takes finite time to reach the outer corners.
+  plus 4,0,-23.3
+  mad 4,7,-8.4
+  opp 8,12
+  prod 8,8,11
+  mad 4,8,-2.9
+  prod 8,12,10
+  mad 4,8,2.85
+  mad 4,15,2.32
+  scale 4,4,.0276
+  smooth 4,4
+  sin1 5,4,.25
+  cos1 4,4,.25
+  affine 8,5,.819,.181
+  prod 16,16,8
+  affine 8,5,.734,.266
+  prod 17,17,8
+  affine 18,4,-1.382,-.058
+  prod 18,18,13
+  plus 18,18,-.144
+  // The travelling pressure crest and the sag between the ribs.
+  affine 8,0,-.106,7.091
+  sum 8,8,16
+  mad 8,17,.38
+  gauss 19,8,9.8
+  // Hold the silk behind the frame. The load is carried by the free span.
+  ab 4,16
+  ab 8,17
+  scale 4,4,2.30
+  scale 8,8,4.065
+  fmax.4s v8,v4,v8
+  affine 8,8,.953,-.97
+  smooth 8,8
+  storev 18,8
+  sin1 4,7,.5
+  prod 4,4,14
+  prod 4,4,5
+  mad 18,4,-.109
+  prod 4,13,19
+  prod 4,4,8
+  mad 18,4,.371
+  quart 4,19
+  prod 4,4,13
+  mad 17,4,.069
+  // Slower travelling waves make each corner respond at its own phase.
+  scale 8,0,-.0157
+  mad 8,16,.573
+  mad 8,17,-.28
+  si 4,8
+  prod 4,4,13
+  loadv 8,18
+  affine 8,8,.67,.33
+  prod 4,4,8
+  mad 18,4,.144
+  prod 8,14,13
+  prod 8,8,5
+  scale 4,0,.016
+  mad 4,9,2.18
+  mad 4,7,-1.015
+  mad 4,6,3.412
+  si 5,4
+  prod 5,5,8
+  mad 18,5,.0129
+  mad 4,6,4.817
+  mad 4,7,1.438
+  si 5,4
+  prod 5,5,8
+  mad 18,5,.0028
+  copy 20,6
+  copy 21,7
+  copy 22,9
+  copy 23,12
+.endm
+
+kernel wing
+  instance 3,4,9
+  copy 6,1
+  copy 7,2
+  deploy
+next wing
+
+material iridescence
+  reflection
+  // Colours of the very fine oil film shift with thickness, tension and
+  // viewing angle.  Broader reflections of sunlight slide over the weave.
+  scale 3,23,1.517
+  mad 3,21,.372
+  mad 3,20,-.32
+  mad 3,10,.317
+  mad 3,11,.279
+  mad 3,4,.165
+  cos1 24,3,1,.02
+  cos1 25,3,1,-.354
+  cos1 8,3,1,-.557
+  affine 16,24,.194,.197
+  affine 17,25,.181,.186
+  affine 18,8,.196,.245
+  // Shade the folds largely in midnight blue.
+  affine 12,20,-.471,.594
+  mad 12,21,.311
+  mad 12,22,.235
+  pos 12,12
+  sq 12,12
+  affine 12,12,1.17,.081
+  prod 16,16,12
+  prod 17,17,12
+  prod 18,18,12
+  // Planet light, the sun lamp and a silver edge at grazing incidence.
+  affine 12,21,1,.406
+  gauss 12,12,14
+  spark 12,.009,.105,.141
+  plus 12,20,.726
+  mad 12,21,-.47
+  gauss 15,12,35
+  spark 15,.312,.132,.061
+  gauss 15,12,316
+  spark 15,.957,.491,.163
+  plus 12,21,-.573
+  gauss 15,12,117
+  spark 15,.044,.071,.221
+  opp 12,23
+  sq 12,12
+  spark 12,.438,.494,.57
+  // Fine pleating and a rectilinear load grid. v9..10 still contain UV.
+  scale 12,9,4
+  frintn.4s v13,v12
+  diff 12,12,13
+  scale 13,10,11
+  frintn.4s v14,v13
+  diff 13,13,14
+  ab 14,12
+  ab 15,13
+  fmin.4s v5,v14,v15
+  gauss 6,5,249
+  affine 6,6,-.848,1
+  prod 16,16,6
+  prod 17,17,6
+  prod 18,18,6
+  gauss 6,5,2084
+  spark 6,.771,.423,.149
+  diff 5,14,15
+  gauss 6,5,1415
+  spark 6,.08,.054,.029
+  // Backlit stress wave.
+  sq 6,4
+  spark 4,.234,.112,.029
+  quart 6,6
+  spark 6,.699,.401,.091
+  gauss 5,12,110
+  gauss 7,13,110
+  prod 5,5,7
+  affine 7,6,1.166,.17
+  prod 7,7,5
+  spark 7,3.77,2.43,1.331
+  // Shadow under the envelope.
+  ab 12,1
+  ab 13,2
+  affine 12,12,-15,7.18
+  affine 13,13,-16,4.87
+  smooth 12,12
+  smooth 13,13
+  prod 12,12,13
+  affine 12,12,-.866,1
+  prod 16,16,12
+  prod 17,17,12
+  prod 18,18,12
+coat iridescence
+
+// Tubular drawn-brass battens. Their centre lines are calculated with the
+// same full deformation as the neighbouring cloth, even while tucked away.
+kernel radial
+  instance 3,4,9
+  param 6,0
+  copy 7,2
+  deploy
+  co 4,1
+  si 5,1
+  ab 6,16
+  ab 7,17
+  sum 6,6,7
+  plus 6,6,.00001
+  div4 4,4,6
+  prod 6,4,17
+  prod 7,4,16
+  mad 16,6,.0057
+  mad 17,7,-.0057
+  mad 18,5,.0054
+  copy 20,1
+  copy 21,2
+  copy 22,19
+next radial
+
+kernel perimeter
+  instance 3,4,9
+  copy 6,2
+  one 7
+  deploy
+  co 4,1
+  si 5,1
+  prod 6,4,11
+  prod 7,4,10
+  mad 16,6,.0033
+  mad 17,7,.0059
+  mad 18,5,.0055
+  copy 20,1
+  copy 21,2
+  copy 22,19
+next perimeter
+
+material brass
+  reflection
+  affine 8,20,-.51,.49
+  mad 8,21,.402
+  pos 8,8
+  sq 8,8
+  tint 8,1.174,.557,.171
+  one 8
+  spark 8,.068,.028,.013
+  plus 3,21,.725
+  gauss 3,3,43
+  spark 3,1.226,1.024,.772
+  plus 3,20,.51
+  gauss 3,3,29
+  spark 3,2.67,1.438,.291
+  scale 3,10,11
+  frintn.4s v4,v3
+  diff 3,3,4
+  gauss 3,3,184
+  spark 3,1.382,.815,.317
+  spark 11,2.011,1.227,.391
+coat brass
+
+// C1 value noise on an integer lattice. All frequencies are in the scene,
+// fixed to the world or to the clouds rather than to the sensor.
+.macro cells u,v
+  plus 20,\u,1
+  plus 21,\v,1
+  hash2 19,\u,\v
+  hash2 22,20,\v
+  hash2 23,\u,21
+  hash2 24,20,21
+  fract 25,\u
+  smooth 25,25
+  diff 22,22,19
+  diff 24,24,23
+  fma4 19,22,25
+  fma4 23,24,25
+  fract 25,\v
+  smooth 25,25
+  diff 23,23,19
+  fma4 19,23,25
+.endm
+
+// A square grid with jittered star centres and a nonlinear brightness law.
+// v3,v4 drift in the frame. v5 is the density of the far spiral arm.
+.macro stars freq,offset,sharp,intensity
+  affine 6,3,\freq,\offset
+  scale 7,4,\freq
+  hash2 8,6,7
+  scale 9,8,183.53
+  fract 9,9
+  scale 10,8,872.37
+  fract 10,10
+  fract 6,6
+  fract 7,7
+  plus 6,6,-.154
+  plus 7,7,-.154
+  mad 6,9,-.692
+  mad 7,10,-.692
+  sq 6,6
+  fma4 6,7,7
+  scale 6,6,\sharp
+  fall 6,6
+  quart 8,8
+  quart 8,8
+  sq 8,8
+  prod 8,8,6
+  affine 6,5,1.611,.642
+  prod 8,8,6
+  scale 8,8,\intensity
+  spark 8,1.31,1.43,1.98
+  prod 8,8,9
+  spark 8,.99,.574,.022
+.endm
+
+.macro crater scaleval,offset,amount
+  affine 19,13,\scaleval,\offset
+  scale 20,14,\scaleval
+  hash2 21,19,20
+  fract 19,19
+  fract 20,20
+  scale 22,21,79.36
+  scale 23,21,317.63
+  fract 22,22
+  fract 23,23
+  plus 19,19,-.367
+  plus 20,20,-.367
+  mad 19,22,-.266
+  mad 20,23,-.266
+  affine 21,21,.17,.097
+  div4 19,19,21
+  div4 20,20,21
+  sq 21,19
+  fma4 21,20,20
+  root 21,21
+  scale 22,19,-.799
+  mad 22,20,.496
+  affine 23,22,-.249,-.134
+  gauss 24,21,2.021
+  prod 23,23,24
+  plus 21,21,-.974
+  gauss 24,21,21
+  affine 25,22,.149,.058
+  fma4 23,24,25
+  mad 11,23,\amount
+.endm
+
+kernel cosmos
+  affine 3,1,1.7777778,-.888889
+  copy 4,2
+  storev 0,3
+  cue 5,-19,.0081301
+  storev 1,5
+  mad 3,5,.144
+  mad 4,5,-.113
+  // A broad cold galactic veil behind the points of light.
+  affine 6,3,3.76,17.365
+  affine 7,4,4.113,22.976
+  cells 6,7
+  copy 8,19
+  scale 6,6,2.25
+  scale 7,7,2.25
+  cells 6,7
+  mad 8,19,.54
+  affine 5,4,1,-.824
+  mad 5,3,-.525
+  mad 5,8,-.11
+  gauss 5,5,21.3
+  affine 8,8,1.57,-.513
+  pos 8,8
+  prod 5,5,8
+  one 9
+  tint 9,.003,.0058,.017
+  spark 5,.035,.037,.088
+  spark 2,.003,.014,.039
+  stars 46,147.31,327,1.237
+  stars 108,92.63,121,.348
+  stars 181,468.26,82,.079
+  // Differential parallax of the moon against the stars.
+  loadv 3,0
+  loadv 4,1
+  plus 5,3,-.542
+  mad 5,4,.169
+  plus 6,2,-.172
+  mad 6,4,-.069
+  affine 7,4,-.89,8.41
+  cue 8,-95,.0201
+  mad 7,8,-1.85
+  prod 5,5,7
+  prod 6,6,7
+  sq 7,5
+  fma4 7,6,6
+  opp 8,7
+  affine 9,7,1.04,.12
+  fall 9,9
+  spark 9,.022,.046,.088
+  fmaxv.4s s26,v8
+  fcmp s26,#0.0
+  b.le Lnomoon
+  pos 7,8
+  root 7,7
+  // Shelves, ejecta and basalt in spherical coordinates.
+  scale 12,7,.88
+  plus 12,12,1
+  div4 13,5,12
+  div4 14,6,12
+  affine 9,13,4.596,17.21
+  affine 10,14,4.957,91.72
+  cells 9,10
+  scale 11,19,.486
+  scale 9,9,2.11
+  scale 10,10,2.11
+  cells 9,10
+  mad 11,19,.301
+  scale 9,9,2.523
+  scale 10,10,2.523
+  cells 9,10
+  mad 11,19,.213
+  scale 9,9,3.815
+  scale 10,10,3.815
+  cells 9,10
+  mad 11,19,.227
+  // Round craters compress into ellipses close to the lunar limb.
+  crater 2.136,25.387,1.6
+  crater 3.73,19.64,1.37
+  crater 8.21,29.22,1.03
+  crater 19.823,62.84,.492
+  crater 42.234,452.847,.294
+  plus 12,11,-.514
+  gauss 12,12,117
+  mad 11,12,-.121
+  pos 11,11
+  // Sun and atmospheric reflection on the lunar side facing the planet.
+  scale 12,5,-.831
+  mad 12,6,.515
+  mad 12,7,-.162
+  mad 12,11,.107
+  plus 12,12,-.058
+  pos 12,12
+  root 12,12
+  prod 12,12,11
+  scale 13,12,1.917
+  scale 14,12,1.37
+  scale 15,12,.933
+  mad 13,11,.023
+  mad 14,11,.039
+  mad 15,11,.093
+  gauss 9,8,358
+  mad 13,9,.091
+  mad 14,9,.156
+  mad 15,9,.259
+  scale 8,8,91
+  sat 8,8
+  diff 13,13,16
+  diff 14,14,17
+  diff 15,15,18
+  fma4 16,8,13
+  fma4 17,8,14
+  fma4 18,8,15
+Lnomoon:
+  // Planetary limb. rho gives the squared z coordinate of the surface.
+  loadv 3,0
+  loadv 4,1
+  sin1 10,0,.00869,-.213
+  affine 5,4,-.214,.427
+  sum 5,5,3
+  scale 5,5,.5875
+  plus 6,2,-2.405
+  mad 6,4,.049
+  mad 6,10,.098
+  scale 6,6,.5875
+  sq 7,5
+  fma4 7,6,6
+  opp 8,7
+  storev 2,8
+  affine 9,4,-.293,.714
+  sum 9,9,3
+  storev 3,9
+  // Multiple scales of Rayleigh glow.
+  gauss 10,8,9.3
+  spark 10,.004,.026,.089
+  gauss 10,8,133
+  spark 10,.002,.087,.222
+  gauss 10,8,2306
+  spark 10,.001,.227,.88
+  fmaxv.4s s26,v8
+  fcmp s26,#0.0
+  b.le Lnosurface
+  pos 7,8
+  root 7,7
+  // Look nearly tangent to the sea. The clouds foreshorten and curve
+  // around the true sphere. Several rotated octaves are domain-warped.
+  scale 9,5,13.5
+  mad 9,7,2.18
+  mad 9,4,-1.19
+  scale 10,7,15.55
+  mad 10,6,2.25
+  mad 10,4,.677
+  cells 9,10
+  copy 11,19
+  mad 9,11,.643
+  mad 10,11,-1.328
+  scale 9,9,2.34
+  scale 10,10,2.712
+  cells 9,10
+  mad 11,19,.666
+  mad 9,19,.42
+  scale 9,9,2.181
+  scale 10,10,2.603
+  mad 10,9,.357
+  cells 9,10
+  mad 11,19,.466
+  scale 9,9,2.316
+  scale 10,10,2.132
+  mad 9,10,-.287
+  cells 9,10
+  mad 11,19,.334
+  scale 9,9,2.387
+  scale 10,10,2.315
+  cells 9,10
+  mad 11,19,.242
+  scale 9,9,1.986
+  scale 10,10,2.5
+  cells 9,10
+  mad 11,19,.165
+  affine 12,11,3.11,-4.543
+  smooth 12,12
+  affine 11,11,3.66,-5.126
+  smooth 11,11
+  loadv 4,3
+  affine 13,4,-1.177,1.451
+  mad 13,7,-.956
+  sat 13,13
+  sq 13,13
+  prod 11,11,13
+  prod 12,12,13
+  // Slanting light picks out the tops of the distant cloud banks.
+  affine 9,13,.021,.0021
+  affine 10,13,.069,.0072
+  affine 15,13,.153,.02
+  mad 9,11,.163
+  mad 10,11,.223
+  mad 15,11,.302
+  mad 9,12,.57
+  mad 10,12,.391
+  mad 15,12,.247
+  // Pinpricks of copper under a blue atmospheric night.
+  scale 11,5,63
+  mad 11,7,-11.36
+  scale 12,7,86
+  mad 12,6,15.31
+  cells 11,12
+  affine 14,19,6.89,-4.69
+  sat 14,14
+  scale 11,11,14.23
+  scale 12,12,10.734
+  hash2 12,11,12
+  quart 12,12
+  quart 12,12
+  prod 14,14,12
+  opp 12,13
+  prod 14,14,12
+  mad 9,14,1.223
+  mad 10,14,.408
+  mad 15,14,.109
+  scale 14,8,291
+  sat 14,14
+  diff 9,9,16
+  diff 10,10,17
+  diff 15,15,18
+  fma4 16,9,14
+  fma4 17,10,14
+  fma4 18,15,14
+Lnosurface:
+  loadv 8,2
+  loadv 9,3
+  gauss 10,8,169
+  spark 10,.001,.067,.232
+  gauss 10,8,4818
+  spark 10,.114,.583,1.47
+  gauss 10,8,104264
+  spark 10,.73,1.524,2.186
+  // The first light of day just breaks over the far side of the planet.
+  gauss 11,9,4.91
+  prod 11,11,10
+  spark 11,4.4,2.46,.812
+  loadv 4,1
+  plus 12,8,.018
+  mad 12,9,-.139
+  sq 10,9
+  fma4 10,12,12
+  scale 13,10,21
+  fall 13,13
+  spark 13,.217,.045,.011
+  scale 13,10,106
+  fall 13,13
+  spark 13,.917,.193,.019
+  scale 13,10,648
+  fall 13,13
+  spark 13,3.548,1.386,.249
+  scale 13,10,1678
+  fall 13,13
+  spark 13,23.78,15.25,5.313
+  gauss 13,12,48371
+  gauss 14,9,13.9
+  prod 13,13,14
+  spark 13,1.135,.472,.102
+  zero 19
+next cosmos,1
+
+// A cloud of tiny incandescent flakes transported by the incoming light.
+// Each glint is an integrated short exposure of one individual trajectory.
+kernel wind
+  plus 10,0,-32
+  mad 10,3,-47
+  affine 11,4,.029,.0181
+  prod 10,10,11
+  scale 11,1,.031
+  prod 11,11,7
+  sum 10,10,11
+  smooth 11,10
+  opp 12,11
+  prod 12,12,11
+  scale 12,12,4
+  affine 16,10,7.23,-3.914
+  affine 17,5,3.96,-1.98
+  mad 17,16,.401
+  affine 18,6,3.061,-2.03
+  affine 19,8,1.038,.24
+  prod 19,19,12
+  affine 11,1,1.123,.027
+  sq 11,11
+  prod 11,11,12
+  quart 14,9
+  affine 14,14,6,.085
+  prod 11,11,14
+  rgb 11,1.59,.827,.233
+next wind
+
+// The two aft spars trail a braid of sunlit dust. The dust is sampled
+// separately from the narrow core so it will fly free of the main coils.
+.macro release dust
+  storev 0,3
+  storev 1,4
+  storev 2,5
+  storev 3,6
+  storev 4,7
+  storev 5,8
+  storev 6,9
+  scale 6,4,2
+  frintm.4s v6,v6
+  storev 7,6
+  affine 3,6,5,3
+  one 7
+  deploy
+  storev 8,19
+  loadv 3,0
+  loadv 4,1
+  loadv 5,2
+  loadv 6,3
+  loadv 7,4
+  loadv 8,5
+  loadv 9,6
+  loadv 10,7
+  plus 11,0,-49
+  mad 11,10,-9.4
+  mad 11,8,-4.3
+  scale 11,11,.0543
+  smooth 11,11
+  plus 12,0,-56
+  pos 12,12
+  affine 13,12,.103,.271
+  prod 13,13,11
+  .if \dust == 1
+    affine 14,0,.0241,.0311
+    mad 14,9,1.109
+    fract 14,14
+    mad 14,1,.016
+  .else
+    affine 14,6,.717,.283
+    prod 14,14,1
+  .endif
+  prod 15,14,13
+  // A broad, accelerating curve left behind by the turn.
+  scale 12,15,1.156
+  sq 24,15
+  mad 12,24,.022
+  diff 16,16,12
+  mad 17,15,-.649
+  mad 17,24,.022
+  mad 18,15,.34
+  // Coils lifted by the vibration of the boom.
+  scale 12,0,-.0267
+  mad 12,15,.379
+  mad 12,10,.266
+  mad 12,3,.13
+  mad 12,5,.15
+  mad 12,6,.044
+  si 13,12
+  co 12,12
+  affine 22,15,.214,1
+  prod 13,13,22
+  prod 12,12,22
+  scale 22,15,2.341
+  smooth 22,22
+  prod 13,13,22
+  prod 12,12,22
+  mad 16,13,.073
+  mad 17,13,-.114
+  mad 18,12,.287
+  scale 22,8,1.726
+  mad 22,15,.439
+  mad 22,0,-.0291
+  si 20,22
+  co 21,22
+  .if \dust == 1
+    affine 22,15,.236,.024
+  .else
+    sq 22,7
+    affine 22,22,.067,.007
+    affine 23,15,1.36,.61
+    prod 22,22,23
+  .endif
+  prod 20,20,22
+  prod 21,21,22
+  mad 16,20,.739
+  diff 17,17,20
+  sum 18,18,21
+  opp 12,14
+  smooth 12,12
+  prod 12,12,11
+  .if \dust == 1
+    affine 19,7,1.374,.34
+    prod 19,19,11
+    affine 11,1,1,.1
+    prod 11,11,12
+    quart 15,8
+    affine 15,15,1.91,.253
+    prod 11,11,15
+    rgb 11,.673,.39,.173
+  .else
+    affine 19,9,.751,.409
+    prod 19,19,11
+    prod 11,12,12
+    affine 13,10,-.083,1
+    prod 11,11,13
+    rgb 11,.361,.091,.022
+    sq 15,8
+    prod 15,15,11
+    light 15,.003,.184,.46
+    quart 15,14
+    prod 15,15,12
+    light 15,.131,.49,.811
+  .endif
+.endm
+
+kernel wake
+  release 0
+next wake
+kernel wakeDust
+  release 1
+next wakeDust
+
+kernel nodes
+  scale 3,2,3
+  frintm.4s v3,v3
+  mad 3,1,9
+  zero 6
+  one 7
+  deploy
+  affine 10,19,9.51,2.41
+  cue 11,-36,.038
+  prod 19,10,11
+  prod 11,11,11
+  rgb 11,2.193,1.311,.507
+next nodes
+
+// At proof sizes give subpixel rigging enough coverage to avoid flicker.
+// This has no effect on the main shot in full HD or at 4K.
+.macro cable
+  co 4,1
+  si 5,1
+  ldr q9,[x0,#400]
+  scale 9,9,183
+  one 15
+  fmax.4s v9,v9,v15
+  li 15,2.61
+  fmin.4s v9,v9,v15
+  prod 4,4,9
+  prod 5,5,9
+.endm
+
+// Four long stays which clear the curved hem across the tips of the kite.
+kernel stay
+  instance 3,4,9
+  scale 3,3,3
+  zero 6
+  one 7
+  storev 1,3
+  deploy
+  storev 2,16
+  storev 3,17
+  storev 4,18
+  loadv 3,1
+  plus 3,3,2
+  one 6
+  one 7
+  deploy
+  loadv 12,2
+  loadv 13,3
+  loadv 14,4
+  diff 16,16,12
+  diff 17,17,13
+  diff 18,18,14
+  fma4 12,16,2
+  fma4 13,17,2
+  fma4 14,18,2
+  copy 16,12
+  copy 17,13
+  copy 18,14
+  sin1 3,2,.5
+  mad 18,3,.013
+  cable
+  prod 6,4,11
+  prod 7,4,10
+  mad 16,6,.00162
+  mad 17,7,.00224
+  mad 18,5,.00219
+  copy 20,1
+  copy 21,2
+  affine 22,0,-.106,7.091
+  sum 22,22,16
+  mad 22,17,.38
+  gauss 22,22,5.3
+next stay
+
+// A dark forged cradle with fluted alignment marks, its edge rounded in two
+// axes. The paper still moves independently of the support behind it.
+kernel mount
+  instance 3,4,9
+  scale 4,3,.5
+  fract 5,4
+  affine 5,5,-4,1
+  frintm.4s v4,v4
+  opp 6,4
+  co 7,1
+  si 8,1
+  affine 9,2,2,-1
+  scale 16,9,.441
+  prod 16,16,6
+  affine 10,7,.011,.44
+  prod 10,10,5
+  fma4 16,10,4
+  scale 17,9,.252
+  prod 17,17,4
+  affine 10,7,.011,.252
+  prod 10,10,5
+  fma4 17,10,6
+  affine 18,8,.032,-.079
+  zero 19
+  copy 20,1
+  copy 21,2
+  copy 22,9
+  zero 23
+next mount
+
+// Small lifting cables leave the envelope cradle and connect it to the
+// exterior battens. The slight curve straightens as tension is applied.
+kernel sling
+  instance 3,4,9
+  scale 6,3,.33333334
+  fract 6,6
+  scale 6,6,1.51
+  sat 6,6
+  one 7
+  deploy
+  opp 13,12
+  scale 13,13,.794
+  li 14,.444
+  fmin.4s v13,v13,v14
+  prod 13,13,11
+  scale 14,12,.452
+  li 15,.253
+  fmin.4s v14,v14,v15
+  prod 14,14,10
+  diff 16,16,13
+  diff 17,17,14
+  fma4 13,16,2
+  fma4 14,17,2
+  copy 16,13
+  copy 17,14
+  plus 18,18,.068
+  prod 18,18,2
+  plus 18,18,-.068
+  sin1 4,2,.5
+  mad 18,4,.045
+  cable
+  prod 6,4,17
+  prod 7,4,16
+  mad 16,6,.00273
+  mad 17,7,-.00273
+  mad 18,5,.00151
+  zero 19
+  copy 20,1
+  copy 21,2
+  zero 22
+  one 23
+next sling
+
+material bronze
+  reflection
+  affine 8,20,-.41,.478
+  mad 8,21,.448
+  pos 8,8
+  sq 8,8
+  tint 8,.511,.223,.067
+  one 8
+  spark 8,.024,.012,.013
+  plus 3,21,.684
+  gauss 3,3,79
+  spark 3,1.226,1.024,.772
+  plus 3,20,.51
+  gauss 3,3,38
+  spark 3,1.924,.991,.161
+  scale 3,10,8
+  frintn.4s v4,v3
+  diff 3,3,4
+  gauss 3,3,211
+  spark 3,.711,.315,.057
+  spark 12,.821,.412,.128
+coat bronze
+
+// The outer harp links the cut hem to the four straight stays.
+kernel bridge
+  instance 3,4,9
+  affine 4,3,.16666667,.00001
+  frintm.4s v5,v4
+  fract 6,4
+  plus 6,6,.08333333
+  scale 3,5,3
+  storev 1,3
+  storev 2,6
+  zero 6
+  one 7
+  deploy
+  storev 3,16
+  storev 4,17
+  storev 5,18
+  loadv 3,1
+  plus 3,3,2
+  one 6
+  one 7
+  deploy
+  loadv 6,2
+  loadv 12,3
+  loadv 13,4
+  loadv 14,5
+  diff 16,16,12
+  diff 17,17,13
+  diff 18,18,14
+  fma4 12,16,6
+  fma4 13,17,6
+  fma4 14,18,6
+  sin1 4,6,.5
+  mad 14,4,.013
+  storev 3,12
+  storev 4,13
+  storev 5,14
+  loadv 3,1
+  scale 6,6,3
+  frintm.4s v4,v6
+  sum 3,3,4
+  fract 6,6
+  one 7
+  deploy
+  loadv 12,3
+  loadv 13,4
+  loadv 14,5
+  diff 12,12,16
+  diff 13,13,17
+  diff 14,14,18
+  fma4 16,12,2
+  fma4 17,13,2
+  fma4 18,14,2
+  cable
+  prod 6,4,11
+  prod 7,4,10
+  mad 16,6,.00128
+  mad 17,7,-.00128
+  mad 18,5,.00128
+  zero 19
+  copy 20,1
+  copy 21,2
+  zero 22
+  li 23,.233
+next bridge
+
+// Light escapes the four corner nodes as the wave runs through them.
+kernel glint
+  scale 3,2,4
+  fract 4,3
+  storev 1,4
+  frintm.4s v3,v3
+  affine 5,3,.5,.021
+  fract 6,5
+  scale 6,6,2
+  frintm.4s v6,v6
+  scale 7,3,.5
+  frintm.4s v7,v7
+  scale 8,7,3
+  mad 8,6,2
+  fma4 8,6,7
+  fma4 8,6,7
+  fma4 8,6,7
+  copy 3,8
+  one 7
+  deploy
+  cue 11,-67,.05271
+  mad 11,19,1.12
+  affine 12,0,-.106,7.091
+  sum 12,12,16
+  mad 12,17,.38
+  gauss 12,12,44
+  mad 11,12,1.71
+  loadv 4,1
+  affine 4,4,2,-.5
+  opp 5,4
+  affine 6,1,2,-1
+  prod 7,6,11
+  prod 8,7,4
+  prod 7,7,5
+  mad 16,7,.116
+  mad 17,8,.059
+  gauss 10,6,7
+  prod 10,10,11
+  rgb 10,1.536,.926,.379
+  gauss 10,6,77
+  prod 10,10,11
+  light 10,1.538,1.89,1.39
+  affine 19,11,.39,.628
+next glint

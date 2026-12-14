@@ -1,0 +1,161 @@
+%!PS
+%%Title: Iguazú in Scarlet
+/pool <168791> d /fern <185044> d /leaf <5d9f47> d /sunleaf <bcca50> d /moss <123c3f> d /dark <0b2330> d
+/pearl <f7ffdf> d /mist <9de0d0> d /fall <45a6aa> d /red <f32c1a> d /amber <ffbb17> d /indigo <06468c> d
+% Flowing water accelerates down each sheet. No two lips share the same fall time.
+/water {21 dict begin /seed k /teal k /bottom k /drop k /len k g tr
+  seed srand
+  /upper { dup len div drop mul exch dup 1.37 mul sin 4 mul exch 2.39 mul cos 5 mul add add} d
+  n -20 bottom m -6 5 len 5 add {dup upper l}for len 5 add bottom l z
+  g cut <a4e1d0> teal -25 bottom .61 mul vg
+    g .49 op dark ink n 0 1 49 {
+      /ix k /xx r len mul d /yy xx upper d 1.11 w
+      xx yy m 34 41 rl rn 32 mul r bottom mul rl 7 104 rl}for s u
+    -22 11 len {
+     /xx k /yy xx upper d /dx r 73 mul 17 add d /wet r d
+     g wet .6 mul .3 add op
+       pearl mist r tint
+       n xx yy rn 12 mul add m xx dx add yy 19 add xx dx .31 mul add yy 213 add
+         xx dx add bottom c
+       r 14 mul 5 add w s
+     u
+    }for
+    g .67 op pearl ink 2.42 w n
+      0 1 414 { /i k /xx r len mul d /yy xx upper d
+        /age r t r 3 mul 2.7 add mul add frac d
+        /fx xx r 102 mul age 57 mul sin mul add d
+        /fy yy bottom age sq mix d
+        fx fy m r 6 mul age 71 mul 8 add rl }for s u
+    g .67 op pearl ink 1 w -18 -126 len 112 add bottom 122 add 46 6 hatch u
+  u
+  g pearl ink .81 op n -9 3 len { /xx k xx xx upper rn 6 mul add m r 18 mul rn 6 mul rl }for 7 w s
+    149 { /xx r len mul d xx xx upper rn 8 mul add r 4 mul 1 add disk}repeat
+  u u end} b
+/fogbank {8 dict begin /shade k /depth k /span k g tr
+  0 1 143 { /j k
+    /x0 r span mul d /scale0 r depth mul d /tt r t 1.91 mul add frac d
+    g .49 tt 180 mul sin mul op shade pearl r tint
+     x0 tt 42 mul add tt .6 exp scale0 mul neg tr
+     0 0 scale0 .66 mul 18 add scale0 .48 mul 16 add ell
+    u
+  }for u end} b
+/frond {8 dict begin /color0 k /ang k /mag k g tr ang rot mag sz
+  color0 ink
+  n 0 7 m 49 -82 244 -187 381 -83 c 304 -81 293 -26 189 -31 c 99 -40 44 -45 0 7 c z g f u cut
+  g color0 sunleaf .27 tint
+    n 0 6 m 111 -126 246 -121 380 -84 c
+     292 -78 276 -38 200 -31 c 123 -38 58 -44 0 6 c f u
+  sunleaf ink 1.82 w n 0 0 m 98 -106 241 -143 381 -83 c s
+  g .67 op dark ink 1.83 w
+  0 1 25 { /j k /xx j 11 mul 49 add d /yy xx 212 sub sq .00206 mul -115 add d
+    n xx yy m xx 12 add yy 56 add xx 22 add -62 xx 38 add -40 c s}for u
+  g .5 op leaf ink .93 w n
+    36 { /xx r 212 mul 71 add d xx xx 212 sub sq .0021 mul -113 add m
+      r 37 mul 13 add r -17 mul 5 sub rl}repeat s u
+  u end} b
+% Macaw. Each primary grows from an interpolated point between carpus and wingtip.
+/wp {5 dict begin /span k /xx k /v span 204 div d
+    xx span lean mul add v sq phase cos mul 46 mul sub
+    phase v sq 29 mul sub sin .916 mul .181 sub span mul vert mul
+       v 180 mul sin phase cos mul 19 mul add xx .1 mul add end} b
+/wing {13 dict begin /far k /phase k
+  /lean far {.325}{-.27} ifelse d /vert far {.78}{1.01} ifelse d
+  g
+  n 18 0 wp m
+    19 32 wp 31 63 wp 10 109 wp c
+    0 141 wp -37 180 wp -63 193 wp c
+    -106 191 wp -119 111 wp -86 73 wp c
+    -76 51 wp -54 17 wp -45 4 wp c z
+    far {<912020>}{red}ifelse ink f
+  9 -1 0 { /ii k /dd ii 9 div d
+    /sx 7 dd 79 mul sub d /sy 99 dd 49 mul sub d
+    /dx -51 dd 61 mul sub dd 169 mul sin 13 mul sub d /dy 218 dd 151 mul sub dd 180 mul sin 19 mul add d
+    n sx 10 sub sy wp m sx 37 sub sy 59 add wp dx 7 sub dy 17 sub wp dx dy wp c
+      dx 23 add dy 22 sub wp sx 4 add sy 39 add wp sx 8 add sy wp c z
+    far {indigo dark .64 tint}{indigo pool dd tint}ifelse f
+    dark ink .94 w n sx sy wp m dx dy wp l s
+  }for
+  n -78 36 wp m -67 90 wp -26 117 wp 5 123 wp c 12 114 wp 18 90 wp 13 74 wp c
+      -31 59 wp -65 23 wp -78 36 wp c z
+    far {<b23e20>}{amber}ifelse ink f
+  n 14 -4 wp m 27 37 wp 20 76 wp 14 104 wp c
+      2 89 wp -20 100 wp -34 78 wp c
+      -59 67 wp -71 34 wp -66 19 wp c -38 9 wp -38 -2 wp 14 -4 wp c z
+      far {<b91e1c>}{red}ifelse ink f
+  g .65 op <ff913f> ink 2.77 w n 0 1 8 {/i k
+      i -6 mul 6 add 77 i 6 mul sub wp m i -7 mul 92 i 7 mul sub wp l}for s u
+  u end} b
+/bird {10 dict begin /phase k /mag k g tr mag sz
+    phase cos 4 mul 2 sub rot
+    g -22 0 tr phase 421 add cos 4.5 mul rot
+      <b31c25> ink [-30 -8 -234 73 -47 14] p
+      pool ink [-33 1 -213 91 -35 21] p
+      red ink [-31 0 -251 98 -39 21] p
+      amber ink [-31 3 -143 51 -99 28] p
+    u
+    phase true wing
+    n -82 1 m -56 -13 -23 -24 17 -18 c 20 -42 77 -47 77 -6 c
+      79 24 49 19 34 23 c -13 36 -64 14 -82 1 c
+      red ink f
+    <aa2024> ink n -79 3 m -11 26 22 21 54 5 c 57 32 -3 41 -79 3 c f
+    phase false wing
+    n 69 -27 m 44 -29 34 -14 45 1 c 56 8 66 10 78 1 c z pearl ink f
+    dark ink n 70 -25 m 97 -19 103 2 86 20 c 85 7 83 5 66 7 c z f
+    amber ink 54 -11 7.1 disk dark ink 54 -11 4.9 disk pearl ink 56 -13 1.5 disk
+    pearl ink n 69 -26 m 84 -24 94 -7 88 6 c 83 -2 78 -1 65 -2 c z f
+    dark ink .9 w n 42 -6 m 20 11 rl 7 .5 rl 40 -4 m 12 10 rl 52 -21 m 11 -.5 rl s
+  u end} b
+/plate {
+  <32a5ab> <ffedc6> 0 322 vg
+  g pearl ink .72 op t -124 mul 0 tr 382 139 1034 102 cloud
+     1324 94 886 64 cloud 1131 158 929 44 cloud 45 104 476 92 cloud u
+  g 721 srand
+    0 1 2 { /j k <94b29c> fern j .44 mul tint
+      n -90 505 m -74 6 1742 { /xx k xx 244 j 41 mul add
+       xx .52 mul j 61 mul add sin 21 mul add xx .14 mul j 12 mul add sin 43 mul add
+       r 12 mul sub l}for 1714 563 l z f }for
+   -62 11 1749 { /xx k fern leaf r .73 mul tint xx 310 xx .39 mul cos 34 mul add r 22 mul add r 34 mul 9 add disk}for u
+  <769965> ink -12 371 1626 538 box
+  g 44 t mul neg 0 tr
+     -127 367 1920 -35 632 pool 916 water
+     4 583 1719 128 fall fogbank
+  u
+  g 971 srand dark ink
+     [868 757 1177 392 1611 264 1699 963 832 939] p
+     [0 276 440 430 566 736 791 931 -52 984] p
+     0 1 171 { /j k
+       /xx r 621 mul 1133 add d /yy 440 xx 1133 sub .28 mul sub r 86 mul sub d
+       /col moss leaf r .6 mul cross d
+       col ink xx yy r 28 mul 13 add disk
+       g .65 op col leaf r tint
+         7 {xx rn 23 mul add yy rn 21 mul add 13 sub r 8 mul 4 add disk}repeat u
+     }for
+  u
+  -87 309 574 198 633 pool 1226 water
+  983 521 803 -199 587 <116d80> 3511 water
+  441 496 566 21 511 fall 753 water
+  g .4 op pearl ink 1.5 w n 877 {r 1788 mul 66 sub r 232 mul 585 add m r 32 mul rn 6.4 mul rl} repeat s u
+  8761 srand -22 808 1810 217 mist fogbank
+  -84 747 1760 121 pearl fogbank
+  g .23 .57 t tween .213 mul .04 add op 11.72 w
+    [<ff2927> <ffaa21> <ffed22> <47c431> <2c9e8f> <4863da> <942d6b>] /spectrum k
+    0 1 6 { /j k spectrum j get ink n 810 1004 629 j 11 mul sub 179 361 arc s}for u
+  g 515 srand
+     0 1 16 { /j k 1652 j 10 mul sub 785 j 7 mul add
+        1.19 r .5 mul add 186 j 5 mul sub t 292 mul j 18 mul add sin 3.6 mul add
+         fern dark r cross frond}for
+  u
+  g t 110 mul neg 0 tr
+    dark ink n -113 14 m 266 279 89 602 309 928 c -164 947 l z f
+    0 1 11 { /j k
+      75 j 26 mul add 943 j 14 mul sub r .9 mul .52 add
+      j 6 mul -62 add t 326 mul j 35 mul add sin 4 mul add
+      [leaf fern moss] pick frond}for
+    45 438 1.27 -43 leaf frond 6 436 1.6 17 fern frond 17 513 1.47 -7 moss frond
+    33 87 1.19 21 fern frond 69 37 1.09 41 moss frond
+  u
+  g 4422 srand
+    513 t 1175 mul add 255 t 387 mul sin 106 mul sub .804 t 1266 mul 296 add bird
+    114 t 1137 mul add 510 t 350 mul sin 112 mul add 1.362 t 1090 mul 233 add bird
+  u
+} b

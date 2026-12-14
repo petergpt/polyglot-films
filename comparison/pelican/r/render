@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+[ -e .work/raster.so ] || sh ./build
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 TMPDIR=.work
+exec Rscript --vanilla rider.R "$@"

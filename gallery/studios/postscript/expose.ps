@@ -1,0 +1,16 @@
+% Isolate all mutable page state so an arbitrary render range is reproducible.
+Start 1 Start N add 1 sub {
+  /frameNo k /t frameNo Total 1 sub 1 max div d
+  /snapshot save d
+  0 .pushpdf14devicefilter
+  0 H tr W 1600 div H -900 div sc
+  1 setlinejoin 1 setlinecap .2 setflat
+  7273 srand
+  count /before k
+  plate
+  texture fibres
+  count before ne { (Unbalanced scene operand stack) = stack stop } if
+  .poppdf14devicefilter
+  showpage
+  snapshot restore
+} for

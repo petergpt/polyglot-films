@@ -1,0 +1,90 @@
+%!PS
+%%Title: The Stone Breath | one low flute
+% The edge of the hole admits a rough jet. Its two noise bands excite a
+% bore with a broad breathy resonance and a narrower fundamental. The six
+% radiated harmonics move with the pressure of a single breath.
+373187 srand
+/flute {90 dict begin
+  /pan k /shape k /force k /hz k /duration k /start k
+  /onset start tick d /hold duration tick d /release .195 d
+  /endAt duration release add tick d
+  /a 0 d /pressure 0 d /air 0 d /bright 0 d /phase 0 d
+  /jet 0 d /steam 0 d /slit 0 d /edge 0 d /body 0 d /throat 0 d
+  /rough 0 d /headL 0 d /headR 0 d /bo 0 d /tube 0 d
+  /stone 0 d /limb 0 d /drift 0 d
+  /boreHz hz 180 mul rate div sin 2 mul d
+  /bodyHz hz 2.93 mul 180 mul rate div sin 2 mul d
+  /edgeHz hz 3 mul 1190 add 180 mul rate div sin 2 mul d
+  /mouthHz hz 1.8 mul 2517 add 180 mul rate div sin 2 mul d
+  /angle0 rnd 360 mul d /accent rnd 360 mul d
+  /hist 120 zeros d
+  0 1 endAt 1 sub { /idx k
+    idx 32 mod 0 eq {
+      /t idx 32 add rate div d
+      /drift drift .961 mul noise .039 mul add d
+      /endAmp duration release add duration t ramp d
+      /inhale 0 .087 t ramp d
+      /settle t 15.4 mul decay d
+      /vibDepth .18 .70 t ramp d
+      /vib t 1846 mul t 257 mul angle0 add sin 18 mul add accent add sin d
+      /gesture shape 1 eq {1 .55 t ramp .42 mul .57 add}
+        {shape 2 eq {.03 1.33 t ramp .73 mul .299 add}
+        {shape 3 eq {1 .045 .48 t ramp .37 mul sub}{1}ifelse}ifelse}ifelse d
+      /pulse 1 vib vibDepth mul .056 mul add drift .346 mul add
+         t 911 mul sin .028 mul add t 307 mul cos .048 mul sub d
+      /jetAim force gesture mul pulse mul endAmp mul d
+      /pressureStep jetAim inhale mul 1 settle .47 mul sub mul pressure sub 32 div d
+      /tongue t 34 mul decay d
+      /airStep jetAim 0 .009 t ramp mul
+         .42 t 12.61 mul decay .59 mul add .044 vibDepth mul add mul
+         air sub 32 div d
+      /brightStep jetAim .86 mul tongue .35 mul add bright sub 32 div d
+      /inc hz hzStep
+        1 vib vibDepth mul .00399 mul add settle .022 mul sub
+        drift .009 mul add 1 endAmp sub .009 mul sub mul d
+    }if
+    /pressure pressure pressureStep add d
+    /air air airStep add d /bright bright brightStep add d
+    /phase phase inc add d phase 360 ge { /phase phase 360 sub d }if
+    /w noise d
+    % Damped state-variable resonators. The first catches the lip hiss,
+    % the low pair sing back into the jet. The edge is lightly granular.
+    /slit slit edge edgeHz mul add d
+    /edge edge w slit sub edge .61 mul sub edgeHz mul add d
+    /stone stone limb mouthHz mul add d
+    /limb limb w stone sub limb .26 mul sub mouthHz mul add d
+    /bo bo tube boreHz mul add d
+    /tube tube w bo sub tube .08 mul sub boreHz mul add d
+    /body body throat bodyHz mul add d
+    /throat throat w body sub throat .123 mul sub bodyHz mul add d
+    /rough rough .979 mul w .021 mul add d
+    /jet phase sin
+         phase 2 mul 31 add sin .032 bright .183 mul add mul add
+         phase 3 mul 89 sub sin .031 bright .115 mul add mul add
+         phase 4 mul 27 sub sin bright .035 mul mul add
+         phase 5 mul 133 add sin bright .029 mul mul add
+         phase 6 mul 154 add sin bright .015 mul mul add d
+    /voice jet rough .29 mul 1 add mul pressure mul d
+    /dust edge .181 mul limb .050 mul add throat .211 mul add tube .218 mul add
+      1 phase sin .334 mul add mul air mul d
+    % A short pad sound on the fingered opening and a breathy release.
+    /pad body t 49 mul decay mul .18 mul d
+    /samp voice dust add pad add d
+    % Opposite sides of the open tube have slightly different early returns.
+    /slot idx 120 mod d
+    /l samp hist slot 53 add 120 mod get .094 mul add pan 1 exch sub mul d
+    /r samp hist slot 13 add 120 mod get .082 mul add 1 pan add mul d
+    hist slot samp put
+    onset idx add l r addStereo
+  }for end} b
+Part (note) eq {
+  .020 1.500 293.664768 .925 0 .00 flute
+}{
+  % start in seconds, held length, frequency, jet force, gesture, placement
+  .750 1.333 220.000000 .969 1 -.035 flute
+  2.250 .617 174.614116 .870 0 -.023 flute
+  3.000 .499 146.832384 .819 3 -.008 flute
+  3.750 1.739 195.997718 .954 2 .009 flute
+  5.625 .270 293.664768 .922 0 .036 flute
+  6.000 .679 261.625565 .805 0 .026 flute
+}ifelse

@@ -1,0 +1,185 @@
+%!PS
+% The channel, a red-banded light on basalt, a village and two luggers.
+/reed 16#5A6572 def /pine 16#455467 def /lichen 16#72786F def
+/violet 16#6C5B70 def /harbor 16#866B72 def /farStone 16#B68278 def
+/hazeTint { .011 13 0 .029 8 mat }bind def
+/cypress {
+ 16 dict begin /sizeC exch def /o exch def
+ /n sizeC .109 mul def /k o vx 6 mul def
+ pine farPaint 7 o -.186 yoff o sizeC .43 mul yoff sizeC .028 mul sizeC .024 mul bar
+ [
+   [o sizeC .067 mul yoff .02 .02 pine]
+   [o sizeC .19 mul yoff n .89 mul n 1.21 mul 16#4A5965]
+   [o sizeC .35 mul yoff n 1.16 mul n 1.37 mul reed]
+   [o sizeC .512 mul yoff n n 1.11 mul pine]
+   [o sizeC .76 mul yoff n .762 mul n .92 mul pine]
+   [o sizeC .91 mul yoff n .588 mul n .546 mul 16#617064]
+   [o sizeC yoff .002 .003 reed]
+ ] 10 3 alongY
+ -2 1 2{
+  /i exch def
+  /h sizeC i 42 mul sizeC 48 mul add rnd .179 mul .462 add mul def
+  /p o n i .347 mul mul xoff h yoff .057 zoff def
+  i 0 lt {16#526369}{16#475768}ifelse farPaint
+  p n .562 mul h .431 mul n .593 mul 8 egg
+ }for
+ 16#6F686D farPaint o -.033 yoff n 1.86 mul n .72 mul n 1.78 mul 9 egg
+ end
+}bind def
+/light {
+ 15 dict begin /o exch def
+ /chalk 16#F7C79D def /claret 16#BC5142 def
+ chalk hazeTint
+ 18 o o 3.211 yoff .617 .363 bar
+ claret hazeTint
+ 18 o .972 yoff o 1.779 yoff .553 .485 bar
+ 18 o 2.826 yoff o 3.111 yoff .406 .397 bar
+ 16#835967 farPaint
+ 20 o 3.173 yoff o 3.299 yoff .581 .562 bar
+ 20 o o .184 yoff .673 .651 bar
+ 0 1 11{
+  /i exch def /a i 30 mul def /q o X a cos .481 mul va Z a sin .481 mul va def
+  q 3.221 yoff q 3.557 yoff .018 thin
+ }for
+ 22 6 o 3.556 yoff X .486 v* Z .486 v* .025 .022 ring
+ 16#FFE3A3 farPaint 16 o 3.25 yoff o 3.797 yoff .302 .302 bar
+  16#FFFEC6 .2 31 .16 .31 24 mat o 3.61 yoff .274 zoff .112 ball
+ 16#7A5966 farPaint
+ 0 90 270{
+  /a exch def /q o X a cos .282 mul va Z a sin .282 mul va def
+  q 3.272 yoff q 3.823 yoff .034 thin
+ }for
+ 16#843A39 hazeTint 16 o 3.802 yoff o 4.097 yoff .477 .054 bar
+ o 4.097 yoff o 4.406 yoff .031 thin
+ 16#FDBE78 farPaint o 4.29 yoff .066 pin
+ 16#D69F81 farPaint
+ o .715 yoff .545 zoff .133 .196 .059 box
+ o 2.31 yoff .416 zoff .129 .157 .056 box
+ violet farPaint
+ o .721 yoff .557 zoff .09 .152 .061 box
+ o 2.314 yoff .425 zoff .083 .118 .062 box
+ end
+}bind def
+/cape {
+ 20 dict begin /sg exch def /o exch def
+ % Polygonal relief derived from two ridgelines.
+ /outline [
+ [-6.19 -.409][-5.72 .195][-4.16 .34][-3.97 .731][-2.87 .693]
+ [-2.2 1.351][-.809 1.559][.701 1.61][1.81 1.512][2.38 2.245]
+ [3.611 2.135][4.12 2.687][5.996 3.246][7.024 3.067][8.68 3.71]
+ [9.157 3.541][11.29 3.812][14.27 3.508][26.388 3.696]
+ ] def
+ /at {3 dict begin /z exch def /y exch def /x exch def o [x sg mul y z]v+ end}bind def
+ harbor farPaint
+ [0 1 4{ /j exch def
+ [0 1 outline length 1 sub{ /i exch def outline i get aload pop /y exch def /x exch def
+   /seed i 451 mul j 34 mul add def
+   [x i 31 mul signed .157 mul add
+   -.459 y j 4 div blend j 0 ne {seed signed .091 mul add}if
+   4 j sub .444 mul seed signed .236 mul add at
+   violet 16#AD7463 j .189 mul seed rnd .216 mul add fade]
+ }for]
+ }for]grid
+ % Apricot bevels and mauve recesses on the steep face.
+ 1 1 outline length 2 sub {
+ /i exch def outline i get aload pop /y exch def /x exch def
+ /w i 7 mul rnd .61 mul .246 add def /z i rnd .709 mul def
+ i 3 mod 0 eq {harbor}{16#86616B}ifelse farPaint
+ [
+  [x -.501 1.952 z add at w .84 mul .857 -1]
+  [x y .43 mul z 1 add at w .522 -1]
+  [x y .897 mul z at w .813 mul .546 -1]
+  [x y z at w .719 mul .432 16#B48875]
+ ] 6 1 alongY
+ i 5 gt {x y -.16 at i 14 mul rnd 1.441 mul .724 add cypress}if
+ }for
+ % Narrow horizontal sandstone beds and the line of surf.
+ 0 1 82{
+  /i exch def /x i 62.147 mul rnd 15 mul 4.091 sub def
+  /y i 87.51 mul rnd .671 mul .496 sub def
+  /w i 6.217 mul rnd .574 mul .112 add def
+  /d 1.639 i 46.93 mul rnd .591 mul add def
+  16#865F6A 16#B97B67 i 11 mul rnd fade farPaint
+  x y d at w .021 .306 8 egg
+ }for
+ 0 1 32{
+ /i exch def /x i 12 mul rnd 17.133 mul 8.987 sub def
+ i 2 mod 0 eq {16#674F61}{16#85616B}ifelse farPaint
+ /d i 37 mul rnd 1.089 mul .198 add def
+ x -.449 2.116 i 6 mul rnd 2.332 mul add at d d .367 mul d .649 mul 7 egg
+ 16#F8C995 farPaint
+ x -.418 3.451 i 6 mul rnd 2.168 mul add at d .017 d .131 mul 7 egg
+ }for
+ sg 0 lt {
+  0 1.547 .036 at light
+  -1.94 1.31 -.218 at .91 cypress
+  1.94 1.521 -.594 at 1.21 cypress
+ }{
+  -1.608 1.326 -.236 at 1.416 cypress
+  .278 1.59 -.269 at 1.492 cypress
+  1.289 1.59 -.277 at 2.281 cypress
+  [-.717 2.974 4.89 5.78 7.416 9.994]{
+   /x exch def /y x 0 max .241 mul 1.6 add def /base x y -.017 at def
+   16#E8B68D hazeTint base .31 yoff .639 .427 .471 box
+   16#B95646 hazeTint
+   [[base .713 yoff X .762 v* Z .784 v* -1]
+    [base 1.047 yoff X .65 v* Z .022 v* -1]] 4 1 loft
+   violet farPaint
+   base -.322 xoff .378 yoff .478 zoff .091 .112 .019 box
+   base .173 xoff .271 yoff .484 zoff .09 .223 .019 box
+  }forall
+ }ifelse
+ end
+}bind def
+/lateen {
+ 13 dict begin /q exch def /o exch def
+ /tiltSail s 163 mul o vz add sin 3.8 mul def
+ /at {v q v* tiltSail rz o v+}bind def
+ 16#7E5262 farPaint
+ [[-1.026 .28 0 at 0 .001 -1][-.753 .137 0 at .126 .226 -1]
+  [.652 .128 0 at .115 .214 -1][1.021 .326 0 at .022 .019 -1]]8 2 alongX
+ -.143 .139 0 at -.167 2.494 0 at q .022 mul thin
+ 16#FFC98F farPaint
+ [[[-.194 2.285 0 at 16#FDE2A1][-.197 2.286 0 at 16#FFE7AD]]
+  [[-.561 1.38 .168 at 16#EFA675][-.185 1.383 .163 at 16#FBC485]]
+  [[-.917 .43 0 at 16#D6886B][-.184 .436 0 at 16#F6AF79]]
+ ] grid
+ [[[-.101 2.241 .001 at 16#FFDB9A][-.077 2.199 .003 at 16#FFF0B2]]
+  [[-.037 1.231 .119 at 16#FBCF9F][.437 1.231 .06 at 16#FFD194]]
+  [[[.091 .414 0]q v* tiltSail rz o v+ 16#F4B990][.996 .461 0 at 16#E99361]]
+ ] grid
+ 16#D6583F farPaint
+ [[[-.183 2.494 0 at -1][-.176 2.307 0 at -1]]
+ [[-.637 2.397 0 at -1][-.591 2.397 0 at -1]]]grid
+ 16#F7D49C farPaint
+ 0 1 9{ /j exch def
+  [j signed .67 mul -.011 j .211 mul .463 add] q v* o v+ q j rnd .411 mul mul .013 .054 8 egg
+ }for
+ end
+}bind def
+/flock {
+ 18 dict begin /o exch def
+ 0 1 3{
+ /i exch def /p o [i 1.178 mul s .611 mul add i 62 mul sin .47 mul add
+ i 7 mul signed .61 mul s 121 mul i 98 mul add sin .136 mul add i .423 mul]v+ def
+ /amp i 87 mul s 317 mul add sin def /r i 11 mul rnd .128 mul .312 add def
+ 16#805D64 farPaint
+ 12 p X r .089 mul v* Y r .083 mul v* Z r .318 mul v* ell
+ [-1 1]{
+ /j exch def /w r j mul def
+ [[p .028 .044 -1]
+ [p w .413 mul xoff r .31 amp .193 mul add mul yoff .031 .039 -1]
+ [p w .731 mul xoff r .291 amp .429 mul add mul yoff .022 .036 -1]
+ [p w xoff r .092 amp .693 mul add mul yoff .002 .002 -1]]8 2 alongX
+ }forall
+ }for end
+}bind def
+/landfall {
+ s 2.41 lt {[-29 0 -29.5] fixed -1 cape}if
+ s 2.66 gt {[39.2 0 -34] fixed 1 cape}if
+ [-1.93 s .357 mul add -.44 -23.617] fixed .892 lateen
+ [22.064 s .319 mul add -.451 -31.86] fixed 1.166 lateen
+ [21.07 s .416 mul add -.447 -35.98] fixed .592 lateen
+ [-27.6 7.266 -41.6] fixed flock
+ [23.471 9.397 3.677 5.084 s step3 2.827 mul add -35.11] fixed flock
+}bind def

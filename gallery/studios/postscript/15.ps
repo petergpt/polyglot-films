@@ -1,0 +1,242 @@
+%!PS
+%%Title: The Meridian Above the Clouds
+/blue <13223d> d /blue2 <0d4056> d /cornflower <636790> d /sea <1c8488> d
+/plum <572d49> d /rose <bf5360> d /light <fff1a9> d /gold <f39843> d /beige <ffb96a> d
+/sun <fff5c6> d /mist <eeb3a4> d
+/star {g 3 1 roll tr sz
+  [0 -1 .114 -.115 .73 0 .114 .115 0 1 -.11 .12 -.74 0 -.11 -.12] p u} b
+% The observatory has three graduated annuli. Their orbits align above the palace.
+/orrery {
+  g 925 354 tr
+    g t -32 mul rot
+      light ink 1.65 w 0 0 307 circ 4.5 w 0 0 296 circ
+      180 {
+        1.38 w n 0 -307 m 0 -298 l s
+        2 rot
+      }repeat
+      24 { 0 -305 3.1 disk 0 -296 4.8 disk 15 rot}repeat
+    u
+    g t 53 mul rot
+      gold ink 3 w 0 0 264 circ 1.63 w 0 0 254 circ
+      12 {
+        g light ink 0 -260 10 disk plum ink 0 -260 7.5 disk
+        gold ink 0 -260 4.86 disk
+        .62 op light ink n -19 -284 m 0 -301 l 19 -284 l 0 -274 l z 1.2 w s u
+        30 rot
+      }repeat
+    u
+    g -37 t 73 mul add rot
+      .58 op light ink 1.32 w 0 0 326 circ
+      .97 op 0 -326 14 disk 0 -326 28 star
+      <ffce4b> 0 -326 88 flare
+    u
+    g .65 op <ff943b> 0 -102 403 flare u
+    sun ink 0 -66 171 disk
+  u
+} b
+/turret {12 dict begin /tip k /shade k /ht k /wd k g tr wd .01 mul ht .01 mul sc
+   plum ink -46 -89 94 91 box
+   shade ink -53 -91 64 97 box
+   shade blue .47 tint -12 -88 26 90 box
+   blue ink 31 -91 16 94 box
+   gold ink -53 -86 6 85 box 31 -88 3 91 box
+   -87 17 -3 { /yy k blue ink -56 yy 113 2 box
+     light ink -48 yy 1.7 add 89 .67 box
+     -36 22 32 { /xx k
+       r .36 gt {light}{plum}ifelse ink xx yy 5 add 8 7 box
+       [xx yy 6 add xx 4 add yy 3 add xx 8 add yy 6 add] p
+       plum ink xx 3 add yy 6 add 1.8 7 box
+     }for
+   }for
+   tip {
+     n -67 -86 m -23 -94 -21 -106 0 -129 c 13 -107 33 -93 65 -86 c z
+     g cut sea ink -70 -130 145 53 box
+        blue ink [0 -129 -2 -97 56 -87 6 -83 69 -84 69 -129] p
+        g .83 op light ink .94 w n -45 15 46 { /xx k xx -86 m xx .29 mul -112 0 -117 0 -131 c }for s u
+     u
+     blue ink -65 -87 128 3 box light ink -52 -88 107 1.3 box
+     2.44 w 0 -145 0 -125 line 0 -138 3.3 1.3 ell
+   } {gold ink -64 -92 127 5 box light ink -52 -95 107 2 box
+      blue ink -48 -103 14 10 box 39 -103 9 13 box
+   } ifelse
+  u end} b
+/oculus {
+  g 0 -152 tr
+    blue ink -96 -86 192 242 box
+    gold ink -107 -90 216 16 box
+    sea ink -89 -77 17 227 box 71 -77 16 219 box
+    blue ink n -112 -96 m -116 -155 -53 -164 0 -204 c 50 -180 118 -146 112 -96 c z f
+    g .91 op sea ink n -106 -102 m -101 -157 -44 -176 0 -202 c -17 -162 -41 -128 -42 -102 c z f u
+    g light ink 1.3 w n -100 14 106 { /xx k xx -93 m xx -141 xx .46 mul -173 0 -204 c}for s u
+    gold ink 4.2 w n -113 -96 m -119 -158 -38 -171 0 -207 c 38 -177 112 -153 117 -95 c s
+    0 -240 0 -203 line sun ink 0 -230 6 disk
+    light ink -119 -98 233 6 box
+    gold ink 0 0 66 disk plum ink 0 0 59 disk sea ink 0 0 46 disk
+    g 0 0 tr t 69 mul rot
+      light ink 12 { [ -4 -47 0 -61 4 -47 0 -29] p 30 rot}repeat
+       1.5 w 0 0 36 circ
+       sun ink 0 0 27 star
+    u
+    /lit t .453 sub abs .23 div 1 min 1 exch sub d
+    g .36 .64 lit mul add op <ffce46> 0 0 91 lit 85 mul add flare u
+    g lit .56 mul op light ink 1.3 w
+      n 30 { 12 rot 0 39 m 0 r lit mul 125 mul 6 add rl }repeat s u
+    -65 21 62 { /xx k light ink xx 68 6 47 box
+      gold ink xx 69 3 45 box }for
+    plum ink -94 98 188 13 box
+  u
+} b
+/island {13 dict begin /seed k /mag k g tr mag sz seed srand
+  % Inverted basalt crags undercut the walled gardens.
+  blue ink [-335 3 -283 35 -252 72 -201 63 -166 129 -114 128 -107 167
+    -44 181 -11 252 12 243 39 184 82 164 99 108 192 89 277 54 319 10] p
+  0 1 85 { /i k /x0 rn 288 mul d /seg 1 x0 abs 302 div sub d
+    /ht r .62 mul .41 add 242 mul seg mul 19 add d
+    blue plum r tint
+    [x0 -12 x0 31 add 3 x0 28 add ht .91 mul x0 ht] p
+    g .81 op blue2 sea r .48 mul tint
+       [x0 -5 x0 9 add ht .84 mul x0 ht] p
+       .79 op beige ink .66 w x0 ht .42 mul x0 ht .87 mul line u
+  } for
+  % Tiers of inhabited towers, staggered in depth.
+  0 1 12 { /i k /xx i 46 mul -272 add d
+     xx 7 44 r 41 mul add 75 r 135 mul add [rose cornflower sea] pick true turret
+  }for
+  seed 15 mod 0 eq { g 0 -4 tr oculus u } {
+    seed 2 mod 1 eq { 8 9 94 243 rose true turret 86 13 76 175 sea true turret}
+      { 0 4 71 293 beige true turret -76 1 80 225 sea false turret } ifelse
+  }ifelse
+  -169 2 48 193 <da6262> true turret
+  159 3 58 208 <b54d53> true turret
+  0 1 10 { /i k i 53 mul -265 add 24 r 27 mul 44 add r 65 mul 43 add
+    [rose gold cornflower] pick i 2 mod 1 eq turret}for
+  -303 38 291 { /xx k
+     blue ink xx -26 r 7 mul 5 add r 16 mul 26 add ell
+     sea ink xx 3 sub -34 r 3.1 mul 3 add r 12 mul 21 add ell
+  }for
+  navy0 ink -332 -9 665 25 box
+  gold ink -338 -10 676 3 box
+  light ink -323 -3 652 1.3 box
+  g .52 op light ink n -327 8 314 { -17 m 0 16 rl }for 1.39 w s u
+  blue ink -332 -15 668 3 box
+  g .6 op light ink n -284 18 281 { -2 m 0 12 rl }for 3.4 w s u
+  % Thin streams of water evaporate below the wells.
+  [-224 -121 98 182] { /x0 k
+    g .28 op light ink 2.3 w n x0 15 m
+      x0 11 add 41 x0 119 x0 17 add 160 c s u
+    0 1 36 { /j k /age r t 2.11 mul add frac d
+      /fx x0 r 11 mul add age sq 30 mul add d
+      g 1 age sub .63 mul op r .51 gt {light}{<8cffda>}ifelse ink
+       n fx 13 age 218 mul add m age 5.3 mul 21 age 24 mul add rl 1.35 w s u
+    }for
+  }forall
+  -211 172 226 { /xx k
+     /ht r 155 mul 137 add d gold ink 1.6 w xx 23 xx ht line
+      xx ht 6 disk sun ink xx ht 3.6 disk
+      xx ht 14 star
+  } for
+  u end} b
+% A dirigible with twelve elliptical copper ribs, a carved walnut keel and a screw astern.
+/dirigible {13 dict begin /beamAngle k /mag k g tr mag sz beamAngle rot
+  g [ -138 -23 -264 -96 -231 -12 -165 2 ] blue ink p
+    [ -156 26 -250 73 -215 -11 -136 2 ] rose ink p
+    [ -186 19 -268 11 -211 -1 -156 1 ] gold ink p
+    .78 op light ink .86 w n 11 {
+      /jj r d -145 -4 m -255 jj 31 mul add -76 jj 65 mul add l}repeat s u
+  3 w blue ink -225 0 154 0 line
+  % The keel cables change pitch with the bag.
+  g .92 op blue ink 1.74 w n -135 47 143 { /xx k xx 33 m xx .59 mul 137 l }for s
+    2.88 w n -125 33 m -76 119 l 126 48 l s u
+  n -205 -7 m -138 -116 159 -109 207 -39 c 258 39 131 89 19 85 c -63 84 -139 61 -205 -7 c
+  g cut <ffb951> <93364a> -56 66 vg
+   [ -102 -122 -71 -87 -99 86 -153 71] rose ink p
+   g .79 op blue2 ink
+      n -211 -11 m -64 -46 167 -51 227 -13 c 213 9 l
+       101 35 -127 24 -217 -10 c z f
+   u
+   g .91 op gold ink 1.8 w n -160 33 201 { /xx k
+     xx -89 m xx 51 sub -2 xx 66 sub 13 xx 89 c }for s u
+   g .53 op blue ink 1.21 w n -193 9 217 { /xx k
+      xx -106 m xx 38 sub -7 xx 21 sub 47 xx 121 c}for s u
+   1.84 w light ink n -214 -10 m -53 -73 193 -59 242 -23 c
+     -205 -10 m -41 39 138 30 241 7 c s
+   g .64 op sun ink 1 w n -128 21 118 { /xx k xx -31 m 14 19 rl -17 21 rl}for s u
+   g 41 -11 tr gold ink 0 0 41 disk blue2 ink 0 0 35 disk
+     8 { light ink [0 -34 6 -5 0 0 -6 -5] p 45 rot }repeat
+     gold ink 0 0 9 disk u
+   blue ink 174 -89 27 176 box gold ink 178 -87 2 173 box
+   g .43 op <ff982e> 86 -45 131 flare u
+  u blue ink 4.7 w s
+  g .87 op blue ink -207 -6 7 disk
+   2.2 w n -216 -5 m -128 78 -42 99 105 77 c s u
+  blue ink [ -109 112 82 111 114 99 85 139 -69 142 ] p
+  rose ink [ -98 121 97 119 86 129 -83 132] p
+  blue2 ink -69 94 139 25 box gold ink -78 92 161 3 box
+  sun ink -64 13 59 { 98 6 12 box }for
+  gold ink -111 110 222 2 box
+  g -113 120 tr t 1658 mul rot
+    3 { blue ink n 0 0 m -17 -12 -2 -46 0 -47 c
+        9 -48 9 -14 0 0 c f 120 rot}repeat gold ink 0 0 7 disk
+  u
+  g gold ink 89 139 6 disk <ff9134> 87 139 29 flare u
+  u end} b
+/navy0 <112339> d
+/seafoam {12 dict begin /ph k /light0 k /shade k /yy k g
+   n -70 1150 m -50 9 1747 { /xx k xx yy xx .37 mul ph add sin 26 mul add
+     xx .61 mul t 111 mul sub cos 14 mul add l}for 1751 1200 l z shade ink f
+   0 1 44 { /ii k /xx r t ph .0011 mul .14 add mul sub frac 2351 mul 377 sub d
+     /cy yy xx .37 mul ph add sin 26 mul add d
+     /rx r 119 mul 65 add d /ry r 49 mul 38 add d
+     g xx cy tr rx ry sc
+       shade ink 0 0 1 .98 ell
+       g .67 op light0 ink
+         n -.97 -.17 m -.85 -1.32 .5 -1.24 .96 -.27 c
+           .63 -.92 .19 -.96 -.31 -.26 c -.56 .06 -.82 -.31 -.97 -.17 c f u
+       g .4 op light0 ink .019 w n -.81 -.06 m -.33 -.26 -.02 .42 .46 -.17 c s u
+       g .39 op shade ink n -.91 -.24 m -.17 -.31 -.44 -1 .06 -.57 c .28 -.26 -.1 -.09 -.31 -.33 c
+          -.15 -.06 .67 .26 .28 -.62 c .36 -.42 .87 -.41 1 .09 c z f u
+       g .47 op light0 ink .018 w n -.82 .19 m -.21 -.06 .68 .68 .78 -.04 c s u
+     u
+   }for
+  u end} b
+/plate {
+  <102748> <e98179> 26 494 vg
+  g 0 494 1683 507 crop <e98179> <ffc567> 494 727 vg u
+  g .59 op <f58d2b> 902 452 699 flare u
+  g 4328 srand sun ink 543 {
+     /vx r 1601 mul d /vy r 401 mul d
+     g vx t 341 mul add cos .31 mul .64 add op
+       vx vy r 1.24 mul .35 add disk
+       r .982 gt {vx vy 8 star}if u
+  }repeat u
+  g 4328 srand t 146 mul neg 0 tr .52 op ivory0 ink
+    51 { r 1898 mul r 522 mul 130 add r 419 mul 188 add r 41 mul 2 add cloud }repeat u
+  orrery
+  g .62 op 203 t 67 mul sub 411 t 524 mul sin 15 mul add .43 812 island
+    1360 t 65 mul sub 355 t 317 mul sin 28 mul add .32 194 island u
+  8642 srand
+  677 <b37888> <ffcc96> 8 seafoam
+  % A catenary under the two outlying gardens and gondolas in transit.
+  g blue2 ink 1.7 w n
+    -39 351 m 196 619 529 602 865 433 c
+    628 464 m 1078 656 1487 623 1772 346 c s
+    light ink 1 w n 0 381 m 242 615 581 576 868 441 c s u
+  g 922 t 36 mul neg add t 311 mul sin 15 mul 494 add tr
+     0 0 1.03 1170 island u
+  g 1581 t 202 mul add 572 t 337 mul cos 17 mul add .872 1813 island u
+  28 t 189 mul sub 574 t 447 mul cos 18 mul add .62 992 island
+  5412 srand
+  g .77 op 815 <865276> <e8898b> 52 seafoam u
+  961 <3a3a68> <ce7786> 127 seafoam
+  g .24 op light ink
+    1812 srand 23 { /x0 r t .34 mul sub frac 2320 mul 425 sub d
+       x0 r 127 mul 749 add r 551 mul 46 add r 13 mul 8 add cloud }repeat u
+  g 131 t 1318 mul add
+    608 t 387 mul sin 69 mul sub 318 .64 .996 t tween mul sub tr
+     0 0 1.51 t .61 mul sub -11 t 477 mul cos 8 mul add dirigible
+  u
+  g 3229 srand light ink .72 op 171 {
+    /vx r t .32 mul sub frac 1923 mul 167 sub d /vy r t .19 mul add frac 1226 mul 76 sub d
+    vx vy r 3.7 mul 1.32 add star }repeat u
+} b
+/ivory0 <ffeeaf> d

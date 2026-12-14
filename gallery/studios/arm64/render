@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ ! -x .work/sculpt ]; then ./build; fi
+exec .work/sculpt "$@"

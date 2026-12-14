@@ -1,0 +1,37 @@
+/paintFilm {
+  g
+    open {n -100 -100 m 1700 -100 l 1700 1000 l -100 1000 l z aperture eoclip n}if
+    fr 8 gt {landscape}{navy ink -3 -3 1606 906 box}ifelse
+    g fr 23 gt {portal edgeX -14 1728 955 crop gorge plume}if
+    fr 48 gt {
+      -79.8 13.3 -12 { /vx0 k
+        vx0 2.07 add 1 -1.677 proj pop edgeX 34 sub gt {vx0 van}if
+      }for
+    }if
+    % While we are beside the window its wall hides the far end of the
+    % tender. Once the eye passes the door the order reverses.
+    fr 24 lt {fr 8 gt {tender}if 0 van}{0 van tender}ifelse
+    fr 24 gt {engine valves}if
+    u greenery texture fibres
+  u
+  open {g n aperture cut
+    cream ink 0 9 fr tween .17 mul op
+    g O V tr windowScale sz fr 26 mul 247 sub 0 tr
+     [-832 534 -350 -542 -252 -545 -713 541] p
+     [-620 531 -149 -536 -6 -535 -491 528] p
+    u u}if
+  letter
+} b
+Start 1 Start N add 1 sub {
+  /fr k /snapshot save d
+  0 .pushpdf14devicefilter
+  0 H tr W 1600 div H -900 div sc
+  1 setlinejoin 1 setlinecap .24 setflat
+  7273 srand
+  count /before k
+  camera
+  fr 0 gt {paintFilm}if
+  count before ne {(Unbalanced scene operand stack) = stack stop }if
+  .poppdf14devicefilter
+  showpage snapshot restore
+}for

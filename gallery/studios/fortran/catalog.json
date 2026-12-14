@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "The Red Hour",
+    "description": "Two bursts of lava arc over a crater and illuminate the ash above a valley at dusk.",
+    "technique": "Fortran traces a ridged height field and projects the paths of 12,250 incandescent fragments through rotating layers of ash.",
+    "poster": 69,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "Squall Line",
+    "description": "Wheat bows in a crosswind as a funnel kicks up soil beyond a pair of grain silos.",
+    "technique": "Rotating noise bands shape the storm while a recursive lightning tree and 21,900 individually bent stalks carry the flash across the frame.",
+    "poster": 57,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "The Ice Lets Go",
+    "description": "Four towers shear away from a glacier and a wave of spray rolls through the inlet.",
+    "technique": "A triangle rasterizer turns fractured ice meshes about individual pivots and traces their broken reflections through moving water.",
+    "poster": 84,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "Across the Slip Face",
+    "description": "A gust skims the crest of an amber dune and catches the last light above the mesas.",
+    "technique": "A directional sweep computes the long shadows on a height map, then wind lifts grains and veils of dust from each ridge.",
+    "poster": 65,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "One Light Still On",
+    "description": "A cabin stays lit across a lake while three curtains of aurora fold over the valley.",
+    "technique": "The sky accumulates projected emission along thousands of field lines, then the rippled lake reflects the sky, trees and windowpanes.",
+    "poster": 64,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "Offshore Wind",
+    "description": "A backlit green swell curls over the trough and crashes from left to right.",
+    "technique": "A rolling sheet of triangles carries material coordinates for per-pixel foam, undercurl shadow and spindrift.",
+    "poster": 66,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "The Powder Chute",
+    "description": "Snow surges around a rock buttress and fans out between stands of spruce.",
+    "technique": "The avalanche follows a curved channel in a height field whose terrain and tree shadows are computed before the camera moves.",
+    "poster": 111,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "Slumbering Eye",
+    "description": "A geyser erupts from a turquoise spring and sends ripples across its mineral rim.",
+    "technique": "Radial noise paints the mineral channels while launch speed determines the height of each jet and the timing of its wake.",
+    "poster": 75,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "Through the Spray",
+    "description": "Three blue butterflies cross a waterfall as the sun breaks through the canopy.",
+    "technique": "Time along each sheet of water follows a square root curve while the butterflies bend and twist separate pairs of wings.",
+    "poster": 68,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "The Tide Runs In",
+    "description": "A flock of terns skims the braided channels of a copper estuary as a tidal bore races inland.",
+    "technique": "Sixteen meandering channel profiles blend at their junctions, with water depth driving the flood, foam and sediment colours.",
+    "poster": 75,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "First on the Summit",
+    "description": "Sunrise reaches the summit of a snowbound crag and travels down its face to a sea of cloud.",
+    "technique": "A height map stores the mountain horizon along the light direction so the dawn can pick out individual rock faces above the drifting cloud deck.",
+    "poster": 96,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "The Other Beacon",
+    "description": "A blue fireball breaks apart over a lighthouse and leaves a winding plume above the sea.",
+    "technique": "The meteor sheds fragments and a drifting trail of hot gas that light the cliffs and reflect in a moving field of waves.",
+    "poster": 82,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "A Quiet Centre",
+    "description": "A rotating storm crosses into daylight while lightning flickers inside its spiral rainbands.",
+    "technique": "A spherical tangent frame carries two wind fields rotating at different speeds, with cloud shadows sampled towards the rising sun.",
+    "poster": 72,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "A Leaf Between Two Koi",
+    "description": "A red maple leaf settles between two swimming koi and a ripple passes over their tails.",
+    "technique": "Travelling waves bend each fish along its spine while radial surface slopes refract the scales and stones beneath the leaf.",
+    "poster": 101,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "Where the Tide Glows",
+    "description": "A blue wave glitters under a ceiling of glowworms as sunlight pours through a limestone roof.",
+    "technique": "The projected height of the tide controls the bright band of plankton and 11,573 glints follow the crest in world space.",
+    "poster": 73,
+    "loop": false
+  }
+]

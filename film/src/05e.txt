@@ -1,0 +1,5 @@
+0.02 Here’s how we scored efficiency.
+1.98 Double the cost,
+2.86 lose four points.
+4.24 Double the rendering time,
+5.49 lose two.

@@ -1,0 +1,13 @@
+#!/usr/bin/perl
+use v5.32;
+use warnings;
+use strict;
+use FindBin;
+chdir $FindBin::Bin or die "$!";
+require './Atelier.pl';
+require './Motion.pl';
+print "0.5 0.5 1 0\n";
+for my $f(1..47) {
+ my ($x,$y,undef,undef,$s)=lunar($f);
+ printf "%.17g %.17g %.17g 0\n",$x/1600,$y/900,$s;
+}

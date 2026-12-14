@@ -1,0 +1,44 @@
+%!PS-Adobe-3.0
+% Ink and light. Layout in points, origin in the upper left.
+/bd {bind def} bind def
+/d {exch def} bd
+/sq {dup mul} bd /root {dup 0 lt {pop 0}{sqrt}ifelse} bd
+/lo {2 copy gt {exch}if pop} bd /hi {2 copy lt {exch}if pop} bd
+/sat {0 hi 1 lo} bd /ss {sat dup sq 3 3 -1 roll 2 mul sub mul} bd
+/step {3 1 roll 1 index sub 3 1 roll sub exch div ss} bd
+/mix {3 1 roll 1 index sub 3 -1 roll mul add} bd
+/frac {dup floor sub} bd /rng {rand 2147483647 div} bd /jitter {rng 2 mul 1 sub mul} bd
+/rgb {255 div 3 1 roll 255 div 3 1 roll 255 div 3 1 roll setrgbcolor} bd
+/clr {aload pop rgb} bd
+/ink {4 dict begin /gain d aload pop gain mul 3 1 roll gain mul 3 1 roll gain mul 3 1 roll rgb end} bd
+/blend {5 dict begin /u d /b d /a d [0 1 2 {/i d a i get b i get u mix} for] end} bd
+/m {moveto} bd /l {lineto} bd /c {curveto} bd /cp {closepath} bd
+/n {newpath} bd /s {stroke} bd /f {fill} bd /g {gsave} bd /r {grestore} bd
+/lw {setlinewidth} bd /tr {translate} bd /rot {rotate} bd /sc {scale} bd
+/disk {n 0 360 arc cp f} bd
+/ellipse {matrix currentmatrix 5 1 roll 4 2 roll tr sc n 0 0 1 0 360 arc cp setmatrix} bd
+/oval {ellipse f} bd
+/box {rectfill} bd /bg {0 0 1920 1080 box} bd
+/line {n 4 2 roll m l s} bd
+/gradient {6 dict begin /b d /a d /coords d /kind d
+  << /ShadingType kind /Coords coords /ColorSpace /DeviceRGB
+   /Extend [true true] /Function << /FunctionType 2 /Domain [0 1]
+     /C0 [a {255 div}forall] /C1 [b {255 div}forall] /N 1 >> >> shfill end} bd
+/linear {2 4 1 roll gradient} bd /radial {3 4 1 roll gradient} bd
+/inpath {g clip n} bd /outpath {r n} bd
+/SX W 1920 div def /SY H 1080 div def
+/stage {initgraphics 0 H tr SX SY neg sc 1 setlinecap 1 setlinejoin .4 setflat} bd
+/pass {flush showpage flush} bd
+/emit {32 string cvs print ( ) print} bd
+/cr {(\n) print} bd
+/copylayer {(copy ) print exch emit emit cr} bd
+/blur {(blur ) print 4 -1 roll emit 3 -1 roll emit exch SX mul round cvi 1 hi emit emit cr} bd
+/addlayer {(add ) print 4 -1 roll emit 3 -1 roll emit exch emit emit cr} bd
+/threshold {(cut ) print 3 -1 roll emit exch emit emit cr} bd
+/finish {(end ) print emit cr flush} bd
+/vertex {7 -1 roll SX mul emit 6 -1 roll SY mul emit 5 -1 roll emit 4 -1 roll emit 3 -1 roll emit exch emit emit cr} bd
+/mesh {32 dict begin /sample d /ny d /nx d /mh d /mw d /my d /mx d
+  (warp ) print exch emit emit mx SX mul emit my SY mul emit mw SX mul emit mh SY mul emit nx emit ny emit cr
+  0 1 ny {/jM d /yM my jM ny div mh mul add def
+     0 1 nx {/iM d mx iM nx div mw mul add yM sample vertex}for
+  }for end} bd

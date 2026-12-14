@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+bin=.work/home
+case "$(uname -m)" in arm64|aarch64) arch=-mcpu=native;; *) arch=-march=native;; esac
+for source in home.cpp *.hpp build; do
+    if [ ! -x "$bin" ] || [ "$source" -nt "$bin" ]; then
+        trap 'rm -f "$bin.$$"' EXIT
+        clang++ -std=c++20 "$arch" -O3 -DNDEBUG -ffast-math -fno-math-errno -Wall -Wextra -Wno-unused-parameter -Wno-unused-variable home.cpp -o "$bin.$$"
+        mv "$bin.$$" "$bin"
+        exit 0
+    fi
+done

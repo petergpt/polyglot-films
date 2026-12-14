@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+clang -O3 -std=c11 -Wall -Wextra -fno-common driver.c -framework OpenGL -o .work/player

@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1:-}" in music|note|world) ;; *) echo './play music|world|note' >&2; exit 2;; esac
+[ "$#" = 1 ] || exit 2
+JDK=${JAVA_HOME:-}
+if [ -n "$JDK" ] && [ -x "$JDK/bin/javac" ]; then
+    JAVAC="$JDK/bin/javac"; JAVA="$JDK/bin/java"
+else
+    JAVAC=javac; JAVA=java
+fi
+mkdir -p .work
+dest=$(cat .work/version 2>/dev/null || true)
+if [ -z "$dest" ] || [ ! -s "$dest/Pipes.class" ] || [ Pipes.java -nt .work/version ]; then
+    dest=.work/classes-$$
+    mkdir -p "$dest"
+    "$JAVAC" -J-XX:ActiveProcessorCount=1 -J-Xmx128m -encoding UTF-8 -d "$dest" ./Pipes.java
+    printf '%s\n' "$dest" > ".work/version-$$"
+    mv ".work/version-$$" .work/version
+fi
+exec "$JAVA" -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -Djava.awt.headless=true -Xmx96m -cp "$dest" Pipes "$1"

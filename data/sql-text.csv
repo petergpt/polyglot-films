@@ -1,0 +1,7 @@
+film,lines,lines_with_text,characters,sql,quoted,literals,svg_markup,svg_path,other,svg_markup_literals,svg_path_literals,other_literals
+sql-01,684,238,42046,32052,9994,540,,,,,,
+sql-02,982,453,60126,42677,17449,1153,,,,,,
+sql-03,460,136,22966,14333,8633,220,,,,,,
+sql-04,610,185,29141,19523,9618,258,,,,,,
+sql-05,834,275,41820,34419,7401,883,,,,,,
+sql-06,1129,505,53175,37405,15770,993,1145,6989,7636,92,258,643

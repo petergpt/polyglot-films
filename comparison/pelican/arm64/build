@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export CLANG_MODULE_CACHE_PATH="$PWD/.work"
+clang -c rider.S -o .work/rider.o
+clang++ -march=native -std=c++17 -O3 -ffast-math -fno-exceptions -fno-rtti raster.cpp .work/rider.o -o .work/print

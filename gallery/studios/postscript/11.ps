@@ -1,0 +1,171 @@
+%!PS
+%%Title: The Bell at Higashiyama
+/navy <23203b> d /slate <3c415a> d /tuft <346575> d /fog <a7b4b4> d
+/ivory <fff1da> d /light <ffe190> d /salmon <de6651> d /rind <78263c> d
+/rose <fba3ae> d /lilac <b55d80> d /red <c63849> d
+% The hill runs up from the coast. Five eaves recede on a tapered central spine.
+/roof {7 dict begin /fac k g tr fac sz
+  n -309 0 m -210 10 -84 -28 0 -54 c 92 -22 228 5 309 0 c
+     280 -9 218 43 139 32 c -106 35 l -188 38 -296 23 -309 0 c z
+  navy ink f
+  n -302 -6 m -141 -7 -22 -78 0 -93 c 86 -30 187 -8 299 -7 c
+    142 39 -142 41 -302 -6 c z
+   g cut <2a5263> <201b39> -76 17 vg
+     g .34 op ivory ink 1.22 w n
+       -284 7 284 { /ix k ix 36 m ix .74 mul -9 ix .24 mul -43 0 -93 c }for s u
+     salmon ink -288 8 557 3 box u
+  light ink 1.46 w n -301 -7 m -145 -8 -22 -78 0 -93 c 86 -30 186 -9 298 -7 c s
+  red ink n -281 13 m -64 34 99 37 279 12 c 3 w s
+  navy ink n -313 -16 m -296 3 -278 -6 -271 -4 c -303 5 l z f
+  [274 -5 303 -8 319 -19 310 -1] p
+  [-295 300] { /xx k
+    navy ink 1.4 w xx 0 xx 24 line
+    light ink [xx 22 xx 5 sub 30 xx 6 add 30] p
+  }forall
+  u end} b
+/tiers {15 dict begin
+  g 504 763 tr .882 sz
+    navy ink -74 -532 148 606 box
+    salmon ink -63 -533 126 624 box
+    -65 31 64 { -531 11 592 box }for
+    [0 -612 -14 -572 15 -572] navy ink p
+    g 0 -639 tr
+      navy ink -5 -171 10 235 box
+      0 1 8 {/j k 0 j -12 mul -25 add 29 j 2 mul sub 5.8 ell}for
+      light ink 0 -123 8 disk 0 -159 5 disk 1.18 w 0 -173 0 -12 line
+      g navy ink -33 -32 63 17 box u
+      -3 1 4 { /ii k light ink 1.1 w ii 2.3 mul -167 ii 2.42 mul -144 line }for u
+    0 1 4 { /ii k g /factor 1 ii .105 mul sub d 0 ii -103 mul -123 add tr factor sz
+      navy ink -137 19 275 128 box
+      ivory ink -121 33 115 88 box
+      salmon ink 0 32 120 89 box
+      navy ink -96 60 56 61 box
+      rind ink -153 32 313 19 box
+      -138 23 138 { /xx k
+        navy ink xx 37 16 9 box
+        red ink xx 5 add 52 6 78 box
+        light ink xx 1 add 62 1 64 box
+      }for
+      navy ink -188 104 383 18 box
+      red ink -186 82 373 6 box -182 98 376 2 box
+      -181 18 183 { /xx k red ink xx 82 5 26 box light ink xx 83 4 2 box }for
+      0 0 1 roof
+    u }for
+  u end} b
+/flower {9 dict begin /sz0 k /angle k /tone k g tr sz0 sz angle rot
+  5 {
+     tone ink n 0 1 m -14 -8 -13 -24 -1 -18 c 8 -28 16 -12 0 1 c f
+     g 1.72 w ivory ink n 0 -1 m -2 -13 l s u
+    72 rot
+  }repeat
+  salmon ink 0 0 3.4 disk light ink 0 0 1.7 disk
+ u end} b
+/tree {10 dict begin /factor k g tr factor sz
+   navy ink 11.5 w n 0 -4 m 61 -95 27 -72 38 -132 c 7 -216 105 -232 82 -312 c s
+   7 w n 21 -73 m -42 -108 -61 -117 -73 -161 c
+   13 -182 m -12 -139 -24 -193 -52 -212 c
+   53 -172 m 113 -196 171 -225 246 -262 c s
+   0 1 21 { /ii k g
+     r 297 mul -89 add r 115 mul -294 add tr
+     /col [rose lilac rose rose] pick d col ink 0 0 r 31 mul 25 add r 31 mul 24 add ell
+     .85 op 22 {rn 47 mul rn 37 mul [ivory lilac rose rose] pick ink r 7 mul 3 add disk}repeat
+    u } for u end} b
+% The shide catches each gust after the clapper moves, folding around its spine.
+/bell {
+  g 1272 0 tr
+  /wind t 533 mul sin 7 mul t 260 mul cos 18 mul add t 780 mul cos 3 mul add d
+  wind .21 mul rot
+  navy ink 4 w 0 -91 0 171 line
+  red ink 1.6 w 2 -91 2 153 line
+  g 0 183 tr wind .92 mul rot
+    navy ink -2 0 4 261 box
+    goldCol ink 0 132 16 disk
+    red ink 0 209 9 disk navy ink 1.3 w 0 209 8 circ
+    g 0 248 tr t 671 mul cos 9 mul rot
+       n -44 0 m -41 52 -66 137 -39 233 c 47 240 l
+          18 166 68 112 42 0 c z
+       g cut <f4bfa8> ivory -68 51 hg
+         red ink -29 -3 3 253 box 32 -6 2 265 box
+         0 1 7 { /ix k ix 127 mul sin 18 mul ix 31 mul 12 add
+          [red rose lilac] ix 3 mod get ix 45 mul .612 flower}for
+         navy ink 0 12 3.7 disk u
+       red ink 1.84 w s
+    u
+  u
+  % A blown glass bowl. The landscape remains visible through both washes.
+  g 0 140 tr
+   navy ink -17 0 32 34 box red ink -12 9 23 16 box
+   n -138 201 m -179 119 -107 23 -40 19 c 62 -5 152 55 149 147 c 148 179 141 193 135 201 c
+     38 221 -66 224 -138 201 c z
+   g cut .48 op <27a3a8> ivory -103 128 hg
+     g .43 op <d4fff0> -54 80 119 flare u
+     .91 op
+     red ink n -94 117 m -96 56 -3 56 1 101 c 24 92 42 67 54 49 c
+       53 76 53 101 38 110 c 60 116 79 144 68 152 c
+       43 135 36 128 8 127 c -9 164 -80 146 -94 117 c f
+     salmon ink n -79 91 m -53 73 -32 47 -12 47 c -10 59 -1 67 8 95 c
+       -17 80 -47 107 -79 91 c f
+     ivory ink n -84 124 m -78 106 -19 104 -2 131 c -40 144 -56 147 -84 124 c f
+     navy ink -67 98 6.8 disk ivory ink -69 95 2 disk
+     darkBlue ink 1.79 w 19 159 8 circ 82 114 5 circ -89 59 4 circ
+     g .79 op <f4fff5> ink
+       n -139 168 m -148 127 -130 67 -81 49 c -119 99 -111 145 -133 177 c z f
+       n 112 67 m 153 128 122 168 121 171 c 129 133 119 113 112 67 c z f
+       -57 44 18 7 ell 101 164 5 14 ell u
+   u navy ink 2 w s
+   darkBlue ink 6.1 w 0 201 138 12 ring
+   ivory ink 2.7 w 0 205 132 9 ring
+  u u
+} b
+/goldCol <e59a36> d /darkBlue <295570> d
+/closebranch {
+   g t 61 mul neg 0 tr
+    navy ink n -97 -43 m 71 49 159 28 319 54 c
+      354 67 329 71 313 67 c 113 68 -13 101 -49 108 c z f
+    15 w n 72 20 m 208 180 286 -8 377 156 c 93 10 m 133 172 12 210 72 269 c s
+    n 83 104 m 144 189 189 162 252 262 c 67 222 m 99 253 181 236 176 339 c 6 w s
+    0 1 17 { /ii k g
+      /fx ii 39 mul cos 179 mul 183 add d /fy r 152 mul 21 add d
+      fx fy tr
+      10 {rn 64 mul rn 61 mul [ivory rose rose lilac] pick r 181 mul r .77 mul .72 add flower}repeat u
+    }for
+    66 245 ivory 0 1.3 flower 126 258 rose 57 1.6 flower 169 329 ivory 13 1.19 flower
+    235 226 ivory 80 .96 flower 246 255 rose 33 1.31 flower
+   u
+} b
+/plate {
+  <73a9ae> <ffd6cc> 0 585 vg
+  g .42 op ivory ink 1.3 w n 13 14 573 { -20 exch m 1661 0 rl }for s u
+  g .47 op 0 1 3 { /ridx k
+    tuft navy ridx .17 mul tint n -65 846 m -63 11 1738 { /qx k
+      qx 356 ridx 73 mul add qx .41 mul ridx 49 mul add sin 44 mul add
+       qx .198 mul ridx 168 mul add cos 68 mul add rn 7 mul add l }for 1717 964 l z f }for u
+  g .61 op <fce9c9> ink t 166 mul neg 0 tr
+    38 {r 1896 mul r 357 mul 264 add r 420 mul 261 add r 43 mul 8 add cloud}repeat u
+  g slate ink 1443 174 -775 16 354 13 flock u
+  g t 32 mul neg 0 tr
+    1374 srand 94 1 149 { /ii k /xx r 1678 mul d /yy r 126 mul 633 add d
+       g xx yy tr .21 r .31 mul add sz navy ink -74 -17 148 193 box 0 0 1 roof u }for
+  u
+  g 0 690 1629 247 crop <ce7888> <5d405d> 670 880 vg u
+  g -73 t mul 0 tr tiers u
+  4421 srand
+  g t 108 mul neg 0 tr
+   0 1 15 { /ii k ii 148 mul 112 sub r 124 mul 913 add r .35 mul .62 add tree}for
+   129 879 .923 tree 541 944 .76 tree 806 929 .92 tree 1261 994 1.13 tree
+  u
+  g 1743 srand t 216 mul neg 0 tr
+    93 316 2168 {/xx k g xx 873 rn 35 mul add tr navy ink -181 0 353 272 box
+      salmon ink -88 0 7 96 box 2 0 7 161 box 0 0 .82 roof u}for u
+  5119 srand closebranch bell
+  g 115 srand
+    312 {
+      /size r 1.8 exp 1.33 mul .23 add d /phase r 873 mul d
+      /tt t size .49 mul .39 add mul d
+      /xx r tt add frac 2192 mul -266 add phase t 423 mul add cos 146 mul add d
+      /yy r tt .48 mul add frac 1282 mul -218 add phase t 792 mul add sin 76 mul add d
+      g xx yy tr phase t 971 mul add rot size phase t 1428 mul add cos abs .89 mul .14 add mul size sc
+        [rose red ivory ivory] pick ink n 0 13 m -12 -2 -8 -12 0 -8 c 7 -16 16 -4 0 13 c f u
+    }repeat
+  u
+} b

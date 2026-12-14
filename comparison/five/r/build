@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+if [ ! -f .work/canvas.so ] || [ canvas.c -nt .work/canvas.so ]; then
+  clang -O3 -std=c11 -bundle -undefined dynamic_lookup -I"$(R RHOME)/include" $(pkg-config --cflags cairo) canvas.c $(pkg-config --libs cairo) -o .work/incoming-$$.so
+  mv -f .work/incoming-$$.so .work/canvas.so
+fi

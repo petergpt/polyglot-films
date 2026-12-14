@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1:-}" in music|world|note) ;; *) echo "Usage: ./play music|world|note" >&2; exit 2;; esac
+test "$#" = 1 || exit 2
+mkdir -p .work
+bin=.work/rosa
+if [ ! -x "$bin" ] || [ "$bin" -ot play ] || [ "$bin" -ot rosa.cpp ]; then
+    trap 'rm -f "$bin.$$"' EXIT
+    clang++ -std=c++20 -O3 -ffp-contract=off -Wall -Wextra rosa.cpp -o "$bin.$$"
+    mv "$bin.$$" "$bin"
+fi
+exec "$bin" "$1"

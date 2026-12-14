@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+export TMPDIR="$PWD/.work"
+if [ ! -x .work/host ]; then sh ./build; fi
+case "$1" in
+    1) film=courser ;;
+    2) film=matinee ;;
+    3) film=butterfly ;;
+    4) film=offshore ;;
+    5) film=court ;;
+    *) echo 'Choose a scene from 1 through 5.' >&2; exit 2 ;;
+esac
+shift
+exec .work/host "$film.glsl" "$@"

@@ -1,0 +1,180 @@
+%!PS
+%%Title: The Cloud Line | monsoon hills
+/shapeRidge {7 dict begin /rough k /v k
+  n v 0 get v 1 get m
+  2 2 v length 2 sub { /j k
+    /xa v j 2 sub get d /ya v j 1 sub get d
+    /xb v j get d /yb v j 1 add get d
+    1 1 4 { /f0 exch .25 mul d
+      xa xb f0 mix rn rough mul f0 180 mul sin mul add
+      ya yb f0 mix rn rough mul f0 180 mul sin mul add l
+    }for
+  }for z end} b
+/karst {16 dict begin /c3 k /c2 k /c1 k /ht k /wd k
+  g tr wd .01 mul ht .01 mul sc
+   [-109 6 -71 -13 -47 -24 -42 -33 -32 -39 -28 -49 -23 -53 -19 -71 -12 -82 -10 -93 -5 -98
+     5 -101 12 -97 13 -88 17 -83 22 -67 26 -63 27 -54 33 -49 47 -28 62 -22 70 -12 104 -3 104 12 -112 12] 1.39 shapeRidge cut
+   c1 c2 -101 6 vg
+   c2 ink [-53 -73 -16 -75 -12 -85 -.3 -99 -3 -80 3 -84 -5 -58 5 -65 -2 -47
+      19 -64 14 -52 2 -33 -3 -26 -29 -8 -58 -4] 1.102 shapeRidge f
+   c3 ink [-15 -95 14 -103 12 -96 24 -89 12 -75 14 -61 6 -66 1 -49
+     2 -68 6 -80 -1 -74 4 -94 -9 -85] .82 shapeRidge f
+   g c3 ink .47 op
+     [-69 0 -31 -17 17 -46 26 -68 31 -66 27 -49 21 -37 44 -53 64 -57
+       45 -34 29 -28 1 -22 -39 0] .83 shapeRidge f
+     c1 ink .351 w n 233 {
+       r 61 mul 30 sub r 100 mul neg m r 2.51 mul neg r 12 mul rl}repeat s
+   u
+   g .39 op c3 ink n .33 w 209 {
+     r 103 mul 46 sub r 82 mul neg m r 7 mul neg 1 rl}repeat s u
+   g .51 op c2 ink
+     143 {
+       /xx0 r 76 mul 38 sub d /yy0 r 77 mul neg d
+       xx0 yy0 r 2.25 mul .6 add r 1.8 mul ell
+     }repeat u
+  u end} b
+/rice {15 dict begin /dir k /base k g tr dir 1 sc
+  n -18 696 m -18 188 l 352 122 430 -24 729 4 c 848 15 935 -97 1073 -112 c
+     1186 -104 1353 -158 1860 -124 c 1900 624 l z cut
+  <567927> <153b37> -128 314 vg
+  0 1 24 { /jj k /y0 jj 16 mul 148 sub d
+    /a0 jj 14 mul 236 add d
+    n -120 y0 262 add m a0 y0 233 add a0 107 add y0 14 add a0 333 add y0 33 add c
+      a0 529 add y0 36 add a0 576 add y0 24 sub 995 y0 c
+      1331 y0 32 sub 1502 y0 95 sub 2114 y0 97 sub c
+      jj 5 mod 1 eq {<e4bd4c>}{<b4bf39> <64a23a> r cross}ifelse ink
+      6 r 5 mul add w s
+  }for u end} b
+/landscape {
+  18101 srand <0b6385> <f9dda0> 0 524 vg
+  /turn yaw 6.1 mul 116 sub d
+  g .83 op <ffba4c> 1191 turn .51 mul add 121 521 flare u
+  g .86 op cream ink 1191 turn .51 mul add 130 71 disk
+    11 { r 1986 mul 220 sub turn .73 mul add r 254 mul
+       r 510 mul 101 add r 82 mul 19 add cloud }repeat u
+  g turn 0 tr
+    -561 228 1988 {
+      r 67 mul add 481 r 367 mul 301 add r 277 mul 170 add
+      <7dada4> <ead9a3> <efdfa1> karst
+    }for u
+  g turn .45 mul 0 tr
+    -533 312 1957 {
+      r 198 mul add 591 r 349 mul 286 add r 373 mul 233 add
+      <2d7b72> <92b283> <dcc365> karst
+    }for
+  u
+  g .53 op cream ink 0 1 46 {pop
+     r 1947 mul 222 sub t -97 mul add r 225 mul 346 add
+     r 609 mul 85 add r 37 mul 12 add cloud }for u
+  <8fd5b7> <247482> 534 890 vgLower
+  g pace -4.06 mul 90 add 0 tr
+    204 641 749 548 <1f6944> <0b4843> <acb743> karst
+    -108 707 684 708 <155f4b> <164641> <9db23e> karst
+    1595 607 761 506 <4b973a> <116051> <cede58> karst
+    1892 616 751 674 <356c36> <174e40> <a8af3b> karst
+    2054 714 587 580 <1a6e48> <123e39> <c5bc40> karst
+    64 613 0 1 rice
+    bank
+    g
+      <14504a> ink [1481 594 1512 405 1554 399 1576 292 1582 244 1622 221
+       1629 185 1658 222 1703 187 1725 224 1736 274 1742 361 1810 401 1897 627] 8 shapeRidge f
+      <31693f> ink [1573 584 1603 323 1604 188 1661 182 1661 301 1644 284 1624 365
+       1690 273 1671 484 1657 421] 3.1 shapeRidge f
+      <568639> ink 84 {r 188 mul 1564 add r 45 mul 173 add r 17 mul 4 add disk}repeat
+      <9db935> ink 83 {r 178 mul 1578 add r 37 mul 152 add r 18 mul 6 add 6 ell}repeat
+      <1c7366> ink 1617 598 210 18 ell
+      <b6d697> ink 1617 601 110 8 ell
+      g .57 op cream ink n 63 {r 239 mul 1513 add r 23 mul 584 add m r 75 mul 0 rl}repeat 1.2 w s u
+    u
+    % Three cataracts over a dark fissure and wind-borne spray at the foot.
+    g 1605 189 tr -145 -28 357 438 crop
+      0 1 2 { /stream k g stream 17 mul r 54 mul tr
+        g .57 op <c9edce> ink n -3 0 m -28 261 -10 164 -44 405 c
+            -23 389 l 9 194 -13 87 4 0 c f u
+        g .61 op cream ink .99 w n 37 {
+          /s0 r t 2.3 mul add frac d
+          s0 38 mul neg rn s0 14 mul 3 add mul add s0 391 mul m -1 r 42 mul rl
+        }repeat s u
+      u }for
+      g cream ink 64 {
+        /ph0 r t 2.48 mul add frac d
+        .47 ph0 180 mul sin mul op r 146 mul 80 sub
+        408 ph0 73 mul sub r 64 mul 29 add r 39 mul cloud }repeat u
+    u
+  u
+  g <195145> ink .7 op 1332 204 -565 11 211 16 flock u
+} b
+/vgLower {4 dict begin /bt k /tp k /csB k /csA k
+  g 0 tp 1600 919 tp sub crop csA csB tp bt vg u
+end} b
+% A canopied entrance in the left wall of the valley. The furthest
+% coaches emerge from the mouth instead of terminating above the gorge.
+/portal {
+  -28 pace sub 0 0 proj /portalY k /portalX k /portalUnit scaleAt d
+  /edgeX portalX portalUnit 3.11 mul sub 0 max d
+  portalX -294 gt {
+    g portalX portalY tr portalUnit sz 1593 srand
+    g [-55 90 -50 -16 -41 -19 -27 -28 -22 -24 -11 -21 -8 -14 -3 -13
+      4 -9 9 -7 10 -3 13 1 16 3 17 16 24 20 28 68] .51 shapeRidge cut
+      <325c38> <0b3740> -11 31 vg
+      <719335> ink [-31 -34 4 -23 24 -8 15 5 8 -5 1 -9 -1 -6 -11 -11 -12 -9 -19 -12] .59 shapeRidge f
+      <163b40> ink [-22 -19 -2 -12 -7 14 2 2 -8 31 -29 61] 1.04 shapeRidge f
+      g .32 op <90a750> ink .13 w n 416 {
+        r 47 mul 31 sub r 58 mul 18 sub m r -1.34 mul r 5.1 mul rl
+      }repeat s u
+      g .78 op 238 {<6a953f> <123d3d> r tint
+        r 46 mul 31 sub r 22 mul 17 sub r .67 mul .21 add disk}repeat u
+    u
+    g .961 1 sc
+      <182935> ink n -5.181 1.08 m -5.181 -3 l 0 -3 5.181 180 360 arc 5.181 1.08 l z f
+      <af793c> ink n -4.56 .935 m -4.56 -3 l 0 -3 4.56 180 360 arc 4.56 .935 l z f
+      <2e4440> ink n -4.281 .884 m -4.281 -3 l 0 -3 4.281 180 360 arc 4.281 .884 l z f
+      gold ink n 180 14 360 { /w0 k w0 cos 4.73 mul w0 sin 4.73 mul 3 sub m w0 cos .61 mul w0 sin .61 mul rl }for .096 w s
+      oil ink n -3.537 .713 m -3.537 -3 l 0 -3 3.537 180 360 arc 3.537 .713 l z f
+    u u
+  }if
+} b
+% Wet, broken layers in the near wall of the gully and grass in seed.
+/tuft {6 dict begin /magn k g tr magn sz
+    n -.31 0 m -.68 -.44 -.61 -.76 -.91 -.95 c -.57 -.86 -.27 -.57 -.14 -.29 c
+      -.28 -.94 -.44 -1.05 -.43 -1.42 c -.21 -1.23 -.05 -.72 .05 -.56 c
+      .13 -1.07 .32 -1.34 .62 -1.4 c .49 -.998 .166 -.69 .127 -.23 c
+      .43 -.66 .731 -.755 .91 -.78 c .757 -.62 .429 -.34 .36 -.036 c z f
+  u end} b
+/bank {8 dict begin
+  g 14402 srand
+   n -260 1102 m -260 16 2391 { /x0 k
+      x0 686 x0 .172 mul sin 43 mul add x0 .43 mul sin 26 mul add x0 .044 mul sub rn 12 mul add l
+   }for 2430 1124 l z cut
+   <467c39> <083636> 539 850 vg
+   g .5 op <8bb339> ink 6.8 w n 1168 {
+      r 2261 mul 81 sub r 309 mul 533 add m r 83 mul rn 13 mul rl
+   }repeat s u
+   0 1 289 {pop /x0 r 2260 mul 74 sub d /y0 r 303 mul 568 add d
+     <103c38> <72a236> r tint x0 y0 r 28 mul 11 add disk
+     <c1bc36> <29743f> r tint x0 5 sub y0 6 sub r 20 mul 9 add r 15 mul 4 add ell
+   }for
+   56 { <174c3c> ink r 2091 mul r 172 mul 721 add r 68 mul 24 add tuft }repeat
+  u end} b
+/greenery {12 dict begin
+  % Two verge speeds. The nearer leaves cross the corners, never the seal.
+  fr 27 gt {
+    g 1942 srand
+      /rise 25 56 fr tween d
+      0 1 113 {
+        /id k /offset r 2364 mul d
+        /xx offset pace 39 mul sub 2364 div frac 2364 mul 217 sub d
+        /base 1032 xx 840 sub abs 827 div sq 194 mul sub 1 rise sub 244 mul add d
+        /yy base r 103 mul add d
+        /scale0 r 89 mul 37 add d
+        g <0b3540> <166349> r tint .88 op xx yy scale0 tuft u
+        g <6a8b29> <91a942> r tint xx 8 sub yy scale0 .74 mul tuft u
+        id 4 mod 0 eq { <ef9431> ink xx 15 add yy scale0 .45 mul sub scale0 .081 mul disk }if
+      }for
+      0 1 42 {
+        pop /xx r pace .033 mul sub frac 2420 mul 368 sub d
+        /yy 1003 xx 786 sub abs 865 div sq 164 mul sub 1 rise sub 249 mul add r 149 mul add d
+        g <062635> ink .92 op xx yy r 124 mul 49 add tuft u
+      }for
+    u
+  }if end} b

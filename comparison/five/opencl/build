@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+out=.work/projector-$$
+trap 'rm -f "$out"' EXIT
+clang -O2 -std=c11 -Wall -Wextra -framework OpenCL projector.c -o "$out"
+mv -f "$out" .work/projector

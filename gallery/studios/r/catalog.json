@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Live Wire",
+    "description": "A spark races through a knot of braided brass and lights each collar in turn.",
+    "technique": "Seventy-eight helical wires follow a deforming trefoil, with a Fourier-smoothed camera path keeping its silhouette in frame.",
+    "poster": 40,
+    "loop": true
+  },
+  {
+    "id": 2,
+    "title": "Starling Hour",
+    "description": "A flock curls around the setting sun before dropping towards the lake.",
+    "technique": "A spline sets the flight path of 8,900 birds, each with its own depth, wingbeat and delay.",
+    "poster": 64,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "Golden Angle",
+    "description": "A tight crimson bud opens in spirals and releases a cloud of pollen.",
+    "technique": "The golden angle sets the position of 182 petals, whose changing curvature determines how they unfurl.",
+    "poster": 124,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "Blue Hour Breaker",
+    "description": "A wave of luminous thread rolls into a hollow arch and spills its light into the sea.",
+    "technique": "A travelling spline folds the water back over itself while separate arcs of spray leave the crest and the trough.",
+    "poster": 53,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "The Fourth Bounce",
+    "description": "A lacquered marble sends alternating rings of indigo and ivory through a floor of porcelain hexagons.",
+    "technique": "Each impact launches a damped wave, and reflected rays sample the changing hexagonal pattern on the marble.",
+    "poster": 78,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "Clock of Heaven",
+    "description": "A gilded vault opens one rib at a time, revealing a small sun and its turning orbits.",
+    "technique": "A travelling hinge angle synchronises 54 arches while a rotating polygonal iris uncovers five precessing rings.",
+    "poster": 126,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "Strange Company",
+    "description": "A gold spark switches between the red and blue wings of a spinning cloud.",
+    "technique": "R integrates the Lorenz equations and follows 1,910 luminous trails through the resulting attractor.",
+    "poster": 105,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "A Small Wind",
+    "description": "A gust bends a dandelion and lifts a scatter of silk parachutes into the evening light.",
+    "technique": "A Fibonacci sphere places 259 seeds, each with 51 curved fibres and a separate release time and drift.",
+    "poster": 90,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "Damask",
+    "description": "Gold threads settle across crimson silk and open into an eight-petalled medallion.",
+    "technique": "A binary lifting plan places each thread above or below the next as travelling folds bend the cloth.",
+    "poster": 115,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "Prism Engine",
+    "description": "An iridescent shell opens into a star of moving prisms and locks back into a sphere.",
+    "technique": "Repeated subdivision of an icosahedron gives 320 folded mirrors, each rotating around a local edge.",
+    "poster": 91,
+    "loop": true
+  },
+  {
+    "id": 11,
+    "title": "Six Ways Down",
+    "description": "Six brass plungers send coloured dominoes tumbling along curved tracks.",
+    "technique": "Equal arc lengths on six Archimedean spirals set the spacing of 318 blocks, each pivoting around its leading edge.",
+    "poster": 108,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "Paper Passage",
+    "description": "A red paper crane sheds tiny pieces of gold as it banks through a rippling white tunnel.",
+    "technique": "The wings pivot around folded hinges and each gold flake starts on an earlier position of a wingtip.",
+    "poster": 1,
+    "loop": true
+  },
+  {
+    "id": 13,
+    "title": "The Rising Strait",
+    "description": "A junk with saffron sails passes a lighthouse as green terraces rise from the sea.",
+    "technique": "Nested polar curves form the edges of eleven islands, each lifting its own stack of contours and conifers.",
+    "poster": 32,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "The Receiver",
+    "description": "Lightning strikes a radio mast and whole blocks of windows come to life around it.",
+    "technique": "Recursive midpoint displacement creates 273 branches whose start times follow the arrival of the electrical discharge.",
+    "poster": 88,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "A Hundred Eyes",
+    "description": "A peacock raises its train above the ferns and sends a shiver through the open fan.",
+    "technique": "Six ranks of moving feather shafts carry 159 iridescent eyes and 21,624 individually curved barbs.",
+    "poster": 140,
+    "loop": false
+  }
+]

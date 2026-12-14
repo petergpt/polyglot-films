@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+if [ ! -e .work/gfx.so ]; then sh ./build; fi
+exec lua main.lua "$@"

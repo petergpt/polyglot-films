@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+p=".work/player.$$"
+trap 'rm -f "$p"' EXIT
+clang -O2 -fobjc-arc -Wall -Wextra player.m -framework Foundation -framework Metal -o "$p"
+mv "$p" .work/player

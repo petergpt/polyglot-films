@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Under the Enamel",
+    "description": "A jewel beetle lifts its blue wing cases to unfold a pair of gold-veined wings.",
+    "technique": "The curved enamel, gold filigree and seed pearls all turn about the same two shoulder pivots.",
+    "poster": 107,
+    "loop": false
+  },
+  {
+    "id": 2,
+    "title": "A Loop of Indigo",
+    "description": "A two-tone fountain pen glides across warm cotton paper and leaves a last bead of blue ink.",
+    "technique": "Four linked curves drive the nib and the changing width, height and gloss of the fresh line.",
+    "poster": 84,
+    "loop": false
+  },
+  {
+    "id": 3,
+    "title": "Between Two Angles",
+    "description": "A turning prism separates a narrow shaft of white light into a widening fan of colour.",
+    "technique": "The ray paths use 29 refractive indices with exaggerated dispersion, while a second trace finds the reflected studio lights.",
+    "poster": 56,
+    "loop": false
+  },
+  {
+    "id": 4,
+    "title": "The Escapement",
+    "description": "A ruby-pivoted balance swings as a miniature eclipse crosses a watch dial.",
+    "technique": "One clock drives the spring, staggered gear teeth, sweeping hand and the passage of a dark disc over a gilded sun.",
+    "poster": 76,
+    "loop": false
+  },
+  {
+    "id": 5,
+    "title": "Sillage",
+    "description": "A faceted stopper lifts, the brass pump falls and a fine spray rolls through falling petals.",
+    "technique": "A fluted bottle bends the view of its inner tube, and 6,900 droplets travel at different speeds from a moving nozzle.",
+    "poster": 101,
+    "loop": false
+  },
+  {
+    "id": 6,
+    "title": "The Last Turn of the Key",
+    "description": "A porcelain ballerina turns on one satin shoe and lifts her trailing leg into an arabesque.",
+    "technique": "Articulated sweeps form the limbs, and each rippled tier of the tutu follows the tilt of the figure.",
+    "poster": 78,
+    "loop": false
+  },
+  {
+    "id": 7,
+    "title": "A Crown for a Pearl",
+    "description": "A pearl breaks the surface, disappears inside a crown of water and rises on a narrow jet.",
+    "technique": "A radial mesh carries travelling waves, a folded sheet forms the crown and gravity pulls separate droplets back down.",
+    "poster": 71,
+    "loop": false
+  },
+  {
+    "id": 8,
+    "title": "A Second Life in Gold",
+    "description": "The scattered pieces of a red lacquer bowl meet in midair, then fine gold seams climb from the foot to the rim.",
+    "technique": "A wrapped Voronoi partition supplies 27 curved shards with matching interiors, outer shells and broken edges.",
+    "poster": 122,
+    "loop": false
+  },
+  {
+    "id": 9,
+    "title": "Morning on the Ribs",
+    "description": "A jade fan opens to reveal a red sun climbing above a forest of blue-green peaks.",
+    "technique": "The folded panels preserve a single painting in their unfolded coordinates as the angle of every rib changes.",
+    "poster": 111,
+    "loop": false
+  },
+  {
+    "id": 10,
+    "title": "From the Furnace",
+    "description": "A glowing gather of glass swells on a turning iron, revealing a lattice of ruby, blue and amber canes as it cools.",
+    "technique": "A changing axial profile holds the spiral pattern in place as steel jacks pinch the neck.",
+    "poster": 128,
+    "loop": false
+  },
+  {
+    "id": 11,
+    "title": "Violet Fault",
+    "description": "A spear of amethyst breaks through a bed of dark crystals as an entire cluster rises around it.",
+    "technique": "A travelling growth front sets the height and width of each hexagonal point while fine mineral bands follow its facets.",
+    "poster": 117,
+    "loop": false
+  },
+  {
+    "id": 12,
+    "title": "The Lapidary",
+    "description": "Chips fly from a rough stone as polished faces appear and six golden claws close around the finished diamond.",
+    "technique": "Plane clipping builds the changing facets and traces light through the stone for up to six internal reflections.",
+    "poster": 141,
+    "loop": false
+  },
+  {
+    "id": 13,
+    "title": "The Last Grain",
+    "description": "Gold streams through a blown hourglass until a single ruby falls and scatters the final grains.",
+    "technique": "The sand level follows an axial volume integral while analytic glass intersections add reflections and edge refraction over the moving grains.",
+    "poster": 69,
+    "loop": false
+  },
+  {
+    "id": 14,
+    "title": "First Contact",
+    "description": "A diamond stylus descends onto a turning record and rings of colour spread across its grooves.",
+    "technique": "A rigid tonearm sets the point of contact while a circular reflection model filters each groove according to its projected width.",
+    "poster": 92,
+    "loop": false
+  },
+  {
+    "id": 15,
+    "title": "The Porcelain Magnolia",
+    "description": "A porcelain bud unfurls in three waves, lifting a sapphire through a spray of pearl-tipped stamens.",
+    "technique": "Integrating the slope along each petal preserves its length as the curve opens, carrying the gold rim and central rib with it.",
+    "poster": 121,
+    "loop": false
+  }
+]

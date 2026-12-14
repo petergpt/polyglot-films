@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1:-}" in
+    music|world|note) ;;
+    *) echo 'usage: ./play music|world|note' >&2; exit 2 ;;
+esac
+[ "$#" -eq 1 ] || { echo 'usage: ./play music|world|note' >&2; exit 2; }
+mkdir -p .work
+export GOMAXPROCS=1
+export GOENV=off GOTELEMETRY=off GOTOOLCHAIN=local GOPROXY=off CGO_ENABLED=0
+export GOCACHE="$PWD/.work/cache"
+player=.work/copper
+if [ ! -x "$player" ] || [ play -nt "$player" ] || [ main.go -nt "$player" ] || [ bowl.go -nt "$player" ] || [ cliff.go -nt "$player" ]; then
+    compiler="${GO:-go}"
+    temporary="$player.$$"
+    trap 'rm -f "$temporary"' EXIT
+    "$compiler" build -p 1 -buildvcs=false -trimpath -o "$temporary" main.go bowl.go cliff.go
+    mv -f "$temporary" "$player"
+fi
+exec "$player" "$1"

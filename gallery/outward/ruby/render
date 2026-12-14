@@ -1,0 +1,20 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+abort 'Usage: render WIDTH HEIGHT FIRST COUNT' unless ARGV.size==4
+width,height,first,count=ARGV.map{|arg|Integer(arg)}
+abort 'Invalid range' unless width>1 && height>1 && first>=0 && count>=0 && first+count<=144
+require_relative 'atelier'
+require_relative 'camera'
+require_relative 'letter'
+require_relative 'press'
+require_relative 'islands'
+require_relative 'aeroplane'
+require_relative 'flight'
+STDOUT.binmode
+scene=Atelier.new(width,height)
+count.times do |i|
+  frame=first+i
+  start=Process.clock_gettime(Process::CLOCK_MONOTONIC)
+  scene.finish(scene.draw(frame))
+  warn format('%d  %.3f',frame,Process.clock_gettime(Process::CLOCK_MONOTONIC)-start) if ENV['PROFILE']
+end

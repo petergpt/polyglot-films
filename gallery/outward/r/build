@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .work
+# Follows the active R installation. The extension resolves the R C API at load time.
+case "$(uname)" in
+    Darwin) flags='-dynamiclib -undefined dynamic_lookup' ;;
+    *) flags='-shared' ;;
+esac
+output=".work/draw-$$.so"
+trap 'rm -f "$output"' EXIT
+${CC:-cc} -std=c11 -fPIC -O3 -ffast-math $flags -I"$(R RHOME)/include" draw.c -o "$output" -lm
+mv "$output" .work/draw.so

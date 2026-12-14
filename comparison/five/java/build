@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+export TMPDIR="$PWD/.work"
+out="$(mktemp -d .work/build.XXXXXX)"
+javac -encoding UTF-8 -J-XX:ActiveProcessorCount=1 -J-XX:+UseSerialGC -J-Djava.io.tmpdir="$TMPDIR" -J-XX:-UsePerfData -d "$out" ./*.java
+printf '%s\n' "$out" > "$out/path"
+mv -f "$out/path" .work/current

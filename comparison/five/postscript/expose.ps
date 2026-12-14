@@ -1,0 +1,8 @@
+First 1 First Count add 1 sub {
+  /frameIndex d /t frameIndex Total div 6 mul def
+  /scratch save def
+  stage 3561 srand
+  film
+  count 0 ne {(operand leak\n) print pstack quit}if
+  scratch restore
+}for

@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+mkdir -p .work
+gfortran -O3 -ffast-math -fwrapv -funroll-loops -ffree-line-length-none -J.work -o .work/rider atelier.f90 littoral.f90 rider.f90

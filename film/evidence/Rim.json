@@ -1,0 +1,23 @@
+{
+  "frame": 91,
+  "clock": 3.7916666666666665,
+  "source": "8da33111fa76d73710cad5d59cb5fc70ae49d0499c6bb86a9dcf137e3bc4e3c1",
+  "macro": "create macro hoop(ax_,ay_,r_,c_,sw_) as '<circle cx=\"'||fp(ax_)||'\" cy=\"'||fp(ay_)||'\" r=\"'||fp(r_)||'\" fill=\"none\" stroke=\"'||c_||'\" stroke-width=\"'||fp(sw_)||'\"/>';",
+  "sql": "hoop(0,0,177,vv('rim'),8.5)",
+  "svg": "<circle cx=\"0.0\" cy=\"0.0\" r=\"177.0\" fill=\"none\" stroke=\"url(#rim)\" stroke-width=\"8.5\"/>",
+  "group": "<g transform=\"translate(1360.0 803.0 ) \">",
+  "drawing": "52f805716685522a55ae38e9ffb3bf562c9b015ef821350ddaaebc8a963fa584",
+  "raw": "e7e3c596a9c472e0a0a8cbd6e793f354ea350cbc978e370191a04944d8806dd5",
+  "offset": 874647,
+  "removedBox": [
+    2322,
+    1244,
+    3025,
+    1950
+  ],
+  "changedPixels": 29904,
+  "isolated": {
+    "Rim": "a814e80fdf9e96ac19219ca78a7accbc3d58190114c29d37f88a2257fad4f2e6",
+    "Wheels": "3f07ef871761dc8f2af55402814113e7e389886ed58063fa1ac984ac8b380f37"
+  }
+}
