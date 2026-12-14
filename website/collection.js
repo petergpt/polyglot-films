@@ -1,110 +1,4 @@
 'use strict';
-function galleryView(filter){
- const inner=$('#originals');
- const all=Object.values(gallery).sort((a,b)=>a.number-b.number);
- const artists=keys.filter(k=>all.some(f=>f.studio===k));
- const measures={estimated_usd:['AI cost',usd],lines:['Lines',num],tokens:['Tokens',num],render_seconds:['Render',duration],artist_seconds:['AI work',duration]};
- let who=artists.includes(filter)?filter:'',metric='',query='',down=true,active=null,atWall=filter==='wall',playing=!reduce,stopped=false;
- inner.innerHTML='<div class="galleryTitle"><h2 class="subTitle">300 originals</h2><button class="text" id="wallOpen">'+icon('wall',18)+'Play all</button></div>'+
- '<div id="wallView" hidden></div><div id="shelves"><div class="filterBar"><label class="search">'+icon('search',19)+'<input type="search" placeholder="Search the originals" aria-label="Search the originals"></label>'+
- select('Language',[['','All languages'],...artists.map(k=>[k,frameName(k)])],who,'who')+
- '<div class="sortGallery">'+select('Sort gallery',[['','Original order'],...Object.keys(measures).map(k=>[k,measures[k][0]])],metric,'costPick')+
- '<button class="direction" hidden></button></div><output id="matches" aria-live="polite"></output></div>'+
- '<div class="tally" hidden></div><div class="shelf"></div><button class="everything" hidden>Clear filters</button>'+
- '</div>';
- const shelf=$('.shelf'),stage=$('#wallView'),direction=$('.direction'),tally=$('.tally');
- function stop(){
-   if(active){active.pause();active.removeAttribute('src');active.load();active.remove();active=null}
- }
- function roll(b){
-   if(stopped||!b||reduce||box.open||matchMedia('(hover:none)').matches)return;
-   stop();
-   const v=document.createElement('video');
-   v.muted=true;v.playsInline=true;v.loop=true;v.src=file(b.dataset.detail);
-   v.onplaying=()=>v.classList.add('playing');
-   active=v;$('.art',b).append(v);v.play().catch(()=>{});
- }
- function render(){
-   stop();
-   const set=all.filter(f=>(!who||f.studio===who)&&
-    (!query||[f.title,f.technique,f.description,f.subject,f.topics,frameName(f.studio),f.loop?'loop':''].join(' ').toLowerCase().includes(query)));
-   if(metric)set.sort((a,b)=>(a[metric]-b[metric])*(down?-1:1)||a.number-b.number);
-   $('#matches').textContent=(!query&&!who)||(who&&set.length)?'':set.length+(set.length===1?' film':' films');
-   direction.hidden=!metric;
-   direction.innerHTML=(down?'High to low':'Low to high');
-   $('.everything').hidden=!!set.length;
-   tally.hidden=!who||!set.length;
-   if(!tally.hidden)tally.innerHTML='<b>'+esc(frameName(who))+'</b><span>'+set.length+(set.length===1?' film':' films')+'</span>'+
-     Object.entries(measures).map(([k,[name,fmt]])=>'<span>'+name+' <b>'+fmt(set.reduce((v,f)=>v+f[k],0))+'</b></span>').join('');
-   shelf.innerHTML=set.length?set.map(f=>'<button class="tile" data-detail="'+f.id+'"><span class="art"><img width="576" height="324" alt="" loading="lazy" decoding="async" src="'+thumb(f.id)+'"></span>'+
-     '<span class="titleLine"><b>'+esc(f.title)+'</b>'+(metric?'<span>'+measures[metric][1](f[metric])+'</span>':'')+'</span><small>'+esc(frameName(f.studio))+'</small></button>').join(''):'<p class="empty">No films match those filters.</p>';
- }
- function toggleWall(){
-   $('#shelves').hidden=atWall;stage.hidden=!atWall;
-   const button=$('#wallOpen');button.innerHTML=atWall?icon('search',18)+'Browse films':icon('wall',18)+'Play all';
-   if(!atWall){stage.replaceChildren();render();return}
-   stop();
-   const {keys:tiles,cols,rows}=data.mosaic;
-   stage.innerHTML='<div class="wallCrop" tabindex="0" role="group" aria-label="300 films. Use the arrow keys to move, then Enter to open the selected film."><div class="mosaic"><video src="'+media+'wall/mosaic.mp4" poster="'+media+'wall/mosaic.jpg" muted playsinline loop></video><div id="cursor" hidden></div></div></div><div class="wallCaption"><button id="mosaicPause" class="round"></button><button id="wallFilm" disabled>Choose a film to see it up close</button></div>';
-   const v=$('video',stage),mat=$('.mosaic'),p=$('#cursor'),read=$('#wallFilm'),container=$('.wallCrop');
-   let i=-1;
-   function mark(j,scroll=false){
-    i=Math.max(0,Math.min(tiles.length-1,j));const f=gallery['g-'+tiles[i]];
-    p.hidden=false;p.style.cssText='top:'+100*Math.floor(i/cols)/rows+'%;left:'+100*(i%cols)/cols+'%;width:'+100/cols+'%;height:'+100/rows+'%';
-    read.disabled=false;read.textContent=f.title+' · '+frameName(f.studio);read.dataset.detail=f.id;
-    if(scroll)p.scrollIntoView({block:'nearest',inline:'nearest'})
-   }
-   function point(e){
-    const r=mat.getBoundingClientRect();
-    mark(Math.floor((e.clientY-r.y)/r.height*rows)*cols+Math.floor((e.clientX-r.x)/r.width*cols));
-   }
-   const move={ArrowDown:cols,ArrowUp:-cols,ArrowRight:1,ArrowLeft:-1};
-   mat.onpointermove=point;
-   mat.onclick=e=>{point(e);read.click()};
-   container.onkeydown=e=>{
-    if(e.key in move){e.preventDefault();mark(i<0?0:i+move[e.key],true)}
-    else if(e.key==='Enter'){e.preventDefault();read.click()}
-   };
-   function transport(){
-    const b=$('#mosaicPause');b.innerHTML=icon(playing?'pause':'play',18);b.setAttribute('aria-label',playing?'Pause':'Play');
-    if(playing&&!stopped&&inView)v.play().catch(()=>{});else v.pause();
-   }
-   $('#mosaicPause').onclick=()=>{playing=!playing;transport()};transport();
- }
- let inView=false;
- const observer=new IntersectionObserver(([entry])=>{
-    inView=entry.isIntersecting;
-    const v=$('video',stage);
-    if(v&&inView&&playing&&!stopped)v.play().catch(()=>{});else v?.pause();
- });
- observer.observe(stage);
- function restore(filter){
-   who=artists.includes(filter)?filter:'';
-   query=search.value=metric='';
-   $('.who select').value=who;$('.costPick select').value='';
-   atWall=filter==='wall';toggleWall();
- }
- $('#wallOpen').onclick=()=>{atWall=!atWall;toggleWall();setHash(atWall?'gallery/wall':'gallery')};
- const search=$('.search input');
- search.oninput=()=>{query=search.value.trim().toLowerCase();render()};
- $('.filterBar').onchange=e=>{
-   const c=e.target.dataset.select,val=e.target.value;
-   if(c==='Language'){who=val;setHash('gallery'+(who?'/'+who:''))}
-   if(c==='Sort gallery'){metric=val;down=true}
-   if(c){render()}
- };
- direction.onclick=()=>{down=!down;render()};
- $('.everything').onclick=()=>{query=who=metric=search.value='';$$('.filterBar select').forEach(s=>s.selectedIndex=0);setHash('gallery');render()};
- let timer=0;
- shelf.onpointerover=e=>{
-   const t=e.target.closest('.tile');if(!t||e.pointerType!=='mouse'||t.contains(e.relatedTarget))return;
-   clearTimeout(timer);timer=setTimeout(()=>roll(t),135);
- };
- shelf.onpointerout=e=>{const t=e.target.closest('.tile');if(t&&!t.contains(e.relatedTarget)){clearTimeout(timer);stop()}};
- toggleWall();
- return {url:()=>atWall?'gallery/wall':who?'gallery/'+who:'gallery',restore,suspend(){clearTimeout(timer);stop();stopped=true;$('video',stage)?.pause()},resume(){stopped=false;if(playing&&inView)$('video',stage)?.play().catch(()=>{})},destroy(){observer.disconnect();stop();clearTimeout(timer);$('video',stage)?.pause()}};
-}
-
 const screenings=[
  ['explainer','Twenty-Five Ways',chapters.at(-1).end,'Twenty-Five-Ways-4K.mp4','What did it cost to draw the same six scenes in 25 different ways?'],
  ['pareto','The Pareto frontier',22.5,'Pareto-4K.mp4','Nine approaches set a new high score as the budget rises. The chart uses all six films. The riders on the right show the same two and a half seconds of each pelican.'],
@@ -226,7 +120,7 @@ function methodView(selected){
  '<h3>Does the winner depend on the scene?</h3>'+select('Omit a scene',[[0,'All six scenes'],...Object.values(scenes).map(s=>[s.scene,'Omit '+s.title])],0,'omit')+'<ol id="shortRanking"></ol></div></section>'+
  '<section class="essay"><div><h2 class="subTitle">What did a film cost?</h2><p>AI cost estimates what it took to write, test and revise the programs at our study rates. The 5,127 requests cost an estimated $428.37 across the comparison, excluding judging, editing, electricity and hardware. The original 20 coders shared work across five films. The five additional approaches had a separate coder for each film. The six-film mean includes shared work.</p>'+
  '<p>Artist time includes tests and waits. Render time measures the accepted render and encoding pass. Jobs ran in parallel. Lines count project code, helpers, comments and blank lines, excluding the shared harness and library internals.</p>'+
- '<details><summary>Token prices used in the study</summary><p>Per million tokens, we used $8 for fresh input, $0.40 for cache reads, $10 for cache writes and $40 for output. Above 272,000 input tokens in a request we used $16, $0.80, $20 and $60, respectively. Reasoning is counted once in output.</p></details></div>'+
+ '<details class="usageInline"><summary>Token use and estimated cost</summary>'+tokenBreakdown(Object.values(studios),1,'All 150 films, including shared work')+'<p>Per million tokens, we used $8 for fresh input, $0.40 for cache reads, $10 for cache writes and $40 for output. No request crossed the higher price threshold.</p></details></div>'+
  '<div><h2 class="subTitle">Which result matters?</h2><p>Rust led the blind scores at 86.88. PyTorch finished 0.41 points behind. JavaScript had the lowest mean AI cost at $1.79. Nine approaches sit on the frontier, each improving on the best score available for less.</p>'+
  '<p>We also tried a trade-off. Starting from the quality score, subtract four points per doubling of cost and two per doubling of render time. The reference values are the six-film medians for the original 20 approaches. GLSL leads under those weights. See the calculation in the <a class="quiet" href="'+goSource('data/analyze.py')+'">analysis script</a>.</p>'+
  '<p>These are the results of one production run per brief and toolset. A different author, hardware, scene mix or weighting could change the order.</p><a class="quiet" href="#results">Explore the rankings</a></div></section>'+

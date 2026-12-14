@@ -16,6 +16,28 @@ def table(name):
  with (root/'data'/(name+'.csv')).open(encoding='utf-8',newline='') as stream:
   return [{k:parse(v) for k,v in row.items()} for row in csv.DictReader(stream)]
 def indexed(name,key):return {r[key]:r for r in table(name)}
+def token_usage(name, films, studios=None):
+ """Request counts include cache input and put reasoning within output."""
+ columns=('ordinary','read','write','output','reasoning')
+ targets=list(films.values())+list((studios or {}).values())
+ for item in targets:item['usage']=dict.fromkeys(columns,0)
+ for record in table(name):
+  assert sum(record[k] for k in columns[:4])==record['total']
+  assert 0<=record['reasoning']<=record['output']
+  assert record['total']-record['output']<=272000, 'Update the explorer for extended pricing'
+  cost=sum(record[k]*rate for k,rate in zip(columns,(8,.4,10,40)))/1000000
+  assert abs(cost-record['estimated_usd'])<1e-8
+  # Group requests with no film id belong only in the six-film totals.
+  recipients=[studios[record['studio']]] if studios else []
+  if record['film']:
+   film=films[record['film']]
+   assert film['studio']==record['studio']
+   recipients.append(film)
+  assert recipients
+  for target in recipients:
+   for k in columns:target['usage'][k]+=record[k]
+ for item in targets:
+  assert sum(item['usage'][k] for k in columns[:4])==item['tokens']
 def put(p,data):
  b=data.encode()
  if not p.exists() or p.read_bytes()!=b:p.write_bytes(b)
@@ -58,7 +80,7 @@ def streaming(movie,folder):
 
 def make(out,media,fast,partial=False,stream=False):
  out.mkdir(parents=True,exist_ok=True);(out/'source').mkdir(exist_ok=True)
- for name in ('index.html','app.css','app.js','stream.js','results.js','compare.js','collection.js','mark.svg','labels.js','explainer.vtt','air-mail.vtt','air-mail-cinema.vtt','relay.vtt','glasshouse.vtt','cloudburst.vtt'):
+ for name in ('index.html','app.css','gallery.css','app.js','tokens.js','stream.js','results.js','compare.js','collection.js','gallery.js','motion.js','mark.svg','labels.js','explainer.vtt','air-mail.vtt','air-mail-cinema.vtt','relay.vtt','glasshouse.vtt','cloudburst.vtt'):
   src=web/name
   if src.is_file() or not partial:link(src,out/name)
  link(root/'LICENSE',out/'LICENSE')
@@ -92,6 +114,12 @@ def make(out,media,fast,partial=False,stream=False):
   item.update(id='g-'+k,film=k,topics=v['topics'],**source('g-'+k,root/'gallery',v))
   gallery['g-'+k]=item
  assert (len(films),len(gallery),len(studios))==(150,300,25)
+ token_usage('requests',films,studios)
+ token_usage('gallery-requests',{v['film']:v for v in gallery.values()})
+ languages=defaultdict(list)
+ for item in sorted(gallery.values(),key=lambda f:f['number']):
+  languages[item['studio']].append(item['id'])
+ assert len(languages)==20 and all(len(v)==15 for v in languages.values())
  scene=indexed('scenes','scene')
  walls=read(web/'wall.json')
  for v in walls:
@@ -106,6 +134,8 @@ def make(out,media,fast,partial=False,stream=False):
  w=read(web/'mosaic.json');assert len(w['keys'])==w['rows']*w['cols']==300 and set(w['keys'])==set(works)
  captions={f.stem:f.read_text(encoding='utf-8') for f in web.glob('*.vtt')}
  d={'captions':captions,'positions':positions,'mosaic':w,'scenes':scene,'studios':studios,'films':films,'gallery':gallery,'leave':table('leave-one-out'),'sql':indexed('sql-text','film'),'chapters':read(web/'chapters.json')}
+ d['languages']=languages
+ d['sheets']=[lang for lang in languages if (media/'languages'/(lang+'.mp4')).is_file()]
  if stream:d['stream']=streaming(media/'cinema/explainer.mp4',out/'media/cinema/story')
  put(out/'data.js','window.polyData='+as_js(d)+';\n')
  copied=0

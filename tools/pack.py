@@ -1,6 +1,7 @@
 """Make a deterministic, offline Polyglot explorer ZIP. Pass the site.py output directory."""
 import argparse
 import hashlib
+import json
 import shutil
 import tempfile
 import zipfile
@@ -19,6 +20,7 @@ def pack(site, output):
     allowed = {
         'index.html', 'LICENSE', 'mark.svg', 'foot.svg', 'app.css', 'app.js', 'data.js',
         'labels.js', 'results.js', 'collection.js', 'compare.js', 'stream.js',
+        'tokens.js', 'gallery.js', 'motion.js', 'gallery.css',
         'air-mail.vtt', 'air-mail-cinema.vtt', 'cloudburst.vtt', 'explainer.vtt',
         'glasshouse.vtt', 'relay.vtt',
     }
@@ -34,15 +36,30 @@ def pack(site, output):
         direct = rel.as_posix() in allowed
         data = rel.parent == Path('data') and (rel.suffix == '.csv' or rel.name == 'cost-vs-quality.png')
         source = rel.parent == Path('source') and rel.suffix == '.js'
-        media = len(rel.parts)==3 and rel.parts[0]=='media' and rel.parts[1] in ('study','gallery','wall','cinema') and rel.suffix in ('.mp4','.jpg')
+        media = len(rel.parts)==3 and rel.parts[0]=='media' and rel.parts[1] in ('study','gallery','wall','cinema','languages') and rel.suffix in ('.mp4','.jpg')
         if not (direct or data or source or media):
             raise SystemExit(f'Unexpected path {rel}')
         files[rel.as_posix()] = f
-    if not allowed.issubset(files) or len(files) != 1407:
+    if not allowed.issubset(files) or len(files) != 1431:
         raise SystemExit('Unexpected files or an incomplete player. Start from a clean build.')
-    for kind,n in [('study',150),('gallery',300),('wall',7),('cinema',7)]:
+    for kind,n in [('study',150),('gallery',300),('wall',7),('cinema',7),('languages',20)]:
         if len(list((site/'media'/kind).glob('*.mp4'))) != n:
             raise SystemExit(f'Incomplete media in {kind}')
+    data = json.loads(files['data.js'].read_text(encoding='utf8').split('=',1)[1].strip().removesuffix(';'))
+    languages = data['languages']
+    if len(languages)!=20 or set(languages)!=set(data['sheets']):
+        raise SystemExit('Rebuild the language sheets with tools/languages.py, then rebuild the site.')
+    seen = set()
+    for studio,group in languages.items():
+        if len(group)!=15 or 'media/languages/'+studio+'.mp4' not in files:
+            raise SystemExit(f'Incomplete language sheet for {studio}')
+        for key in group:
+            film = data['gallery'][key]
+            if key in seen or film['studio']!=studio or 'media/gallery/'+film['film']+'.mp4' not in files:
+                raise SystemExit(f'Invalid gallery entry {key}')
+            seen.add(key)
+    if seen!=set(data['gallery']):
+        raise SystemExit('Gallery and language lists disagree.')
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as scratch:
         temp = Path(scratch)/'player.zip'

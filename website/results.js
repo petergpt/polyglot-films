@@ -15,9 +15,9 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
  const tabs=['AI cost','Render time','AI time','Lines','Tokens'];
  const format={quality:dec,all_round:dec,estimated_usd:usd,
    lines:n=>scope||total?num(n):n.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}),
-   artist_seconds:duration,render_seconds:n=>n<120?n.toFixed(1)+'s':duration(n),tokens:num};
+   artist_seconds:duration,render_seconds:n=>n<120?n.toFixed(1)+'s':duration(n),tokens:millions};
  const fmtValue=(v,k)=>format[k](v);
- const tickFormat=(v,ticks)=>metric==='estimated_usd'?'$'+(ticks.some(x=>!Number.isInteger(x))?v.toFixed(2):v):metric.endsWith('_seconds')?duration(v):v>=1e6?+(v/1e6).toFixed(2)+'M':v>=1000?+(v/1000).toFixed(2)+'k':v;
+ const tickFormat=(v,ticks)=>metric==='tokens'?+(v/1e6).toFixed(3)+'M':metric==='estimated_usd'?'$'+(ticks.some(x=>!Number.isInteger(x))?v.toFixed(2):v):metric.endsWith('_seconds')?duration(v):v>=1000?+(v/1000).toFixed(2)+'k':v;
  const med=k=>rows.map(t=>t[k]).sort((a,b)=>a-b)[12];
  inner.innerHTML='<div class="plotTools"><div class="leftTools" role="group" aria-label="Horizontal axis">'+
   Object.keys(axes).map((m,i)=>'<button type="button" data-axis="'+m+'" title="'+axes[m]+'">'+tabs[i]+'</button>').join('')+'</div>'+
@@ -35,6 +35,23 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
  const host=$('#plot'),video=$('#preview');
  const url=()=>'results/'+scope+'/'+current+'/'+metric+'/'+(total?'total':'mean')+(!scope&&custom()?'/'+cost+'/'+time:'');
  const route=()=>setHash(url());
+ const source=k=>scope?films[key(k,scope)]:studios[k];
+ const divisor=()=>scope||total?1:6;
+ const tokenSummary='Input + output, including cache reads and writes';
+ function usageButton(k){
+   const record=source(k),n=divisor(),value=millions(record.tokens/n);
+   return '<button class="tokenLink" type="button" data-usage="'+k+'" title="'+esc(tokenHint(record,n))+'" aria-label="'+esc(short(k)+' · '+value+' tokens · Show breakdown')+'">'+esc(value)+'</button>';
+ }
+ inner.addEventListener('click',e=>{
+   const b=e.target.closest('[data-usage]');
+   if(!b)return;
+   const k=b.dataset.usage,all=k==='all';
+   const group=all?keys.map(source):[source(k)];
+   const heading=all?'Token use across 25 versions':short(k)+' · Token use';
+   const basis=scope?scenes[scope].title+(scope===6?'':' · excludes shared work'):
+     all?'All 150 films, including shared work':(total?'Six films':'Mean per film')+(studios[k].shared_tokens?', including shared work':'');
+   showUsage(heading,group,all?1:divisor(),basis);
+ });
  const panel=$('#weights'),toggle=$('#tune');
  function controls(open){
    panel.hidden=!!scope||!open;toggle.hidden=!!scope;
@@ -100,7 +117,7 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
    const body=$('.ranked tbody');
    const entries=rows.slice().sort((a,b)=>(desc?-1:1)*(a[sort]-b[sort])||a.name.localeCompare(b.name));
    $('.ranked thead').innerHTML='<tr><th scope="col">#</th><th scope="col">Version</th>'+cols.map(header).join('')+'</tr>';
-   body.innerHTML=entries.map((r,i)=>'<tr data-row="'+r.k+'"><td>'+(1+entries.findIndex(p=>p[sort]===r[sort]))+'</td><th scope="row"><button data-rank="'+r.k+'">'+esc(r.name)+'</button></th>'+cols.map(c=>'<td data-value="'+r[c]+'" class="'+(sort===c?'emph':'')+'">'+fmtValue(r[c],c)+'</td>').join('')+'</tr>').join('');
+   body.innerHTML=entries.map((r,i)=>'<tr data-row="'+r.k+'"><td>'+(1+entries.findIndex(p=>p[sort]===r[sort]))+'</td><th scope="row"><button data-rank="'+r.k+'">'+esc(r.name)+'</button></th>'+cols.map(c=>'<td data-value="'+r[c]+'" class="'+(sort===c?'emph':'')+'">'+(c==='tokens'?usageButton(r.k):fmtValue(r[c],c))+'</td>').join('')+'</tr>').join('');
    mark(current);checkFit();
    if(lastMetric!==metric){$('.tableBox').scrollLeft=0;lastMetric=metric}
  }
@@ -136,6 +153,7 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
    const title=metric==='estimated_usd'?'Cost':metric==='artist_seconds'?'Authoring time':metric==='lines'?'Lines of code':axes[metric];
    $('#plotTitle').textContent=(mean?title+' per film':scope?title:'Total '+title[0].toLowerCase()+title.slice(1))+' vs. blind quality';
    $('.plane .count').innerHTML=scope?'25 versions of '+esc(scenes[scope].title)+' · 100 blind AI ratings':'<span>25 languages and tools · 150 AI-coded films · 600 blind AI ratings</span><span class="condensed">25 ways · 150 films · 600 blind AI ratings</span>';
+   if(metric==='tokens')$('.plane .count').innerHTML='<button class="tokenHelp" data-usage="all" type="button">'+tokenSummary+' '+icon('info',16)+'</button>';
    const term=metric==='artist_seconds'||metric==='estimated_usd'?axes[metric]:axes[metric].toLowerCase();
    $('#costAxis').textContent=mean?'Mean '+term+' per generation':scope?axes[metric]+' per generation':'Total '+term+' for six films';
    if(metric==='render_seconds')$('#costAxis').textContent+=' · log scale';
@@ -159,6 +177,7 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
    }
    const tally=scope?'This film':total?'Six films':'Six-film mean';
    $('.pointHeading').innerHTML=select('Preview version',keys.map(a=>[a,short(a)]),k,'filmPick')+'<small class="basis" title="'+tally+'"><span>'+tally+'</span><span class="condensed">'+(scope?'':total?'Total':'Mean')+'</span></small><span class="quality" title="Blind quality">'+dec(point.quality)+' <small>/100</small></span><b title="'+tally+' · '+axes[metric]+'">'+fmtValue(point[metric],metric)+'</b>';
+   if(metric==='tokens')$('.pointHeading b').innerHTML=usageButton(k);
    $('#strip').innerHTML=[6,1,2,3,4,5].map(n=>scenes[n]).map(s=>'<button data-clip="'+s.scene+'" aria-label="Preview '+esc(s.title)+'" aria-pressed="'+(s.scene===preview)+'"><img src="'+thumb(key(k,s.scene))+'" alt=""></button>').join('');
    $('#creditLines').innerHTML='<b>'+esc(scenes[preview].title)+'</b><span>'+rendererCredit(id)+'</span><small>'+esc(codeCredit(film))+'</small>';
    $('#toCompare').title='Compare '+short(k)+' with another version';
@@ -284,7 +303,7 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
    const id=({estimated_usd:'cost',render_seconds:'render-time',artist_seconds:'authoring-time',lines:'code-length',tokens:'tokens'})[metric];
    const tag=scope?scenes[scope].slug:total?'total':'mean';
    const title=$('#plotTitle').textContent;
-   const subtitle=scope?scenes[scope].title+'  ·  25 versions  ·  100 blind AI ratings':'25 languages and tools  ·  150 films  ·  600 blind AI ratings';
+   const subtitle=metric==='tokens'?(scope?scenes[scope].title+'  ·  ':'25 languages and tools  ·  ')+tokenSummary:scope?scenes[scope].title+'  ·  25 versions  ·  100 blind AI ratings':'25 languages and tools  ·  150 films  ·  600 blind AI ratings';
    const legend=!host.classList.contains('off');
    const style=[
     'text{font-family:-apple-system,system-ui,sans-serif;fill:#142425}',
@@ -376,6 +395,7 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
    $('.rankPick select')?.focus({preventScroll:true})
  };
  $('.ranked').onclick=e=>{
+  if(e.target.closest('[data-usage]'))return;
   const col=e.target.closest('[data-order]'),row=e.target.closest('tr[data-row]');
   if(col){
    const k=col.dataset.order;desc=k===sort?!desc:true;sort=k;table();$('[data-order="'+k+'"]').focus({preventScroll:true})
