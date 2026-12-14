@@ -1,4 +1,5 @@
 """Build a static study from the audited CSVs, film sources and screening copies."""
+import subprocess,tempfile
 import argparse,csv,json,os,shutil,re,hashlib
 from pathlib import Path
 from collections import defaultdict
@@ -21,17 +22,46 @@ def put(p,data):
 def link(source,target,fast=False):
  target.parent.mkdir(parents=True,exist_ok=True)
  if target.is_file() and source.samefile(target):return
- if fast and not target.exists():
-  try:os.link(source,target);return
-  except OSError:pass
  if target.is_file() and source.stat().st_size==target.stat().st_size and source.stat().st_mtime_ns==target.stat().st_mtime_ns:return
- shutil.copy2(source,target)
+ # Avoid writing through an existing hard link to a previous media input.
+ with tempfile.TemporaryDirectory(dir=target.parent) as stage:
+  item=Path(stage)/target.name
+  if fast:
+   try:os.link(source,item)
+   except OSError:shutil.copy2(source,item)
+  else:shutil.copy2(source,item)
+  item.replace(target)
 def as_js(v):return json.dumps(v,ensure_ascii=False,separators=(',',':')).replace('\u2028','\\u2028').replace('\u2029','\\u2029')
-def make(out,media,fast,partial=False):
+def streaming(movie,folder):
+ """Package the same H.264 and AAC samples for static hosts with small file limits."""
+ if not movie.is_file():raise FileNotFoundError(movie)
+ folder.mkdir(parents=True,exist_ok=True)
+ if (folder.parent/'explainer.mp4').exists():raise ValueError('Choose a fresh output directory for a streaming build')
+ with tempfile.TemporaryDirectory(dir=folder.parent) as temp:
+  tmp=Path(temp)
+  subprocess.run(['ffmpeg','-nostdin','-v','error','-i',movie,'-map','0:v:0','-map','0:a:0','-map_metadata','-1','-c','copy','-f','hls','-hls_time','6','-hls_playlist_type','vod','-hls_segment_type','fmp4','-hls_flags','independent_segments','-hls_segment_filename','part%03d.m4s','index.m3u8'],cwd=tmp,check=True)
+  listing=(tmp/'index.m3u8').read_text()
+  clock=0; parts=[]
+  for seconds,name in re.findall(r'#EXTINF:([0-9.]+),\s*(part\d+\.m4s)',listing):
+   assert (tmp/name).stat().st_size>100
+   parts.append([round(clock,6),name]);clock+=float(seconds)
+  assert len(parts)>0 and abs(clock-361.125)<.01
+  init=(tmp/'init.mp4').read_bytes()
+  pos=init.index(b'avcC')
+  code='avc1.'+init[pos+5:pos+8].hex()+', mp4a.40.2'
+  start=subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=start_time','-of','csv=p=0','index.m3u8'],cwd=tmp,text=True)
+  offset=float(start.strip().splitlines()[0].strip(','))
+  for f in tmp.iterdir():f.replace(folder/f.name)
+  for f in folder.glob('part*.m4s'):
+   if f.name not in {name for _,name in parts}:f.unlink()
+ return {'parts':parts,'duration':round(clock,3),'mime':'video/mp4; codecs="'+code+'"','offset':offset}
+
+def make(out,media,fast,partial=False,stream=False):
  out.mkdir(parents=True,exist_ok=True);(out/'source').mkdir(exist_ok=True)
- for name in ('index.html','app.css','app.js','results.js','compare.js','collection.js','mark.svg','labels.js','explainer.vtt','air-mail.vtt','air-mail-cinema.vtt','relay.vtt','glasshouse.vtt','cloudburst.vtt'):
+ for name in ('index.html','app.css','app.js','stream.js','results.js','compare.js','collection.js','mark.svg','labels.js','explainer.vtt','air-mail.vtt','air-mail-cinema.vtt','relay.vtt','glasshouse.vtt','cloudburst.vtt'):
   src=web/name
   if src.is_file() or not partial:link(src,out/name)
+ link(root/'LICENSE',out/'LICENSE')
  link(root/'docs/cost-vs-quality.png',out/'data/cost-vs-quality.png')
  for path in (root/'data').glob('*.csv'):link(path,out/'data'/path.name)
  studios=indexed('studios','studio')
@@ -76,12 +106,14 @@ def make(out,media,fast,partial=False):
  w=read(web/'mosaic.json');assert len(w['keys'])==w['rows']*w['cols']==300 and set(w['keys'])==set(works)
  captions={f.stem:f.read_text(encoding='utf-8') for f in web.glob('*.vtt')}
  d={'captions':captions,'positions':positions,'mosaic':w,'scenes':scene,'studios':studios,'films':films,'gallery':gallery,'leave':table('leave-one-out'),'sql':indexed('sql-text','film'),'chapters':read(web/'chapters.json')}
+ if stream:d['stream']=streaming(media/'cinema/explainer.mp4',out/'media/cinema/story')
  put(out/'data.js','window.polyData='+as_js(d)+';\n')
  copied=0
  if media:
   assert media.is_dir()
   for p in sorted(media.rglob('*')):
    if p.suffix not in ('.mp4','.jpg','.webp','.vtt') or '.partial.' in p.name:continue
+   if stream and p==media/'cinema/explainer.mp4':continue
    link(p,out/'media'/p.relative_to(media),fast)
    copied+=1
  if not partial:
@@ -91,12 +123,13 @@ def make(out,media,fast,partial=False):
   for ext in ['jpg','mp4']:assert (out/'media/wall'/('mosaic.'+ext)).is_file()
   for j in range(1,7):assert (out/'media/wall'/f'{j}.mp4').is_file()
   for c in ['pareto','explainer','air-mail','cloudburst','glasshouse','relay','air-mail-cinema']:
-   for ext in ['jpg','mp4']:assert (out/'media/cinema'/(c+'.'+ext)).is_file(),(c,ext)
+   for ext in (['jpg'] if stream and c=='explainer' else ['jpg','mp4']):assert (out/'media/cinema'/(c+'.'+ext)).is_file(),(c,ext)
  print(f'Static site in {out}. {len(films)} comparisons, {len(gallery)} gallery films, {len(table("ballots"))} ratings, {copied} media files.')
 if __name__=='__main__':
  a=argparse.ArgumentParser(description=__doc__)
  a.add_argument('--out',type=Path,default=root/'dist')
  a.add_argument('--media',type=Path,default=root/'media')
  a.add_argument('--hardlink',action='store_true',help='Share unchanged local media on the same volume')
+ a.add_argument('--stream',action='store_true',help='Split the explainer into small web segments with FFmpeg for HTTPS hosting')
  a.add_argument('--partial',action='store_true',help='Preview as media are generated')
- x=a.parse_args();make(x.out.resolve(),x.media.resolve(),x.hardlink,x.partial)
+ x=a.parse_args();make(x.out.resolve(),x.media.resolve(),x.hardlink,x.partial,x.stream)

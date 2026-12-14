@@ -2,7 +2,7 @@
 
 Twenty languages, fifteen silent films each. A short runs for six seconds at 24 fps. Three edits cut these films to original music. [Air Mail](outward/) adds twenty new scenes.
 
-[Find a film in the index](index.json) by its ID. For example, [`python-02`](studios/python/wing.py) draws a butterfly wing. Its [studio](studios/python/) contains the optics, launcher and `catalog.json` with suggested poster frames. All index paths start here. The `films` and `worlds` entries give a main source file, its physical line count and the folder containing the rest of the renderer. Studio totals include shared code, launchers, comments and blank lines. They exclude notes and manifests.
+[Browse all 300 pictures and open their programs](../docs/gallery.md) or [find a film in the index](index.json) by its ID. For example, [`python-02`](studios/python/wing.py) draws a butterfly wing. Its [studio](studios/python/) contains the optics, launcher and `catalog.json` with suggested poster frames. All index paths start here. The `films` and `worlds` entries give a main source file, its physical line count and the folder containing the rest of the renderer. Studio totals include shared code, launchers, comments and blank lines. They exclude notes and manifests.
 
 ## What we checked
 

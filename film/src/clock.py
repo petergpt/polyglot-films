@@ -33,6 +33,15 @@ for i,(name,part) in enumerate(zip(names,script)):
  with wave.open(str(take),'rb') as f:
   assert (f.getsampwidth(),f.getframerate(),f.getnchannels())==(2,24000,1)
  audio=bytearray(data[44:])
+ if key=='07':
+  # One replacement line from the same Cedar voice, with fades and gain
+  # applied. It ends in the breath before sentence two, preserving sync.
+  import hashlib
+  pickup=P('src/cpp-opening.wav')
+  assert hashlib.sha256(pickup.read_bytes()).hexdigest()=='104f2627d505dc4b033fadf95682784c21256c2a7e4f249a443937bc2dd8c1cd'
+  with wave.open(str(pickup),'rb') as w:
+   assert (w.getnchannels(),w.getframerate(),w.getsampwidth(),w.getnframes())==(1,24000,2,79200)
+   audio[:2*w.getnframes()]=w.readframes(w.getnframes())
  for a,b in reversed(holds[i]):
   j=round(a*24000)
   # Each insertion is on a silent beat. Fade both edges over 6 ms.

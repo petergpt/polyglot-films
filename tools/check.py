@@ -56,6 +56,8 @@ def verify_docs():
                 ref=urlsplit(path)
                 if not ref.scheme:
                     check((page.parent/unquote(ref.path)).exists(),str(page.relative_to(root))+' '+path)
+    for path in (root/'tools').glob('*.py'):ast.parse(path.read_text(encoding='utf8'))
+    check(hashlib.sha256((root/'film/src/cpp-opening.wav').read_bytes()).hexdigest()=='104f2627d505dc4b033fadf95682784c21256c2a7e4f249a443937bc2dd8c1cd','C++ narration take')
     for t in ['*.py','src/*.py','frontier/*.py']:
         for path in (root/'film').glob(t):ast.parse(path.read_text(encoding='utf8'))
     chapters=read('website/chapters.json')
@@ -72,6 +74,8 @@ def verify_docs():
 if __name__=='__main__':
     verify_sources()
     verify_docs()
+    subprocess.run([sys.executable,'-B',root/'tools/index.py','--check'],check=True)
+    subprocess.run([sys.executable,'-B',root/'tools/boards.py','--check-seating'],check=True)
     subprocess.run([sys.executable,'-B',root/'data/analyze.py'],check=True,stdout=subprocess.DEVNULL)
     subprocess.run([sys.executable,'-B',root/'film/src/facts.py'],check=True)
     print('Data checksums, vote weights, token prices and the on-screen figures passed.')

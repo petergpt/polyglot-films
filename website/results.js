@@ -1,8 +1,12 @@
 'use strict';
-function resultsView(n,studio,entry,view){
+function resultsView(n,studio,entry,view,costWeight,timeWeight){
+ const points=(x,fallback)=>/^(?:[0-9]|10)(?:\.5)?$/.test(x)&&+x<=10?+x:fallback;
+ let cost=points(costWeight,4),time=points(timeWeight,2);
+ const custom=()=>cost!==4||time!==2;
  let scope=scenes[+n]?+n:0, current=keys.includes(studio)?studio:'rust',preview=scope||6;
  let sort='quality',desc=true,metric=['estimated_usd','render_seconds','artist_seconds','lines','tokens'].includes(entry)?entry:'estimated_usd',total=view==='total',highlightUntil=0;
  let rows=[],front=[],coords=[],xMedian,yMedian,previous=-1,dead=false,paused=reduce,hold=false,visible=true,timeout=0;
+ if(!scope&&custom())sort='all_round';
  const measure=document.createElement('canvas').getContext('2d');
  const short=frameName,names={quality:'Quality',all_round:'All-round',estimated_usd:'AI cost',lines:'Lines',artist_seconds:'AI work',render_seconds:'Render',tokens:'Tokens'};
  const axes={estimated_usd:'AI cost',lines:'Lines of code',artist_seconds:'AI work time',render_seconds:'Render time',tokens:'Tokens'};
@@ -18,13 +22,57 @@ function resultsView(n,studio,entry,view){
  '<div id="study"><section class="plane"><h1 id="plotTitle"></h1><div class="count"></div><div class="axes"><span>Blind quality <small>/ 100</small></span><button id="front" aria-pressed="true" title="Toggle the best score available at each budget"><i></i>Pareto frontier</button></div><div id="plot"></div><div class="axisLabel"><span id="costAxis"></span></div></section>'+
  '<aside class="spot"><div class="pointHeading"></div><div class="playPicture"><video id="preview" muted loop playsinline preload="auto"></video><button class="playOverlay" id="switchPlay" aria-label="Pause preview"></button></div>'+
  '<div id="strip"></div><div id="creditLines"></div><div class="spotActions"><button id="detailLink" class="underline">Votes and details</button><button id="sourceLink" class="text">'+icon('code',18)+'View code</button></div></aside></div>'+
- '<section class="ranked"><div class="rankTitle"><h2 class="subTitle">Rankings</h2><a class="text" href="#downloads">'+icon('download',18)+'Download data</a></div>'+
+ '<section class="ranked"><div class="rankTitle"><h2 class="subTitle">Rankings</h2><div class="rankActions"><button type="button" class="text" id="tune" aria-controls="weights" aria-expanded="false">'+icon('tune',18)+'<span>Adjust weights</span></button><a class="text" href="#downloads" aria-label="Download data">'+icon('download',18)+'<span>Download data</span></a></div></div>'+
+ '<div id="weights" hidden><div><h3>What is a saving worth?</h3><p>Add points to blind quality for halving cost or render time. Doubling loses the same points.</p></div>'+
+ '<div class="weigh"><label for="priceSlider">Half the AI cost <output for="priceSlider"></output></label><input id="priceSlider" type="range" min="0" max="10" step=".5" value="'+cost+'"></div>'+
+ '<div class="weigh"><label for="timeSlider">Half the render time <output for="timeSlider"></output></label><input id="timeSlider" type="range" min="0" max="10" step=".5" value="'+time+'"></div>'+
+ '<div class="leadNow"><strong id="leader" aria-live="polite"></strong><button type="button" class="underline" id="resetTrade">Reset to study</button></div></div>'+
  '<div class="tableBox" tabindex="0"><table><thead></thead><tbody></tbody></table></div>'+
  '<details class="readKey"><summary>How to read the results</summary><p id="reading"></p><p>Blind scores average four AI votes per film. The all-round score subtracts four points for each doubling of AI cost and two for each doubling of render time, relative to the medians for the original 20 approaches.</p><a class="quiet" href="#method">Method and limitations</a></details></section>';
  const host=$('#plot'),video=$('#preview');
- function route(){setHash('results/'+scope+'/'+current+'/'+metric+'/'+(total?'total':'mean'))}
+ function route(){setHash('results/'+scope+'/'+current+'/'+metric+'/'+(total?'total':'mean')+(!scope&&custom()?'/'+cost+'/'+time:''))}
+ const panel=$('#weights'),toggle=$('#tune');
+ function controls(open){
+   panel.hidden=!!scope||!open;toggle.hidden=!!scope;
+   toggle.setAttribute('aria-expanded',String(!panel.hidden));
+   $('span',toggle).textContent=custom()?'Your weights':'Adjust weights';
+   toggle.classList.toggle('changed',custom());
+ }
+ function scores(){
+   if(scope)return;
+   const median=field=>{
+     const list=Object.values(studios).filter(s=>s.baseline).map(s=>s[field]).sort((a,b)=>a-b);
+     return (list[9]+list[10])/2
+   };
+   const costMid=median('estimated_usd'),renderMid=median('render_seconds');
+   for(const row of rows){
+     const s=studios[row.k];
+     row.all_round=custom()?s.quality-cost*Math.log2(s.estimated_usd/costMid)-time*Math.log2(s.render_seconds/renderMid):s.all_round;
+   }
+   names.all_round=custom()?'Your score':'All-round';
+   for(const [id,x] of [['priceSlider',cost],['timeSlider',time]]){
+     const value=x+(x===1?' point':' points');
+     $('output[for="'+id+'"]').value=value;
+     $('#'+id).setAttribute('aria-valuetext',value);
+   }
+   const top=rows.reduce((a,b)=>a.all_round>b.all_round?a:b);
+   $('#leader').textContent=top.name+' leads';
+   $('#resetTrade').disabled=!custom();
+ }
+ function rerank(){
+   cost=+$('#priceSlider').value;time=+$('#timeSlider').value;
+   sort='all_round';desc=true;controls(true);scores();table();route()
+ }
+ toggle.onclick=()=>{
+   const open=panel.hidden;
+   controls(open);
+   if(open){sort='all_round';desc=true;table()}
+ };
+ panel.oninput=rerank;
+ $('#resetTrade').onclick=()=>{$('#priceSlider').value=4;$('#timeSlider').value=2;rerank()};
  function table(){
    const cols=Object.keys(names).filter(k=>!scope||k!=='all_round');
+   if(!scope&&custom())cols.splice(0,2,'all_round','quality');
    const body=$('.ranked tbody');
    const entries=rows.slice().sort((a,b)=>(desc?-1:1)*(a[sort]-b[sort])||a.name.localeCompare(b.name));
    $('.ranked thead').innerHTML='<tr><th scope="col">#</th><th scope="col">Version</th>'+cols.map(k=>'<th scope="col" aria-sort="'+(sort===k?desc?'descending':'ascending':'none')+'"><button data-order="'+k+'">'+names[k]+(sort===k?icon('down',15):'')+'</button></th>').join('')+'</tr>';
@@ -50,8 +98,12 @@ function resultsView(n,studio,entry,view){
    $('.plane .count').textContent=scope?'25 versions of '+scenes[scope].title+'  ·  100 blind AI ratings':'25 approaches  ·  150 six-second films  ·  600 blind AI ratings';
    const term=metric==='estimated_usd'?axes[metric]:axes[metric].toLowerCase();
    $('#costAxis').textContent=mean?'Mean '+term+' per generation':scope?axes[metric]+' per generation':'Total '+term+' for six films';
-   $('#reading').textContent='Each red point beats all cheaper alternatives on this axis. The dotted lines mark the medians of '+fmtValue(xMedian,metric)+' and '+dec(yMedian)+' points. One generation is one finished six-second film. The mean divides all six films’ totals by six, including revisions and shared work.';
-   if(scope)preview=scope;
+   $('#reading').textContent='A red point has the highest quality available at that value or lower. The dotted lines mark the medians of '+fmtValue(xMedian,metric)+' and '+dec(yMedian)+' points. One generation is one finished six-second film. The mean divides all six films’ totals by six, including revisions and shared work.';
+   if(scope){
+     preview=scope;
+     if(scope!==6)$('#reading').textContent+=' Single-scene figures exclude shared work. Use all six scenes to compare full costs.';
+   }
+   controls(custom()||!panel.hidden);scores();
    draw();table();
  }
  function play(){

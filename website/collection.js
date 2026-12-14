@@ -112,8 +112,9 @@ function cinemaView(which,chapter){
  const place=id=>media+'cinema/'+id;
  const timeLabel=s=>s===22.5?'22.5s':clock(s);
  const cues=guide?chapters:front?Object.values(studios).filter(s=>!Object.values(studios).some(o=>o.estimated_usd<=s.estimated_usd&&o.quality>=s.quality&&s!==o)).sort((a,b)=>a.estimated_usd-b.estimated_usd).map((s,i)=>({start:i*2.5,name:frameName(s.studio)+'  ·  '+usd(s.estimated_usd/6)})):[];
- const playingFrom=Number(chapter)-1;
- inner.innerHTML='<div class="screening"><section class="featureFilm"><div class="projector"><video id="feature" width="1600" height="900" controls playsinline preload="metadata" '+(id==='air-mail'?'loop':'')+' poster="'+place(id)+'.jpg" src="'+place(id)+'.mp4" aria-label="'+esc(title)+'">'+(front?'':'<track kind="subtitles" srclang="en" label="'+(guide?'English':'Film credits')+'">')+'</video></div>'+
+ const playingFrom=Number(chapter)-1,stream=guide&&data.stream;
+ const url=stream?'':' src="'+place(id)+'.mp4"';
+ inner.innerHTML='<div class="screening"><section class="featureFilm"><div class="projector"><video id="feature" width="1600" height="900" controls playsinline preload="metadata" '+(id==='air-mail'?'loop':'')+' poster="'+place(id)+'.jpg" data-film="'+id+'"'+url+' aria-label="'+esc(title)+'">'+(front?'':'<track kind="subtitles" srclang="en" label="'+(guide?'English':'Film credits')+'">')+'</video></div>'+
  '<div class="filmTitle"><h1>'+esc(title)+'</h1><a href="'+release+download+'" class="text">'+icon('download',17)+'Download 4K</a></div>'+
  '<p>'+blurb+'</p>'+(guide?'<p class="fine">AI narration by OpenAI’s Cedar voice. English captions available.</p>':front?'<a class="quiet" href="#results">Explore the chart</a>':'<p class="fine">Turn on subtitles for the title and language of each shot.</p>')+
  (cues.length?'<div class="chapterList">'+cues.map((ch,i)=>'<button data-jump="'+i+'"><time>'+(front?ch.start+'s':clock(ch.start))+'</time>'+esc(ch.name)+'</button>').join('')+'</div>':'')+'</section>'+
@@ -136,7 +137,8 @@ function cinemaView(which,chapter){
  };
  function jump(i){
    if(!cues[i])return;
-   v.currentTime=cues[i].start;v.play().catch(()=>{});setHash('cinema/'+id+'/'+(i+1));
+   if(story)story.seek(cues[i].start);else v.currentTime=cues[i].start;
+   v.play().catch(()=>{});setHash('cinema/'+id+'/'+(i+1));
  }
  if(cues.length){
   v.ontimeupdate=tick;tick();
@@ -146,9 +148,10 @@ function cinemaView(which,chapter){
   }
  }
  v.onerror=()=>{if(v.isConnected&&!$('.backup'))$('.projector').insertAdjacentHTML('afterend','<p class="backup">This device couldn’t load the film. <a class="quiet" href="'+release+download+'">Download the 4K copy</a></p>')};
+ const story=stream?playStory(v,place('story/'),stream,v.onerror):null;
  if(cues[playingFrom])jump(playingFrom);
  else if(which&&!reduce&&navigator.userActivation?.hasBeenActive)v.play().catch(()=>{});
- return {suspend(){paused=v.paused;v.pause()},resume(){if(!paused)v.play().catch(()=>{})},key(e){if(e.key===' '){e.preventDefault();if(v.paused)v.play().catch(()=>{});else v.pause()}},destroy(){if(subtitles)URL.revokeObjectURL(subtitles);v.onerror=null;v.pause();v.removeAttribute('src');v.load()}};
+ return {suspend(){paused=v.paused;v.pause()},resume(){if(!paused)v.play().catch(()=>{})},key(e){if(e.key===' '){e.preventDefault();if(v.paused)v.play().catch(()=>{});else v.pause()}},destroy(){story?.dispose();if(subtitles)URL.revokeObjectURL(subtitles);v.onerror=null;v.pause();v.removeAttribute('src');v.load()}};
 }
 
 function methodView(){

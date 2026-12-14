@@ -37,7 +37,7 @@ The small study goes to `build/study.mp4`. The full print goes to `Twenty-Five W
 
 ## How the film is built
 
-* [clock.py](src/clock.py) places the narration, pauses, subtitle cues and chapter boundaries on a shared clock. [music.cpp](src/music.cpp) builds the soundtrack. [film.cpp](src/film.cpp) directs the picture.
+* [clock.py](src/clock.py) places the narration, pauses, subtitle cues and chapter boundaries on a shared clock. The [C++ opening line](src/cpp-opening.wav) replaces the first 3.3 seconds of take 07. It was recorded with the same AI voice to clarify the pronunciation. [music.cpp](src/music.cpp) builds the soundtrack. [film.cpp](src/film.cpp) directs the picture.
 * [facts.py](src/facts.py) checks the on-screen measurements against the released tables, including the five anonymous films on the voting screen. It generates the C++ data tables for both edits.
 * [The SQL query](../comparison/pair/studios/sql-06/scene.sql) computes the position of a fixed [foot drawing](evidence/foot.svg). [pedal.json](evidence/pedal.json) contains all 144 placements and the finer samples used for the close view. At three instants the re-created frames matched the production RGB exactly.
 * [triangles.py](src/triangles.py) highlights the edges processed by the TypeScript entry’s C++ renderer. The [compiler experiment](src/test.py) rebuilt the C++ pelican from a 68,137-line assembly listing. All 144 raw frames and the encoded movie matched. Another run fed the first 48 frames from C++, 48 from Java and 48 from assembly into one encoder.

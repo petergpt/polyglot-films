@@ -35,3 +35,4 @@ node_modules/
 *.rgb
 *.dylib
 *.mov
+!/film/src/cpp-opening.wav

@@ -16,6 +16,7 @@ function duration(n){const a=Math.round(n);return a<60?a+'s':a<3600?Math.floor(a
 const esc=s=>String(s??'').replace(/[&"'<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=(name,size=22)=>{
  const svg={
+ tune:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
  play:'<path d="M6 3.7 20 12 6 20.3Z" fill="currentColor"/>',pause:'<path d="M7.4 4v16M16.6 4v16" stroke-width="4"/>',
  next:'<path d="m9 5 7 7-7 7"/>',prev:'<path d="m15 5-7 7 7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',
  dots:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
