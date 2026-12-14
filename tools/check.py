@@ -18,6 +18,13 @@ def verify_sources():
     films=table('films.csv','film')
     scenes=table('scenes.csv','scene')
     check(len(comp)==150 and comp.keys()==films.keys(),'comparison')
+    with (root/'comparison/frame-checks.csv').open(encoding='utf-8',newline='') as handle:
+        replay=list(csv.DictReader(handle))
+    check(len(replay)==150 and {row['film'] for row in replay}==set(comp),'comparison replay inventory')
+    for row in replay:
+        check((row['width'],row['height'],row['frame'])==('320','180','72'),'comparison dimensions')
+        check(re.fullmatch('[0-9a-f]{64}',row['rgb24_sha256']),'comparison frame digest')
+    ast.parse((root/'comparison/replay.py').read_text(encoding='utf-8'))
     for key,item in comp.items():
         folder=root/'comparison'
         check((folder/item['folder']).is_dir(),key)

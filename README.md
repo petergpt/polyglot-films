@@ -59,13 +59,13 @@ python3 -B comparison/render.py javascript-06 --movie --width 640 -o pelican.mp4
 
 ### Recreate what a judge saw
 
-Extract [study-01.zip](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/study-01.zip) at the repository root. Then run `python3 -B tools/boards.py A1 1` to make the first anonymous panel of five galloping horses. The [builder](tools/boards.py) checks the panel against its original SHA-256. Encoder versions can affect the compressed bytes. With all six sets present, `--verify-all` rebuilds and checks each of the 120 panels, keeping only one at a time. Use `--check-seating` to verify the design with no movie downloads.
+Extract [study-01.zip](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/study-01.zip) at the repository root. Then run `python3 -B tools/boards.py A1 1` to make the first anonymous panel of five galloping horses. The [builder](tools/boards.py) checks the panel against its original SHA-256. All 120 panels matched when we rebuilt them on the study machine. Encoder versions can affect the compressed bytes. With all six sets present, `--verify-all` rebuilds and checks each of the 120 panels, keeping only one at a time. Use `--check-seating` to verify the design with no movie downloads.
 
 ### What’s inside
 
 | Directory | What you can do |
 | --- | --- |
-| [comparison](comparison/) | Read the six prompts and render any of the 150 entries. Check the dependencies for your chosen approach. |
+| [comparison](comparison/) | Read the six prompts, render any of the 150 entries or [check a sample frame](comparison/README.md#replay-a-frame). |
 | [data](data/) | Recompute every score, estimate and rank from anonymised votes and token counts. |
 | [film](film/) | Rebuild the explainer, score and Pareto film or inspect the SQL, compiler and 3D demonstrations. |
 | [gallery](gallery/) | Browse 300 original programs, the 20 extra Air Mail scenes and the soundtracks. |

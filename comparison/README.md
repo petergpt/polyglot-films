@@ -33,7 +33,7 @@ Movies use FFmpeg with libx264, 144 frames and no audio. Omit `--width` to use n
 
 ## Studios and dependencies
 
-The original renderers target Apple silicon and macOS. The packaged launcher was checked at 320 × 180 on one frame each from `c-01`, `javascript-06`, `python-02`, `sql-03` and `torch-03`. Full movies and other platforms were outside that check. Install only the tools for the studio you want. No downloaded art, models, fonts or footage are needed.
+The original renderers target Apple silicon and macOS. On that platform the packaged launcher produced a 320 × 180 preview of frame 72 for each of the 150 comparison programs. See the [replay check](#replay-a-frame). Install only the tools for the studio you want. No downloaded art, models, fonts or footage are needed.
 
 * `five/` holds the first five scenes together for each of the original 20 languages. `pelican/` holds their separate sixth scenes. Each studio has text scripts named `build` and `render`. Run them from the studio directory with `sh build` and `bash render SCENE WIDTH HEIGHT FIRST COUNT 144`. Standard output is packed RGB24, top to bottom.
 * `engines/studios/` has six scenes each for Rust, Three.js and Blender. `pair/studios/` holds the six SQL and six PyTorch scenes. These drivers require Pillow. The common command above handles their different source interfaces.
@@ -81,6 +81,21 @@ engines/node_modules/.bin/playwright install chromium
 ```
 
 The Three.js driver serves JavaScript modules from disk in a headless browser. Set `TEST_BROWSER` to an existing compatible Chromium executable if necessary. Blender runs in background mode with a fresh scene. SQL draws SVG in memory. PyTorch writes CPU pixel tensors.
+
+## Replay a frame
+
+The [sample table](frame-checks.csv) records the SHA-256 of the 320 × 180 preview’s packed RGB24 bytes in row order. We ran one frame of every program from a fresh checkout, using the available compilers and rendering libraries. This check covers all 25 approaches and six briefs. Full-size movies were checked separately against their [master hashes](../data/masters.csv).
+
+To compare a fresh preview with its saved digest, use a Python environment with Pillow and the studio dependencies. The second command also needs NumPy and the original film from `study-01.zip`.
+
+```sh
+python3 -B replay.py c-01
+python3 -B replay.py c-01 --masters ../masters/study
+```
+
+The optional `--masters` comparison decodes the movie at three seconds and scales that frame to 320 × 180 using area averaging. Both images are then reduced to 40 × 24 with a box filter. `mean_error` is the mean absolute RGB difference on a 0–255 scale. `correlation` uses the flattened RGB values. Across 150 frames the median difference was 2.87 and the median correlation was 0.998.
+
+These checks catch wrong scenes and large timing errors. A frame rendered at a different size can have thicker lines or different lighting samples. The largest difference was in the C horse’s glowing fibres. Renderer versions and hardware can also change individual pixels. Use `--strict` for a failing exit code when the preview digest changes. Use `--all` to test every studio, which requires all listed dependencies. The first Blender Cycles render can spend several minutes compiling Metal shaders.
 
 ## Reading the code
 

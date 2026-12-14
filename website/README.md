@@ -2,6 +2,8 @@
 
 The player runs as a static site. Video and posters load on demand. The chart, table, gallery and film popups use the public CSVs. The **View code** button loads a single source file at a time from the local build.
 
+[![A pair of pelicans in the film explorer](../docs/explorer.jpg)](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/polyglot-explorer.zip)
+
 ## Try it without building
 
 Extract [polyglot-explorer.zip](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/polyglot-explorer.zip) and open `index.html` in the extracted directory. A local server also works. There is no account, analytics service, build framework or database to set up. External links lead to the public source and downloads.
@@ -11,6 +13,8 @@ Extract [polyglot-explorer.zip](https://github.com/petergpt/polyglot-films/relea
 * **Gallery** has the 300 earlier films, search, subject filters, language totals and a moving wall. Some sequences include bright flashes.
 * **Cinema** includes the explainer, the frontier film and five scored edits. Select a chapter to jump to it. Subtitles identify the scores’ individual shots.
 * **Method** shows the real SQL placements in sync with the foot, then lets you remove one brief from the quality ranking. The download section contains the underlying tables.
+
+![Cost and quality chart with a moving preview and sortable rankings](../docs/rankings.jpg)
 
 ## Rebuild the site
 
