@@ -6,12 +6,14 @@
 <meta name="theme-color" content="#faf9f5">
 <title>Polyglot Films</title>
 <meta name="description" content="Compare the same six scenes drawn in code with 25 languages and tools. See the films, explore 600 blind ratings and try the source yourself.">
-<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="icon" type="image/svg+xml" href="mark.svg?syntax">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="source.css">
 <script defer src="data.js"></script>
 <script defer src="labels.js"></script>
 <script defer src="app.js"></script>
+<script defer src="source.js"></script>
 <script defer src="tokens.js"></script>
 <script defer src="compare.js"></script>
 <script defer src="results.js"></script>
@@ -23,7 +25,22 @@
 <body>
 <a href="#main" id="skip">Skip to results</a>
 <header class="mast">
- <a class="brand" href="#results" aria-label="Polyglot Films home"><img src="mark.svg" width="47" height="42" alt="">Polyglot <span>Films</span></a>
+ <a class="brand" href="#results" aria-label="Polyglot Films home">
+  <svg viewBox="0 0 54 40" width="42" height="31" aria-hidden="true">
+   <g id="delimiters">
+    <g id="leftMarks">
+     <path id="brace" d="M15 0H12Q5 0 5 7V12C5 15 4 17 0 17V23C4 23 5 25 5 28V33Q5 40 12 40H15V35H13Q11 35 11 32V27Q11 22 6 20Q11 18 11 13V8Q11 5 13 5H15Z"/>
+     <path transform="translate(0 40)" d="M15 2 0 17V23L15 38V30L5 20 15 10Z"/>
+     <path transform="translate(0 80)" d="M15 0H4V40H15V35H10V5H15Z"/>
+     <path transform="translate(0 120)" d="M14 0C6 4 2 11 2 20S6 36 14 40L16 36Q8 29 8 20T16 4Z"/>
+     <use href="#brace" y="160"/>
+    </g>
+    <use href="#leftMarks" transform="translate(54) scale(-1 1)"/>
+   </g>
+   <path id="playMark" fill="#ce3d1a" d="M19 10Q19 8 21 9L39 19Q41 20 39 21L21 31Q19 32 19 30Z"/>
+  </svg>
+  Polyglot <span>Films</span>
+ </a>
  <nav aria-label="Main navigation">
   <a href="#results">Results</a><a href="#compare">Compare</a><a href="#films">Films</a>
  </nav>
@@ -32,7 +49,12 @@
 <main tabindex="-1" id="main"><noscript>This player needs JavaScript. <a href="data/studios.csv">Download the results</a>.</noscript></main>
 <dialog id="reader" aria-label="Film and study details"><div id="pages"></div></dialog>
 <footer class="siteFoot">
- <div><img width="32" height="28" alt="" src="mark.svg">Polyglot Films</div>
+ <div>
+  <svg viewBox="0 0 54 40" width="28" height="21" fill="currentColor" aria-hidden="true">
+   <use href="#brace"/><use href="#brace" transform="translate(54) scale(-1 1)"/><use href="#playMark"/>
+  </svg>
+  Polyglot Films
+ </div>
  <a href="#method">About the study</a><a href="#downloads">Download data</a><a href="https://github.com/petergpt/polyglot-films" target="_blank" rel="noopener">Source on GitHub</a>
 </footer>
 <dialog id="inspect" aria-labelledby="boxTitle"></dialog>

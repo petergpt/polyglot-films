@@ -7,7 +7,7 @@ function compareView(shot,ident,modus){
  let pair=initial.length===2&&initial[0]!==initial[1]&&initial.every(k=>keys.includes(k))?initial:['cpp','rust'];
  let all=modus==='all',hidden=false,speed=1,play=!reduce,hold=false,locked=false,dead=false;
  let source=[],generation=0,cursor=0,request=0,loaded=false,localPick=-1;
- const url=()=>'compare/'+scenes[n].slug+'/'+(hidden?'blind':pair.join('+')+(all?'/all':''));
+ const url=()=>'compare/'+scenes[n].slug+'/'+(hidden?'blind':pair.join('+')+(all?'/all':reading?'/code':''));
  const route=()=>setHash(url());
  let visible=false;
  inner.innerHTML='<div class="duetTitle"><h2 class="subTitle">Side by side</h2><a class="text" id="plotScene" href="#results">See scene scores '+icon('next',14)+'</a></div>'+
@@ -17,8 +17,37 @@ function compareView(shot,ident,modus){
  '<div class="clock" aria-live="off"><span id="current">0.00</span><span class="muted"> / 6s</span></div>'+
  '<input id="seek" aria-label="Film frame" type="range" min="0" max="143" step="1" value="0">'+
  '<button id="speed" data-action="rate" aria-label="Change playback speed">1×</button>'+action('Full screen','full','full')+
- '</div><div class="compareTools"><div id="modes"></div><div class="toolsEnd">'+action('Shuffle','shuffle','random','text')+action('Hide names','hidden','blind','text')+'<button class="text" id="promptButton">'+icon('prompt',20)+'<span>Prompt</span></button></div></div></div>';
+ '</div><div class="compareTools"><div class="comparisonModes"><div id="modes"></div><button class="text" id="readPair" type="button" aria-controls="pairSource" aria-expanded="false">'+icon('code',18)+'Code</button></div><div class="toolsEnd">'+action('Shuffle','shuffle','random','text')+action('Hide names','hidden','blind','text')+'<button class="text" id="promptButton">'+icon('prompt',20)+'<span>Prompt</span></button></div></div></div>'+
+ '<section id="pairSource" aria-label="Source comparison" hidden><div class="whichCode"><button></button><button></button></div><section></section><section></section></section>';
  const screen=$('#screen'),stage=$('#stage'),slider=$('#seek'),toggle=$('[data-action="toggle"]');
+ let reading=modus==='code'?true:null;
+ const readButton=$('#readPair'),pane=$('#pairSource');
+ const columns=$$('section',pane),readers=columns.map(sourceReader);
+ const tabs=$$('.whichCode button',pane);
+ function pickSide(side){
+   tabs.forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String(i===side));
+    columns[i].classList.toggle('thisSide',i===side);
+   });
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>pickSide(i));
+ pickSide(0);
+ function showCode(){
+   readButton.hidden=hidden||all;
+   const open=!!reading&&!readButton.hidden;
+   pane.hidden=!open;readButton.setAttribute('aria-expanded',String(open));
+   readers.forEach((r,i)=>{
+    tabs[i].textContent=open?frameName(pair[i]):'';
+    if(!open)columns[i].removeAttribute('aria-label');
+    r.select(open?key(pair[i],n):'');
+   });
+ }
+ readButton.onclick=()=>{reading=!reading;showCode();route();if(reading)revealSource(pane)};
+ pane.onkeydown=e=>{
+   if(e.key==='Escape'&&!e.target.closest('select')){
+    e.preventDefault();reading=false;showCode();route();readButton.focus({preventScroll:true});
+   }
+ };
  function focusSheet(){
    $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.scene===n)));
    $('#promptButton').dataset.prompt=n;
@@ -36,8 +65,7 @@ function compareView(shot,ident,modus){
    }else{
     node.innerHTML='<div><div class="namebar">'+select('Version '+(i+1),keys.map(a=>[a,frameName(a)]),k,'filmPick')+
     (localPick===i?'<span class="pickFlag">Your pick</span>':'')+'</div><div class="credit">'+esc(f.pixels)+'</div></div>'+
-    '<button data-detail="'+id+'" class="inlineStats" title="Open cost and all four votes"><span><b>'+dec(f.quality)+'</b> <small>/100</small></span><span>'+usd(f.estimated_usd)+'</span>'+icon('info',18)+'</button>'+
-    '<button data-source="'+id+'" title="Open source" aria-label="View '+esc(frameName(k))+' code" class="sourceCode">'+icon('code',19)+'</button>';
+    '<button data-detail="'+id+'" class="inlineStats" title="Open cost and all four votes"><span><b>'+dec(f.quality)+'</b> <small>/100</small></span><span>'+usd(f.estimated_usd)+'</span>'+icon('info',18)+'</button>';
    }
   });
   $$('.wallTile',stage).forEach((e,j)=>{
@@ -53,6 +81,7 @@ function compareView(shot,ident,modus){
   blind.title=hidden?'Reveal names':'Hide names';
   blind.setAttribute('aria-label',blind.title);
   blind.hidden=all;$('[data-action="random"]').hidden=all;
+  showCode();
   $('#modes').innerHTML='<button data-mode="pair" aria-pressed="'+!all+'">'+icon('code',16).replace(/<path.*\/>/,'<path d="M2 5h8v14H2zM14 5h8v14h-8z"/>')+'Pair</button><button data-mode="all" aria-pressed="'+all+'">'+icon('wall',16)+'All 25</button>';
  }
  function showTime(value){
@@ -123,6 +152,8 @@ function compareView(shot,ident,modus){
  function choose(i,k){
   if(k===pair[i])return;
   if(k===pair[1-i])pair.reverse();else pair[i]=k;
+  if(reading===null)reading=true;
+  pickSide(i);
   localPick=-1;route();load(cursor);
  }
  function pairRandom(){
@@ -170,14 +201,16 @@ function compareView(shot,ident,modus){
  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;activity()});
  observer.observe(stage);
  function withFilm(k,scene){
+  pickSide(0);
   n=scene;
   pair=[k,pair.find(a=>a!==k)||(k==='cpp'?'rust':'cpp')];
   hidden=false;all=false;localPick=-1;route();load();
  }
  function restore(slug,selection,mode){
+  pickSide(0);
   n=order.find(i=>scenes[i].slug===slug)||6;
   const options=String(selection||'').split('+');
-  all=mode==='all';hidden=selection==='blind';localPick=-1;
+  all=mode==='all';reading=mode==='code'?true:null;hidden=selection==='blind';localPick=-1;
   if(hidden){pairRandom();return}
   if(options.length===2&&options.every(k=>keys.includes(k))&&options[0]!==options[1])pair=options;
   load();

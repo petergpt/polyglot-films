@@ -1,0 +1,86 @@
+/* Inline source. The paper stays fixed behind the controls and line numbers. */
+.sourcePane{position:relative;min-width:0;max-width:100%;container-type:inline-size;--codePaper:#fffefa;--codeHeight:clamp(242px,38svh,510px);--codeSize:.84rem}
+.sourcePane[aria-busy=true]{min-height:calc(var(--codeHeight) + 46px)}
+.sourcePane .sourceHead,.sourceHead .fileChoice,.sourceHead .codeActions,.sourceHead :is(a,button){display:flex;align-items:center}
+.sourceHead{height:46px;gap:12px;color:var(--dim);font-size:.86rem;background:transparent}
+.sourceHead .fileChoice{position:relative;min-width:0;color:var(--ink);gap:6px}
+.fileChoice:has(select):hover{color:var(--hot)}
+.fileChoice:focus-within{outline:2px solid var(--hot);outline-offset:2px}
+.fileChoice select{position:absolute;inset:0;width:100%;opacity:0}
+.fileChoice svg{flex:none}
+.fileName{font:580 .87rem/1.6 var(--mono);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.lineCount{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.82rem}
+.codeActions{margin-left:auto;gap:2px}
+.sourceHead button,.sourceHead a{height:34px;justify-content:center;width:32px;border-radius:4px;gap:1px;text-decoration:none}
+.sourceHead a{width:auto;padding-left:7px;font-size:.84rem;font-weight:540}
+.sourceHead button:is(:hover,[aria-pressed=true]),.sourceHead a:hover{color:var(--hot)}
+.sourceHead button:hover{background:var(--wash)}
+.sourcePane pre{
+ background:var(--codePaper);border-block:1px solid var(--line);color:#1c3032;
+ font:var(--codeSize)/1.57 var(--mono);font-variant-ligatures:none;
+ margin:0;padding:12px 0;white-space:pre;tab-size:4;height:var(--codeHeight);
+ overflow:auto;scrollbar-color:#b3bfb8 transparent;scrollbar-width:thin;outline-offset:-2px;
+}
+.sourcePane code{font:inherit;white-space:inherit;display:block;width:max-content;min-width:100%;padding-right:18px}
+.sourcePane [data-line]::before{display:inline-block;content:attr(data-line);font:inherit;line-height:inherit;position:sticky;left:0;min-width:4ch;
+ color:#74807b;background:var(--codePaper);padding:0 1.25em 0 .64em;text-align:right;user-select:none;-webkit-user-select:none}
+.sourcePane .wrapped{white-space:pre-wrap;overflow-wrap:anywhere}
+.sourcePane .wrapped code{width:100%;padding-left:calc(4ch + 1.89em)}
+.sourcePane .wrapped [data-line]::before{position:static;margin-left:calc(-4ch - 1.89em)}
+.sourcePane i{font-style:normal}
+.sourcePane .comment{color:#617573;font-style:italic}
+.sourcePane .string{color:#106d58}
+.sourcePane .number{color:#864796}
+.sourcePane .keyword{color:#ac3615;font-weight:590}
+.sourcePane [role=status]:not(:empty){position:absolute;right:4px;top:44px;font-size:.85rem;color:white;background:var(--ink);padding:4px 10px;border-radius:4px}
+.codeBuffer{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0}
+[data-source][aria-expanded=true],#sourceLink[aria-expanded=true],#sceneSource[aria-expanded=true]{color:var(--hot)}
+@container(max-width:515px){
+ .sourcePane pre{font-size:.78rem}
+ .sourceHead{gap:8px;height:42px}
+ .sourceHead .codeActions{gap:0}
+ .sourceHead :is(a,button){padding:0;min-width:30px}
+ .sourceHead .openFile{font-size:0;width:30px}
+ .sourceHead .fileName{font-size:.81rem}
+ .sourceHead .lineCount{font-size:.775rem}
+ .lineCount span{display:none}
+ .sourcePane [data-line]::before{padding-inline:4px 11px}
+ .sourcePane .wrapped code{padding-left:calc(4ch + 15px)}
+ .sourcePane .wrapped [data-line]::before{margin-left:calc(-4ch - 15px)}
+}
+@container(max-width:318px){
+ .lineCount{display:none}
+}
+
+/* The selected film, chart and comparison keep their own reading state. */
+#resultSource{--codeHeight:clamp(208px,29svh,362px)}
+.spot{scroll-margin-top:calc(var(--head) + 22px)}
+.spotActions #sourceLink{gap:6px}
+#detailSource{--codeHeight:clamp(194px,30svh,395px)}
+.detailBody .peek,.detailBody article{min-width:0}
+#methodSource:not([hidden]){margin:0 auto 24px}
+.comparisonModes,#pairSource{display:flex;align-items:center;gap:clamp(16px,2.1vw,32px)}
+#readPair{gap:6px;min-height:36px}
+#readPair[aria-expanded=true]{color:var(--hot)}
+#screen:is(.wide,:fullscreen) #readPair{display:none}
+#pairSource{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.26vw,22px);align-items:start}
+#pairSource .sourcePane{--codeHeight:clamp(240px,42svh,500px)}
+.whichCode{display:none}
+@media(min-width:1230px){
+ .spot:has(#resultSource:not([hidden])){top:calc(var(--head) + min(24px,max(-165px,100svh - 23vw - 548px)))}
+}
+@media(max-width:875px){
+ .comparisonModes{gap:12px}
+ .toolsEnd{gap:12px}
+ .compareTools{font-size:.89rem}
+ #modes button{padding-inline:11px}
+}
+@media(max-width:715px){
+ .comparisonModes{justify-content:space-between;width:100%}
+ .comparisonModes #modes{margin:0}
+ #pairSource{display:block}
+ #pairSource .sourcePane:not(.thisSide){display:none}
+ .whichCode{display:flex;gap:9px;margin-top:3px;border-bottom:1px solid var(--line)}
+ .whichCode button{flex:1;font-size:.92rem;font-weight:580;padding:9px 3px;color:var(--dim);border-bottom:2px solid transparent}
+ .whichCode button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+}

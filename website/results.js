@@ -1,10 +1,12 @@
 'use strict';
-function resultsView(n,studio,entry,view,costWeight,timeWeight){
+function resultsView(n,studio,entry,view,...params){
+ const [costWeight,timeWeight]=params[0]==='code'?[]:params;
+ const previewId=args=>args.includes('code')&&scenes[args[args.indexOf('code')+1]]?.scene;
  const inner=$('#analysis');
  const points=(x,fallback)=>/^(?:[0-9]|10)(?:\.5)?$/.test(x)&&+x<=10?+x:fallback;
  let cost=points(costWeight,4),time=points(timeWeight,2);
  const custom=()=>cost!==4||time!==2;
- let scope=scenes[+n]?+n:0, current=keys.includes(studio)?studio:'rust',preview=scope||6;
+ let scope=scenes[+n]?+n:0, current=keys.includes(studio)?studio:'rust',preview=scope||previewId(params)||6;
  let sort='quality',desc=true,metric=['estimated_usd','render_seconds','artist_seconds','lines','tokens'].includes(entry)?entry:'estimated_usd',total=view==='total',highlightUntil=0;
  let token=0,lastMetric=metric;
  let rows=[],front=[],coords=[],xMedian,yMedian,previous=-1,dead=false,paused=reduce,hold=false,visible=true,timeout=0;
@@ -24,7 +26,7 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
   select('Coverage',[[0,'All six scenes'],...[6,1,2,3,4,5].map(j=>[j,scenes[j].title]),['total','Six-film totals']],scope||(+total?'total':0),'scopeSelect')+'</div>'+
  '<div id="study"><section class="plane"><h1 id="plotTitle"></h1><div class="count"></div><div class="axes"><span>Blind quality <small>/ 100</small></span><div class="frontier"><button id="front" aria-pressed="true" title="Toggle the best score available at each value"><i></i>Pareto frontier</button><a id="watchFront" aria-label="Play the cost frontier film, 22.5 seconds" title="Play the cost frontier film · 22.5s" href="#cinema/pareto">'+icon('play',13)+'</a></div></div><div id="plot"></div><div class="axisLabel"><span id="costAxis"></span></div></section>'+
  '<aside class="spot"><div class="pointHeading"></div><div class="playPicture"><video id="preview" muted loop playsinline preload="auto"></video><button class="playOverlay" id="switchPlay" aria-label="Pause preview"></button></div>'+
- '<div id="strip"></div><div id="creditLines"></div><div class="spotActions"><button id="toCompare" class="text">Compare '+icon('next',15)+'</button><button id="detailLink" class="text">Ratings</button><button id="sourceLink" class="text">'+icon('code',18)+'Code</button></div></aside></div>'+
+ '<div id="strip"></div><div id="creditLines"></div><div class="spotActions"><button id="toCompare" class="text">Compare '+icon('next',15)+'</button><button id="detailLink" class="text">Ratings</button><button id="sourceLink" class="text">'+icon('code',18)+'Code</button></div><section id="resultSource" hidden></section></aside></div>'+
  '<section class="ranked"><div class="rankTitle"><h2 class="subTitle">Rankings</h2><div class="rankActions"><button type="button" class="text" id="tune" aria-controls="weights" aria-expanded="false">'+icon('tune',18)+'<span>Weights</span></button><a class="text" href="#downloads" aria-label="Download data">'+icon('download',18)+'<span>Data</span></a></div></div>'+
  '<div id="weights" hidden><div><h3>What is a saving worth?</h3><p>Add points to blind quality for halving cost or render time. Doubling loses the same points.</p></div>'+
  '<div class="weigh"><label for="priceSlider">Half the AI cost <output for="priceSlider"></output></label><input id="priceSlider" type="range" min="0" max="10" step=".5" value="'+cost+'"></div>'+
@@ -32,8 +34,9 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
  '<div class="leadNow"><strong id="leader" aria-live="polite"></strong><button type="button" class="underline" id="resetTrade">Reset to study</button></div></div>'+
  '<div class="tableBox" tabindex="0"><table><thead></thead><tbody></tbody></table></div>'+
  '<details class="readKey"><summary>How to read the results</summary><p id="reading"></p><p>Blind scores average four AI votes per film. The all-round score subtracts four points for each doubling of AI cost and two for each doubling of render time, relative to the medians for the original 20 approaches.</p><a class="quiet" href="#method">Method and limitations</a></details></section>';
+ const code=sourceToggle($('#sourceLink'),$('#resultSource'),()=>route());
  const host=$('#plot'),video=$('#preview');
- const url=()=>'results/'+scope+'/'+current+'/'+metric+'/'+(total?'total':'mean')+(!scope&&custom()?'/'+cost+'/'+time:'');
+ const url=()=>'results/'+scope+'/'+current+'/'+metric+'/'+(total?'total':'mean')+(!scope&&custom()?'/'+cost+'/'+time:'')+(code.open?'/code'+(scope?'':'/'+preview):'');
  const route=()=>setHash(url());
  const source=k=>scope?films[key(k,scope)]:studios[k];
  const divisor=()=>scope||total?1:6;
@@ -169,7 +172,7 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
   $('#switchPlay').innerHTML=icon(paused?'play':'pause',16);$('#switchPlay').setAttribute('aria-label',paused?'Play preview':'Pause preview');
   if(!dead&&!hold&&!paused&&visible&&!document.hidden){video.muted=true;video.play().catch(()=>{})}else video.pause();
  }
- function show(k){
+ function show(k,explicit=false){
    const id=key(k,preview),film=films[id],point=rows.find(p=>p.k===k);
    if(dead||!film||!point)return;
    if(video.dataset.id!==id){
@@ -181,7 +184,7 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
    $('#strip').innerHTML=[6,1,2,3,4,5].map(n=>scenes[n]).map(s=>'<button data-clip="'+s.scene+'" aria-label="Preview '+esc(s.title)+'" aria-pressed="'+(s.scene===preview)+'"><img src="'+thumb(key(k,s.scene))+'" alt=""></button>').join('');
    $('#creditLines').innerHTML='<b>'+esc(scenes[preview].title)+'</b><span>'+rendererCredit(id)+'</span><small>'+esc(codeCredit(film))+'</small>';
    $('#toCompare').title='Compare '+short(k)+' with another version';
-   $('#detailLink').dataset.detail=id;$('#sourceLink').dataset.source=id;
+   $('#detailLink').dataset.detail=id;code.select(id,explicit);
  }
  function mark(k){
    $$('.target.active,.ranked tr.active').forEach(e=>e.classList.remove('active'));
@@ -189,9 +192,9 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
    $('[data-row="'+k+'"]')?.classList.add('active');
  }
  function choose(k,now=true){
-   if(!keys.includes(k)||dead||(!now&&hold))return;
+   if(!keys.includes(k)||dead||(!now&&(hold||code.open)))return;
    clearTimeout(timeout);
-   const commit=()=>{current=k;mark(k);show(k);if(now)route()};
+   const commit=()=>{current=k;mark(k);show(k,now);if(now)route()};
    if(now)commit();else timeout=setTimeout(commit,120)
  }
   function draw(press=false){
@@ -344,7 +347,7 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
    return ()=>{art.onload=null;URL.revokeObjectURL(source)};
  }
  $('.ranked tbody').addEventListener('pointerover',e=>{
-   if(hold||Date.now()<highlightUntil||e.pointerType!=='mouse'||innerWidth<1230)return;
+   if(hold||code.open||Date.now()<highlightUntil||e.pointerType!=='mouse'||innerWidth<1230)return;
    const tr=e.target.closest('[data-row]');if(!tr||tr.contains(e.relatedTarget))return;
    choose(tr.dataset.row,false);
  });
@@ -378,11 +381,11 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
     if(dest.bottom>innerHeight+1)window.scrollBy({top:dest.bottom-innerHeight+22,behavior:reduce?'instant':'smooth'});
   }
  });
- host.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(e.target.closest('[data-code]')?.dataset.code);detail(key(current,preview))}};
+ host.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(e.target.closest('[data-code]')?.dataset.code)}};
  $('#strip').onclick=e=>{
    const b=e.target.closest('[data-clip]');if(!b)return;
    preview=+b.dataset.clip;
-   if(scope){scope=preview;$('.scopeSelect select').value=String(scope);token++;refresh();route()}else show(current);
+   if(scope){scope=preview;$('.scopeSelect select').value=String(scope);token++;refresh();route()}else{show(current);if(code.open)route()}
  };
  $('.playPicture').onclick=()=>{paused=!paused;play()};
  $('#front').onclick=e=>{const off=host.classList.toggle('off');e.currentTarget.setAttribute('aria-pressed',String(!off))};
@@ -400,19 +403,27 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
   if(col){
    const k=col.dataset.order;desc=k===sort?!desc:true;sort=k;table();$('[data-order="'+k+'"]').focus({preventScroll:true})
   }
-  if(row){choose(row.dataset.row);detail(key(current,preview))}
+  if(row){
+   choose(row.dataset.row);
+   const spot=$('.spot');
+   const bounds=spot.getBoundingClientRect();
+   if(bounds.top<$('.mast').offsetHeight-15||bounds.top>innerHeight*.55)
+    spot.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});
+  }
  };
  refresh();
- function restore(n,studio,entry,view,price,seconds){
+ if(params.includes('code'))code.restore(true);
+ function restore(n,studio,entry,view,...settings){
+   const [price,seconds]=settings[0]==='code'?[]:settings;
    clearTimeout(timeout);scope=scenes[+n]?+n:0;
-   preview=scope||6;total=view==='total'&&!scope;
+   preview=scope||previewId(settings)||6;total=view==='total'&&!scope;
    if(keys.includes(studio))current=studio;
    metric=Object.hasOwn(axes,entry)?entry:'estimated_usd';
    cost=points(price,4);time=points(seconds,2);
    $('#priceSlider').value=cost;$('#timeSlider').value=time;
    lastColumn=metric;
    sort=custom()?'all_round':'quality';desc=true;
-   controls(custom());refresh();
+   controls(custom());refresh();code.restore(settings.includes('code'));
  }
  return {url,restore,exportChart,selection(){return {current,preview,metric}},key(e){
    if(e.key===' '&&visible){e.preventDefault();paused=!paused;play()}

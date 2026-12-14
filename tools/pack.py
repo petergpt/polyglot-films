@@ -18,7 +18,7 @@ def pack(site, output):
     if output.is_relative_to(site):
         raise SystemExit('Keep the archive outside the website.')
     allowed = {
-        'index.html', 'LICENSE', 'mark.svg', 'foot.svg', 'app.css', 'app.js', 'data.js',
+        'index.html', 'LICENSE', 'mark.svg', 'foot.svg', 'app.css', 'app.js', 'data.js', 'source.js', 'source.css',
         'labels.js', 'results.js', 'collection.js', 'compare.js', 'stream.js',
         'tokens.js', 'gallery.js', 'motion.js', 'gallery.css',
         'air-mail.vtt', 'air-mail-cinema.vtt', 'cloudburst.vtt', 'explainer.vtt',
@@ -40,7 +40,7 @@ def pack(site, output):
         if not (direct or data or source or media):
             raise SystemExit(f'Unexpected path {rel}')
         files[rel.as_posix()] = f
-    if not allowed.issubset(files) or len(files) != 1431:
+    if not allowed.issubset(files) or len(files) != 1473:
         raise SystemExit('Unexpected files or an incomplete player. Start from a clean build.')
     for kind,n in [('study',150),('gallery',300),('wall',7),('cinema',7),('languages',20)]:
         if len(list((site/'media'/kind).glob('*.mp4'))) != n:

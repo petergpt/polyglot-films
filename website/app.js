@@ -63,7 +63,6 @@ function rendererCredit(id){
 }
 const goSource=(f,tree=false)=>repo+(tree?'/tree/main/':'/blob/main/')+f.split('/').map(encodeURIComponent).join('/');
 let page,section='',creating=false;
-const previews={};
 function modal(heading,content,cl=''){
  if(!box.open)(reader.open?extra:page)?.suspend?.();
  else $$('video',box).forEach(v=>{v.onended=null;v.pause();v.removeAttribute('src');v.load()});
@@ -88,38 +87,14 @@ function promptView(n){
  const s=scenes[n];
  modal(s.title,'<div class="prose"><div class="detailTag">Original creative prompt</div><p>'+esc(s.prompt)+'</p><div class="meta">'+s.width+' × '+s.height+'  ·  24 fps  ·  6 seconds</div></div>','prompt');
 }
-function fillCode(id,txt){
- const el=$('[data-code-file="'+id+'"]',box);if(!el)return;
- el.textContent=txt;
-}
-window.polySource=(id,source)=>{previews[id]=source;fillCode(id,source)};
-function codeView(id){
- const f=byId(id);
- if(!f)return;
- const viewing=box.classList.contains('originalFilm');
- const advance=viewing&&$('.sequencePlay',box)?.getAttribute('aria-pressed')==='true';
- modal(frameName(f.studio)+'  /  '+f.source.split('/').pop(),'<div class="fileLinks"><span title="'+esc(f.source)+'">'+esc(codeCredit(f))+'</span><a href="'+goSource(f.folder,true)+'" target="_blank" rel="noopener">All files on GitHub</a></div><pre tabindex="0" data-code-file="'+id+'">Reading source…</pre>','codePanel');
- if(viewing){
-   const back=document.createElement('button');back.className='text returnFilm';
-   back.innerHTML=icon('prev',17)+'Back to film';
-   back.onclick=()=>detail(id,advance);
-   $('.fileLinks',box).prepend(back);
- }
- if(previews[id])fillCode(id,previews[id]);
- else{
-  const s=document.createElement('script');s.src='source/'+id+'.js';
-  s.onerror=()=>fillCode(id,'Open the source on GitHub using the link above.');
-  s.onload=()=>s.remove();document.head.append(s);
- }
-}
 function detail(id,continuous=false){
  const f=byId(id);if(!f)return;
- if(gallery[id])return originalFilm(id,continuous);
+ if(gallery[id])return page.works.openFilm(id,continuous);
  const k=f.studio,r=studios[k];
  const heading=scenes[f.scene].title+'  /  '+frameName(k);
  const sql=id==='sql-06'?'<p class="call">In this file, 70.3% of the characters are SQL, 15.3% are SVG and 14.4% are other strings. The count excludes whitespace and comments.</p>':'';
  let s='<div class="detailBody"><div class="peek"><video controls muted autoplay loop playsinline poster="'+thumb(id)+'" src="'+file(id)+'"></video>'+
- '<div class="under"><button class="text" data-source="'+id+'">'+icon('code',20)+'View code</button><a href="'+file(id)+'" download="'+id+'.mp4">Save clip</a></div></div>';
+ '<div class="under"><button class="text" data-source="'+id+'">'+icon('code',20)+'View code</button><a href="'+file(id)+'" download="'+id+'.mp4">Save clip</a></div><section id="detailSource" hidden></section></div>';
  s+='<article><h3>'+esc(f.scene_code)+'</h3><p class="paint">'+esc(f.pixels)+'</p><p>'+esc(f.technique)+'</p>';
  s+='<dl class="facts">'+numberPair('Blind quality',dec(f.quality)+' / 100')+
   numberPair('AI cost',usd(f.estimated_usd))+numberPair('Source lines',num(f.lines))+numberPair('Render',duration(f.render_seconds))+numberPair('AI work',duration(f.artist_seconds))+numberPair('Tokens',esc(millions(f.tokens)))+'</dl>'+
@@ -128,13 +103,13 @@ function detail(id,continuous=false){
  s+='<details open><summary>Four blind AI ratings</summary>'+f.notes.map(b=>'<div class="ballot"><b>'+dec(b.score)+'</b><p>'+esc(b.note)+'</p></div>').join('')+'</details>';
  s+='<a class="quiet" href="#method">How we measured this</a></article></div>';
  modal(heading,s,'detail');
+ sourceToggle($('[data-source]',box),$('#detailSource',box)).select(id);
 }
 function linkEvents(e){
  const n=e.target.closest('a[href^="#"]');if(n&&box.contains(n))dismiss();
- const b=e.target.closest('[data-source],[data-detail],[data-prompt]');
+ const b=e.target.closest('[data-detail],[data-prompt]');
  if(!b)return;
- if(b.dataset.source)codeView(b.dataset.source);
- else if(b.dataset.detail)detail(b.dataset.detail);
+ if(b.dataset.detail)detail(b.dataset.detail);
  else promptView(+b.dataset.prompt);
 }
 document.addEventListener('click',linkEvents);
@@ -208,7 +183,7 @@ function assemble(name,args){
  inner.className='studyPage';
  inner.innerHTML='<div id="analysis" class="results"></div><section id="duetPane" class="compare"></section>'+
   '<section id="library" aria-label="Films"><section id="originals" class="gallery" aria-labelledby="filmsTitle"></section>'+
-  '<section id="features" aria-labelledby="featuresTitle"><h2 class="subTitle" id="featuresTitle">Longer films</h2><div class="reels">'+
+  '<section id="originalPlayer" aria-labelledby="shortTitle" hidden></section><section id="features" aria-labelledby="featuresTitle"><h2 class="subTitle" id="featuresTitle">Longer films</h2><div class="reels">'+
   screenings.map(([id,t,s])=>'<a href="#cinema/'+id+'"><div><img src="'+media+'cinema/'+id+'.jpg" loading="lazy" width="320" height="180" alt=""><span>'+icon('play',15)+(s===22.5?'22.5s':clock(s))+'</span></div><b>'+esc(t)+'</b></a>').join('')+'</div></section></section>';
  const chart=resultsView(...(name==='results'?args:[]));
  const pair=compareView(...(name==='compare'?args:[]));
@@ -292,5 +267,5 @@ document.addEventListener('visibilitychange',()=>{
  if(!box.open)(document.hidden?controller?.suspend?.():controller?.resume?.());
 });
 document.addEventListener('keydown',e=>{
- if(!box.open&&!e.target.closest('button,input,select,summary,a,video,textarea'))(reader.open?extra:page)?.key?.(e)
+ if(!box.open&&!e.target.closest('button,input,select,summary,a,video,textarea,pre'))(reader.open?extra:page)?.key?.(e)
 });

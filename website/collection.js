@@ -106,7 +106,7 @@ function methodView(selected){
  inner.innerHTML='<div class="barTitle"><div><h1>Who draws <em>the pelican?</em></h1><p>The scene code moves the bird and bicycle. A renderer turns that scene into a grid of colours. Some programs handle both jobs.</p></div></div>'+
  '<section class="tech"><div class="demo"><div class="demoFilm"><video loop playsinline muted id="working" preload="auto"></video><button class="playOverlay" id="demoplay" aria-label="Play"></button></div><div class="demoTime"><label for="demoFrame">Frame <output id="frameNo">64</output></label><input id="demoFrame" type="range" min="0" max="143" step="1" value="64"></div></div>'+
  '<div class="maker">'+select('Choose approach',keys.map(k=>[k,frameName(k)]),keys.includes(selected)?selected:'sql','filmPick')+'<dl id="pathway"></dl><div id="tasks"></div><div class="riderLinks"><button id="sceneSource" class="text">'+icon('code',19)+'Read the code</button><a class="text" id="riderChapter"></a></div></div></section>'+
- '<div id="sqlCase"><div class="isolated"><svg viewBox="675 626 457 379" role="img" aria-label="The original SVG foot follows the positions computed by the SQL query"><circle id="orbit" cy="840" r="92"/><line id="crank"/><circle id="hub" r="8"/><g id="placeFoot"><image href="foot.svg" width="200" height="125" x="-88" y="-86"/></g></svg><code id="placement"></code></div>'+
+ '<section id="methodSource" hidden></section><div id="sqlCase"><div class="isolated"><svg viewBox="675 626 457 379" role="img" aria-label="The original SVG foot follows the positions computed by the SQL query"><circle id="orbit" cy="840" r="92"/><line id="crank"/><circle id="hub" r="8"/><g id="placeFoot"><image href="foot.svg" width="200" height="125" x="-88" y="-86"/></g></svg><code id="placement"></code></div>'+
  '<article class="parts"><h2 class="subTitle">One foot, 144 positions</h2><p>The orange foot is a drawing written in SVG. At each instant, the SQL query computes the pedal’s position and tilt, then writes those numbers into the SVG. Scrub the film to move the same drawing with the actual query results.</p>'+
  '<p>At frame 91, the query assembled 7,170 rows into a single SVG. A program called resvg painted that drawing into pixels. The isolated view here uses your browser to draw the same foot before the camera moves.</p>'+
  '<div class="bands" aria-hidden="true">'+split.map(([k,v])=>'<i style="width:'+100*v/s.characters+'%"></i>').join('')+'</div><div class="splitKey">'+split.map(([k,v])=>'<span>'+k+' <b>'+(100*v/s.characters).toFixed(1)+'%</b></span>').join('')+
@@ -127,6 +127,7 @@ function methodView(selected){
  '<section id="downloads"><div class="rankTitle"><h2 class="subTitle">Data and source</h2><a class="text" href="'+repo+'">'+icon('code',18)+'MIT repository</a></div>'+
  '<div class="downloads"><a id="chartFile" download href="data/cost-vs-quality.png"><div><b>Cost per film vs. blind quality</b><span>Chart · PNG</span></div>'+icon('download',19)+'</a>'+files.map(([name,t,amount])=>'<a download href="data/'+name+'.csv"><div><b>'+t+'</b><span>'+amount+' · CSV</span></div>'+icon('download',19)+'</a>').join('')+
  '</div><p><a class="quiet" href="'+repo+'/releases">Download films and production files</a></p></section>';
+ const code=sourceToggle($('#sceneSource'),$('#methodSource'));
  const revoke=page.chart.exportChart($('#chartFile'));
  const v=$('#working'),range=$('#demoFrame'),play=$('#demoplay'),p=$('#placeFoot'),crank=$('#crank');
  let k=keys.includes(selected)?selected:'sql',active=!reduce&&section!=='downloads',last=-1,hold=section==='downloads',onScreen=true,dead=false;
@@ -155,7 +156,7 @@ function methodView(selected){
    link.href='#cinema/explainer/'+number;
    link.innerHTML=icon('play',15)+'Watch from '+clock(chapter.start);
    link.title=chapter.name;
-   $('#sceneSource').dataset.source=f.film;
+   code.select(f.film);
    $('#sqlCase').hidden=k!=='sql';
    v.poster=thumb(f.film);v.src=file(f.film);v.setAttribute('aria-label','Pelican Express by '+frameName(k));
    v.currentTime=Math.max(0,last)/24;update()

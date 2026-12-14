@@ -1,28 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 64" fill="none">
- <title>The cycling pelican from Pelican Express</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40">
+ <title>Polyglot Films</title>
  <style>
-  @media (max-width: 22px) {
-   .foot { display: none }
-   .wheels { stroke-width: 5 }
-   .frame { stroke-width: 4.4 }
-  }
-  @media (prefers-color-scheme: dark) and (max-width: 22px) {
-   .wheels { stroke: #fffefa }
-   .wing { fill: #fffefa }
-   .neck { fill: #142425 }
-   .eye { fill: #fffefa }
+  svg { fill: #142425 }
+  .play { fill: #ce3d1a }
+  @media (prefers-color-scheme: dark) {
+   svg { fill: #fffefa }
+   .play { fill: #ff7245 }
   }
  </style>
- <g class="wheels" stroke="#142425" stroke-width="4">
-  <circle cx="15" cy="49" r="12.5"/>
-  <circle cx="52" cy="49" r="12.5"/>
- </g>
- <path class="frame" d="M15 49 27 32l7 17H15m12-17h20L34 49m18 0-7-22h-5" stroke="#cb3c1c" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
- <path class="wing" fill="#142425" d="M1 4C12 2 23 5 28 15 29 5 35 1 41 1c7 0 11 4 12 11l-8 6c-3 4 1 16-16 16C18 34 9 26 3 15l13 4C10 16 4 10 1 4Z"/>
- <path class="neck" fill="#fffefa" d="M33 17c0-12 12-15 17-6l-7 5c-3 5-1 14-14 14-5 0-9-2-12-5 8 3 15 1 16-8Z"/>
- <circle class="eye" cx="41.3" cy="11.2" r="2.32" fill="#142425"/>
- <path fill="#d5441a" d="M44 14h27c-1 7-7 11-14 11-6 0-11-4-13-11Z"/>
- <path fill="#f6a32a" d="m44 14 6-4 21 3v1c-6 2-19 2-27 0Z"/>
- <path fill="#ca3519" d="M22 17q12 4 22-1v4q-12 6-22-3Z"/>
- <path class="foot" d="m30 34 4.5 10" stroke="#e69424" stroke-width="3.9" stroke-linecap="round"/>
+ <path id="left" d="M15 0H12Q5 0 5 7V12C5 15 4 17 0 17V23C4 23 5 25 5 28V33Q5 40 12 40H15V35H13Q11 35 11 32V27Q11 22 6 20Q11 18 11 13V8Q11 5 13 5H15Z"/>
+ <use href="#left" transform="translate(54) scale(-1 1)"/>
+ <path class="play" d="M19 10Q19 8 21 9L39 19Q41 20 39 21L21 31Q19 32 19 30Z"/>
 </svg>

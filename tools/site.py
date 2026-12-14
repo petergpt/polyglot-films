@@ -80,7 +80,7 @@ def streaming(movie,folder):
 
 def make(out,media,fast,partial=False,stream=False):
  out.mkdir(parents=True,exist_ok=True);(out/'source').mkdir(exist_ok=True)
- for name in ('index.html','app.css','gallery.css','app.js','tokens.js','stream.js','results.js','compare.js','collection.js','gallery.js','motion.js','mark.svg','labels.js','explainer.vtt','air-mail.vtt','air-mail-cinema.vtt','relay.vtt','glasshouse.vtt','cloudburst.vtt'):
+ for name in ('index.html','app.css','gallery.css','source.css','app.js','source.js','tokens.js','stream.js','results.js','compare.js','collection.js','gallery.js','motion.js','mark.svg','labels.js','explainer.vtt','air-mail.vtt','air-mail-cinema.vtt','relay.vtt','glasshouse.vtt','cloudburst.vtt'):
   src=web/name
   if src.is_file() or not partial:link(src,out/name)
  link(root/'LICENSE',out/'LICENSE')
@@ -96,16 +96,43 @@ def make(out,media,fast,partial=False,stream=False):
  films=indexed('films','film')
  sceneFiles=read(root/'comparison/films.json')
  sceneDir=root/'comparison'
+ # Pack each scene once and each shared studio library once. File URLs can
+ # load local scripts even when fetch() is unavailable. The source stays text.
+ bundles=defaultdict(dict)
+ def add_file(name,path):
+  path=Path(path);file=root/path
+  assert file.is_file() and file.resolve().is_relative_to(root/path.parts[0])
+  content=file.read_text(encoding='utf-8')
+  bundles[name][path.as_posix()]=content
+  return len(content.splitlines())
+ for row in table('files'):
+  name='studio-'+row['studio'] if row['film']=='shared' else row['film']
+  count=add_file(name,row['path'])
+  assert count==row['lines'],row['path']
  def source(key,base,v):
-  src=base/v['source']
-  assert src.is_file() and src.resolve().is_relative_to(base)
-  text=src.read_text(encoding='utf-8')
-  put(out/'source'/(key+'.js'),'window.polySource('+as_js(key)+','+as_js(text)+');\n')
-  return {k:base.name+'/'+v[k] for k in ('source','folder')}
+  paths={k:base.name+'/'+v[k] for k in ('source','folder')}
+  assert paths['source'] in bundles[key]
+  common='studio-'+key.rsplit('-',1)[0]
+  if common in bundles and (base.name=='gallery' or v['folder'].startswith('five/')):
+   paths['library']=common
+  return paths
  for k,f in films.items():
   f.update(credits[k],lines_by_type=lines[k],notes=notes[k],**source(k,sceneDir,sceneFiles[k]))
   assert len(f['notes'])==4
- works=read(root/'gallery/index.json')['films']
+ catalogue=read(root/'gallery/index.json')
+ works=catalogue['films']
+ primary={v['source']:'g-'+k for k,v in works.items()}
+ extensions={Path(name).suffix for name in primary}|{'.c','.h','.hpp','.inc','.inl','.m'}
+ for k,studio in catalogue['studios'].items():
+  folder=root/'gallery'/studio['folder']
+  paths=sorted(p for p in folder.rglob('*') if p.is_file() and
+               not any(s.startswith('.') for s in p.relative_to(folder).parts) and
+               (p.name in ('build','render') or p.suffix in extensions))
+  count=0
+  for path in paths:
+   name=primary.get(path.relative_to(root/'gallery').as_posix(),'studio-g-'+k)
+   count+=add_file(name,path.relative_to(root))
+  assert len(paths)==studio['files'] and count==studio['lines'],studio['language']
  galleryRows=indexed('gallery','number')
  gallery={}
  for k,v in works.items():
@@ -114,6 +141,10 @@ def make(out,media,fast,partial=False,stream=False):
   item.update(id='g-'+k,film=k,topics=v['topics'],**source('g-'+k,root/'gallery',v))
   gallery['g-'+k]=item
  assert (len(films),len(gallery),len(studios))==(150,300,25)
+ assert len(bundles)==490 and sum(map(len,bundles.values()))==833
+ assert set(films)|set(gallery)|{v['library'] for v in [*films.values(),*gallery.values()] if 'library' in v}==set(bundles)
+ for name,files in bundles.items():
+  put(out/'source'/(name+'.js'),'window.polySource('+as_js(name)+','+as_js(files)+');\n')
  token_usage('requests',films,studios)
  token_usage('gallery-requests',{v['film']:v for v in gallery.values()})
  languages=defaultdict(list)
