@@ -71,6 +71,11 @@ def source_checks(films, studios):
     credits = index('credits', 'film', 150)
     check(credits.keys() == films.keys() and all(c['pixels'] and c['scene_code'] for c in credits.values()),
           'Credits')
+    for key, row in films.items():
+        later = row['scene'] == '6' or studios[row['studio']]['baseline'] == '0'
+        model = 'gpt-6.3-astra' if later else 'helio-alpha'
+        check(credits[key]['coding_model'] == model and credits[key]['reasoning_effort'] == 'persistent',
+              key + ' coding credit')
     counts = Counter()
     for row in table('source-lines'):
         s, film = row['studio'], row['film']
@@ -153,6 +158,8 @@ def analyze():
     baseline = [s for s,r in studios.items() if r['baseline'] == '1']
     check(len(baseline) == 20, 'Reference set')
     gallery = index('gallery','number',300)
+    check(all(r['coding_model'] == 'helio-alpha' and r['reasoning_effort'] == 'persistent'
+              for r in gallery.values()), 'Gallery coding credits')
     check(Counter(r['studio'] for r in gallery.values()) == {s:15 for s in baseline}, 'Gallery coverage')
 
     audit_inputs(films, studios, gallery)

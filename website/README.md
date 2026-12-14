@@ -2,13 +2,13 @@
 
 The player runs as a static site. Video and posters load on demand. The chart, table, gallery and film popups use the public CSVs. The **Code** button loads a single source file at a time from the local build.
 
-[![A pair of pelicans in the film explorer](../docs/explorer.jpg)](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/polyglot-explorer.zip)
+[![A pair of pelicans in the film explorer](../docs/explorer.jpg)](https://github.com/petergpt/polyglot-films/releases/download/v1.1.1/polyglot-explorer.zip)
 
 ## Try it without building
 
-Extract [polyglot-explorer.zip](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/polyglot-explorer.zip) and open `index.html` in the extracted directory. A local server also works. There is no account, analytics service, build framework or database to set up. External links lead to the public source and downloads.
+Extract [polyglot-explorer.zip](https://github.com/petergpt/polyglot-films/releases/download/v1.1.1/polyglot-explorer.zip) and open `index.html` in the extracted directory. A local server also works. There is no account, analytics service, build framework or database to set up. External links lead to the public source and downloads.
 
-* **Results** opens on cost and blind quality. Switch to render time, AI authoring time, lines or tokens. The default is the mean per film over six scenes. The scene menu also lets you choose an individual film or six-film totals. The play icon beside the frontier opens the related film or chapter. Select the renderer credit under a pelican to see which parts of the work the coder and the drawing engine each handled. The link beside **Read the code** opens the related film chapter.
+* **Results** opens on cost and blind quality. Switch to render time, AI authoring time, lines or tokens. The default is the mean per film over six scenes. The credit beneath the preview follows the selected film and identifies its coding model and reasoning setting. The scene menu also lets you choose an individual film or six-film totals. The play icon beside the frontier opens the related film or chapter. Select the renderer credit under a pelican to see which parts of the work the coder and the drawing engine each handled. The link beside **Read the code** opens the related film chapter.
 * **Rankings** sorts in both directions. On a phone, the last column’s menu changes the measure in the table and chart. Tap the arrow to reverse the sort. On wide screens, move the pointer down the rows to see each version at the same point on the page. Select a row for the individual film and its four ballots. **All-round** opens the weights for cost and render time. Set them to zero for blind quality alone. The URL preserves your weights.
 * **Compare** plays two versions of the same scene in sync. The link beneath a preview brings that film into the pair. Choose **All 25** for the full grid. Click a film to pause. Press Space to play and the arrow keys to step through individual frames. **Hide names** draws a fresh pair. Your vote stays on the device.
 * **Films** has seven longer edits, then the 300 earlier experiments in a continuous grid. Search by subject or technique, choose a language or sort by a production measure. Some sequences include bright flashes.
@@ -34,7 +34,7 @@ To check and archive a complete offline build, run `python3 -B tools/pack.py dis
 
 ## Rebuild the media
 
-If you already have the explorer ZIP, you can skip this step. To produce smaller screening copies directly from the original films, install FFmpeg and ffprobe with libx264, then extract the numbered [study and gallery archives](https://github.com/petergpt/polyglot-films/releases/tag/v1.0.0) at the repository root. Use [Twenty-Five Ways from v1.1.0](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/Twenty-Five-Ways-4K.mp4) with the six other 4K edits from v1.0.0. Place the seven cuts in `masters/cinema` under their release names, or supply their directory with `--cuts`. You only need the inputs for the item you choose.
+If you already have the explorer ZIP, you can skip this step. To produce smaller screening copies directly from the original films, install FFmpeg and ffprobe with libx264, then extract the numbered [study and gallery archives](https://github.com/petergpt/polyglot-films/releases/tag/v1.0.0) at the repository root. Use [Twenty-Five Ways from v1.1.1](https://github.com/petergpt/polyglot-films/releases/download/v1.1.1/Twenty-Five-Ways-4K.mp4) with the six other 4K edits from v1.0.0. Place the seven cuts in `masters/cinema` under their release names, or supply their directory with `--cuts`. You only need the inputs for the item you choose.
 
 ```sh
 python3 -B tools/media.py study/cpp-06

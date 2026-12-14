@@ -464,6 +464,7 @@ summary{font-size:1rem;font-weight:610;cursor:pointer;padding-bottom:15px}
 #creditLines{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:.94rem;line-height:1.27}
 #creditLines b{font-weight:580;text-align:left;letter-spacing:-.015em}
 #creditLines span{min-width:0;font-size:.9rem;overflow-wrap:anywhere}
+#creditLines small{flex:1 0 100%;font-size:.84rem;line-height:1.38;color:var(--dim)}
 .spotActions{gap:11px;justify-content:flex-end;color:var(--dim);font-weight:520;padding-top:5px}
 #toCompare{margin-right:auto;gap:5px;font-weight:620;color:var(--hot)}
 #toCompare:hover{color:var(--ink)}.spotActions .text+.text{margin-left:6px}

@@ -3,9 +3,15 @@ const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root
 const data=window.polyData,{scenes,studios,films,gallery,chapters}=data;
 const repo='https://github.com/petergpt/polyglot-films';
 const release=repo+'/releases/download/v1.0.0/';
-const updateRelease=repo+'/releases/download/v1.1.0/';
+const updateRelease=repo+'/releases/download/v1.1.1/';
 const media=window.polyMedia || 'media/';
 const byId=id=>films[id]||gallery[id], key=(k,n)=>k+'-0'+n;
+function codeCredit(f){
+ const model=({'gpt-6.3-astra':'GPT-6.3 Astra','helio-alpha':'Helio Alpha'})[f.coding_model]||f.coding_model;
+ const effort=f.reasoning_effort;
+ if(!model||!effort)return '';
+ return 'Code by '+model+' · '+effort[0].toUpperCase()+effort.slice(1)+' reasoning';
+}
 const frameName=k=>({arm64:'Assembly',metal:'Metal',opencl:'OpenCL'}[k]||studios[k].version);
 const keys=Object.keys(studios).sort((a,b)=>frameName(a).localeCompare(frameName(b)));
 const filename=id=>media+(films[id]?'study/':'gallery/')+byId(id).film;
@@ -89,7 +95,7 @@ window.polySource=(id,source)=>{previews[id]=source;fillCode(id,source)};
 function codeView(id){
  const f=byId(id);
  if(!f)return;
- modal(frameName(f.studio)+'  /  '+f.source.split('/').pop(),'<div class="fileLinks"><span>'+esc(f.source.split('/').slice(0,-1).join(' / '))+'</span><a href="'+goSource(f.folder,true)+'" target="_blank" rel="noopener">All files on GitHub</a></div><pre tabindex="0" data-code-file="'+id+'">Reading source…</pre>','codePanel');
+ modal(frameName(f.studio)+'  /  '+f.source.split('/').pop(),'<div class="fileLinks"><span title="'+esc(f.source)+'">'+esc(codeCredit(f))+'</span><a href="'+goSource(f.folder,true)+'" target="_blank" rel="noopener">All files on GitHub</a></div><pre tabindex="0" data-code-file="'+id+'">Reading source…</pre>','codePanel');
  if(previews[id])fillCode(id,previews[id]);
  else{
   const s=document.createElement('script');s.src='source/'+id+'.js';

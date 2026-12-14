@@ -1,12 +1,12 @@
 # Twenty-Five Ways
 
-[![Twenty-Five Ways](../docs/cover.jpg)](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/Twenty-Five-Ways-4K.mp4)
+[![Twenty-Five Ways](../docs/cover.jpg)](https://github.com/petergpt/polyglot-films/releases/download/v1.1.1/Twenty-Five-Ways-4K.mp4)
 
-[4K film](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/Twenty-Five-Ways-4K.mp4) · [Subtitles](Twenty-Five%20Ways.srt) · [22.5-second frontier film](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/Pareto-4K.mp4)
+[4K film](https://github.com/petergpt/polyglot-films/releases/download/v1.1.1/Twenty-Five-Ways-4K.mp4) · [Subtitles](Twenty-Five%20Ways.srt) · [22.5-second frontier film](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/Pareto-4K.mp4)
 
 Twenty-Five Ways runs 5:29 at 24 frames per second in 4K, with optional English subtitles and 16 chapter markers. The narration uses OpenAI’s Cedar AI voice. The pictures, score and effects were made in code.
 
-One pelican becomes 25. The first chart arrives at 0:18. The same 25 points move from AI cost to render time, authoring time and source lines while their blind scores stay fixed. At 1:43 the film starts taking the renderers apart. The last comparison shows what happens to the ranking when the pelican leaves.
+One pelican becomes 25. GPT-6.3 Astra wrote all 25 pelican programs in Codex with reasoning set to Persistent. The [coding credits](../data/README.md#who-wrote-the-code) cover all 150 films. The first chart arrives at 0:18. The same 25 points move from AI cost to render time, authoring time and source lines while their blind scores stay fixed. At 1:43 the film starts taking the renderers apart. The last comparison shows what happens to the ranking when the pelican leaves.
 
 ## Reproduce the cut
 
@@ -53,4 +53,4 @@ To repeat the one-frame Java test, put a HotSpot JDK on your path and run `pytho
 
 ## Verification
 
-Run `bash src/build.sh` and `bash frontier/build.sh` before `python3 -B verify.py --samples`. The release rebuild matched the original editor on a raw 3840 × 2160 BGRA frame in each of the 16 chapters and each of the nine frontier stops. Both full stereo PCM mixes also matched. [Reference checksums](evidence/rebuild.json) are from this production environment. Fonts, rasterisation, codecs and compilers can change exact bytes on another machine. The sampled check does not establish full-film byte identity.
+Run `bash src/build.sh` and `bash frontier/build.sh` before `python3 -B verify.py --samples`. The release rebuild matched the original editor on 17 raw 3840 × 2160 BGRA frames across the 16 chapters, including the model credit, and one frame from each of the nine frontier stops. Both full stereo PCM mixes also matched. [Reference checksums](evidence/rebuild.json) are from this production environment. Fonts, rasterisation, codecs and compilers can change exact bytes on another machine. The sampled check does not establish full-film byte identity. The 1.1.1 master updates the opening credit. We re-encoded frames 95 through 237, counting from zero, and copied all other picture packets, the complete soundtrack and the subtitles from 1.1.0. The print script renders every frame from source.

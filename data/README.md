@@ -18,14 +18,20 @@ Join these UTF-8 CSVs on `film`, `studio` or `scene`. Times are seconds. Blanks 
 | [requests.csv](requests.csv) | 5,127 authoring requests for the comparison with token counts and the attribution rule |
 | [masters.csv](masters.csv) | SHA-256, byte size and poster frame for the 150 full-size study films |
 | [gallery-requests.csv](gallery-requests.csv) | 2,481 requests attributed to individual gallery films |
-| [credits.csv](credits.csv) | Scene code and pixel renderer for each film |
+| [credits.csv](credits.csv) | Coding model, reasoning setting, scene code and pixel renderer per comparison film |
 | [source-lines.csv](source-lines.csv) | Counts by studio, film and file type. Blank film means shared code. Reassigned lines are already included |
 | [files.csv](files.csv) | All 408 counted files with production and release SHA-256 checksums |
 | [sql-text.csv](sql-text.csv) | Quoted text and remaining source in SQL |
 | [shader-text.csv](shader-text.csv) | Shader text embedded in Three.js programs |
 | [frontier.csv](frontier.csv) | Nine studios on the cost–quality frontier |
 | [leave-one-out.csv](leave-one-out.csv) | Quality and rank for each studio after omitting each brief |
-| [gallery.csv](gallery.csv) | 300 original films keyed by `number`. Titles can recur in the benchmark |
+| [gallery.csv](gallery.csv) | 300 original films and their coding credits, keyed by `number`. Titles can recur in the benchmark |
+
+## Who wrote the code?
+
+Codex used **Persistent** reasoning for every coding assignment. **GPT-6.3 Astra wrote all 25 pelican programs.** The other five briefs were split by production batch. Helio Alpha wrote 100 entries for the first 20 approaches. GPT-6.3 Astra wrote 25 for the five added approaches (Three.js, Blender, Rust, PyTorch and SQL). Helio Alpha also wrote the 300 earlier gallery programs.
+
+`coding_model` and `reasoning_effort` come from the original authoring records. They identify who wrote each scene program, including its custom helpers. The renderer is listed separately. The judges used separate sessions and we priced all authoring at the same GPT-6.3 Astra rates. As the coding model changed between batches, these results cannot isolate the effect of language alone.
 
 ## Blind comparison
 

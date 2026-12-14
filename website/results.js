@@ -160,7 +160,7 @@ function resultsView(n,studio,entry,view,costWeight,timeWeight){
    const tally=scope?'This film':total?'Six films':'Six-film mean';
    $('.pointHeading').innerHTML=select('Preview version',keys.map(a=>[a,short(a)]),k,'filmPick')+'<small class="basis" title="'+tally+'"><span>'+tally+'</span><span class="condensed">'+(scope?'':total?'Total':'Mean')+'</span></small><span class="quality" title="Blind quality">'+dec(point.quality)+' <small>/100</small></span><b title="'+tally+' · '+axes[metric]+'">'+fmtValue(point[metric],metric)+'</b>';
    $('#strip').innerHTML=[6,1,2,3,4,5].map(n=>scenes[n]).map(s=>'<button data-clip="'+s.scene+'" aria-label="Preview '+esc(s.title)+'" aria-pressed="'+(s.scene===preview)+'"><img src="'+thumb(key(k,s.scene))+'" alt=""></button>').join('');
-   $('#creditLines').innerHTML='<b>'+esc(scenes[preview].title)+'</b><span>'+rendererCredit(id)+'</span>';
+   $('#creditLines').innerHTML='<b>'+esc(scenes[preview].title)+'</b><span>'+rendererCredit(id)+'</span><small>'+esc(codeCredit(film))+'</small>';
    $('#toCompare').title='Compare '+short(k)+' with another version';
    $('#detailLink').dataset.detail=id;$('#sourceLink').dataset.source=id;
  }

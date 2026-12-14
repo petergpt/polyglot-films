@@ -1,16 +1,16 @@
 # Polyglot Films
 
-**Can you put a pelican on a bicycle in SQL?** We asked AI coders to make the same six films in 25 languages and tools. They could write programs, use graphics libraries and build their own renderers. They had to create every picture from code.
+**Can you put a pelican on a bicycle in SQL?** We asked AI coders to make the same six films in 25 languages and tools. Every picture came from code. **GPT-6.3 Astra wrote all 25 pelican programs** in Codex with reasoning set to Persistent.
 
-[![Six winning entries playing together. A copper horse, a cycling pelican, a breaking wave, a butterfly wing, a rainstorm outside a cinema and a dancer.](docs/six-films.webp)](https://github.com/petergpt/polyglot-films/releases/tag/v1.1.0)
+[![Six winning entries playing together. A copper horse, a cycling pelican, a breaking wave, a butterfly wing, a rainstorm outside a cinema and a dancer.](docs/six-films.webp)](https://github.com/petergpt/polyglot-films/releases/tag/v1.1.1)
 
-[Watch the 4K explainer · 5:29](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/Twenty-Five-Ways-4K.mp4) · [22.5 seconds on the frontier](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/Pareto-4K.mp4) · [Get the interactive explorer](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/polyglot-explorer.zip) · [See all 150 comparisons](docs/results.md) · [Browse the data](data/)
+[Watch the 4K explainer · 5:29](https://github.com/petergpt/polyglot-films/releases/download/v1.1.1/Twenty-Five-Ways-4K.mp4) · [22.5 seconds on the frontier](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/Pareto-4K.mp4) · [Get the interactive explorer](https://github.com/petergpt/polyglot-films/releases/download/v1.1.1/polyglot-explorer.zip) · [See all 150 comparisons](docs/results.md) · [Browse the data](data/)
 
 ## Why we made it
 
 Our [first 300 films](docs/gallery.md) ranged from a reptile’s eye to a train at dusk. Twenty coders each chose their own subjects. We loved the variety, but we couldn’t tell what the tools contributed. How would a graphics shader and a database query tackle the same shot?
 
-So we fixed the [briefs](comparison/prompts/), duration and frame rate. Each of the 150 comparison films lasts six seconds. Five scenes are HD. The pelican is 4K. Four AI judges scored each film without seeing its name, cost or code. The animation above shows the six scene winners.
+So we fixed the [briefs](comparison/prompts/), duration and frame rate. Each of the 150 comparison films lasts six seconds. Five scenes are HD. The pelican is 4K. Helio Alpha wrote the first 100 programs and GPT-6.3 Astra the remaining 50. Four AI judges scored each film without seeing its name, cost or code. The animation above shows the six scene winners.
 
 ## Results
 
@@ -32,7 +32,7 @@ Each row averages six films. AI time includes writing, testing and waiting for t
 | Assembly | 76.97 | $2.57 | 11m 00s | 112.4 s | 1,144.3 | 75.73 |
 | Metal | 75.91 | $2.21 | 10m 37s | 16.3 s | 640.0 | 81.12 |
 
-[All 25 approaches in pictures](docs/results.md) · [Full ranking data](data/studios.csv) · [Per-film costs and scores](data/films.csv) · [Rendering credits](data/credits.csv) · [All 600 ratings and comments](data/ballots.csv)
+[All 25 approaches in pictures](docs/results.md) · [Full ranking data](data/studios.csv) · [Per-film costs and scores](data/films.csv) · [Coding and rendering credits](data/credits.csv) · [All 600 ratings and comments](data/ballots.csv)
 
 ![Mean AI cost per generation versus mean blind quality, with all 25 approaches labelled.](docs/cost-vs-quality.png)
 
@@ -42,7 +42,7 @@ C++ and GLSL are almost tied on quality. Both took about 720 lines per film, inc
 
 The red line connects the nine approaches that improved on every cheaper option. We estimated **$428.37** for 5,127 authoring requests, including revisions and shared work. Hardware, electricity, judging and editing are excluded. The combined score deducts four points for doubling cost and two for doubling render time, relative to the original 20 approaches’ medians. Try your own trade-off under **Rankings → All-round** in the explorer.
 
-The lead is narrow. Drop the butterfly or the pelican and PyTorch wins. The four AI judges per scene used the same model family, GPT-6.3 Astra, and viewed sampled motion in anonymous groups of five. We ran one production per scene and toolset on a shared Mac. These results describe those implementations. [Method, prices and sensitivity tests](data/README.md)
+The lead is narrow. Drop the butterfly or the pelican and PyTorch wins. The four AI judges per scene used the same model family, GPT-6.3 Astra, and viewed sampled motion in anonymous groups of five. We ran one production per scene and toolset on a shared Mac. The coding model changed during production, so the rankings measure the complete implementations. [Method, prices and sensitivity tests](data/README.md)
 
 ## What exactly did SQL draw?
 
@@ -54,7 +54,7 @@ Even the same program can take two very different routes. In a [separate test](f
 
 ## Try it
 
-Download the [explorer ZIP](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/polyglot-explorer.zip), extract it and open `index.html`. Compare two films in sync, hide their names, explore all 25 together or inspect a point on the chart. Every dot leads to the six films behind it. The same page includes the 300 originals and the seven longer cuts. [Local server and build instructions](website/)
+Download the [explorer ZIP](https://github.com/petergpt/polyglot-films/releases/download/v1.1.1/polyglot-explorer.zip), extract it and open `index.html`. Compare two films in sync, hide their names, explore all 25 together or inspect a point on the chart. Every dot leads to the six films behind it. The same page includes the 300 originals and the seven longer cuts. [Local server and build instructions](website/)
 
 To check the data or render a frame, clone this repository. The data check uses only the Python standard library. Use Python 3.11 or later. The two render examples also require Clang, Bash and FFmpeg. The second also uses Node.js 24.
 
@@ -81,7 +81,7 @@ Extract [study-01.zip](https://github.com/petergpt/polyglot-films/releases/downl
 | [gallery](gallery/) | Browse 300 original programs, the 20 extra Air Mail scenes and the soundtracks. |
 | [website](website/) | Build the offline explorer from the tables and film sources. |
 
-The [explainer, production inputs and explorer](https://github.com/petergpt/polyglot-films/releases/tag/v1.1.0) and the [original masters and other edits](https://github.com/petergpt/polyglot-films/releases/tag/v1.0.0) are available as release downloads. The complete rendering setup targets Apple silicon and macOS. Some renderers need a GPU or platform-specific libraries.
+The [explainer, explorer and data](https://github.com/petergpt/polyglot-films/releases/tag/v1.1.1), [editing inputs](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/film-inputs.zip) and the [original masters and other edits](https://github.com/petergpt/polyglot-films/releases/tag/v1.0.0) are available as release downloads. The complete rendering setup targets Apple silicon and macOS. Some renderers need a GPU or platform-specific libraries.
 
 ## Credits and licence
 

@@ -35,7 +35,7 @@ fi
   -c:a aac -b:a 256k -ar 48000 -ac 2 -metadata:s:a:0 language=eng \
   -c:s mov_text -metadata:s:s:0 language=eng -metadata:s:s:0 title=English -disposition:s:0 0 \
   -metadata title='Twenty-Five Ways' -metadata artist='Polyglot' \
-  -metadata comment='All pictures drawn in code. AI-generated narration with the Cedar voice.' \
+  -metadata comment='All 25 pelican programs by GPT-6.3 Astra in Codex with Persistent reasoning. AI narration with the Cedar voice.' \
   -movflags +faststart -progress "$log" "$stage"
 frames=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$stage")
 test "$frames" = "$count"
