@@ -22,8 +22,8 @@ function cinemaView(which,chapter){
  '<div class="filmTitle"><h1>'+esc(title)+'</h1><a href="'+asset+'" class="text">'+icon('download',17)+'Download 4K</a></div>'+
  (guide?'<p class="fine">AI narration by OpenAI’s Cedar voice. English captions available.</p>':'<p>'+blurb+'</p>')+
  (cues.length?'<div class="chapterList">'+cues.map((ch,i)=>'<button data-jump="'+i+'"><time>'+(front?ch.start+'s':clock(ch.start))+'</time>'+esc(ch.name)+'</button>').join('')+'</div>':'')+'</section>'+
- '<nav class="programme" aria-label="Films with sound"><h2 class="subTitle">Films</h2>'+
- screenings.map(([name,t,s])=>'<a href="#cinema/'+name+'" '+(name===id?'aria-current="true"':'')+'><div><img width="320" height="180" src="'+place(name)+'.jpg" alt=""></div><span><b>'+esc(t)+'</b><small>'+timeLabel(s)+'</small></span></a>').join('')+
+ '<nav class="programme" aria-label="Film player"><h2 class="subTitle">Watch</h2>'+
+ screenings.map(([name,t,s],i)=>(i===2?'<h3 class="otherCuts">Other edits</h3>':'')+'<a href="#cinema/'+name+'" '+(name===id?'aria-current="true"':'')+'><div><img width="320" height="180" src="'+place(name)+'.jpg" alt=""></div><span><b>'+esc(t)+'</b><small>'+timeLabel(s)+'</small></span></a>').join('')+
  '</nav></div>';
  const v=$('#feature');
  let subtitles;
@@ -103,7 +103,7 @@ function methodView(selected){
  const routes=Object.fromEntries(keys.map(k=>[k,films[key(k,6)]]));
  const s=data.sql['sql-06'];
  const split=[['SQL',s.sql],['SVG',s.svg_markup+s.svg_path],['Other strings',s.other]];
- inner.innerHTML='<div class="barTitle"><div><h1>Who draws <em>the pelican?</em></h1><p>The scene code moves the bird and bicycle. A renderer turns that scene into a grid of colours. Some programs handle both jobs.</p></div></div>'+
+ inner.innerHTML='<div class="barTitle"><div><h1>Who draws <em>the pelican?</em></h1><p>The scene code moves the bird and bicycle. A renderer turns that scene into pixels. Some programs handle both jobs. FFmpeg encodes the 144 frames as a six-second film.</p></div></div>'+
  '<section class="tech"><div class="demo"><div class="demoFilm"><video loop playsinline muted id="working" preload="auto"></video><button class="playOverlay" id="demoplay" aria-label="Play"></button></div><div class="demoTime"><label for="demoFrame">Frame <output id="frameNo">64</output></label><input id="demoFrame" type="range" min="0" max="143" step="1" value="64"></div></div>'+
  '<div class="maker">'+select('Choose approach',keys.map(k=>[k,frameName(k)]),keys.includes(selected)?selected:'sql','filmPick')+'<dl id="pathway"></dl><div id="tasks"></div><div class="riderLinks"><button id="sceneSource" class="text">'+icon('code',19)+'Read the code</button><a class="text" id="riderChapter"></a></div></div></section>'+
  '<section id="methodSource" hidden></section><div id="sqlCase"><div class="isolated"><svg viewBox="675 626 457 379" role="img" aria-label="The original SVG foot follows the positions computed by the SQL query"><circle id="orbit" cy="840" r="92"/><line id="crank"/><circle id="hub" r="8"/><g id="placeFoot"><image href="foot.svg" width="200" height="125" x="-88" y="-86"/></g></svg><code id="placement"></code></div>'+
@@ -125,7 +125,7 @@ function methodView(selected){
  '<p>We also tried a trade-off. Starting from the quality score, subtract four points per doubling of cost and two per doubling of render time. The reference values are the six-film medians for the original 20 approaches. GLSL leads under those weights. See the calculation in the <a class="quiet" href="'+goSource('data/analyze.py')+'">analysis script</a>.</p>'+
  '<p>These are the results of one production run per brief and toolset. A different author, hardware, scene mix or weighting could change the order.</p><a class="quiet" href="#results">Explore the rankings</a></div></section>'+
  '<section id="downloads"><div class="rankTitle"><h2 class="subTitle">Data and source</h2><a class="text" href="'+repo+'">'+icon('code',18)+'MIT repository</a></div>'+
- '<div class="downloads"><a id="chartFile" download href="data/cost-vs-quality.png"><div><b>Cost per film vs. blind quality (AI judge)</b><span>Chart · PNG</span></div>'+icon('download',19)+'</a>'+files.map(([name,t,amount])=>'<a download href="data/'+name+'.csv"><div><b>'+t+'</b><span>'+amount+' · CSV</span></div>'+icon('download',19)+'</a>').join('')+
+ '<div class="downloads"><a id="chartFile" download href="data/cost-vs-quality.png"><div><b>Cost per film vs. quality</b><span>Chart · PNG</span></div>'+icon('download',19)+'</a>'+files.map(([name,t,amount])=>'<a download href="data/'+name+'.csv"><div><b>'+t+'</b><span>'+amount+' · CSV</span></div>'+icon('download',19)+'</a>').join('')+
  '</div><p><a class="quiet" href="'+repo+'/releases">Download films and production files</a></p></section>';
  const code=sourceToggle($('#sceneSource'),$('#methodSource'));
  const revoke=page.chart.exportChart($('#chartFile'));

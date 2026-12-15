@@ -63,8 +63,8 @@ function compareView(shot,ident,modus){
    if(hidden){
     node.innerHTML='<button class="vote" data-vote="'+i+'" aria-pressed="'+(localPick===i)+'">'+(localPick===i?'Your pick':'Choose film '+(i?'B':'A'))+'</button>';
    }else{
-    node.innerHTML='<div><div class="namebar">'+select('Version '+(i+1),keys.map(a=>[a,frameName(a)]),k,'filmPick')+
-    (localPick===i?'<span class="pickFlag">Your pick</span>':'')+'</div><div class="credit">'+esc(f.pixels)+'</div></div>'+
+    node.innerHTML='<div><div class="namebar">'+studioMark(k)+select('Version '+(i+1),keys.map(a=>[a,frameName(a)]),k,'filmPick')+
+    (localPick===i?'<span class="pickFlag">Your pick</span>':'')+'</div><div class="credit">'+filmCredit(f)+'</div></div>'+
     '<button data-detail="'+id+'" class="inlineStats" title="Open cost and all four votes"><span><b>'+dec(f.quality)+'</b> <small>/100</small></span><span>'+usd(f.estimated_usd)+'</span>'+icon('info',18)+'</button>';
    }
   });

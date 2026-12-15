@@ -2,27 +2,30 @@
 
 The player runs as a static site. Video and posters load on demand. Select a language to watch a film and read the code in the same view. The offline build contains the 450 shorts and 833 source files. The figures come from the public CSVs.
 
-[![SQL and Blender with their films and source side by side](../docs/explorer.jpg)](https://github.com/petergpt/polyglot-films/releases/download/v1.2.2/polyglot-explorer.zip)
+[![Cost per film vs. quality with scores from blind AI judging](../docs/cost-vs-quality.png)](https://github.com/petergpt/polyglot-films/releases/download/v1.3.0/polyglot-explorer.zip)
 
 ## Try it without building
 
-Extract [polyglot-explorer.zip](https://github.com/petergpt/polyglot-films/releases/download/v1.2.2/polyglot-explorer.zip) and open `index.html` in the extracted directory. A local server also works. There is no account, analytics service, build framework or database to set up. External links lead to the public source and downloads.
+Extract [polyglot-explorer.zip](https://github.com/petergpt/polyglot-films/releases/download/v1.3.0/polyglot-explorer.zip) and open `index.html` in the extracted directory. No installation or account is needed. External links lead to the public source and downloads.
 
-* **Results** plots cost against blind quality. Each film’s score averages four independent AI ratings. Switch to render time, AI authoring time, lines or tokens. The default is the mean per film over six scenes. The credit beneath the preview follows the selected film and identifies its coding model and reasoning setting. The scene menu also lets you choose an individual film or six-film totals. The play icon beside the frontier opens the related film or chapter. Select the renderer credit under a pelican to see which parts of the work the coder and the drawing engine each handled. The link beside **Read the code** opens the related film chapter.
-* **Rankings** sorts in both directions. On a phone, the last column’s menu changes the measure in the table and chart. Tap the arrow to reverse the sort. On wide screens, move the pointer down the rows to see each version at the same point on the page. Select a row to see its film and source. Choose **Ratings** to read the four ballots. **All-round** opens the weights for cost and render time. Set them to zero for blind quality alone. The URL preserves your weights.
-* **Compare** plays two versions of the same scene in sync. The link beneath a preview brings that film into the pair. Choose **All 25** for the full grid. Click a film to pause. Press Space to play and the arrow keys to step through individual frames. **Code** shows both programs under the films. On narrow screens, switch between them using the two language names. **Hide names** draws a fresh pair and hides the source until you vote or reveal the names. Your vote stays on the device.
-* **Tokens** uses millions throughout. Select a number for a breakdown of fresh input, cache reads, cache writes and output, with estimated cost alongside. Each read counts again. Output includes reasoning once. Select **Token breakdown** below the chart title to see the totals for all 25 versions. CSV files retain exact counts.
-* **Films** groups the 300 originals by language. Drag to turn the globe or switch to Bubbles and Drift. Select a language to narrow the globe to 15 films. The strip below shows every film in the set. Switch layouts or shuffle while keeping that language selected. **Index** groups the films by language for search and sorting. The seven longer edits follow the gallery. Some films include flashes and rapid movement.
+* **Results** starts with mean AI cost per film and mean quality over six scenes. Four AI judges scored each film blind. Use the controls under the axis to switch to render time, AI time, lines or tokens. Use the scene menu for one brief or totals. Select a point to see the corresponding film and the roles of the scene code and renderer. Select that credit for the details.
+* **Rankings** sorts in either direction. On small screens the last column’s menu also changes the chart. **Ratings** opens the four ballots. **All-round** lets you adjust the weight given to cost and render time. Set both weights to zero for quality alone.
+* **Compare** synchronises two versions of the same scene. Choose **All 25** to see the whole set. **Hide names** hides the credits, symbols and source until you vote or reveal the pair. Your vote stays on your device. Space toggles playback and the arrows step through frames.
+* **Films** opens a globe of 300 original animations. Pick a language to replace the globe with one player and 15 thumbnails. Use the arrows or choose a film directly. The play button between the arrows runs the whole set. **Details** shows the technique and coding credit. **Index** offers search and sorting. The gallery honours reduced motion.
+* **Watch** opens the explainer. The frontier video and four creative films, including two cuts of *Air Mail*, are in the same player. Some clips include flashes and fast motion.
 
-<p><img alt="Fifteen C++ films on a smaller globe, with a moving strip below" src="../docs/language-globe.jpg" width="49%"> <img alt="A Wish Takes Flight and its cost, source size, time and tokens" src="../docs/original-player.jpg" width="49%"></p>
+## Read the films
 
-Open a film and use the arrows to step through the set. Select the play button between them to run all 15. Choose **Details** for the technique and coding credit, or the token count for its cost breakdown. Select the language next to the film title to change sets. The program follows the film, below it on narrow screens and beside it on wide screens. The gallery honours reduced motion. Press **Space** on the canvas to pause, **J** to shuffle or **F** to expand. The arrow keys select a film and **Enter** opens it. With a language selected, use the arrows by its name to change languages. The **1**, **2** and **3** keys select Globe, Bubbles and Drift.
+| [ARM64 assembly and C++](../comparison/pelican/arm64/) | [Go](../comparison/pelican/go/) |
+|---|---|
+| ![Pelican animated in assembly and rendered in C++](../docs/frames/pelican-arm64.jpg) | ![Pelican animated and rendered in Go](../docs/frames/pelican-go.jpg) |
+| Assembly controls the movement. C++ draws the frames. | Go controls the movement and draws the frames. |
 
-Use **Code** to show or hide the source while the film plays. Click the filename to choose another file when a project has several. The number beside the filename counts that file alone. The film statistics count all files assigned to the film. Shared libraries appear under **Studio files**. The controls wrap long lines, copy the file or open it on GitHub.
+Choose **Code** to read a program while its film plays. The filename menu includes the supporting files. Line counts by file type describe the film, while the count by the filename covers that file alone. Shared libraries appear under **Studio files**. For SQL and Three.js the viewer also measures drawing or shader text embedded inside another language. The controls wrap lines, copy the file or open it on GitHub.
 
-Open **About the study** for the SQL pedal demonstration or to see how omitting one brief changes the result. **Data** opens the original tables and a 2400 × 1600 download of the current chart, including the scene and metric you selected.
+**Tokens** uses millions. Select a token count for fresh input, cache reads, cache writes and output, alongside estimated cost. Each read counts again. Reasoning is included in output once. CSVs keep exact counts.
 
-![Cost and blind quality, the Perl film and its source, and the sortable rankings](../docs/rankings.jpg)
+**About the study** shows how SQL moves the pedal and how leaving out one brief changes the ranking. **Data** opens the tables and a 2400 × 1600 download of your current chart.
 
 ## Rebuild the site
 

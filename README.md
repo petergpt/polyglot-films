@@ -1,10 +1,10 @@
 # Polyglot Films
 
-**Can you put a pelican on a bicycle in SQL?** We asked AI coders to make the same six films in 25 languages and tools. Every picture came from code. **GPT-6.3 Astra wrote all 25 pelican programs** in Codex with reasoning set to Persistent.
+**Can you put a pelican on a bicycle in SQL?** We gave AI coders six scenes to animate in 25 different ways. In the SQL version, a query moves the rider and assembles an SVG drawing for each frame. A separate program turns that drawing into pixels. **GPT-6.3 Astra wrote all 25 pelican programs** in Codex with reasoning set to Persistent.
 
 [![Six winning entries playing together. A copper horse, a cycling pelican, a breaking wave, a butterfly wing, a rainstorm outside a cinema and a dancer.](docs/six-films.webp)](https://github.com/petergpt/polyglot-films/releases/tag/v1.1.1)
 
-[Watch the 4K explainer · 5:29](https://github.com/petergpt/polyglot-films/releases/download/v1.1.1/Twenty-Five-Ways-4K.mp4) · [22.5 seconds on the frontier](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/Pareto-4K.mp4) · [Get the interactive explorer](https://github.com/petergpt/polyglot-films/releases/download/v1.2.2/polyglot-explorer.zip) · [See all 150 comparisons](docs/results.md) · [Browse the data](data/)
+[Watch the 4K explainer · 5:29](https://github.com/petergpt/polyglot-films/releases/download/v1.1.1/Twenty-Five-Ways-4K.mp4) · [22.5 seconds on the frontier](https://github.com/petergpt/polyglot-films/releases/download/v1.0.0/Pareto-4K.mp4) · [Get the interactive explorer](https://github.com/petergpt/polyglot-films/releases/download/v1.3.0/polyglot-explorer.zip) · [See all 150 comparisons](docs/results.md) · [Browse the data](data/)
 
 ## Why we made it
 
@@ -46,6 +46,17 @@ Why do the token counts look so high? Of **485.73M tokens**, **474.10M were cach
 
 The lead is narrow. Drop the butterfly or the pelican and PyTorch wins. The four AI judges per scene used the same model family, GPT-6.3 Astra, and viewed sampled motion in anonymous groups of five. We ran one production per scene and toolset on a shared Mac. The coding model changed during production, so the rankings measure the complete implementations. [Method, prices and sensitivity tests](data/README.md)
 
+## What does “made in R” mean?
+
+In *Pelican Express*, the [R program](comparison/pelican/r/rider.R) positions the bird, bends its wings and keeps its feet on the pedals. Its [C++ renderer](comparison/pelican/r/raster.cpp) turns that geometry into pixels. The Swift program does both jobs, including [drawing the triangles](comparison/pelican/swift/Raster.swift). The two films follow the same brief. Their images come from different code.
+
+| [R with C++](comparison/pelican/r/) | [Swift](comparison/pelican/swift/) |
+|---|---|
+| ![Pelican animated in R and rendered in C++](docs/frames/pelican-r.jpg) | ![Pelican animated and rendered in Swift](docs/frames/pelican-swift.jpg) |
+| 1,010 lines of R and 352 of C++ | 1,874 lines of Swift |
+
+[ARM64 assembly](comparison/pelican/arm64/) works like the R entry, with 3,087 lines of assembly and 329 of C++. [Go](comparison/pelican/go/) does both jobs in 2,062 lines of Go. These counts exclude the short shell scripts. The [full breakdown](data/source-lines.csv) includes them. The [credits](data/credits.csv) show the combination used on each of the 150 films, which can change from one scene to the next.
+
 ## What exactly did SQL draw?
 
 The [SQL program](comparison/pair/studios/sql-06/scene.sql) calculates where to place the rider and bike, puts the numbers into hand-authored SVG and orders the shapes. At frame 91 it combined 7,170 rows into one SVG drawing. **resvg** turned the drawing into pixels. Of the source characters, 70.3% were SQL, 15.3% SVG and 14.4% other strings, excluding whitespace and comments.
@@ -56,13 +67,13 @@ Even the same program can take two very different routes. In a [separate test](f
 
 ## Try it
 
-Download the [explorer ZIP](https://github.com/petergpt/polyglot-films/releases/download/v1.2.2/polyglot-explorer.zip), extract it and open `index.html`. Compare two films in sync, hide their names, explore all 25 together or inspect a point on the chart. Every dot leads to the six films behind it. [Local server and build instructions](website/)
+Download the [explorer ZIP](https://github.com/petergpt/polyglot-films/releases/download/v1.3.0/polyglot-explorer.zip), extract it and open `index.html`. Compare two films in sync, hide their names, explore all 25 together or inspect a point on the chart. Every dot leads to the six films behind it. [Local server and build instructions](website/)
 
-Select a language on the chart to read its program under the film. In **Compare**, choose **Code** to see both programs. The filename menu includes supporting files. For example, the C++ pelican starts in [rider.cpp](comparison/pelican/cpp/rider.cpp), draws the bird in [bird.h](comparison/pelican/cpp/bird.h) and builds the bicycle in [velo.h](comparison/pelican/cpp/velo.h).
+Select a point on the chart to see the film, the scene language and the renderer. Choose **Code** to read the program underneath. In **Compare**, choose **Code** to see both programs. The filename menu includes supporting files. For example, the C++ pelican starts in [rider.cpp](comparison/pelican/cpp/rider.cpp), draws the bird in [bird.h](comparison/pelican/cpp/bird.h) and builds the bicycle in [velo.h](comparison/pelican/cpp/velo.h).
 
-In **Films**, turn the globe to browse 300 original animations. Pick a language and the globe shrinks to its 15 films. Choose any one from the strip to watch it, see its cost and code, or play the set in sequence. The seven longer edits follow the gallery.
+In **Films**, turn the globe to browse 300 original animations. Pick a language to open one player with its 15 films. Switch films in place or play the set in sequence. **Watch** holds the explainer, the frontier video and the creative edits.
 
-[![The interactive film globe with 20 languages, showing a preview of Rain Singer in C](docs/film-globe.jpg)](https://github.com/petergpt/polyglot-films/releases/download/v1.2.2/polyglot-explorer.zip)
+[![The interactive film globe with 20 languages, showing a preview of Rain Singer in C](docs/film-globe.jpg)](https://github.com/petergpt/polyglot-films/releases/download/v1.3.0/polyglot-explorer.zip)
 
 To check the data or render a frame, clone this repository. The data check uses only the Python standard library. Use Python 3.11 or later. The two render examples also require Clang, Bash and FFmpeg. The second also uses Node.js 24.
 
@@ -89,7 +100,7 @@ Extract [study-01.zip](https://github.com/petergpt/polyglot-films/releases/downl
 | [gallery](gallery/) | Browse 300 original programs, the 20 extra Air Mail scenes and the soundtracks. |
 | [website](website/) | Build the offline explorer from the tables and film sources. |
 
-The [explorer](https://github.com/petergpt/polyglot-films/releases/tag/v1.2.2), [explainer and data](https://github.com/petergpt/polyglot-films/releases/tag/v1.1.1), [editing inputs](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/film-inputs.zip) and the [original masters and other edits](https://github.com/petergpt/polyglot-films/releases/tag/v1.0.0) are available as release downloads. The complete rendering setup targets Apple silicon and macOS. Some renderers need a GPU or platform-specific libraries.
+The [explorer](https://github.com/petergpt/polyglot-films/releases/tag/v1.3.0), [explainer and data](https://github.com/petergpt/polyglot-films/releases/tag/v1.1.1), [editing inputs](https://github.com/petergpt/polyglot-films/releases/download/v1.1.0/film-inputs.zip) and the [original masters and other edits](https://github.com/petergpt/polyglot-films/releases/tag/v1.0.0) are available as release downloads. The complete rendering setup targets Apple silicon and macOS. Some renderers need a GPU or platform-specific libraries.
 
 ## Credits and licence
 

@@ -166,6 +166,7 @@ def make(out,media,fast,partial=False,stream=False):
  captions={f.stem:f.read_text(encoding='utf-8') for f in web.glob('*.vtt')}
  d={'captions':captions,'positions':positions,'mosaic':w,'scenes':scene,'studios':studios,'films':films,'gallery':gallery,'leave':table('leave-one-out'),'sql':indexed('sql-text','film'),'chapters':read(web/'chapters.json')}
  d['languages']=languages
+ d['shaders']=indexed('shader-text','film')
  d['sheets']=[lang for lang in languages if (media/'languages'/(lang+'.mp4')).is_file()]
  if stream:d['stream']=streaming(media/'cinema/explainer.mp4',out/'media/cinema/story')
  put(out/'data.js','window.polyData='+as_js(d)+';\n')

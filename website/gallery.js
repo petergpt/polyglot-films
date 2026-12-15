@@ -16,18 +16,16 @@ function galleryView(filter, language, entry){
  const studioButton=k=>'<button type="button" data-lang="'+k+'">'+esc(frameName(k))+'</button>';
  let mode='globe',prior='globe',who='',query='',metric='',down=true,active=null,playing=!reduce,stopped=false,timer=0;
  let wallVisible=false,visible=false,filtered=[];
- let player=null,launch=null,returnTop=0,expanded=false;
- const focusFilm=$('#originalPlayer');
+ let player=null,origin=null;
  const viewId=()=>'gallery'+(mode==='globe'?'':'/'+(mode==='grid'?'index':mode))+(who?'/'+who:'');
  inner.innerHTML='<div class="galleryTitle"><h2 id="filmsTitle" class="subTitle"><span>300</span> original films</h2>'+
   '<div class="libraryBar">'+select('Language',[['','All languages'],...artists.map(k=>[k,frameName(k)])],'','who')+
   '<button type="button" id="findFilm" aria-label="Search original films" title="Search original films">'+icon('search',20)+'</button>'+
   '<button type="button" id="gridToggle" aria-label="Browse by language" title="Browse by language">'+glyph('grid')+'<span>Index</span></button>'+
-  '<a href="#features">Longer films'+icon('down',15)+'</a></div></div>'+
+  '</div></div>'+
   '<div id="filmAtlas" class="filmAtlas">'+
    '<div class="focusHead" hidden><button data-tool="back" title="All languages" aria-label="All languages">'+icon('prev',17)+'<span>All films</span></button>'+
-    '<div><h3></h3>'+tool('Previous language','prev','previous')+tool('Next language','next','next')+'</div>'+
-    '<button data-tool="code" title="Read film code" aria-label="Read film code" aria-controls="originalPlayer">'+icon('code',18)+'<span>Code</span></button>'+
+    '<div class="languageName"></div>'+
     '<button data-tool="stats"  title="Language statistics" aria-label="Language statistics">'+icon('info',17)+'<span>Stats</span></button></div>'+
    '<div class="filmSpace">'+
     '<canvas class="filmField" tabindex="0" aria-label="Moving film collection. Drag to explore, use the arrow keys to select a film, and press Enter to watch."></canvas>'+
@@ -35,6 +33,7 @@ function galleryView(filter, language, entry){
     '<div class="filmKeys"><div>'+artists.slice(0,10).map(studioButton).join('')+'</div><div>'+artists.slice(10).map(studioButton).join('')+'</div></div>'+
     '<div class="filmLens" hidden><video muted loop playsinline aria-hidden="true" preload="none"></video><div><b></b><small></small></div></div>'+
    '</div>'+
+   '<section id="originalPlayer" aria-labelledby="shortTitle" hidden></section>'+
    '<div class="filmCards" role="group" aria-label="All films in this language" hidden></div>'+
    '<div class="filmTools">'+
     '<div class="atlasTools" id="transportTools">'+tool('Pause motion','pause','motion')+tool('Expand gallery','full','full')+'</div>'+
@@ -51,57 +50,55 @@ function galleryView(filter, language, entry){
   '<div class="galleryFoot"><span id="filmTotal">20 languages · 15 films each</span><button class="text" id="wallOpen">'+icon('wall',16)+'Play all 300</button></div>';
  const stage=$('#filmAtlas'),wall=$('#wallView'),shelf=$('.libraryIndex'),search=$('.search input',inner);
  const direction=$('.direction'),tally=$('.tally'),switcher=$('#gridToggle'),filmSelect=$('.who select');
+ const focusFilm=$('#originalPlayer'),cards=$('.filmCards',stage);
  const interactive=filmSurface(stage,{open:id=>detail(id)});
  const byTool=k=>$('[data-tool="'+k+'"]',inner);
  const focusHead=$('.focusHead',stage),heading=$('.galleryTitle',inner);
  heading.prepend(focusHead);
- function url(){return player?.focused()?player.url():viewId()}
+ focusHead.onkeydown=e=>player?.key(e);
+ function url(){return player?.url()||viewId()}
  function clearPlayer(){
-   player?.destroy();player=null;focusFilm.hidden=true;launch=null;
-   for(const b of $$('.filmCard[aria-current]',stage))b.removeAttribute('aria-current');
+   if(!player)return;
+   stage.insertBefore(cards,$('.filmTools',stage));
+   player.destroy();player=null;focusFilm.hidden=true;
+ }
+ // Enter the film in place of the overview. Remember the exact index, wall or
+ // canvas the visitor used, including search, sorting and keyboard focus.
+ function remember(){
+   const ref=document.activeElement;
+   origin={mode,who,top:scrollY,expanded:stage.classList.contains('immersive'),ref,
+    tile:ref?.closest('[data-detail]')?.dataset.detail,lang:ref?.closest('[data-lang]')?.dataset.lang};
  }
  function back(){
-   const ref=launch,wasExpanded=expanded;
-   if(wasExpanded&&!stage.classList.contains('immersive'))full();
-   const to=returnTop;
-   const auto=who&&forms.includes(mode);
-   if(auto)player.leave();else clearPlayer();
-   launch=null;expanded=false;
-   setHash(viewId());ref?.focus?.({preventScroll:true});
-   if(wasExpanded)return;
-   if(auto){align();requestAnimationFrame(align)}
-   else scrollTo({top:to,behavior:'instant'});
+   const from=origin;origin=null;
+   change(from?.mode||prior,from?.who||'');
+   if(from?.expanded)full();
+   const ref=from?.ref?.isConnected?from.ref:from?.tile?$('[data-detail="'+from.tile+'"]',inner):from?.lang?$('[data-lang="'+from.lang+'"]',inner):null;
+   (ref||$('.filmField',inner))?.focus({preventScroll:true});
+   if(from)scrollTo({top:from.top,behavior:'instant'});else align();
  }
- function openFilm(id,continuous=false,focus=true,forceCode=false){
+ function openFilm(id,continuous=false,focus=true){
    if(!gallery[id])return;
-   if(player&&!player.includes(id))clearPlayer();
-   if(focus){
-    stop();
-    if(!player?.focused()||!player?.inView()){
-     launch=document.activeElement;returnTop=scrollY;
-     expanded=stage.classList.contains('immersive');exit();
-    }
+   const k=gallery[id].studio;
+   if(!player||who!==k){
+     if(!player)remember();
+     change(forms.includes(mode)?mode:prior,k,player?'replace':'push',id,continuous);
+     if(focus){align();byTool('back').focus({preventScroll:true})}
+     return;
    }
-   if(!player){
-    focusFilm.hidden=false;
-    const changeStudio=(studio,run)=>{
-      change(forms.includes(mode)?mode:prior,studio);
-      openFilm(data.languages[studio][0],run,true);
-      $('.shortLanguage select',focusFilm).focus({preventScroll:true});
-    };
-    player=originalFilm(focusFilm,interactive.sequence(id),back,changeStudio,(key,selected)=>{
+   player.load(id,continuous);
+   if(focus){setHash(player.url());align()}
+ }
+ function playSet(id,run){
+   focusFilm.hidden=false;
+   player=originalFilm(focusFilm,interactive.sequence(id),back,cards,(key,selected)=>{
      for(const b of $$('.filmCard',stage)){
       if(key===b.dataset.detail)b.setAttribute('aria-current','true');
       else b.removeAttribute('aria-current');
      }
      if(selected)setHash('gallery/'+gallery[key].studio+'/'+key.split('-').at(-1));
-    });
-   }
-   player.load(id,continuous,focus,forceCode);
- }
- function firstFilm(){
-   const id=interactive.sequence(data.languages[who][0])[0];
-   openFilm(id,false,false);
+   });
+   player.load(id,run,false);
  }
  function transport(){
    const button=byTool('motion');
@@ -193,67 +190,77 @@ function galleryView(filter, language, entry){
    const v=$('video',wall);
    if(v){v.pause();v.removeAttribute('src');v.load();wall.replaceChildren()}
  }
- function render(){
-   stop();leaveWall();
-   const flat=mode==='grid',mosaic=mode==='wall',showing=!(flat||mosaic);
+ function render(clip,run=false){
+   stop();leaveWall();clearPlayer();
+   const flat=mode==='grid',mosaic=mode==='wall',showing=!(flat||mosaic),watching=showing&&!!who;
+   if(!showing||watching)exit();
    stage.hidden=!showing;
    $('#filmsTitle span').textContent=who?'15':'300';
-   if(!showing)exit();
    $('#shelves').hidden=!flat;wall.hidden=!mosaic;filmSelect.value=who;
    const text=flat?'Move through the films':'Browse by language';
    switcher.setAttribute('aria-label',text);switcher.title=text;
    switcher.innerHTML=glyph(flat?'globe':'grid')+'<span>'+(flat?'Motion':'Index')+'</span>';
-   focusHead.hidden=!who||!showing;
-   $('#filmsTitle').hidden=!focusHead.hidden;
-   $('.focusHead h3').textContent=who?frameName(who):'';
-   heading.classList.toggle('selected',!focusHead.hidden);
-   for(const b of $$('.filmKeys button',stage))b.setAttribute('aria-pressed',String(b.dataset.lang===who));
+   focusHead.hidden=!watching;
+   $('#filmsTitle').hidden=watching;
+   heading.classList.toggle('selected',watching);
+   $('.galleryFoot').hidden=watching;
+   if(watching){
+     const backLabel=origin?.mode==='grid'?'Back to index':origin?.mode==='wall'?'Back to wall':'All films';
+     byTool('back').title=backLabel;byTool('back').setAttribute('aria-label',backLabel);
+     $('span',byTool('back')).textContent=backLabel;
+     $('.languageName').innerHTML=studioMark(who)+select('Film language',artists.map(k=>[k,frameName(k)]),who,'shortLanguage');
+     $('.shortLanguage select').onchange=e=>{
+       change(mode,e.target.value);
+       $('.shortLanguage select').focus({preventScroll:true});
+     };
+   }else $('.languageName').replaceChildren();
    $('#filmTotal').textContent=who?frameName(who)+' · 15 films':'20 languages · 15 films each';
    $('#wallOpen').innerHTML=mosaic?icon('prev',15)+'Browse films':icon('wall',16)+'Play all 300';
    for(const form of forms)byTool(form).setAttribute('aria-pressed',String(mode===form));
-   stage.classList.toggle('hasLanguage',!!who);
-   interactive.set(showing?mode:'',showing?who:'',playing);
-   clearPlayer();
-   if(showing&&who)firstFilm();
+   stage.classList.toggle('hasLanguage',watching);
+   interactive.set(showing?mode:'',watching?who:'',playing);
+   if(watching)playSet(gallery[clip]?.studio===who?clip:data.languages[who][0],run);
    if(flat)showIndex();
    if(mosaic)openWall();
    transport();
  }
- function change(form,k='',historyMode='replace'){
+ function change(form,k='',historyMode='replace',clip,run=false){
    if(forms.includes(mode))prior=mode;
    const old=viewId();
    who=artists.includes(k)?k:'';mode=form;
-   render();
-   const hash=viewId();
+   render(clip,run);
+   const hash=player&&clip?player.url():viewId();
    if(historyMode==='push'&&hash!==old)history.pushState(null,'','#'+hash);
    else setHash(hash);
  }
  function setLanguage(k){
-   change(forms.includes(mode)?mode:prior,k,who?'replace':'push');
+   if(k&&!player)remember();
+   change(forms.includes(mode)?mode:prior,k,who&&mode!=='grid'?'replace':'push');
    align();
+   if(player)byTool('back').focus({preventScroll:true});
  }
  function align(){
    if(!stage.hidden&&!stage.classList.contains('immersive'))move('gallery',false);
  }
- function nextLanguage(step){
-   const i=artists.indexOf(who);setLanguage(artists[(i+step+artists.length)%artists.length]);
- }
  function restore(which,lang,clip){
+   // Native Back from a film should preserve a filtered index too.
+   if(player&&which==='index'&&origin?.mode==='grid'&&origin.who===(lang||'')){
+     const from=origin;
+     back();
+     requestAnimationFrame(()=>{if(!player&&mode==='grid')scrollTo({top:from.top,behavior:'instant'})});
+     return;
+   }
+   origin=null;
    who=artists.includes(which)?which:(which==='index'||forms.includes(which))&&artists.includes(lang)?lang:'';
    query=search.value=metric='';$('.costPick select').value='';
    mode=which==='wall'?'wall':which==='index'?'grid':forms.includes(which)?which:'globe';
    if(forms.includes(mode))prior=mode;
-   render();
    const slide=artists.includes(which)?lang:clip;
-   const id='g-'+who+'-'+slide;
-   if(who&&forms.includes(mode)&&gallery[id]){
-    openFilm(id,false,true);
-    requestAnimationFrame(()=>player?.align());
-   }
+   render('g-'+who+'-'+slide);
  }
  function key(e){
    if(e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey)return;
-   if(player?.inView()&&player.key(e))return;
+   if(player){player.key(e);return}
    if(e.key==='Escape'){
      if(stage.classList.contains('immersive'))exit();else if(who&&mode!=='grid')setLanguage('');
    }else if(mode==='grid')return;
@@ -262,7 +269,6 @@ function galleryView(filter, language, entry){
    else if(e.key.toLowerCase()==='j')interactive.shuffle();
    else if(e.key.toLowerCase()==='f')full();
    else if(['1','2','3'].includes(e.key))change(forms[+e.key-1],who);
-   else if(who&&e.target!==$('.filmField')&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();nextLanguage(e.key==='ArrowLeft'?-1:1)}
    else interactive.navigate(e);
  }
  const observer=new IntersectionObserver(entries=>{
@@ -298,10 +304,8 @@ function galleryView(filter, language, entry){
    if(forms.includes(name)){change(name,who);align()}
    if(name==='motion')togglePlay();
    if(name==='full')full();
-   if(name==='back')setLanguage('');
-   if(name==='previous'||name==='next')nextLanguage(name==='previous'?-1:1);
-   if(name==='shuffle'){interactive.shuffle();if(who)firstFilm()}
-   if(name==='code'&&who)openFilm(player?.id()||data.languages[who][0],false,true,true);
+   if(name==='back')back();
+   if(name==='shuffle')interactive.shuffle();
    if(name==='in'||name==='out')interactive.magnify(name==='in'?1.26:.79);
    if(name==='fit')interactive.fit();
    if(name==='stats'){
@@ -315,7 +319,7 @@ function galleryView(filter, language, entry){
  const langList=$('.filmKeys');
  langList.onpointerover=e=>{const b=e.target.closest('[data-lang]');if(b&&e.pointerType==='mouse')interactive.highlight(b.dataset.lang)};
  langList.onpointerout=()=>interactive.highlight('');
- switcher.onclick=()=>change(mode==='grid'?prior:'grid',who,'push');
+ switcher.onclick=()=>change(mode==='grid'?prior:'grid','','push');
  $('#findFilm').onclick=()=>{
    if(mode!=='grid')change('grid',who,'push');
    search.focus({preventScroll:true});
@@ -342,14 +346,14 @@ function galleryView(filter, language, entry){
 }
 
 // Keep one video element for the complete reel, including in full screen.
-function originalFilm(host,group,back,changeStudio,onChange){
+function originalFilm(host,group,back,cards,onChange){
  const name=frameName(gallery[group[0]].studio);
  let index=0,continuous=false,selected=false,visible=false,held=false,playing=true;
  const movie='<div class="shortBody">'+
   '<div class="peek">'+
-   '<div class="movieFrame"><video controls muted playsinline preload="none"></video></div>'+
+   '<div class="shortStage"><div class="movieFrame"><video controls muted playsinline preload="none"></video></div></div>'+
    '<div class="under">'+
-    '<div class="shortName"><h2 id="shortTitle"></h2>'+select('Film language',keys.filter(k=>data.languages[k]).map(k=>[k,frameName(k)]),gallery[group[0]].studio,'shortLanguage')+'</div>'+
+    '<div class="shortName"><h2 id="shortTitle"></h2></div>'+
     '<div class="sequence">'+action('Previous film','prev','priorFilm')+'<button class="sequencePlay"></button>'+action('Next film','next','followingFilm')+'</div>'+
     '<div class="shortLinks"><button class="text" data-source="">'+icon('code',18)+'<span>Code</span></button>'+
     '<a class="text" aria-label="Save clip" title="Save clip">'+icon('download',17)+'<span>Save clip</span></a></div>'+
@@ -365,18 +369,16 @@ function originalFilm(host,group,back,changeStudio,onChange){
    '<div class="usageInline"></div>'+
   '</aside></div>'+
   '<section id="originalSource" hidden></section>';
- host.innerHTML='<div class="shortHeader"><button type="button" class="text" data-action="up">'+icon('prev',16)+'Back to films</button><span></span></div><div class="originalFilm">'+movie+'</div>';
+ host.innerHTML='<div class="originalFilm">'+movie+'</div>';
+ $('.shortStage',host).append(cards);
  const body=$('.shortBody',host),nav=$('.sequence',body),b=$('.sequencePlay',nav);
  const video=$('video',body),more=$('#shortMore',body),heading=$('#shortTitle',host);
  const token=$('.shortFacts .tokenLink',body),save=$('.shortLinks a',body),frame=$('.movieFrame',body);
  const read=sourceToggle($('[data-source]',body),$('#originalSource',host));
- const up=$('[data-action=up]',host);
- up.onclick=back;
- $('.shortLanguage select',host).onchange=e=>changeStudio(e.target.value,continuous);
  const current=()=>group[index];
  const url=()=>'gallery/'+gallery[current()].studio+'/'+current().split('-').at(-1);
  function align(){
-   const top=scrollY+host.getBoundingClientRect().top-$('.mast').offsetHeight-10;
+   const top=scrollY+$('#originals').getBoundingClientRect().top-$('.mast').offsetHeight-16;
    scrollTo({top,behavior:'instant'});
  }
  function play(){
@@ -417,8 +419,7 @@ function originalFilm(host,group,back,changeStudio,onChange){
  function refresh(){
    const id=group[index],f=gallery[id];
    heading.textContent=f.title;
-   read.select(id,true);
-   $('.shortHeader span',host).textContent=codeCredit(f);
+   read.select(id);
    onChange(id,selected);
    save.href=file(id);save.download=id+'.mp4';
    const facts=$$('.shortFacts dd',body);
@@ -441,7 +442,7 @@ function originalFilm(host,group,back,changeStudio,onChange){
  }
  function move(step){
    if(!video.isConnected)return;
-   if(!continuous||!video.ended)selected=true;
+   selected=true;
    index=(index+step+group.length)%group.length;
    refresh();
  }
@@ -470,19 +471,14 @@ function originalFilm(host,group,back,changeStudio,onChange){
    if(Math.abs(dx)>Math.max(55,Math.abs(dy)*2.5))move(dx<0?1:-1);
  };
  return {
-  align,key,url,id:current,includes:id=>group.includes(id),
+  align,key,url,
   inView:()=>!host.hidden&&host.getBoundingClientRect().top<innerHeight*.5&&host.getBoundingClientRect().bottom>innerHeight*.3,
-  load(id,run,focus,forceCode){
-   const changed=$('[data-source]',body).dataset.source!==id||!video.hasAttribute('src');
+  load(id,run,focus=true){
+   const changed=current()!==id||!video.hasAttribute('src');
    index=group.indexOf(id);selected=focus;continuous=run;
    if(changed)refresh();else{set(run);onChange(id,selected)}
-   if(focus){
-    if(forceCode)read.show();
-    up.focus({preventScroll:true});align();playing=true;play();
-   }
+   if(focus){playing=true;play()}
   },
-  focused:()=>selected,
-  leave(){selected=false;show('',false)},
   suspend(){if(visible)playing=!video.paused;held=true;play()},
   resume(){held=false;play()},
   destroy(){observer.disconnect();host.onkeydown=null;video.onended=null;video.pause();video.removeAttribute('src');video.load();host.replaceChildren()}

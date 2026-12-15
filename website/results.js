@@ -8,39 +8,46 @@ function resultsView(n,studio,entry,view,...params){
  const custom=()=>cost!==4||time!==2;
  let scope=scenes[+n]?+n:0, current=keys.includes(studio)?studio:'rust',preview=scope||previewId(params)||6;
  let sort='quality',desc=true,metric=['estimated_usd','render_seconds','artist_seconds','lines','tokens'].includes(entry)?entry:'estimated_usd',total=view==='total',highlightUntil=0;
- let token=0,lastMetric=metric;
+ let token=0,lastMetric=metric,plotHeight=0;
  let rows=[],front=[],coords=[],xMedian,yMedian,previous=-1,dead=false,paused=reduce,hold=false,visible=true,timeout=0;
  if(!scope&&custom())sort='all_round';
  const measure=document.createElement('canvas').getContext('2d');
  const short=frameName,names={quality:'Quality',estimated_usd:'AI cost',render_seconds:'Render',artist_seconds:'AI time',lines:'Lines',tokens:'Tokens',all_round:'All-round'};
  const axes={estimated_usd:'AI cost',render_seconds:'Render time',artist_seconds:'AI authoring time',lines:'Lines of code',tokens:'Tokens'};
- const tabs=['AI cost','Render time','AI time','Lines','Tokens'];
+ const filters=['AI cost','Render time','AI time','Lines','Tokens'];
  const format={quality:dec,all_round:dec,estimated_usd:usd,
    lines:n=>scope||total?num(n):n.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}),
    artist_seconds:duration,render_seconds:n=>n<120?n.toFixed(1)+'s':duration(n),tokens:millions};
  const fmtValue=(v,k)=>format[k](v);
  const tickFormat=(v,ticks)=>metric==='tokens'?+(v/1e6).toFixed(3)+'M':metric==='estimated_usd'?'$'+(ticks.some(x=>!Number.isInteger(x))?v.toFixed(2):v):metric.endsWith('_seconds')?duration(v):v>=1000?+(v/1000).toFixed(2)+'k':v;
  const med=k=>rows.map(t=>t[k]).sort((a,b)=>a-b)[12];
- inner.innerHTML='<div class="plotTools"><div class="leftTools" role="group" aria-label="Horizontal axis">'+
-  Object.keys(axes).map((m,i)=>'<button type="button" data-axis="'+m+'" title="'+axes[m]+'">'+tabs[i]+'</button>').join('')+'</div>'+
-  select('Coverage',[[0,'All six scenes'],...[6,1,2,3,4,5].map(j=>[j,scenes[j].title]),['total','Six-film totals']],scope||(+total?'total':0),'scopeSelect')+'</div>'+
- '<div id="study"><section class="plane"><h1 id="plotTitle"><span id="measured"></span> vs. <span class="judged">blind quality <small>(AI judge)</small></span></h1><div class="axes"><span class="scaleLabel">Score <small>/ 100</small></span><div class="count"></div><div class="frontier"><button id="front" aria-pressed="true" title="Toggle the best score available at each value"><i></i>Pareto frontier</button><a id="watchFront" aria-label="Play the cost frontier film, 22.5 seconds" title="Play the cost frontier film · 22.5s" href="#cinema/pareto">'+icon('play',13)+'</a></div></div><div id="plot"></div><div class="axisLabel"><span id="costAxis"></span></div></section>'+
- '<aside class="spot"><div class="pointHeading"></div><div class="playPicture"><video id="preview" muted loop playsinline preload="auto"></video><button class="playOverlay" id="switchPlay" aria-label="Pause preview"></button></div>'+
- '<div id="strip"></div><div class="spotActions"><b id="sceneTitle"></b><button id="toCompare" class="text">Compare '+icon('next',15)+'</button><button id="detailLink" class="text">Ratings</button><button id="sourceLink" class="text">'+icon('code',18)+'Code</button></div><div id="creditLines"></div><section id="resultSource" hidden></section></aside></div>'+
+ inner.innerHTML='<div id="study"><section class="plane" aria-labelledby="plotTitle">'+
+ '<h1 id="plotTitle"><span id="measured"></span> vs. quality</h1>'+
+ select('Coverage',[[0,'All six scenes'],...[6,1,2,3,4,5].map(j=>[j,scenes[j].title]),['total','Six-film totals']],scope||(+total?'total':0),'scopeSelect')+
+ '<div class="axes"><span class="scaleLabel" title="Mean of blind AI ratings out of 100">Quality <small>(AI judge)</small></span>'+
+ '<button class="tokenHelp" data-usage="all" type="button" aria-label="Show token breakdown for all versions" hidden>Token breakdown '+icon('info',15)+'</button>'+
+ '<button id="front" aria-pressed="true" title="Toggle the best score available at each value"><i></i>Pareto frontier</button></div>'+
+ '<div id="plot"></div><div class="axisLabel"><span id="costAxis"></span></div>'+
+ '<div class="plotTools"><div class="leftTools" role="group" aria-label="Horizontal axis">'+
+ Object.keys(axes).map((m,i)=>'<button type="button" data-axis="'+m+'" aria-controls="plot" title="'+axes[m]+'">'+filters[i]+'</button>').join('')+'</div></div></section>'+
+ '<aside class="spot"><div class="pointHeading"></div><div id="pictureCredit"></div>'+
+ '<div id="filmBlock"><div class="playPicture"><video id="preview" muted loop playsinline preload="auto"></video><button class="playOverlay" id="switchPlay" aria-label="Pause preview"></button></div>'+
+ '<div id="strip"></div><div class="spotActions"><b id="sceneTitle"></b><button id="toCompare" class="text">Compare '+icon('next',15)+'</button><button id="detailLink" class="text">Ratings</button><button id="sourceLink" class="text">'+icon('code',18)+'Code</button></div>'+
+ '<div id="creditLines"></div></div><section id="resultSource" hidden></section></aside></div>'+
  '<section class="ranked"><div class="rankTitle"><h2 class="subTitle">Rankings</h2><div class="rankActions"><button type="button" class="text" id="tune" aria-controls="weights" aria-expanded="false">'+icon('tune',18)+'<span>Weights</span></button><a class="text" href="#downloads" aria-label="Download data">'+icon('download',18)+'<span>Data</span></a></div></div>'+
  '<div id="weights" hidden><div><h3>What is a saving worth?</h3><p>Add points to blind quality for halving cost or render time. Doubling loses the same points.</p></div>'+
  '<div class="weigh"><label for="priceSlider">Half the AI cost <output for="priceSlider"></output></label><input id="priceSlider" type="range" min="0" max="10" step=".5" value="'+cost+'"></div>'+
  '<div class="weigh"><label for="timeSlider">Half the render time <output for="timeSlider"></output></label><input id="timeSlider" type="range" min="0" max="10" step=".5" value="'+time+'"></div>'+
  '<div class="leadNow"><strong id="leader" aria-live="polite"></strong><button type="button" class="underline" id="resetTrade">Reset to study</button></div></div>'+
  '<div class="tableBox" tabindex="0"><table><thead></thead><tbody></tbody></table></div>'+
- '<details class="readKey"><summary>How to read the results</summary><p id="reading"></p><p>Blind scores average four AI votes per film. The all-round score subtracts four points for each doubling of AI cost and two for each doubling of render time, relative to the medians for the original 20 approaches.</p><a class="quiet" href="#method">Method and limitations</a></details></section>';
+ '<details class="readKey"><summary>How to read the results</summary><p id="reading"></p><p>Each point represents a complete implementation. The scene code sets the shapes and motion. The renderer produces the pixels, and FFmpeg encodes the frames. Four AI judges rated each film without seeing the code, cost or names. The all-round score subtracts four points for each doubling of AI cost and two for each doubling of render time, relative to the medians for the original 20 approaches.</p><a class="quiet" href="#method">Method and limitations</a></details></section>';
  const code=sourceToggle($('#sourceLink'),$('#resultSource'),()=>route());
  const host=$('#plot'),video=$('#preview');
  const url=()=>'results/'+scope+'/'+current+'/'+metric+'/'+(total?'total':'mean')+(!scope&&custom()?'/'+cost+'/'+time:'')+(code.open?'/code'+(scope?'':'/'+preview):'');
  const route=()=>setHash(url());
  const source=k=>scope?films[key(k,scope)]:studios[k];
  const divisor=()=>scope||total?1:6;
- const tokenSummary='Input + output, including cache reads and writes';
+ const block=$('#filmBlock');
  function usageButton(k){
    const record=source(k),n=divisor(),value=millions(record.tokens/n);
    return '<button class="tokenLink" type="button" data-usage="'+k+'" title="'+esc(tokenHint(record,n))+'" aria-label="'+esc(short(k)+' · '+value+' tokens · Show breakdown')+'">'+esc(value)+'</button>';
@@ -119,8 +126,8 @@ function resultsView(n,studio,entry,view,...params){
    }
    const body=$('.ranked tbody');
    const entries=rows.slice().sort((a,b)=>(desc?-1:1)*(a[sort]-b[sort])||a.name.localeCompare(b.name));
-   $('.ranked thead').innerHTML='<tr><th scope="col">#</th><th scope="col">Version</th>'+cols.map(header).join('')+'</tr>';
-   body.innerHTML=entries.map((r,i)=>'<tr data-row="'+r.k+'"><td>'+(1+entries.findIndex(p=>p[sort]===r[sort]))+'</td><th scope="row"><button data-rank="'+r.k+'">'+esc(r.name)+'</button></th>'+cols.map(c=>'<td data-value="'+r[c]+'" class="'+(sort===c?'emph':'')+'">'+(c==='tokens'?usageButton(r.k):fmtValue(r[c],c))+'</td>').join('')+'</tr>').join('');
+   $('.ranked thead').innerHTML='<tr><th scope="col">#</th><th scope="col">Approach</th>'+cols.map(header).join('')+'</tr>';
+   body.innerHTML=entries.map((r,i)=>'<tr data-row="'+r.k+'"><td>'+(1+entries.findIndex(p=>p[sort]===r[sort]))+'</td><th scope="row"><button data-rank="'+r.k+'">'+studioMark(r.k)+esc(r.name)+'</button></th>'+cols.map(c=>'<td data-value="'+r[c]+'" class="'+(sort===c?'emph':'')+'">'+(c==='tokens'?usageButton(r.k):fmtValue(r[c],c))+'</td>').join('')+'</tr>').join('');
    mark(current);checkFit();
    if(lastMetric!==metric){$('.tableBox').scrollLeft=0;lastMetric=metric}
  }
@@ -132,14 +139,6 @@ function resultsView(n,studio,entry,view,...params){
    const mean=!scope&&!total;
    $('.scopeSelect select').value=scope?String(scope):total?'total':'0';
    for(const b of $$('[data-axis]'))b.setAttribute('aria-pressed',String(b.dataset.axis===metric));
-   const filmChapters={estimated_usd:'pareto',render_seconds:'explainer/3',artist_seconds:'explainer/4',lines:'explainer/5'};
-   const watch=$('#watchFront');
-   watch.hidden=!!scope||!filmChapters[metric];
-   if(!watch.hidden){
-     watch.href='#cinema/'+filmChapters[metric];
-     watch.title=metric==='estimated_usd'?'Play the cost frontier film · 22.5s':'Watch the '+axes[metric].toLowerCase()+' chapter';
-     watch.setAttribute('aria-label',watch.title);
-   }
    const switcher=$('#plotScene');
    if(switcher)switcher.href=switcher.href.replace(/\/(estimated_usd|lines|render_seconds|artist_seconds|tokens)\//,'/'+metric+'/');
    if(scope&&sort==='all_round')sort='quality';
@@ -155,11 +154,8 @@ function resultsView(n,studio,entry,view,...params){
    xMedian=med('usd');yMedian=med('quality');
    const title=metric==='estimated_usd'?'Cost':metric==='artist_seconds'?'Authoring time':metric==='lines'?'Lines of code':axes[metric];
    $('#measured').textContent=mean?title+' per film':scope?title:'Total '+title[0].toLowerCase()+title.slice(1);
-   const sample=scope?'25 versions of '+scenes[scope].title+' · 100 ratings':'25 languages and tools · 150 films · 600 ratings';
-   const count=$('.plane .count');
-   count.title=metric==='tokens'?tokenSummary:sample;
-   count.innerHTML=metric==='tokens'?'<button class="tokenHelp" data-usage="all" type="button" aria-label="Show token breakdown for all versions">Token breakdown '+icon('info',15)+'</button>':
-     scope?'<span>'+esc(scenes[scope].title)+' · 25 versions</span>':'<span>25 languages and tools · 150 films</span>';
+   const sample=scope?'25 versions of '+scenes[scope].title+' · 100 ratings':'25 approaches · 150 films · 600 ratings';
+   $('.axes .tokenHelp').hidden=metric!=='tokens';
    const term=metric==='artist_seconds'||metric==='estimated_usd'?axes[metric]:axes[metric].toLowerCase();
    $('#costAxis').textContent=mean?'Mean '+term+' per generation':scope?axes[metric]+' per generation':'Total '+term+' for six films';
    if(metric==='render_seconds')$('#costAxis').textContent+=' · log scale';
@@ -169,7 +165,7 @@ function resultsView(n,studio,entry,view,...params){
      if(scope!==6)$('#reading').textContent+=' Single-scene figures exclude shared work. Use all six scenes to compare full costs.';
    }
    controls(custom()||!panel.hidden);scores();
-   draw();table();
+   show(current);draw();table();
  }
  function play(){
   $('#switchPlay').innerHTML=icon(paused?'play':'pause',16);$('#switchPlay').setAttribute('aria-label',paused?'Play preview':'Pause preview');
@@ -182,12 +178,13 @@ function resultsView(n,studio,entry,view,...params){
     video.dataset.id=id;video.poster=thumb(id);video.src=file(id);video.setAttribute('aria-label',scenes[preview].title+' by '+short(k));play()
    }
    const tally=scope?'This film':total?'Six films':'Six-film mean';
-   $('.pointHeading').innerHTML=select('Preview version',keys.map(a=>[a,short(a)]),k,'filmPick')+'<small class="basis" title="'+tally+'"><span>'+tally+'</span><span class="condensed">'+(scope?'':total?'Total':'Mean')+'</span></small><span class="quality" title="Blind quality (AI judge)">'+dec(point.quality)+' <small>/100</small></span><b title="'+tally+' · '+axes[metric]+'">'+fmtValue(point[metric],metric)+'</b>';
+   $('.pointHeading').innerHTML=studioMark(k)+select('Preview version',keys.map(a=>[a,short(a)]),k,'filmPick')+'<small class="basis" title="'+tally+'"><span>'+tally+'</span><span class="condensed">'+(scope?'':total?'Total':'Mean')+'</span></small><span class="quality" title="Blind quality (AI judge)">'+dec(point.quality)+' <small>/100</small></span><b title="'+tally+' · '+axes[metric]+'">'+fmtValue(point[metric],metric)+'</b>';
    if(metric==='tokens')$('.pointHeading b').innerHTML=usageButton(k);
    $('#strip').innerHTML=[6,1,2,3,4,5].map(n=>scenes[n]).map(s=>'<button data-clip="'+s.scene+'" aria-label="Preview '+esc(s.title)+'" aria-pressed="'+(s.scene===preview)+'"><img src="'+thumb(key(k,s.scene))+'" alt=""></button>').join('');
    $('#sceneTitle').textContent=scenes[preview].title;
    const credit=esc(codeCredit(film));
-   $('#creditLines').innerHTML=rendererCredit(id)+'<small title="'+credit+'" aria-label="'+credit+'">'+esc(codeCredit(film,true))+'</small>';
+   $('#pictureCredit').innerHTML=rendererCredit(id);
+   $('#creditLines').innerHTML='<small title="'+credit+'" aria-label="'+credit+'">'+esc(codeCredit(film,true))+'</small><span title="Source lines counted for this film">'+num(film.lines)+' lines</span>';
    $('#toCompare').title='Compare '+short(k)+' with another version';
    $('#detailLink').dataset.detail=id;code.select(id,explicit);
  }
@@ -206,9 +203,11 @@ function resultsView(n,studio,entry,view,...params){
     if(!rows.length||(!host.clientWidth&&!press))return;
     if(!press)previous=host.clientWidth;
     const w=press?1120:previous,small=w<490,fs=press?16:small?12:w<710?13:w>960?15:14;
-    const paired=innerWidth>=796&&innerWidth<1152;
-    const h=press?586:paired?Math.round(300+w*.35):
-      small&&innerWidth<=530?Math.min(366,Math.max(335,Math.round(310+w*.105))):small?415:Math.min(555,Math.max(425,Math.round(w*.528)));
+    // Keep the actual plot area level with the film and its controls.
+    // Ignore the optional code pane when measuring the film.
+    if(!press)plotHeight=block.offsetHeight;
+    const h=press?586:innerWidth>=796?plotHeight+40:
+      innerWidth<=530?Math.min(366,Math.max(335,Math.round(310+w*.105))):Math.max(360,Math.round(w*.60));
     const l=press?43:small?28:39,r=w-12,t=9,b=h-(press?37:31),pw=r-l,ph=b-t;
     if(!press)Object.assign($('#costAxis').parentElement.style,{width:w+'px',boxSizing:'border-box',paddingInline:l+'px '+(w-r)+'px'});
     const low=k=>Math.min(...rows.map(p=>p[k])), high=k=>Math.max(...rows.map(p=>p[k]));
@@ -294,7 +293,7 @@ function resultsView(n,studio,entry,view,...params){
       '<div id="tooltip" hidden></div>';
     host.dataset.count=front.length;
     host.dataset.cost=xMedian;host.dataset.quality=yMedian;
-    mark(current);show(current);
+    mark(current);
     if(!reduce&&token&&prior.size){
       for(const g of $$('[data-code]',host)){
         const from=prior.get(g.dataset.code),to=coords.find(p=>p.k===g.dataset.code);
@@ -313,8 +312,7 @@ function resultsView(n,studio,entry,view,...params){
    const id=({estimated_usd:'cost',render_seconds:'render-time',artist_seconds:'authoring-time',lines:'code-length',tokens:'tokens'})[metric];
    const tag=scope?scenes[scope].slug:total?'total':'mean';
    const title=$('#plotTitle').textContent;
-   const metricTitle=$('#measured').textContent+' vs. blind quality';
-   const subtitle=metric==='tokens'?(scope?scenes[scope].title+'  ·  ':'25 languages and tools  ·  ')+tokenSummary:scope?scenes[scope].title+'  ·  25 versions  ·  100 blind AI ratings':'25 languages and tools  ·  150 films  ·  600 blind AI ratings';
+   const metricTitle=title+(scope?' · '+scenes[scope].title:'');
    const legend=!host.classList.contains('off');
    const style=[
     'text{font-family:-apple-system,system-ui,sans-serif;fill:#142425}',
@@ -329,9 +327,8 @@ function resultsView(n,studio,entry,view,...params){
    ].join('');
    const svg='<svg width="2400" height="1600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><style>'+style+'</style>'+
     '<rect width="1200" height="800" fill="#faf9f5"/>'+
-    '<text x="40" y="66" style="font-family:Georgia,serif;font-size:48px;letter-spacing:-1.5px">'+esc(metricTitle)+' <tspan font-size="32" fill="#566764">(AI judge)</tspan></text>'+
-    '<text x="42" y="101" class="label">'+esc(subtitle)+'</text>'+
-    '<text x="42" y="147" class="axis">Score <tspan font-weight="400" fill="#566764"> / 100</tspan></text>'+
+    '<text x="40" y="78" style="font-family:Georgia,serif;font-size:'+(metricTitle.length>44?42:51)+'px;letter-spacing:-1.5px">'+esc(metricTitle)+'</text>'+
+    '<text x="42" y="147" class="axis">Quality <tspan font-weight="400" fill="#566764">(AI judge)</tspan></text>'+
     (legend?'<path d="M953 141h38" stroke="#c73d1a" stroke-width="2.7"/><circle cx="972" cy="141" r="6" fill="#c73d1a"/><text x="1003" y="147" class="axis" style="fill:#ab3518">Pareto frontier</text>':'')+
     '<g transform="translate(40 158)">'+draw(true)+'</g>'+
     '<text x="615.5" y="772" text-anchor="middle" class="axis">'+esc($('#costAxis').textContent)+'</text></svg>';
@@ -362,11 +359,11 @@ function resultsView(n,studio,entry,view,...params){
  const spot=$('.spot');
  const observer=new ResizeObserver(changes=>{
    if(dead)return;
-   if(previous!==host.clientWidth)draw();
+   if(previous!==host.clientWidth||plotHeight!==block.offsetHeight)draw();
    if(changes.some(c=>c.target===spot))spot.style.setProperty('--previewHeight',spot.offsetHeight+'px');
    checkFit();
  });
- for(const element of [host,$('.tableBox'),spot])observer.observe(element);
+ for(const element of [host,$('.tableBox'),spot,block])observer.observe(element);
  const onScreen=new IntersectionObserver(([a])=>{visible=a.isIntersecting;play()});onScreen.observe(video);
  $('.scopeSelect select').onchange=e=>{
    const v=e.target.value;total=v==='total';scope=total?0:+v;

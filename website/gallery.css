@@ -1,15 +1,13 @@
 /* A continuous paper background keeps the films in the same space as the study. */
 #library #originals{border:0;padding:0;margin:0}
 #library #filmsTitle{margin:0}
-#library #features{margin-top:clamp(32px,4vw,66px);padding-top:28px;border-top:1px solid var(--line)}
-#features .reels{grid-template-columns:repeat(7,minmax(0,1fr))}
 #originals .galleryTitle{margin-bottom:7px;min-height:42px}
 #originals .galleryTitle :is(a,button){color:var(--ink)}
 #originals .galleryTitle :is(a,button):hover{color:var(--hot)}
-.libraryBar,.libraryBar a,.libraryBar button,.galleryFoot,.filmTools,.focusHead,.focusHead>div,.focusHead button,.filmAtlas button,.filmKeys,.filmLens div,.filmGroup h3,.filmGroup h3 button,.atlasTools{display:flex;align-items:center}
+.libraryBar,.libraryBar button,.galleryFoot,.filmTools,.focusHead,.focusHead>div,.focusHead button,.filmAtlas button,.filmKeys,.filmLens div,.filmGroup h3,.filmGroup h3 button,.atlasTools{display:flex;align-items:center}
 .libraryBar{font-size:.96rem;font-weight:550;gap:clamp(15px,2vw,36px)}
-.libraryBar button,.libraryBar a{gap:7px;min-height:37px}
-.libraryBar a,.focusHead>div{border-left:1px solid var(--line);padding-left:clamp(15px,2vw,36px)}
+.libraryBar button{gap:7px;min-height:37px}
+.focusHead>div{border-left:1px solid var(--line);padding-left:clamp(15px,2vw,36px)}
 .galleryFoot{justify-content:space-between;gap:13px;color:var(--dim);font-size:.91rem;margin-top:8px}
 .galleryFoot button{color:var(--hot);font-weight:540;padding:6px 0;gap:7px}
 .filmAtlas{
@@ -19,7 +17,7 @@
 }
 .filmAtlas :focus-visible,.focusHead button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .filmAtlas .filmField:focus-visible{outline-offset:-3px}
-.filmAtlas button{justify-content:center;color:inherit}
+.filmAtlas :is(.filmTools,.filmKeys) button{justify-content:center;color:inherit}
 .filmAtlas.immersive{position:fixed;inset:0;width:100%;height:100dvh;z-index:25;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 body:has(.filmAtlas.immersive){overflow:hidden}
 .filmSpace{position:relative;flex:1 1 0;min-height:0;overflow:hidden}
@@ -54,26 +52,14 @@ body:has(.filmAtlas.immersive){overflow:hidden}
 .immersive .filmTools,.immersive .focusHead{padding:0 20px}
 .immersive .filmKeys{inset-inline:22px}
 .focusHead{flex:none;gap:clamp(15px,2vw,36px);min-height:40px}
-.focusHead h3{margin:0 12px 0 0;font:normal clamp(1.6rem,2.52vw,2.6rem)/1.1 var(--serif);letter-spacing:-.043em}
 .focusHead>div{gap:1px}
 .focusHead button{justify-content:center;min-height:36px;min-width:29px;font-weight:550;font-size:.93rem;gap:5px}
 .focusHead [data-tool="back"]{margin-left:-5px}
-.focusHead>div>button{color:var(--dim);border-radius:30px}
-.focusHead>div>button:hover{background:var(--wash)}
 .galleryTitle.selected .who{display:none}
-.immersive .focusHead{justify-content:space-between;min-height:58px}
 .immersive .focusHead>div{border:0;padding:0}
-.filmCards{
- flex:none;margin:6px auto 14px;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));
- width:min(100%,1310px,148svh);gap:clamp(4px,.52vw,9px);animation:openStrip .42s cubic-bezier(.24,.7,.27,1) both
-}
+.filmCards{animation:openStrip .42s cubic-bezier(.24,.7,.27,1) both}
 @keyframes openStrip{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
-.filmAtlas .filmCard{position:relative;display:block;width:100%;aspect-ratio:16/9;min-width:0;transition:transform .22s,box-shadow .22s;overflow:hidden;border-radius:4px;background:var(--wash)}
 .filmCard img,.filmCard canvas{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
-.filmCard canvas,.filmCards.sheetPlaying img{visibility:hidden}
-.filmCards.sheetPlaying canvas{visibility:visible}
-.filmCard:is(:hover,.lit,:focus-visible){transform:translateY(-4px);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}
-.filmKeys:has(button[aria-pressed=true]) button:not([aria-pressed=true],:hover){opacity:.83}
 .languageStats{padding:0 26px}
 .languageStats .facts{margin:0;border-top:0;grid-template-columns:repeat(3,1fr)}
 .usageDialog .languageStats .usageBody{padding:18px 0 23px}
@@ -89,18 +75,15 @@ body:has(.filmAtlas.immersive){overflow:hidden}
 .filmGroup .tile:hover img{transform:scale(1.035);transition:transform .3s}
 #shelves .empty{padding:24px 0 8px}
 @media(max-width:1080px){
- #features .reels{grid-template-columns:repeat(4,minmax(0,1fr))}
  .filmGroup .shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
  .filmKeys button{font-size:.925rem}
  .filmAtlas{height:clamp(482px,calc(100svh - var(--head) - 137px),max(510px,78vw))}
 }
 @media(max-width:845px){
  .filmGroup .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
- .libraryBar a{display:none}
  .filmKeys button{font-size:.85rem}
  .focusHead button{font-size:.87rem}
  .filmAtlas{height:clamp(480px,calc(100svh - var(--head) - 132px),max(520px,82vw))}
- .filmCards{grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
 }
 @media(max-width:680px){
  #originals .galleryTitle{margin-bottom:6px;gap:7px}
@@ -110,7 +93,6 @@ body:has(.filmAtlas.immersive){overflow:hidden}
  .libraryBar button{padding:0;width:26px}
  .libraryBar button svg{width:18px;height:18px}
  #gridToggle span,.filmKeys button::after{display:none}
- #features .reels{grid-template-columns:repeat(3,minmax(0,1fr))}
  .filmGroup .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
  .filmAtlas{--controls:58px;height:clamp(484px,calc(100svh - var(--head) - 122px),min(119vw + 188px,764px))}
  .filmTools{gap:5px}
@@ -128,11 +110,9 @@ body:has(.filmAtlas.immersive){overflow:hidden}
  .filmKeys>div{display:contents}
  .filmKeys button,.filmKeys>div+div button{justify-content:center;flex-direction:row;font-size:clamp(.8rem,2.75vw,.91rem);padding:7px 0;line-height:1.16;font-weight:500}
  .hasLanguage .filmKeys{display:none}
- .filmCards{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:min(100%,83svh);margin-bottom:14px}
  .focusHead{gap:9px;min-height:40px}
  .focusHead>div{padding-left:9px}
  .focusHead>button span{display:none}
- .focusHead h3{font-size:clamp(1.2rem,5vw,1.5rem);margin-right:4px}
  .focusHead>button{min-width:25px}
  .focusHead svg{width:18px;height:18px}
  .galleryFoot{font-size:.805rem;gap:8px}
@@ -140,7 +120,6 @@ body:has(.filmAtlas.immersive){overflow:hidden}
  .immersive .filmTools,.immersive .focusHead{padding-inline:10px}
 }
 @media(max-width:530px){
- #features .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
  #library #filmsTitle{font-size:0}
  #library #filmsTitle span{font-size:clamp(1.24rem,5vw,1.48rem)}
  #library #filmsTitle span::after{content:' films'}
@@ -155,11 +134,9 @@ body:has(.filmAtlas.immersive){overflow:hidden}
  #arrangeTools [data-tool=shuffle]{width:33px;padding:0}
  .libraryBar{gap:8px}.libraryBar select{max-width:116px;font-size:.8rem}
  .galleryFoot{font-size:.77rem}
- .focusHead{gap:4px}.focusHead>div>button{min-width:25px}
 }
 @media(max-height:500px) and (min-width:681px){
  .immersive .filmKeys{display:none}
- .immersive .filmCards{max-width:112svh;margin:3px auto}
  .immersive .focusHead{min-height:43px}
  .immersive .filmTools{height:52px}
 }
@@ -168,16 +145,11 @@ body:has(.filmAtlas.immersive){overflow:hidden}
  .filmCard:is(:hover,.lit,:focus-visible){transform:none}
 }
 /* The selected film sits in the page. Its source remains within reach. */
-#originalPlayer{margin:36px 0 0;scroll-margin-top:calc(var(--head) + 10px)}
-.shortHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;color:var(--dim);font-size:.9rem}
-.shortHeader .text{gap:6px;font-weight:560;color:var(--ink)}
-.shortHeader .text:hover{color:var(--hot)}
-.shortHeader span{font-size:.85rem;text-align:right}
+#originalPlayer{margin:0;min-width:0;scroll-margin-top:calc(var(--head) + 16px)}
 .originalFilm{min-width:0}
 .originalFilm .shortBody{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
 .originalFilm .peek{position:relative;top:auto;align-self:start;min-width:0;container-type:inline-size}
-.originalFilm .movieFrame{border-radius:5px;overflow:hidden;background:#161817}
-.filmCard[aria-current=true]{outline:2px solid var(--red);outline-offset:2px}
+.originalFilm .movieFrame{border-radius:5px;overflow:hidden;background:#161817;min-width:0}
 .movieFrame{position:relative}
 .movieFrame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:0}
 .movieFrame button{z-index:1}
@@ -186,9 +158,6 @@ body:has(.filmAtlas.immersive){overflow:hidden}
 .shortName,.sequence,.sequencePlay,.shortLinks,.shortFacts,.shortFacts>div,.shortFacts .tokenLink,.moreTop{display:flex;align-items:center}
 .shortName{gap:5px 15px;min-width:0;flex:1 1 auto;flex-wrap:wrap;align-items:baseline}
 .shortName h2{min-width:0;font:400 clamp(1.33rem,2.2cqw,1.85rem)/1.15 var(--serif);letter-spacing:-.036em;text-wrap:balance;overflow-wrap:anywhere}
-.shortLanguage select{padding-block:3px;padding-right:18px}
-.shortLanguage .ico{width:14px}
-.shortLanguage{font-size:.94rem;line-height:1.28;color:var(--hot);font-weight:570;letter-spacing:-.01em}
 .sequence,.sequencePlay{justify-content:center;white-space:nowrap}
 .sequence{gap:1px}
 .sequence .round{padding:0;min-height:34px;width:32px;height:34px}
@@ -229,7 +198,7 @@ body:has(.filmAtlas.immersive){overflow:hidden}
  #originalPlayer #shortMore{grid-row:2;grid-column:1/-1}
  #originalPlayer #shortMore .moreTop{max-width:72ch}
 }
-.originalFilm:has(#originalSource[hidden]) .shortBody{width:min(100%,calc((100svh - 300px)*16/9));min-width:min(700px,100%);margin:auto}
+
 @container(max-width:960px){
  .originalFilm .under{padding:8px 0;gap:5px 14px;min-height:57px}
  .shortLinks{gap:13px}
@@ -244,7 +213,6 @@ body:has(.filmAtlas.immersive){overflow:hidden}
  .originalFilm .under{gap:7px}
  .shortName{gap:4px 9px}
  .shortName h2{font-size:1.24rem}
- .shortLanguage{font-size:.87rem}
 }
 @container(max-width:590px){
  .originalFilm .under{display:grid;grid-template-columns:1fr 1fr;gap:6px 4px;padding:14px 0 6px}
@@ -266,10 +234,7 @@ body:has(.filmAtlas.immersive){overflow:hidden}
  .shortInfo button{gap:4px}
 }
 @media(max-width:560px){
- .shortHeader .text{font-size:.84rem;flex:none}
- .shortHeader span{font-size:.76rem;max-width:54%;line-height:1.25}
  .moreTop{padding-block:7px}
- .focusHead [data-tool=code]{min-width:24px}
 }
 @media(max-width:428px){
  .galleryTitle.selected .libraryBar{gap:3px}
@@ -278,8 +243,43 @@ body:has(.filmAtlas.immersive){overflow:hidden}
 }
 @media(max-width:374px){
  .galleryTitle.selected .focusHead>div{padding-left:5px}
- .galleryTitle.selected .focusHead h3{font-size:1.055rem}
 }
 @media(max-width:665px) and (orientation:landscape){
  #originalPlayer .movieFrame{max-width:100svh;margin:auto}
+}
+
+/* Opening a language replaces the overview, keeping a single player and
+   one set of 15 choices in the same area. Only a hovered thumbnail moves. */
+#library{min-height:calc(100svh - var(--head) - 133px)}
+#originals:has(.hasLanguage){width:min(100%,max(930px,calc(2.78 * (100svh - 292px))));margin-inline:auto}
+#originals .galleryTitle.selected{margin-bottom:14px}
+.filmAtlas.hasLanguage{height:auto;display:block}
+.filmAtlas.hasLanguage .filmTools,.hasLanguage .filmSpace>:not(.filmFeed){display:none}
+.hasLanguage .filmSpace{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none}
+.focusHead .languageName{display:flex;align-items:center;gap:9px}
+.languageName .studioMark{width:1.6rem;height:auto}
+.shortLanguage select{font-size:clamp(1.3rem,1.94vw,2rem);line-height:1.2;letter-spacing:-.04em;font-weight:600}
+.shortStage{display:grid;grid-template-columns:minmax(0,1.71fr) minmax(0,1fr);gap:clamp(13px,1.62cqi,26px);align-items:stretch}
+.shortStage .movieFrame{aspect-ratio:16/9}
+.shortStage .filmCards{width:100%;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(6px,.8cqi,12px)}
+.filmAtlas .filmCard{display:block;position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:4px;transition:box-shadow .2s;outline-offset:2px;background:var(--wash)}
+.filmCard canvas{visibility:hidden}
+.filmCards.sheetPlaying .filmCard.lit:is(:hover,:focus-visible) canvas{visibility:visible}
+.filmCard[aria-current=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}
+.filmCard:is(:hover,:focus-visible):not([aria-current=true]){box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--ink)}
+@container(max-width:780px){
+ .shortStage{display:block}
+ .shortStage .filmCards{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto;gap:7px;margin-top:11px}
+ .filmCard{aspect-ratio:16/9}
+}
+@media(max-width:680px){
+ .languageName .studioMark{width:20px}
+ .focusHead .languageName{gap:5px}
+ .shortLanguage select{font-size:1.13rem;padding-right:19px}
+ .shortLanguage .ico{width:14px}
+ .focusHead .languageName{padding-left:10px}
+}
+@media(max-width:360px){
+ .languageName .studioMark{display:none}
+ .shortLanguage select{font-size:1rem}
 }

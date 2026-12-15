@@ -15,6 +15,43 @@ function codeCredit(f,compact=false){
 }
 const frameName=k=>({arm64:'Assembly',metal:'Metal',opencl:'OpenCL'}[k]||studios[k].version);
 const keys=Object.keys(studios).sort((a,b)=>frameName(a).localeCompare(frameName(b)));
+// Small, locally drawn identifiers. Keep the text label as the accessible name
+// and keep the plot's colours exclusively for the data.
+const studioMark=(()=>{
+ const letter=(s,size=16,x=12,y=17)=>'<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="800" font-size="'+size+'" letter-spacing="-.65" fill="white">'+s+'</text>';
+ const stroke=(d,w=2)=>'<path fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" d="'+d+'"/>';
+ const hex='<path d="M12 .8 22 6.5v11L12 23.2 2 17.5v-11Z"/>';
+ const tag=(s,size=12)=>'<rect x="1" y="1" width="22" height="22" rx="4"/>'+letter(s,size,12,16.5);
+ const ring='<circle cx="12" cy="12" r="9.4" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1.7 2.52" fill="none"/><circle cx="12" cy="12" r="9"/>';
+ const forms={
+  rust:['#273a39',ring+letter('R',15,11.65,17.3)],
+  c:['#546d97',hex+letter('C')],cpp:['#2163a2',hex+letter('C',14,9,17)+letter('++',7,17.4,14)],
+  objc:['#426783',hex+letter('Obj',9,12,15)],
+  go:['#00859c','<g transform="skewX(-10)"><path d="M2 9h6l-1 1H2zm-1 3h5v1H1zm2 3h4l1 1H3z"/><text x="6" y="17" font-weight="900" font-family="system-ui,sans-serif" font-size="13" letter-spacing="-1">GO</text></g>'],
+  r:['#2562a9','<ellipse cx="11.6" cy="10" rx="9.2" ry="6.35" fill="none" stroke="#929b9e" stroke-width="3.3"/><path d="M9 21V8h6.2c6.4 0 6.5 6 2.7 7.1L22 21h-4.6l-3.2-5.2h-1.4V21zm3.8-7.9h2.1c2.4 0 2.4-2.4 0-2.4h-2.1z" fill-rule="evenodd"/>'],
+  swift:['#e45531','<rect x="1" y="1" width="22" height="22" rx="5"/><path fill="white" d="M4 6q7 6 10 7L7 4q5 5 10 8 1-4-2-8 5 4 4 11 2 2 1 5-2-3-5-2-8 2-12-5 5 4 9 2Q8 12 4 6"/>'],
+  three:['#243e3f',stroke('M2 3 22 6 10 22ZM6 12.5 16 14 12 4.5ZM8 8.25 14 9.25 11 13.25Z',1.55)],
+  torch:['#d84224',stroke('M13 2 5.8 9.3A8.7 8.7 0 1 0 19 10',3)+'<circle cx="17.5" cy="5" r="2"/>'],
+  blender:['#d97921',stroke('M3 16 10 10 4 10M9 10h7L9 4M16 10a7 5.6 0 1 1-3 0',3.2)+'<ellipse cx="14.5" cy="15.5" rx="3.9" ry="3.2" fill="#2075a8"/>'],
+  sql:['#397e76','<ellipse cx="12" cy="5.5" rx="9" ry="3.8"/><path d="M3 8q9 6 18 0v5q-9 6-18 0zm0 7q9 6 18 0v4q-9 7-18 0z"/>'],
+  javascript:['#f1cb44','<rect x="1" y="1" width="22" height="22" rx="3"/><text x="5" y="19.5" fill="#302b19" font-family="system-ui,sans-serif" font-size="13" font-weight="800">JS</text>'],
+  typescript:['#2c6fb7',tag('TS')],kotlin:['#8256cc','<path d="M2 2H22L12 12 22 22H2Z"/><path d="M2 22V2h20" fill="#c15281"/>'],
+  python:['#3479aa','<path d="M6 8V5q0-4 6-4t6 4v5q0 2-3 2H9q-4 0-4 5-4 0-4-4.5T4 8h8V7H6Z"/><path fill="#e3ab34" d="M18 16v3q0 4-6 4t-6-4v-4q0-2 3-2h6q4 0 4-6 4 0 4 4.5T20 16h-8v1h6Z"/><g fill="white"><circle cx="9" cy="4" r="1"/><circle cx="15" cy="20" r="1"/></g>'],
+  java:['#35778d',stroke('M3 13q10 2 14 0l-2 5H6ZM17 13c5-1 5 3 0 3M3 21q8 2 17 0',1.7)+'<path fill="none" stroke="#bc452b" stroke-width="1.8" d="M10 12C2 5 16 6 12 1m2 11c-4-5 3-4 3-8"/>'],
+  ruby:['#b32d36','<path d="M1.5 10 9 3h10l3.5 5-3 13-13-2z"/><path fill="#ee7864" d="m1.5 10 11 2-6 7zm11 2L19 3l3.5 5z"/><path fill="#7c2532" d="m6.5 19 6-7 7 9z"/>'],
+  lua:['#2a4286','<circle cx="10.5" cy="13" r="9"/><circle cx="14" cy="9" r="2.6" fill="white"/><circle cx="20" cy="3.7" r="2.6"/>'],
+  arm64:['#516372','<rect x="5" y="5" width="14" height="14" rx="2"/>'+stroke('M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3')+letter('A',10,12,15.5)],
+  fortran:['#735594',tag('F',15)],glsl:['#3d7580',stroke('M2 7 12 2 22 7 12 12ZM2 12l10 5 10-5M2 17l10 5 10-5',2.2)],
+  metal:['#465665','<path d="M1 20 6 4h3l3 10 6-10h4l-2 16h-4l1-8-5 8h-2l-3-9-2 9z"/>'],
+  opencl:['#266c7f',stroke('M10 18a7 7 0 1 1 0-12m11 1a6 6 0 1 0 0 10M9 12h6',2.5)],
+  perl:['#526a91',stroke('M3 15q1-8 4-5t4 0q3-5 5 1l2-7 4 1M5 15l-2 5m5-5 2 5m5-5-1 5m2-6 3 6M4 14q8 3 13-1',2.1)],
+  postscript:['#ac4a38',tag('PS')]
+ };
+ return k=>{
+   const [ink,shape]=forms[k];
+   return '<svg class="studioMark" width="22" height="22" viewBox="0 0 24 24" style="color:'+ink+'" fill="currentColor" aria-hidden="true">'+shape+'</svg>';
+ };
+})();
 const filename=id=>media+(films[id]?'study/':'gallery/')+byId(id).film;
 const thumb=id=>filename(id)+'.jpg', file=id=>filename(id)+'.mp4';
 const num=n=>Math.round(n).toLocaleString('en-US'),dec=n=>Number(n).toFixed(2),usd=n=>'$'+dec(n);
@@ -56,10 +93,18 @@ function action(label,ico,id,cls='round'){
 function numberPair(label,val){return '<div><dt>'+label+'</dt><dd>'+val+'</dd></div>'}
 // A language credit alone can obscure an implementation's drawing engine.
 // The matching stroke, renderer and underlying source are one click apart.
+function filmCredit(f){
+ if(f.studio==='sql')return '<span><b>SQL</b> assembles SVG</span><span><b>resvg</b> draws it</span>';
+ if(f.studio==='three')return '<span>Scene <b>JS + Three.js</b></span><span>Render <b>GLSL + WebGL</b></span>';
+ const compact=s=>s.replace('ARM64 assembly','ARM64').replace('Objective-C','Obj-C').replace(/ (with|and) /g,' + ');
+ const scene=esc(compact(f.scene_code)),pixels=esc(compact(f.pixels.replace(/^Custom (.+) renderer$/,'$1')));
+ if(scene===pixels)return '<span>Scene and renderer in <b>'+scene+'</b></span>';
+ if(f.scene===6&&pixels==='C++')return '<span>Animated in <b>'+scene+'</b></span><span>Rendered in <b>C++</b></span>';
+ return '<span>Scene <b>'+scene+'</b></span><span>Render <b>'+pixels+'</b></span>';
+}
 function rendererCredit(id){
- const f=films[id];
- const caption=esc(f.pixels).replace(/^Custom /,'<span class="custom">Custom </span>');
- const attr=' class="makerLink" aria-label="'+esc(f.pixels)+'" title="'+esc(f.scene_code+' → '+f.pixels)+'"';
+ const f=films[id],caption=filmCredit(f)+icon('info',15);
+ const attr=' class="makerLink" aria-label="'+esc('Scene code in '+f.scene_code+'. Rendered by '+f.pixels+'. How this film works')+'" title="'+esc(f.scene_code+' → '+f.pixels+' → FFmpeg')+'"';
  return f.scene===6?'<a'+attr+' href="#method/'+f.studio+'">'+caption+'</a>':'<button type="button"'+attr+' data-detail="'+id+'">'+caption+'</button>';
 }
 const goSource=(f,tree=false)=>repo+(tree?'/tree/main/':'/blob/main/')+f.split('/').map(encodeURIComponent).join('/');
@@ -184,8 +229,7 @@ function assemble(name,args){
  inner.className='studyPage';
  inner.innerHTML='<div id="analysis" class="results"></div><section id="duetPane" class="compare"></section>'+
   '<section id="library" aria-label="Films"><section id="originals" class="gallery" aria-labelledby="filmsTitle"></section>'+
-  '<section id="originalPlayer" aria-labelledby="shortTitle" hidden></section><section id="features" aria-labelledby="featuresTitle"><h2 class="subTitle" id="featuresTitle">Longer films</h2><div class="reels">'+
-  screenings.map(([id,t,s])=>'<a href="#cinema/'+id+'"><div><img src="'+media+'cinema/'+id+'.jpg" loading="lazy" width="320" height="180" alt=""><span>'+icon('play',15)+(s===22.5?'22.5s':clock(s))+'</span></div><b>'+esc(t)+'</b></a>').join('')+'</div></section></section>';
+  '</section>';
  const chart=resultsView(...(name==='results'?args:[]));
  const pair=compareView(...(name==='compare'?args:[]));
  const works=galleryView(...(name==='gallery'?args:[]));
@@ -206,7 +250,7 @@ function assemble(name,args){
  };
 }
 function move(name,animate=true){
- const el={compare:$('#duetPane'),gallery:$('#originals'),films:$('#originals'),features:$('#features'),rankings:$('.ranked')}[name];
+ const el={compare:$('#duetPane'),gallery:$('#originals'),films:$('#originals'),rankings:$('.ranked')}[name];
  const offset=$('.mast').offsetHeight+18;
  const top=el?scrollY+el.getBoundingClientRect().top-offset:0;
  activeNav(name);
@@ -215,6 +259,7 @@ function move(name,animate=true){
 function mount(origin){
  let [name,...args]=location.hash.slice(1).split('/');
  if(!['results','rankings','compare','films','gallery','features','cinema','method','downloads'].includes(name))name='results';
+ if(name==='features'){name='cinema';args=['explainer']}
  const first=!page;
  // Back and Escape must leave the selected film, scroll, sort and search intact.
  if(!origin&&reader.open&&returnHash!==null&&location.hash===returnHash){
@@ -250,7 +295,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  e.preventDefault();
- const opening=/^#(cinema|method|downloads)/.test(a.hash);
+ const opening=/^#(cinema|features|method|downloads)/.test(a.hash);
  const state=opening?(reader.open?history.state:{returnTo:page.place(),underFilm:location.hash}):null;
  if(reader.open||location.hash===a.hash)history.replaceState(state,'',a.hash);
  else history.pushState(state,'',a.hash);

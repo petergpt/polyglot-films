@@ -45,6 +45,29 @@ function colourSource(text,path){
  return rows.map((row,i)=>i===last&&!row?'':'<span data-line="'+(i+1)+'">'+row+'</span>').join('\n');
 }
 
+// Count files separately from text embedded in a file. E.g. an SQL line
+// can contain both the expression and the SVG path it places.
+function filmSourceMix(f){
+ if(!f.lines_by_type)return '';
+ const parts=Object.entries(f.lines_by_type).sort((a,b)=>b[1]-a[1]);
+ const sql=data.sql[f.film],shader=data.shaders?.[f.film];
+ const pct=(n,total)=>(100*n/total).toFixed(1)+'%';
+ let label='',note='';
+ if(sql){
+  label=sql.svg_markup!==''?pct(sql.sql,sql.characters)+' SQL · '+pct(sql.svg_markup+sql.svg_path,sql.characters)+' SVG · '+pct(sql.other,sql.characters)+' other strings':
+   pct(sql.sql,sql.characters)+' SQL · '+pct(sql.quoted,sql.characters)+' quoted text including SVG';
+  note='Share of source characters excluding whitespace and comments';
+ }else if(shader){
+  label='GLSL shaders account for '+pct(shader.shader_text,shader.characters)+' of the JavaScript file';
+  note='Share of non-whitespace source characters';
+ }else if(parts.length>1){
+  label=parts.map(([type,lines])=>'<span>'+esc(type.replace('ARM64 assembly','Assembly'))+' '+num(lines)+'</span>').join(' · ');
+  note='Lines by file type, including comments and blank lines. Shared studio files are counted separately.';
+ }
+ if(!label)return '';
+ return '<div class="sourceMix" title="'+esc(note)+'"><b>'+(sql||shader?'By character':'Lines')+'</b> '+label+'</div>';
+}
+
 function sourceReader(root){
  root.classList.add('sourcePane');
  let selected='',serial=0,files={},active='',wrap=true;
@@ -80,7 +103,7 @@ function sourceReader(root){
     '<option value="'+esc(path)+'">'+esc(path.slice(f.folder.length+1))+'</option>').join('')+'</optgroup>':'';
   const many=Object.keys(files).length>1;
   const options=group('This film',[f.source,...keys.filter(path=>path!==f.source)])+group('Studio files',Object.keys(common));
-  root.innerHTML='<div class="sourceHead">'+
+  root.innerHTML=filmSourceMix(f)+'<div class="sourceHead">'+
    '<label class="fileChoice"><b class="fileName"></b>'+(many?icon('down',14)+'<select aria-label="'+esc(name)+' source file">'+options+'</select>':'')+'</label>'+
    '<span class="lineCount"></span><div class="codeActions">'+
     '<button type="button" class="wrapFile" title="Wrap long lines" aria-label="Wrap long lines" aria-pressed="'+wrap+'">'+wrapIcon+'</button>'+

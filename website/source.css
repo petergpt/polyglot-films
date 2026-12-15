@@ -1,6 +1,9 @@
 /* Inline source. The paper stays fixed behind the controls and line numbers. */
 .sourcePane{position:relative;min-width:0;max-width:100%;container-type:inline-size;--codePaper:#fffefa;--codeHeight:clamp(242px,38svh,510px);--codeSize:.84rem}
 .sourcePane[aria-busy=true]{min-height:calc(var(--codeHeight) + 46px)}
+.sourceMix{color:var(--dim);font-size:.81rem;line-height:1.5;font-variant-numeric:tabular-nums;padding-top:8px;overflow-wrap:anywhere}
+.sourceMix b{font-weight:570;color:var(--ink);margin-right:5px}
+.sourceMix span{white-space:nowrap}
 .sourcePane .sourceHead,.sourceHead .fileChoice,.sourceHead .codeActions,.sourceHead :is(a,button){display:flex;align-items:center}
 .sourceHead{height:46px;gap:12px;color:var(--dim);font-size:.86rem;background:transparent}
 .sourceHead .fileChoice{position:relative;min-width:0;color:var(--ink);gap:6px}

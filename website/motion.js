@@ -26,7 +26,7 @@ function filmSurface(stage,api){
  const overview=ids.slice();
  const first=index.get('g-c-08');
  if(first>0)[overview[0],overview[first]]=[overview[first],overview[0]];
- const shouldDraw=()=>visible&&mode&&!held&&!document.hidden&&!box.open&&!reader.open;
+ const shouldDraw=()=>visible&&mode&&(!who||hover&&moving)&&!held&&!document.hidden&&!box.open&&!reader.open;
  function queue(){
    dirty=true;
    if(shouldDraw()&&!frame)frame=requestAnimationFrame(draw);
@@ -68,7 +68,10 @@ function filmSurface(stage,api){
      }
      copy.drawImage(video,0,0);lastTime=video.currentTime;ready=true;
      if(thumbs.length){
-       for(const {target,id} of thumbs)crop(target,id,0,0,208,117);
+       for(const {target,id,el} of thumbs){
+         if(id===hover)crop(target,id,0,0,208,117);
+         el.classList.toggle('lit',id===hover);
+       }
        tiles.classList.add('sheetPlaying');
      }
    }
@@ -76,7 +79,7 @@ function filmSurface(stage,api){
  function showCards(){
    tiles.hidden=!who;
    tiles.classList.remove('sheetPlaying');
-   tiles.innerHTML=who?order.map(id=>'<button class="filmCard" data-detail="'+id+'" aria-label="'+esc(gallery[id].title)+'"><img alt="" src="'+thumb(id)+'"><canvas width="208" height="117" aria-hidden="true"></canvas></button>').join(''):'';
+   tiles.innerHTML=who?order.map(id=>'<button class="filmCard" data-detail="'+id+'" title="'+esc(gallery[id].title)+'" aria-label="'+esc(gallery[id].title)+'"><img alt="" src="'+thumb(id)+'"><canvas width="208" height="117" aria-hidden="true"></canvas></button>').join(''):'';
    thumbs=$$('.filmCard',tiles).map(el=>({el,id:el.dataset.detail,target:$('canvas',el).getContext('2d',{alpha:false})}));
    lastTime=-1;
  }
@@ -86,7 +89,7 @@ function filmSurface(stage,api){
    width=w;height=h;cx=w*.5;cy=h*.5;
    const gutter=keys.offsetHeight&&getComputedStyle(keys).position==='absolute'?Math.min(152,w*.148):0;
    const span=Math.min(w-gutter*2,h);
-   radius=span*(who?.389:.438);
+   radius=span*.438;
    dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(3300000/(w*h)));
    const a=Math.round(w*dpr),b=Math.round(h*dpr);
    if(canvas.width!==a||canvas.height!==b){canvas.width=a;canvas.height=b}
@@ -99,99 +102,69 @@ function filmSurface(stage,api){
    if(!visible){hideLens();grab=null}
    arrangeFeed();
  });
- intersection.observe(host);
+ intersection.observe(stage);
 
  // Each band has a different population. This keeps the polar tiles broad
  // and avoids a single seam from pole to pole.
  function seats(){
-   const small=order.length===15,bands=small?7:19;
-   const counts=small?[1,2,3,3,3,2,1]:[];
-   if(!small){
-     const mass=Array.from({length:bands},(_,i)=>Math.sin(pi*(i+.5)/bands));
-     const sum=mass.reduce((a,b)=>a+b,0);
-     let used=0,cumulative=0;
-     for(const m of mass){
-       cumulative+=m;
-       const next=Math.round(cumulative*order.length/sum);
-       counts.push(next-used);used=next;
-     }
+   const bands=19,counts=[];
+   const mass=Array.from({length:bands},(_,i)=>Math.sin(pi*(i+.5)/bands));
+   const sum=mass.reduce((a,b)=>a+b,0);
+   let used=0,cumulative=0;
+   for(const m of mass){
+     cumulative+=m;
+     const next=Math.round(cumulative*order.length/sum);
+     counts.push(next-used);used=next;
    }
    anchors=[];
    for(let r=0;r<bands;r++){
-     const lat=small?[-1.055,-.658,-.32,0,.32,.658,1.055][r]:pi*((r+.5)/bands-.5);
-     const n=counts[r],offset=r===(bands-1)/2?0:small?[.08,.65,-.22,0,.18,.29,-.11][r]:.38*Math.cos(r*2.91);
+     const lat=pi*((r+.5)/bands-.5);
+     const n=counts[r],offset=r===(bands-1)/2?0:.38*Math.cos(r*2.91);
      for(let j=0;j<n;j++){
        const lon=tau*(j+offset)/n, z=Math.cos(lon)*Math.cos(lat);
-       const w=small?(n===1?.545:n===2?.626:.598):tau*Math.cos(lat)/n*.855;
-       anchors.push({lat,lon,z,w,h:small?.503:pi/bands*.824});
+       const w=tau*Math.cos(lat)/n*.855;
+       anchors.push({lat,lon,z,w,h:pi/bands*.824});
      }
    }
    anchors.sort((a,b)=>b.z-a.z);
  }
  function globe(){
-   const small=!!who,list=[],r=radius*zoom,depth=small?.16:.44,focal=r*Math.sqrt(1-depth*depth);
-   const t=age,wind=Math.min(1,1.12/zoom),swing=(small?tilt*.19:tilt)+wind*(.07*Math.sin(t*.65)+.036*glanceY);
+   const list=[],r=radius*zoom,depth=.44,focal=r*Math.sqrt(1-depth*depth);
+   const t=age,wind=Math.min(1,1.12/zoom),swing=tilt+wind*(.07*Math.sin(t*.65)+.036*glanceY);
    const sy=Math.sin(swing),cyaw=Math.cos(swing);
    for(let i=0;i<order.length;i++){
      const id=order[i],seat=anchors[i],{phase,rad,spin}=metadata.get(id);
      const wave=t*(.93+.31*rad)+phase,swim=Math.sin(wave),swell=Math.cos(.88*wave);
-     const lat=seat.lat+wind*(small?.019:.012)*swim;
-     const angle=seat.lon+yaw+(twist+.041*Math.sin(t+4*lat))*Math.sin(lat*2.2)+wind*(.025*swell+.025*glanceX);
-     // Spread a small collection over the visible hemisphere. The return
-     // around the far side is compressed so a viewer can see every film.
-     const signed=mod(angle+pi,tau)-pi;
-     const lon=small?Math.sign(signed)*(.376*Math.abs(signed)+.395*(signed/pi)**4):angle;
+     const lat=seat.lat+wind*.012*swim;
+     const lon=seat.lon+yaw+(twist+.041*Math.sin(t+4*lat))*Math.sin(lat*2.2)+wind*(.025*swell+.025*glanceX);
      const s=Math.sin(lat),c=Math.cos(lat),ls=Math.sin(lon),lc=Math.cos(lon);
      const nx=ls*c,ny=cyaw*s-sy*lc*c,z=sy*s+cyaw*lc*c;
      const edge=(z-depth)/(1-depth*z);
-     if(!small&&edge<-.19)continue;
+     if(edge<-.19)continue;
      const rim=1-clamp(edge,0,1),bend=wind*rim*rim;
      const ripple=swim*.43+.57*Math.sin(2.7*lon+2.1*lat+t*1.4);
      const wander=(.047+.07*rad)*ripple+.126*(rad-.41)+.037*Math.sin(t*.94+phase*2.5);
-     const f=focal/(1-depth*z),push=1+bend*wander*(small?.48:.88)+(small?.022:.013)*swell+burst*(.09+.23*rad);
+     const f=focal/(1-depth*z),push=1+bend*wander*.88+.013*swell+burst*(.09+.23*rad);
      const x=cx+f*nx*push,y=cy+f*ny*push;
      const w=f*seat.w*(1+wind*(.12*spin+.043*swim));
-     const h=w*(small?.5625:clamp(seat.h/seat.w,.50,.638));
+     const h=w*clamp(seat.h/seat.w,.50,.638);
      if(x<-w||y<-h||x>width+w||y>height+h)continue;
      // Rotate toward the viewer at the limb instead of collapsing edge-on.
-     const curve=(small?.53:.91)-bend*(small?.28:.48);
+     const curve=.91-bend*.48;
      const dz=depth/(1-depth*z);
      let a=lerp(1,lc-dz*nx*cyaw*ls,curve),b=curve*(sy*ls-dz*ny*cyaw*ls);
      let u=curve*(-ls*s+dz*nx*(sy*c-cyaw*lc*s)),v=lerp(1,cyaw*c+sy*lc*s+dz*ny*(sy*c-cyaw*lc*s),curve);
-     if(small){
-       a=.55+.45*z;b*=.86;u*=.72;v=.68+.32*z;
-     }else{
-       const angle=Math.atan2(b-u,a+v),pull=.09+.33*rim;
-       a=lerp(a,1,pull*.42);v=lerp(v,1,pull*.42);b*=1-pull*.42;u*=1-pull*.42;
-       if(a*v-b*u<.13){a=.58;v=.61;b=0;u=0}
-       b-=angle*.20;u+=angle*.20;
-     }
+     const angle=Math.atan2(b-u,a+v),pull=.09+.33*rim;
+     a=lerp(a,1,pull*.42);v=lerp(v,1,pull*.42);b*=1-pull*.42;u*=1-pull*.42;
+     if(a*v-b*u<.13){a=.58;v=.61;b=0;u=0}
+     b-=angle*.20;u+=angle*.20;
      const rot=wind*(spin*.118+.045*swell+bend*.196*swim)+twist*.38+burst*spin*.45;
      const cr=Math.cos(rot),sr=Math.sin(rot);
-     const alpha=small?clamp((pi-Math.abs(signed))/.29,0,1)*(.59+.41*clamp(z*1.65,0,1)):clamp((edge+.19)/.27,0,1)*(.66+.34*clamp(edge*1.6,0,1));
+     const alpha=clamp((edge+.19)/.27,0,1)*(.66+.34*clamp(edge*1.6,0,1));
      list.push({id,x,y,a:w*(cr*a-sr*b),b:w*(sr*a+cr*b),u:h*(cr*u-sr*v),v:h*(sr*u+cr*v),opacity:alpha,z,round:.105+rim*.082});
    }
-   if(small)separate(list);
    return list.sort((a,b)=>a.z-b.z);
  }
- // A few short relaxation passes leave a sliver of paper between neighbouring
- // films on the small globe. Apply the same displacement to the pick targets.
- function separate(list){
-   for(let pass=0;pass<5;pass++)for(let i=0;i<list.length;i++){
-     const p=list[i];
-     for(let j=0;j<i;j++){
-       const q=list[j],dx=p.x-q.x,dy=p.y-q.y;
-       const u=(Math.abs(p.a)+Math.abs(q.a))*.512-Math.abs(dx);
-       const v=(Math.abs(p.v)+Math.abs(q.v))*.535-Math.abs(dy);
-       if(u<=0||v<=0)continue;
-       const mobility=Math.min(p.opacity,q.opacity)*.43;
-       const axis=clamp(.5+(v-u)/Math.max(4,.16*p.a),0,1);
-       const sx=axis*Math.sign(dx)*u*mobility,sy=(1-axis)*Math.sign(dy)*v*mobility;
-       p.x+=sx;q.x-=sx;p.y+=sy;q.y-=sy;
-     }
-   }
- }
-
  // Start with staggered rows, keep the seats nearest the centre of an
  // ellipse, then separate neighbours using their actual diameters.
  function pack(gutter){
@@ -227,7 +200,7 @@ function filmSurface(stage,api){
    }
    const xs=Math.max(...points.map(p=>Math.abs(p.x)+p.w*.52));
    const ys=Math.max(...points.map(p=>Math.abs(p.y)+p.w*.52))*ratio;
-   const scale=Math.min(avail/(2*xs),height/(2*ys))*(who?.88:.96);
+   const scale=Math.min(avail/(2*xs),height/(2*ys))*.96;
    layout=points.map(p=>({x:p.x*scale,y:p.y*scale*ratio,w:p.w*scale,h:p.w*scale*ratio}));
  }
  function cloud(){
@@ -322,15 +295,20 @@ function filmSurface(stage,api){
  }
  function draw(now){
    frame=0;
-   if(!shouldDraw()||!width||!height)return;
+   if(!shouldDraw()||!who&&(!width||!height))return;
    const dt=last?clamp((now-last)/1000,0,.055):.016;
    if(!dirty&&now-last<(old||grab||Math.abs(velX)>.1?15:29)){frame=requestAnimationFrame(draw);return}
    last=now;dirty=false;
+   if(who){
+     sample();
+     if(moving&&hover)frame=requestAnimationFrame(draw);
+     return;
+   }
    const free=moving&&!grab&&!pinch&&!hover&&!accent;
    const blend=reduce?1:1-Math.exp(-dt*7.5);
    if(!grab&&!hover&&!pinch){
      if(mode==='globe'){
-       yaw=mod(yaw+(free?(who?.205:.106)*dt:0)+velX*dt,tau);
+       yaw=mod(yaw+(free?.106*dt:0)+velX*dt,tau);
        tilt=clamp(tilt+velY*dt,-1.4,1.4);
      }else{panX+=velX*dt;panY+=velY*dt}
      if(free)age+=dt;
@@ -397,7 +375,7 @@ function filmSurface(stage,api){
    }
    for(const el of $$('.lit',stage))el.classList.remove('lit');
  }
- function preview(p,keyboard=false,strip=false){
+ function preview(p,keyboard=false){
    if(!p||p.opacity<.05){hideLens();return}
    if(hover===p.id)return;
    hideLens();
@@ -409,10 +387,10 @@ function filmSurface(stage,api){
    queue();
    arm=setTimeout(()=>{
      if(!shouldDraw()||hover!==p.id)return;
-     const size=Math.min(Math.max(242,width*(who?.37:.285)),who?448:385,width-18,height*1.49);
+     const size=Math.min(Math.max(242,width*.285),385,width-18,height*1.49);
      const high=size*9/16;
-     const x=clamp((strip?cx:p.x)-size*.5,9,width-size-9);
-     const y=clamp((strip?cy:p.y)-high*.5,7,height-high-7);
+     const x=clamp(p.x-size*.5,9,width-size-9);
+     const y=clamp(p.y-high*.5,7,height-high-7);
      Object.assign(lens.style,{width:size+'px',left:x+'px',top:y+'px',
        transformOrigin:(p.x-x)+'px '+(p.y-y)+'px'});
      $('b',lens).textContent=f.title;$('small',lens).textContent=frameName(f.studio);
@@ -427,10 +405,11 @@ function filmSurface(stage,api){
  function stripPreview(e){
    const el=e.target.closest('.filmCard');
    if(!el||el.contains(e.relatedTarget)||e.pointerType==='touch')return;
-   preview({id:el.dataset.detail,x:cx,y:cy,opacity:1},e.type==='focusin',true);
+   if(hover!==el.dataset.detail)tiles.classList.remove('sheetPlaying');
+   hover=el.dataset.detail;lastTime=-1;arrangeFeed();
  }
  tiles.onpointerover=tiles.onfocusin=stripPreview;
- tiles.onpointerleave=tiles.onfocusout=()=>{hideLens();queue()};
+ tiles.onpointerleave=tiles.onfocusout=()=>{hideLens();arrangeFeed()};
  const pointers=new Map();
  let pinch=null;
  const distance=()=>{
@@ -511,7 +490,7 @@ function filmSurface(stage,api){
  canvas.onpointerleave=()=>{cursor=null;glideX=glideY=0;if(!grab){hideLens();queue()}};
  canvas.onblur=()=>{if(focusByKey){hideLens();queue()}};
  function magnify(factor){
-   hideLens();aim=clamp(aim*factor,.72,mode==='globe'?(who?2.45:3.45):4.8);
+   hideLens();aim=clamp(aim*factor,.72,mode==='globe'?3.45:4.8);
    queue();
  }
  function fit(){
@@ -548,7 +527,6 @@ function filmSurface(stage,api){
    for(let i=order.length-1;i>0;i--){
      const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];
    }
-   if(who)showCards();
    if(!reduce&&moving){
      burst=1;
      $('[data-tool=shuffle]',stage).animate([{transform:'scale(1)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:380});
@@ -564,7 +542,7 @@ function filmSurface(stage,api){
      host.dataset.form=who?'language':mode;
      host.dataset.shape=mode;
      if(changed||!mode)showCards();
-     if(mode){seats();measure()}
+     if(mode&&!who){seats();measure()}
      surface=[];
    }
    moving=play;arrangeFeed();
