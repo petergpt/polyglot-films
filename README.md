@@ -48,14 +48,18 @@ The lead is narrow. Drop the butterfly or the pelican and PyTorch wins. The four
 
 ## What does “made in R” mean?
 
-In *Pelican Express*, the [R program](comparison/pelican/r/rider.R) positions the bird, bends its wings and keeps its feet on the pedals. Its [C++ renderer](comparison/pelican/r/raster.cpp) turns that geometry into pixels. The Swift program does both jobs, including [drawing the triangles](comparison/pelican/swift/Raster.swift). The two films follow the same brief. Their images come from different code.
+In *Pelican Express*, [R](comparison/pelican/r/plumage.R#L204) positions the rider, bends its wings and keeps its feet on the pedals. [C++](comparison/pelican/r/raster.cpp) turns that geometry into pixels. We removed one call in R and repeated the test in [ARM64 assembly](comparison/pelican/arm64/plumage.inc#L54). Each film kept its own C++ renderer. The bird disappeared and the bicycle stayed. Putting the call back restored every pixel.
 
-| [R with C++](comparison/pelican/r/) | [Swift](comparison/pelican/swift/) |
-|---|---|
-| ![Pelican animated in R and rendered in C++](docs/frames/pelican-r.jpg) | ![Pelican animated and rendered in Swift](docs/frames/pelican-swift.jpg) |
-| 1,010 lines of R and 352 of C++ | 1,874 lines of Swift |
+[![Two original pelican frames beside the same frames with the bird removed in R and assembly](docs/pelican/frames.jpg)](docs/pelican/)
 
-[ARM64 assembly](comparison/pelican/arm64/) works like the R entry, with 3,087 lines of assembly and 329 of C++. [Go](comparison/pelican/go/) does both jobs in 2,062 lines of Go. These counts exclude the short shell scripts. The [full breakdown](data/source-lines.csv) includes them. The [credits](data/credits.csv) show the combination used on each of the 150 films, which can change from one scene to the next.
+[Repeat the test](docs/pelican/) or inspect the [credits for every film](data/credits.csv). The division of work can change with the scene. Here are four versions of the pelican, with the short shell scripts [counted separately](data/source-lines.csv).
+
+| Scene code | Renderer | Lines for this film |
+|---|---|---:|
+| [R](comparison/pelican/r/) | [C++](comparison/pelican/r/raster.cpp) | 1,010 R + 352 C++ |
+| [ARM64 assembly](comparison/pelican/arm64/) | [C++](comparison/pelican/arm64/raster.cpp) | 3,087 assembly + 329 C++ |
+| [Go](comparison/pelican/go/) | [Go](comparison/pelican/go/raster.go) | 2,062 Go |
+| [Swift](comparison/pelican/swift/) | [Swift](comparison/pelican/swift/Raster.swift) | 1,874 Swift |
 
 ## What exactly did SQL draw?
 

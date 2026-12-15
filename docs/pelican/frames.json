@@ -1,0 +1,28 @@
+{
+  "r": {
+    "file": "rider.R",
+    "line": 41,
+    "removed": "pelican(t,phase,view)",
+    "frame": 72,
+    "width": 1280,
+    "height": 720,
+    "renderer_source": "27383f9ceec01edb8afaf7f3bc3b97244e51faa5632b4b74c69989782e63558b",
+    "matches_320px_reference": true,
+    "original": "088ec1aa0c9f260896fae00369a68c0181e64e28b6ff686bfea3e171c88ee2ad",
+    "without": "04cf368337fbc342d127cd8663397b77b877706b5dbed1601694f817069b2f16",
+    "restored": "088ec1aa0c9f260896fae00369a68c0181e64e28b6ff686bfea3e171c88ee2ad"
+  },
+  "arm64": {
+    "file": "rider.S",
+    "line": 68,
+    "removed": "bl pelican",
+    "frame": 72,
+    "width": 1280,
+    "height": 720,
+    "renderer_source": "89edf0bda55104ffa4ecfaec2e83fa5ed467a770655ce9d3e235ec551926f7c5",
+    "matches_320px_reference": true,
+    "original": "f397a0a4ab03d3538a2cc1d0e1c6d777c1d061213d90d6dece7042638557cf41",
+    "without": "9a061871deb7eadeb3fc5a606df38a074eda6cc148d9e423da2963b9f036ba04",
+    "restored": "f397a0a4ab03d3538a2cc1d0e1c6d777c1d061213d90d6dece7042638557cf41"
+  }
+}
